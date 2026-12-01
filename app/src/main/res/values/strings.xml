@@ -788,4 +788,6 @@
     <string name="sound_own_failed">Impulse not loaded: %1$s</string>
     <string name="app_language_title">App language</string>
     <string name="app_language_system">As the phone</string>
+    <string name="player_translate">Translate</string>
+    <string name="player_translate_error">Could not translate (the first time needs internet to download the language)</string>
 </resources>
