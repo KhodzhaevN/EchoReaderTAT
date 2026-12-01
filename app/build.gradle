@@ -236,6 +236,9 @@ dependencies {
     implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
     // web pages read by their link (WebPage)
     implementation 'org.jsoup:jsoup:1.17.2'
+    // on-device phrase translation (long press on a phrase → Translate)
+    implementation 'com.google.mlkit:translate:17.0.3'
+    implementation 'com.google.mlkit:language-id:17.0.6'
 
     debugImplementation 'androidx.compose.ui:ui-tooling'
 }
