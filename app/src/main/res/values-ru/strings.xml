@@ -788,4 +788,6 @@
     <string name="sound_own_failed">Импульс не загружен: %1$s</string>
     <string name="app_language_title">Язык программы</string>
     <string name="app_language_system">Как в системе</string>
+    <string name="player_translate">Перевод</string>
+    <string name="player_translate_error">Не удалось перевести (в первый раз нужен интернет, чтобы скачать язык)</string>
 </resources>
