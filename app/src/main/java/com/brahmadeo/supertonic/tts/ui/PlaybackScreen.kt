@@ -34,6 +34,8 @@ import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material.icons.filled.RepeatOne
+import androidx.compose.material.icons.filled.SlowMotionVideo
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Subject
 import androidx.compose.material.icons.filled.Toc
@@ -238,7 +240,12 @@ fun PlaybackScreen(
     // read by eye: the phrase at the top after scrolling / turning a page by hand (kept as the book's place)
     onEyePlace: (Int) -> Unit = {},
     // bumped when a place in this chapter is chosen (search, contents, a quote): the screen goes to it
-    jumpSeq: Int = 0
+    jumpSeq: Int = 0,
+    // repeating a phrase: 0 off, 1 again and again, 2 again and again slowly; the button cycles them
+    loopMode: Int = 0,
+    onLoopCycle: (() -> Unit)? = null,
+    // the long press: repeat this phrase again and again
+    onLoopPhrase: ((Int) -> Unit)? = null
 ) {
     // ⚙ while reading: the sheet of the reading's settings
     var sheetOpen by remember { mutableStateOf(false) }
@@ -464,6 +471,9 @@ fun PlaybackScreen(
                         }
                     }) { Text(stringResource(AppR.string.player_translate)) }
                     if (onQuote != null) TextButton(onClick = { longFor = null; onQuote(i) }) { Text(stringResource(AppR.string.player_quote)) }
+                    if (onLoopPhrase != null) TextButton(onClick = { longFor = null; followVoice = true; onLoopPhrase(i) }) {
+                        Text(stringResource(AppR.string.player_loop_phrase))
+                    }
                 }
             },
             confirmButton = { TextButton(onClick = { longFor = null; playFrom(i) }) { Text(stringResource(AppR.string.player_read_here)) } },
@@ -646,6 +656,14 @@ fun PlaybackScreen(
                                         Icon(if (navLocked) Icons.Default.Lock else Icons.Default.LockOpen,
                                             contentDescription = stringResource(if (navLocked) AppR.string.player_nav_unlock else AppR.string.player_nav_lock),
                                             tint = if (navLocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                                    }
+                                    // 🔁 the phrase being heard again and again: off → repeat → repeat slowly → off
+                                    if (onLoopCycle != null) {
+                                        IconButton(onClick = onLoopCycle, modifier = Modifier.size(36.dp)) {
+                                            Icon(if (loopMode == 2) Icons.Default.SlowMotionVideo else Icons.Default.RepeatOne,
+                                                contentDescription = stringResource(AppR.string.player_loop),
+                                                tint = if (loopMode != 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
                                     }
                                 }
                                 val jumpsOn = !(speaking && navLocked)
