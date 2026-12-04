@@ -107,6 +107,145 @@ class PlaybackActivity : ComponentActivity() {
         stressWordState.value = Triple(before, word, after)
     }
 
+    // ---- a foreign word, from a double tap on the book page: its translation, kept in the words ----
+    private val wordState = mutableStateOf<Pair<String, String?>?>(null)   // the word, the phrase it is in
+
+    /** A word with Latin letters and no Cyrillic ones is translated; a Russian one gets the stress dialog. */
+    private fun isForeignWord(w: String) =
+        w.any { it in 'a'..'z' || it in 'A'..'Z' } && w.none { it in '\u0400'..'\u04FF' }
+
+    /** The phrase of this chapter the tapped word is in (the nearest to the one being heard). */
+    private fun phraseWith(word: String, before: String?, after: String?): String? {
+        val list = sentencesState.value
+        if (list.isEmpty()) return null
+        val here = currentIndexState.intValue.coerceAtLeast(0)
+        val order = list.indices.sortedBy { Math.abs(it - here) }
+        val probe = listOfNotNull(before, word, after).joinToString(" ")
+        val i = order.firstOrNull { list[it].contains(probe) }
+            ?: order.firstOrNull { Regex("\\b" + Regex.escape(word) + "\\b").containsMatchIn(list[it]) }
+        return i?.let { list[it].trim() }
+    }
+
+    private fun askWord(word: String, before: String?, after: String?) {
+        stressPaused = isPlayingState.value
+        if (stressPaused) try { playbackService?.pause() } catch (_: Exception) {}
+        wordState.value = word to phraseWith(word, before, after)
+    }
+
+    private fun wordDone() {
+        wordState.value = null
+        if (!stressPaused) return
+        stressPaused = false
+        try {
+            // "Listen" stopped the reading: start from the phrase again; otherwise just go on
+            if (playbackService?.isServiceActive == true) playbackService?.play()
+            else playFromIndex(currentIndexState.intValue.coerceAtLeast(0))
+        } catch (_: Exception) {}
+    }
+
+    private fun chapterTitle(): String =
+        currentText.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }?.take(80) ?: ""
+
+    private fun saveWord(word: String, tr: String, phrase: String?) {
+        val book = com.brahmadeo.supertonic.tts.utils.BookSession.scopeFor(this, currentText)
+        // (a word with no phrase found keeps itself as the example: it is still a word, not a phrase)
+        val added = com.brahmadeo.supertonic.tts.utils.Quotes.add(this, book, chapterTitle(), word, tr, phrase ?: word)
+        Toast.makeText(this, getString(if (added) R.string.word_saved else R.string.word_already), Toast.LENGTH_SHORT).show()
+        quotesTick.intValue++
+    }
+
+    // ---- one phrase again and again (🔁), at the reading's pace or slower ----
+    private val loopModeState = mutableIntStateOf(0)    // 0 off, 1 repeat, 2 repeat slowly
+    private var loopIndex = -1
+    private var loopArmed = false     // the repeated phrase was heard since the last restart
+
+    private fun loopSpeed(): Float =
+        if (loopModeState.intValue == 2) (currentSpeed * 0.75f).coerceAtLeast(0.5f) else currentSpeed
+
+    private fun playLoopPhrase() {
+        if (currentText.isEmpty() || loopIndex < 0) return
+        loopArmed = false
+        restartOnPlay = false
+        saveState()
+        try {
+            playbackService?.synthesizeAndPlay(currentText, currentLang, currentVoicePath, loopSpeed(), currentSteps, loopIndex)
+        } catch (e: RemoteException) {
+            e.printStackTrace()
+        }
+    }
+
+    /** Repeat phrase [index] ([mode] 1 / 2 slowly), or stop repeating ([mode] 0). */
+    private fun setLoop(mode: Int, index: Int) {
+        val wasSlow = loopModeState.intValue == 2
+        val n = sentencesState.value.size
+        if (mode != 0 && index !in 0 until n) return
+        loopModeState.intValue = mode
+        loopIndex = if (mode == 0) -1 else index
+        Toast.makeText(this, getString(when (mode) {
+            1 -> R.string.loop_on
+            2 -> R.string.loop_slow
+            else -> R.string.loop_off
+        }), Toast.LENGTH_SHORT).show()
+        if (mode != 0) playLoopPhrase()
+        // the slow pace was in use: go on from the phrase heard at the reading's pace
+        else if (wasSlow && isPlayingState.value) playFromIndex(currentIndexState.intValue.coerceAtLeast(0))
+    }
+
+    /** Quietly: the text changed, or the reading was stopped. */
+    private fun loopOff() {
+        loopModeState.intValue = 0
+        loopIndex = -1
+    }
+
+    /** The voice is at phrase [idx]: while one phrase is repeated, going past it reads it again. */
+    private fun checkLoop(idx: Int) {
+        if (loopModeState.intValue == 0 || loopIndex < 0) return
+        if (idx == loopIndex) { loopArmed = true; return }
+        if (!loopArmed || !isPlayingState.value) return
+        playLoopPhrase()
+    }
+
+    /** A phrase chosen by hand: read from it — or, while repeating, repeat it instead. */
+    private fun goToPhrase(index: Int) {
+        if (loopModeState.intValue != 0 && index in sentencesState.value.indices) {
+            loopIndex = index
+            playLoopPhrase()
+        } else playFromIndex(index)
+    }
+
+    // ---- the words list's export ----
+    private val wordsExportingState = mutableStateOf(false)
+
+    private fun exportWords(list: List<com.brahmadeo.supertonic.tts.utils.Quotes.Quote>, book: String) {
+        if (list.isEmpty() || wordsExportingState.value) return
+        wordsExportingState.value = true
+        val ctx = this
+        uiScope.launch {
+            try {
+                val tsv = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    com.brahmadeo.supertonic.tts.utils.Quotes.tsv(ctx, list)
+                }
+                val base = book.substringBeforeLast('.').ifBlank { "words" }
+                    .replace(Regex("[^\\p{L}\\p{N} _-]"), "_").take(60)
+                val dir = File(cacheDir, "tts_output").apply { mkdirs() }
+                val f = File(dir, base + "_words.tsv")
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { f.writeText(tsv) }
+                quotesTick.intValue++
+                val uri = androidx.core.content.FileProvider.getUriForFile(ctx, "$packageName.fileprovider", f)
+                val send = Intent(Intent.ACTION_SEND)
+                    .setType("text/tab-separated-values")
+                    .putExtra(Intent.EXTRA_STREAM, uri)
+                    .putExtra(Intent.EXTRA_SUBJECT, f.name)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                startActivity(Intent.createChooser(send, getString(R.string.words_export)))
+            } catch (e: Exception) {
+                Toast.makeText(ctx, getString(R.string.export_failed_fmt, e.message ?: ""), Toast.LENGTH_LONG).show()
+            } finally {
+                wordsExportingState.value = false
+            }
+        }
+    }
+
     private fun stressDone(saved: Boolean) {
         stressWordState.value = null
         if (!stressPaused) return
@@ -203,6 +342,7 @@ class PlaybackActivity : ComponentActivity() {
                 } else {
                     currentIndexState.intValue = current
                     updateIndexState(current)
+                    checkLoop(current)
                     if (total > 0 && current !in 0 until total) {
                         clearState()
                     }
@@ -221,6 +361,7 @@ class PlaybackActivity : ComponentActivity() {
             runOnUiThread {
                 if (index != currentIndexState.intValue) currentIndexState.intValue = index
                 spokenFractionState.floatValue = fraction
+                checkLoop(index)
             }
         }
 
@@ -362,7 +503,7 @@ class PlaybackActivity : ComponentActivity() {
                     chapterNumber = lens?.let { com.brahmadeo.supertonic.tts.utils.BookProgress.chapterNumber(it, chapterIdx) },
                     bookShare = lens?.let { l -> { s: Float -> com.brahmadeo.supertonic.tts.utils.BookProgress.share(l, chapterIdx, s) } },
                     // ■ stops the voice; the text stays open for reading by eye
-                    onStopReading = { try { playbackService?.stop() } catch (_: Exception) { } },
+                    onStopReading = { loopOff(); try { playbackService?.stop() } catch (_: Exception) { } },
                     onSettings = { startActivity(android.content.Intent(this@PlaybackActivity, LexiconActivity::class.java)) },
                     onVoiceSettings = {
                         startActivity(android.content.Intent(this@PlaybackActivity, LexiconActivity::class.java).putExtra("page", "voice"))
@@ -393,7 +534,7 @@ class PlaybackActivity : ComponentActivity() {
                         getString(R.string.export_book_progress, exportCurrentState.intValue / 1000 + 1, exportTotalState.intValue / 1000)
                         else null,
                     onBackClick = { finish() },
-                    onItemClick = { index -> playFromIndex(index) },
+                    onItemClick = { index -> goToPhrase(index) },
                     onPlayPauseClick = { handlePlayPause() },
                     onStopClick = { handleStop() },
                     onExportClick = { startExport() },
@@ -409,7 +550,7 @@ class PlaybackActivity : ComponentActivity() {
                         // is heard at once; paused — the next "play" starts afresh at the new pace
                         if (changed) try {
                             val i = currentIndexState.intValue
-                            if (isPlayingState.value && i >= 0) playFromIndex(i)
+                            if (isPlayingState.value && i >= 0) { if (loopModeState.intValue != 0) playLoopPhrase() else playFromIndex(i) }
                             else if (isServiceActiveState.value) restartOnPlay = true
                         } catch (_: Exception) { }
                     },
@@ -419,7 +560,10 @@ class PlaybackActivity : ComponentActivity() {
                     onPrevChapter = if (isBookState.value) ({ stepChapter(-1) }) else null,
                     onNextChapter = if (isBookState.value) ({ stepChapter(1) }) else null,
                     sleepLeft = sleepLeftState.value,
-                    onWordDoubleTap = { w, b, a -> askStress(w, b, a) },
+                    onWordDoubleTap = { w, b, a -> if (isForeignWord(w)) askWord(w, b, a) else askStress(w, b, a) },
+                    loopMode = loopModeState.intValue,
+                    onLoopCycle = { setLoop((loopModeState.intValue + 1) % 3, currentIndexState.intValue.coerceAtLeast(0)) },
+                    onLoopPhrase = { i -> setLoop(if (loopModeState.intValue == 2) 2 else 1, i) },
                     onSearch = if (isBookState.value) ({ openSearch() }) else null,
                     onSleepTimer = { m ->
                         com.brahmadeo.supertonic.tts.utils.SleepTimer.set(this@PlaybackActivity, m)
@@ -429,9 +573,9 @@ class PlaybackActivity : ComponentActivity() {
                         saveState()
                         startActivity(android.content.Intent(this@PlaybackActivity, CharactersActivity::class.java))
                     },
-                    onPrevClick = { if (currentIndexState.intValue > 0) playFromIndex(currentIndexState.intValue - 1) },
+                    onPrevClick = { if (currentIndexState.intValue > 0) goToPhrase(currentIndexState.intValue - 1) },
                     onNextClick = {
-                        if (currentIndexState.intValue < sentencesState.value.size - 1) playFromIndex(currentIndexState.intValue + 1)
+                        if (currentIndexState.intValue < sentencesState.value.size - 1) goToPhrase(currentIndexState.intValue + 1)
                     },
                     onCancelExportClick = {
                         try { playbackService?.stop() } catch (e: Exception) {}
@@ -444,10 +588,13 @@ class PlaybackActivity : ComponentActivity() {
                 if (quotesOpenState.value) {
                     val qBook = com.brahmadeo.supertonic.tts.utils.BookSession.scopeFor(this@PlaybackActivity, textState.value)
                     val qList = remember(quotesTick.intValue, qBook) { com.brahmadeo.supertonic.tts.utils.Quotes.of(this@PlaybackActivity, qBook) }
-                    com.brahmadeo.supertonic.tts.ui.QuotesDialog(
+                    com.brahmadeo.supertonic.tts.ui.WordsDialog(
                         quotes = qList,
+                        exporting = wordsExportingState.value,
+                        onExport = { exportWords(qList, qBook) },
                         onGo = { q ->
-                            val i = sentencesState.value.indexOfFirst { it.trim() == q.text }
+                            // a word: to the phrase it was met in
+                            val i = sentencesState.value.indexOfFirst { it.trim() == q.ex.ifEmpty { q.text } }
                             if (i >= 0) {
                                 quotesOpenState.value = false
                                 // listening: read on from the quote; reading by eye: just show it
@@ -459,7 +606,9 @@ class PlaybackActivity : ComponentActivity() {
                         onShare = { q ->
                             try {
                                 startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
-                                    .putExtra(Intent.EXTRA_TEXT, "«" + q.text + "»" + (if (q.chapter.isNotEmpty()) "\n— " + q.chapter else "")), null))
+                                    .putExtra(Intent.EXTRA_TEXT, (if (q.isWord) q.text else "«" + q.text + "»") +
+                                        (if (q.tr.isNotEmpty()) " — " + q.tr else "") +
+                                        (if (q.chapter.isNotEmpty()) "\n— " + q.chapter else "")), null))
                             } catch (_: Exception) { }
                         },
                         onDelete = { q -> com.brahmadeo.supertonic.tts.utils.Quotes.remove(this@PlaybackActivity, q); quotesTick.intValue++ },
@@ -518,6 +667,18 @@ class PlaybackActivity : ComponentActivity() {
                                 musicAskState.value = false; com.brahmadeo.supertonic.tts.utils.BackgroundMusic.setExportChoice(this@PlaybackActivity, false); exportChapter()
                             }) { androidx.compose.material3.Text(getString(R.string.export_music_no)) }
                         }
+                    )
+                }
+                wordState.value?.let { (w, phrase) ->
+                    com.brahmadeo.supertonic.tts.ui.WordDialog(
+                        word = w, phrase = phrase,
+                        onListen = {
+                            startService(Intent(this@PlaybackActivity, PlaybackService::class.java)
+                                .setAction(PlaybackService.ACTION_PREVIEW)
+                                .putExtra("text", w).putExtra("voice", currentVoicePath).putExtra("speed", currentSpeed))
+                        },
+                        onSave = { tr -> saveWord(w, tr, phrase); wordDone() },
+                        onDismiss = { wordDone() }
                     )
                 }
                 stressWordState.value?.let { (before, w, after) ->
@@ -610,6 +771,7 @@ class PlaybackActivity : ComponentActivity() {
     private fun setupList(text: String) {
         val normalizer = TextNormalizer()
         val sentences = normalizer.splitIntoSentences(text, currentLang)
+        if (text != textState.value) loopOff()
         textState.value = text
         // a chapter of the open book (seen before): contents and chapter arrows are offered
         com.brahmadeo.supertonic.tts.utils.BookSession.adopt(this, text)
@@ -738,6 +900,19 @@ class PlaybackActivity : ComponentActivity() {
         val chapter = currentText.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }?.take(80) ?: ""
         val added = com.brahmadeo.supertonic.tts.utils.Quotes.add(this, book, chapter, s)
         Toast.makeText(this, getString(if (added) R.string.quote_added else R.string.quote_already), Toast.LENGTH_SHORT).show()
+        // its translation, for the words list (offline once the language is downloaded; if not now — on export)
+        if (added) {
+            val ctx = this
+            uiScope.launch {
+                val tr = try { com.brahmadeo.supertonic.tts.utils.PhraseTranslator.translate(s) } catch (_: Exception) { "" }
+                if (tr.isNotEmpty()) {
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        com.brahmadeo.supertonic.tts.utils.Quotes.setTranslation(ctx, book, s, tr)
+                    }
+                    quotesTick.intValue++
+                }
+            }
+        }
     }
 
     private fun playFromIndex(index: Int) {
