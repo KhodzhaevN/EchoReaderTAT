@@ -670,7 +670,7 @@ private fun AboutRow() {
     val context = androidx.compose.ui.platform.LocalContext.current
     val version = try { context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (e: Exception) { "?" }
     ListItem(
-        headlineContent = { Text("TeraTTS $version") },
+        headlineContent = { Text("EchoReaderTAT $version") },
         supportingContent = { Text(stringResource(AppR.string.settings_about_text), style = MaterialTheme.typography.bodySmall) }
     )
 }

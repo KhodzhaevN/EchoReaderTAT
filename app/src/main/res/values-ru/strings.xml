@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">TeraTTS</string>
+    <string name="app_name">EchoReaderTAT</string>
 
     <!-- Main Activity -->
     <string name="default_input_text">Привет! Это TeraTTS — офлайн-синтезатор русской речи. Вставьте свой текст и нажмите «Озвучить».</string>

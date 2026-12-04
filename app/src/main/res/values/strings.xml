@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">TeraTTS</string>
+    <string name="app_name">EchoReaderTAT</string>
     
     <!-- Main Activity -->
     <string name="default_input_text">Hello! This is TeraTTS, an offline Russian speech synthesizer. Paste your text and tap Synthesize.</string>

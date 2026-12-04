@@ -7,7 +7,7 @@
 Основана на [TeraTTS](https://github.com/9208499-ship-it/teratts-android) — Android-версии
 синтезатора речи [Supertonic 3](https://huggingface.co/Supertone/supertonic-3).
 
-[![Последний релиз](https://img.shields.io/github/v/release/KhodzhaevN/teratts-android-eng?style=flat-square&label=релиз)](https://github.com/KhodzhaevN/teratts-android-eng/releases/latest)
+[![Последний релиз](https://img.shields.io/github/v/release/KhodzhaevN/EchoReaderTAT?style=flat-square&label=релиз)](https://github.com/KhodzhaevN/EchoReaderTAT/releases/latest)
 ![Android 7+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Офлайн](https://img.shields.io/badge/работает-офлайн-0F172A?style=flat-square)
 [![GPL-3.0](https://img.shields.io/badge/лицензия-GPL--3.0-0F172A?style=flat-square)](LICENSE)
@@ -36,7 +36,7 @@
 
 ## Установка
 
-1. Скачайте `app-arm64-v8a-debug.apk` из последнего **[релиза](https://github.com/KhodzhaevN/teratts-android-eng/releases/latest)**.
+1. Скачайте `app-arm64-v8a-debug.apk` из последнего **[релиза](https://github.com/KhodzhaevN/EchoReaderTAT/releases/latest)**.
 2. Откройте файл на телефоне и разрешите установку из этого источника.
 3. При первом запуске приложение скачает голосовые модели (~400 МБ) — лучше по Wi-Fi.
 

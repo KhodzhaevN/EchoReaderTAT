@@ -327,7 +327,7 @@ class SupertonicTextToSpeechService : TextToSpeechService() {
             val nm = getSystemService(android.app.NotificationManager::class.java)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(FG_CHANNEL) == null) {
                 nm.createNotificationChannel(
-                    android.app.NotificationChannel(FG_CHANNEL, "TeraTTS", android.app.NotificationManager.IMPORTANCE_LOW)
+                    android.app.NotificationChannel(FG_CHANNEL, "EchoReaderTAT", android.app.NotificationManager.IMPORTANCE_LOW)
                         .apply { setShowBadge(false) }
                 )
             }
