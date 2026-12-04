@@ -21,7 +21,7 @@ import java.net.URL
  * and Android's installer opens. The app's own key signs every release, so it installs over this one.
  */
 object Updater {
-    private const val REPO = "9208499-ship-it/teratts-android"
+    private const val REPO = "KhodzhaevN/teratts-android-eng"   // this fork's own releases (made by CI on each push)
     private const val PREFS = "TeraUpdates"
     private const val TAG = "TeraUpdate"
     private const val DAY = 24 * 60 * 60 * 1000L
