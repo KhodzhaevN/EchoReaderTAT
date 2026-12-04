@@ -7,6 +7,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build Debug APK
@@ -84,3 +87,15 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      # a release with the phone's APK: the app's updater offers it at the next start
+      # (only signed with the fixed key, so it installs over the app and keeps its data)
+      - name: Publish release for the in-app updater
+        if: github.event_name == 'push' && github.ref == 'refs/heads/teratts' && env.TERA_DEBUG_KEYSTORE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.89.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" app/build/outputs/apk/debug/app-arm64-v8a-debug.apk \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "TeraTTS $TAG" --notes "$(git log -1 --pretty=%s)"
