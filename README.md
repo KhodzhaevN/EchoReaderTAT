@@ -1,78 +1,77 @@
-# Supertonic 3 Android (fork)
+# TeraTTS · English
 
-Fork of [DevGitPit/supertonic-android](https://github.com/DevGitPit/supertonic-android) upgraded from Supertonic 2 (5 languages) to **Supertonic 3 (31 languages + `na` fallback)** using the [supertonic-3 ONNX weights from Hugging Face](https://huggingface.co/Supertone/supertonic-3).
+Читалка с озвучкой для Android, доработанная для изучения английского.
+Книга читается вслух нейросетевым голосом прямо на телефоне, а незнакомые слова и фразы
+переводятся тут же, без переключения в другое приложение.
 
-The on-device inference pipeline (Rust + ONNX Runtime + XNNPACK) is unchanged — Supertonic 3 reuses the same four-stage graph (`text_encoder` → `duration_predictor` → `vector_estimator` → `vocoder`) and the same tensor shapes as v2. The fork therefore replaces only the asset bundle, the language tagging, and the surrounding UI; all inference code paths are identical.
+Основана на [TeraTTS](https://github.com/9208499-ship-it/teratts-android) — Android-версии
+синтезатора речи [Supertonic 3](https://huggingface.co/Supertone/supertonic-3).
 
-## What changed vs. the upstream fork
+[![Последний релиз](https://img.shields.io/github/v/release/KhodzhaevN/teratts-android-eng?style=flat-square&label=релиз)](https://github.com/KhodzhaevN/teratts-android-eng/releases/latest)
+![Android 7+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Офлайн](https://img.shields.io/badge/работает-офлайн-0F172A?style=flat-square)
+[![GPL-3.0](https://img.shields.io/badge/лицензия-GPL--3.0-0F172A?style=flat-square)](LICENSE)
 
-| Area | Upstream (v1 + v2) | This fork (v3) |
-|---|---|---|
-| Languages | 5 (en, ko, es, pt, fr) | 31 + `na` fallback |
-| Models | Two parallel dirs (`v1`, `v2`), bundled English + downloadable multilingual | Single Supertonic 3 download (~400 MB), one-time |
-| Language tagging | `<lang>` only for non-English | Always wrapped (the model has no separate lang embedding) |
-| Dash handling | Em-dash → comma only in English path | Em-dash → comma in every language (fixes Russian "Москва — столица" mis-reading) |
-| System TTS settings | Reachable only via Android Settings | Direct shortcut from the in-app menu |
-| Lexicon | Hand-edited rules (regex / whole word) | Same, plus **bulk accent dictionary import** for tens of thousands of stress-marked words |
+## Возможности для изучения языка
 
-## Install
+| Функция | Как пользоваться |
+|---|---|
+| **Перевод фразы** | Удерживайте палец на фразе → «Перевод». Перевод появляется прямо под фразой |
+| **Перевод слова** | Дважды нажмите на английское слово → перевод, «🔊 Послушать», «В словарик» |
+| **Повтор фразы** | Кнопка 🔁 на панели: повтор → медленный повтор (×0.75) → выкл. Или удерживайте фразу → «Повторять фразу» |
+| **Словарик** | Сохранённые слова и фразы книги вместе с переводом и примером, где слово встретилось |
+| **Экспорт** | «Экспорт в таблицу» — TSV-файл (слово, перевод, пример, перевод примера, глава) для повторения или Anki |
 
-Grab the signed APK from the **[Releases](https://github.com/9208499-ship-it/teratts-android/releases)** page.
+Перевод выполняется на устройстве (Google ML Kit). Языковая модель (~30 МБ) скачивается
+при первом переводе, дальше всё работает без интернета. Язык текста определяется автоматически,
+перевод — на язык телефона.
 
-1. On the phone: Settings → Apps → Special access → Install unknown apps → allow your file manager / browser.
-2. Tap the APK to install. If `adb install` returns `INSTALL_FAILED_VERIFICATION_FAILURE`, disable **Verify apps over USB** in Developer Options.
-3. First launch downloads ~400 MB of ONNX models from Hugging Face — needs Wi-Fi once.
+## Что умеет читалка
 
-Public TeraTTS releases use the same signing key. GitHub Actions produces an unsigned release artifact for inspection. The maintainer signs the arm64 APK on the Mac before publishing it. Beta builds are GitHub pre-releases and are installed manually.
+- Озвучка на 31 языке нейросетевым голосом, без интернета
+- Книги в EPUB, FB2, PDF, TXT и веб-страницы по ссылке; оглавление и поиск по книге
+- Таймер сна, регулировка скорости, сохранение аудиокниги в файл
+- Работает как системный синтезатор речи Android: озвучивает другие приложения
+- Словарь произношения и ударений для русского текста
 
-## Use as the system TTS engine
+## Установка
 
-After installation:
+1. Скачайте `app-arm64-v8a-debug.apk` из последнего **[релиза](https://github.com/KhodzhaevN/teratts-android-eng/releases/latest)**.
+2. Откройте файл на телефоне и разрешите установку из этого источника.
+3. При первом запуске приложение скачает голосовые модели (~400 МБ) — лучше по Wi-Fi.
 
-1. Open Supertonic TTS → menu → **System TTS Settings** (or Android Settings → Accessibility → Text-to-speech output).
-2. Set **Preferred engine** to *Supertonic TTS*.
-3. Pick any of the 31 languages and test with *Listen to an example*.
+Если установлена оригинальная TeraTTS от другого автора, её нужно сначала удалить:
+версии подписаны разными ключами.
 
-Every app that uses Android's TTS API (Voice Aloud, TalkBack, reader apps, navigation, Tasker etc.) will now use Supertonic.
+## Обновления
 
-## Pronunciation control
+Каждое изменение в ветке `teratts` автоматически собирается в GitHub Actions
+и публикуется как новый релиз `v1.89.<номер сборки>`.
+Приложение раз в день при запуске проверяет релизы и предлагает обновиться —
+словарик и настройки сохраняются. Проверить вручную: Настройки → О программе.
 
-Two layers of user rules, both applied before the text reaches the model:
+## Сборка
 
-1. **Lexicon** (menu → Lexicon) — small set of hand-edited rules with regex or whole-word matching. Highest priority.
-2. **Accent dictionary** (menu → Lexicon → Import accent dictionary…) — bulk JSON map for stress / pronunciation, e.g. open-source Russian stress dictionaries. Indexed by word, so a 50 000-entry dictionary still runs in milliseconds.
-
-Expected accent dictionary shape:
-
-```json
-{
-  "замок": "замо́к",
-  "Москва": "Москва́",
-  "молоко": "молоко́"
-}
-```
-
-Stress is marked with the combining acute accent **U+0301** placed *after* the stressed vowel. Whether the model actually pronounces the marked syllable as stressed depends on its training data — try a short test through Lexicon first before importing a large file.
-
-Ready-to-import Russian dictionaries (962 K and 615 K entries) live under [`dictionaries/`](dictionaries/) — download the JSON from the release assets, import via the menu.
-
-## Build
-
-CI builds (`.github/workflows/ci.yml`) reproduce locally:
+Собирается автоматически при каждом коммите (`.github/workflows/ci.yml`).
+Локально:
 
 ```bash
-# Requirements: Android SDK + NDK r29, JDK 17, Rust stable with Android targets
-./gradlew assembleDebug          # debug APK
-./gradlew assembleRelease        # unsigned release APK; sign separately with apksigner
+# Нужны: Android SDK + NDK r29, JDK 17, Rust stable с Android-таргетами
+./gradlew assembleDebug
 ```
 
-The Rust crate under `rust/` produces `libsupertonic_tts.so` for `aarch64`, `armv7`, `i686`, `x86_64`. ONNX Runtime is linked dynamically via `onnxruntime-android` from Maven.
+Для подписи постоянным ключом сборка берёт keystore из секрета репозитория `DEBUG_KEYSTORE_B64`.
+Без него APK подписывается временным ключом и релиз не публикуется.
 
-## Credits
+## Благодарности
 
-- [Supertone](https://github.com/supertone-inc/supertonic) — Supertonic 3 model weights, training, and the reference Python pipeline.
-- [DevGitPit/supertonic-android](https://github.com/DevGitPit/supertonic-android) — upstream Android app with Compose UI, Rust JNI bridge, F-Droid metadata, and thermal management. This fork is a thin layer on top.
+- [9208499-ship-it/teratts-android](https://github.com/9208499-ship-it/teratts-android) — TeraTTS, на которой основано приложение
+- [DevGitPit/supertonic-android](https://github.com/DevGitPit/supertonic-android) — исходное Android-приложение
+- [Supertone](https://github.com/supertone-inc/supertonic) — модель Supertonic 3
+- [Google ML Kit](https://developers.google.com/ml-kit/language/translation) — перевод на устройстве
 
-## License
+## Лицензия
 
-Same as upstream. The Supertonic model weights are released under [OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3) and are downloaded at runtime; they are not bundled in the APK.
+[GPL-3.0](LICENSE), как и у исходного проекта. Веса модели Supertonic распространяются по лицензии
+[OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3), скачиваются при первом запуске
+и не входят в APK.
