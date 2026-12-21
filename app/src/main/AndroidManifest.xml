@@ -193,5 +193,11 @@
         </service>
         <!-- continues a book's saving after the app was killed (ExportJob) -->
         <receiver android:name=".utils.ExportReviver" android:exported="false" />
+        <!-- EchoReaderTAT: the evening reminder of the day's reading goal (set again after a restart) -->
+        <receiver android:name=".utils.GoalReminder" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

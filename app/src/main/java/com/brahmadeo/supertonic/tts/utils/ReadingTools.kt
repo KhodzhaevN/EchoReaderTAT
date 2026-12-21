@@ -10,6 +10,8 @@ object ReadingTools {
     @Volatile var links = true
     @Volatile var brackets = false
     fun load(c: Context) {
+        // EchoReaderTAT: the evening goal reminder set (once per run)
+        GoalCoach.ensureScheduled(c)
         links = prefs(c).getBoolean("links", true)
         brackets = prefs(c).getBoolean("brackets", false)
     }
@@ -47,8 +49,11 @@ object ReadingTools {
         val now = LocalDate.now().toString()
         val p = prefs(c)
         if (day != now || flush || pending + ms >= 10000) {
-            if (pending > 0) p.edit().putLong("ms:$day", p.getLong("ms:$day", 0) + pending).apply()
+            val wrote = pending > 0
+            if (wrote) p.edit().putLong("ms:$day", p.getLong("ms:$day", 0) + pending).apply()
             pending = 0
+            // EchoReaderTAT: the day's goal just reached — «well done», a badge, the streak
+            if (wrote) GoalCoach.onListened(c)
             day = now
         }
         pending += ms

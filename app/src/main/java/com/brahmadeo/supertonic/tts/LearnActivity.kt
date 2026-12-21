@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -79,6 +80,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.brahmadeo.supertonic.tts.ui.theme.Motion
 import com.brahmadeo.supertonic.tts.ui.theme.SupertonicTheme
+import com.brahmadeo.supertonic.tts.utils.GoalCoach
 import com.brahmadeo.supertonic.tts.utils.PhraseTranslator
 import com.brahmadeo.supertonic.tts.utils.Quotes
 import com.brahmadeo.supertonic.tts.utils.ReadingTools
@@ -152,8 +154,11 @@ internal object Cards {
     fun grade(c: Context, card: Card, remembered: Boolean) {
         val box = if (remembered) minOf(card.box + 1, STEPS.size - 1) else 0
         val due = LocalDate.now().toEpochDay() + STEPS[box]
-        p(c).edit().putString("c:${card.key}", "$box,$due").apply()
+        p(c).edit().putString("c:${card.key}", "$box,$due").putInt("reviews", reviews(c) + 1).apply()
     }
+
+    /** How many times cards were answered, all in all (for the experience points). */
+    fun reviews(c: Context): Int = p(c).getInt("reviews", 0)
 
     fun learnt(c: Context): Int = all(c).count { it.box >= LEARNT_BOX }
 
@@ -474,6 +479,18 @@ private fun ProgressPane() {
     class Data(val today: Int, val week: List<Int>, val streak: Int, val month: Int, val year: Int,
                val books: Int, val words: Int, val learnt: Int, val due: Int)
     var data by remember { mutableStateOf<Data?>(null) }
+    // the motivation: level, badges (new ones pop once), the line of the day
+    class Coach(val st: GoalCoach.Stats, val badges: List<Pair<GoalCoach.Badge, Boolean>>, val pop: Set<String>)
+    var coach by remember { mutableStateOf<Coach?>(null) }
+    LaunchedEffect(goal) {
+        coach = withContext(Dispatchers.IO) {
+            val st = GoalCoach.stats(c)
+            val fresh = GoalCoach.newBadges(c, st)
+            Coach(st, GoalCoach.badges(st, GoalCoach.bestStreak(c, st)), GoalCoach.unseen(c) + fresh.map { it.id })
+        }
+        delay(2500)
+        withContext(Dispatchers.IO) { GoalCoach.markSeen(c) }
+    }
     LaunchedEffect(goal) {
         data = withContext(Dispatchers.IO) {
             ReadingTools.listen(c, 0, true)
@@ -498,9 +515,11 @@ private fun ProgressPane() {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
+        coach?.let { NudgeCard(GoalCoach.nudge(it.st)) }
+        Spacer(Modifier.height(16.dp))
         GoalRing(dd.today, goal)
         Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (m in listOf(10, 20, 30, 45, 60))
                 FilterChip(selected = goal == m, onClick = { goal = m; Cards.setGoal(c, m) }, label = { Text("$m мин") })
         }
@@ -521,6 +540,16 @@ private fun ProgressPane() {
         Text("Последние 7 дней", style = MaterialTheme.typography.titleSmall, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
         WeekBars(dd.week, goal)
+        coach?.let { co ->
+            Spacer(Modifier.height(24.dp))
+            LevelCard(co.st)
+            Spacer(Modifier.height(24.dp))
+            Text("Значки", style = MaterialTheme.typography.titleSmall, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(8.dp))
+            BadgeGrid(co.badges, co.pop)
+        }
+        Spacer(Modifier.height(24.dp))
+        ReminderRow()
         if (dd.due > 0) {
             Spacer(Modifier.height(20.dp))
             Text("К повторению сегодня: ${dd.due} — вкладка «Карточки»", style = MaterialTheme.typography.bodyMedium,
@@ -626,6 +655,129 @@ private fun WeekBars(week: List<Int>, goal: Int) {
             val y = size.height * (1f - goal.toFloat() / max)
             drawLine(line, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx(),
                 pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
+        }
+    }
+}
+
+
+// ============================================================== motivation
+
+/** The line of the day: what today's reading gives (the streak at stake, the cards waiting…). */
+@Composable
+private fun NudgeCard(n: Pair<String, String>) {
+    val k = remember { Animatable(0f) }
+    LaunchedEffect(n.first) { k.snapTo(0f); k.animateTo(1f, tween(Motion.MEDIUM + 100, easing = Motion.EaseOut)) }
+    Card(Modifier.fillMaxWidth().graphicsLayer { alpha = k.value; translationY = (1f - k.value) * -12f },
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+        Column(Modifier.padding(16.dp)) {
+            Text(n.first, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+            Text(n.second, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(top = 2.dp))
+        }
+    }
+}
+
+/** Level and experience: minutes read, cards answered, words learnt, books finished. */
+@Composable
+private fun LevelCard(st: GoalCoach.Stats) {
+    val share = ((st.xp - st.levelFrom).toFloat() / (st.levelTo - st.levelFrom).coerceAtLeast(1)).coerceIn(0f, 1f)
+    val fill = remember { Animatable(0f) }
+    LaunchedEffect(share) { fill.animateTo(share, tween(900, easing = Motion.EaseOut)) }
+    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(44.dp).background(MaterialTheme.colorScheme.primary, RoundedCornerShape(22.dp)),
+                    contentAlignment = Alignment.Center) {
+                    Text("${st.level}", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimary)
+                }
+                Column(Modifier.padding(start = 12.dp)) {
+                    Text("Уровень ${st.level}", style = MaterialTheme.typography.titleMedium)
+                    Text("${st.xp} XP · до уровня ${st.level + 1} — ${st.levelTo - st.xp} XP",
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Box(Modifier.fillMaxWidth().height(8.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(4.dp))) {
+                Box(Modifier.fillMaxSize()
+                    .graphicsLayer { scaleX = fill.value; transformOrigin = TransformOrigin(0f, 0.5f) }
+                    .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(4.dp)))
+            }
+            Text("1 мин чтения = 1 XP · ответ карточкой = 3 · выученное слово = 10 · книга = 50",
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp))
+        }
+    }
+}
+
+/** Badges: earned ones in colour, the others faint; a new one jumps in with a spring and a glow. */
+@Composable
+private fun BadgeGrid(badges: List<Pair<GoalCoach.Badge, Boolean>>, pop: Set<String>) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        for (row in badges.chunked(4)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for ((b, earned) in row) BadgeCell(b, earned, earned && b.id in pop, Modifier.weight(1f))
+                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BadgeCell(b: GoalCoach.Badge, earned: Boolean, isNew: Boolean, modifier: Modifier) {
+    val scale = remember { Animatable(if (isNew) 0.3f else 1f) }
+    LaunchedEffect(isNew) {
+        if (isNew) scale.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.4f, stiffness = 220f))
+    }
+    val glow = if (isNew) {
+        val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "badgeGlow")
+        val v by t.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(
+            tween(1100, easing = Motion.EaseOut), androidx.compose.animation.core.RepeatMode.Restart), label = "badgeGlowV")
+        v
+    } else 0f
+    val ring = MaterialTheme.colorScheme.primary
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+            if (isNew) Canvas(Modifier.fillMaxSize()) {
+                // a ring that spreads and fades around a new badge
+                drawCircle(ring.copy(alpha = 0.5f * (1f - glow)), radius = size.minDimension / 2f * (0.7f + 0.3f * glow),
+                    style = Stroke(3.dp.toPx()))
+            }
+            Box(Modifier.size(48.dp)
+                .graphicsLayer { scaleX = scale.value; scaleY = scale.value; alpha = if (earned) 1f else 0.3f }
+                .background(if (earned) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+                    RoundedCornerShape(24.dp)),
+                contentAlignment = Alignment.Center) {
+                Text(if (earned) b.icon else "🔒", fontSize = 22.sp)
+            }
+        }
+        Text(b.title, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2,
+            color = if (earned) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** The evening reminder: on or off, and at what hour. */
+@Composable
+private fun ReminderRow() {
+    val c = LocalContext.current
+    var on by remember { mutableStateOf(GoalCoach.remindOn(c)) }
+    var hour by remember { mutableIntStateOf(GoalCoach.remindHour(c)) }
+    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Напоминать вечером", style = MaterialTheme.typography.titleSmall)
+                    Text("Только если цель дня ещё не выполнена", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                androidx.compose.material3.Switch(checked = on, onCheckedChange = { on = it; GoalCoach.setRemind(c, it, hour) })
+            }
+            if (on) Row(Modifier.padding(top = 8.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (h in listOf(18, 19, 20, 21, 22))
+                    FilterChip(selected = hour == h, onClick = { hour = h; GoalCoach.setRemind(c, on, h) }, label = { Text("$h:00") })
+            }
         }
     }
 }
