@@ -154,6 +154,75 @@ object GoalCoach {
     private fun cardsWord(n: Int): String { val a = n % 10; val b = n % 100
         return when { a == 1 && b != 11 -> "карточка"; a in 2..4 && b !in 12..14 -> "карточки"; else -> "карточек" } }
 
+    // ------------------------------------------------------------------ a bigger goal, when the small one is easy
+
+    /** After a week in a row the goal could grow: the next step, or null (not now / asked this week). */
+    fun raiseTo(c: Context, st: Stats): Int? {
+        if (st.streak < 7 || st.today < st.goal) return null
+        val next = listOf(5, 10, 15, 20, 30, 45, 60).firstOrNull { it > st.goal } ?: return null
+        val asked = p(c).getLong("raise_asked", -100L)
+        if (LocalDate.now().toEpochDay() - asked < 7) return null
+        return next
+    }
+    fun raiseAnswered(c: Context) = p(c).edit().putLong("raise_asked", LocalDate.now().toEpochDay()).apply()
+
+    // ------------------------------------------------------------------ the month's recap
+
+    class Recap(
+        val month: java.time.YearMonth, val minutes: Int, val days: Int, val bestDay: Int, val bestDate: LocalDate?,
+        val books: Int, val wordsAdded: Int, val wordsLearnt: Int, val timeOfDay: String, val topBook: String?, val topBookMin: Int
+    )
+
+    /** The months that have any reading, the latest first. */
+    fun recapMonths(c: Context): List<java.time.YearMonth> =
+        reading(c).all.keys.filter { it.startsWith("ms:") && it.length >= 10 }
+            .mapNotNull { try { java.time.YearMonth.parse(it.substring(3, 10)) } catch (_: Exception) { null } }
+            .distinct().sortedDescending()
+
+    fun recap(c: Context, ym: java.time.YearMonth): Recap {
+        val all = reading(c).all
+        val pre = ym.toString()
+        val days = all.filter { it.key.startsWith("ms:$pre-") }.mapNotNull { (k, v) ->
+            val ms = (v as? Long) ?: return@mapNotNull null
+            try { LocalDate.parse(k.substring(3)) to (ms / 60000L).toInt() } catch (_: Exception) { null }
+        }
+        val best = days.maxByOrNull { it.second }
+        val books = all.filterKeys { it.startsWith("done:$pre") }.values.flatMap { (it as? Set<*>) ?: emptySet<Any>() }.distinct().size
+        // when it is heard most: morning, day, evening or night
+        val hours = IntArray(24)
+        for ((k, v) in all) if (k.startsWith("hr:$pre:")) k.substringAfterLast(':').toIntOrNull()?.let { h ->
+            if (h in 0..23) hours[h] += (((v as? Long) ?: 0L) / 1000L).toInt() }
+        val parts = listOf("🌅 Утренний читатель" to (5..11), "☀️ Дневной читатель" to (12..17),
+            "🌆 Вечерний читатель" to (18..22), "🦉 Ночной читатель" to ((23..23) + (0..4)))
+        val tod = parts.maxByOrNull { (_, r) -> r.sumOf { hours[it] } }?.takeIf { (_, r) -> r.sumOf { hours[it] } > 0 }?.first ?: ""
+        // the book heard most this month
+        val bm = c.getSharedPreferences("BookAch", Context.MODE_PRIVATE).all
+            .filterKeys { it.startsWith("bm:$pre:") }
+            .mapValues { ((it.value as? Long) ?: 0L) / 60000L }
+            .maxByOrNull { it.value }
+        val start = ym.atDay(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val end = ym.plusMonths(1).atDay(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val added = try { Quotes.archive(c).count { it.isWord && it.at in start until end } } catch (_: Exception) { 0 }
+        return Recap(ym, days.sumOf { it.second }, days.count { it.second > 0 }, best?.second ?: 0, best?.first,
+            books, added, p(c).getInt("learnt:$pre", 0), tod,
+            bm?.key?.substringAfter("bm:$pre:")?.let { BookAch.titleOf(c, it) }, (bm?.value ?: 0L).toInt())
+    }
+
+    /** The recap as text, to share. */
+    fun recapText(r: Recap): String {
+        val name = r.month.month.getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, java.util.Locale("ru"))
+            .replaceFirstChar { it.uppercase() }
+        return buildString {
+            append("📖 Мой $name ${r.month.year} в EchoReaderTAT\n")
+            append("⏱ ${r.minutes / 60} ч ${r.minutes % 60} мин чтения, ${r.days} ${days(r.days)} с книгой\n")
+            if (r.bestDay > 0) append("🔥 Лучший день: ${r.bestDay} мин\n")
+            if (r.topBook != null) append("🏆 Книга месяца: ${r.topBook}\n")
+            if (r.wordsAdded > 0) append("🧠 Новых слов: ${r.wordsAdded}, выучено: ${r.wordsLearnt}\n")
+            if (r.books > 0) append("🎓 Дочитано книг: ${r.books}\n")
+            if (r.timeOfDay.isNotEmpty()) append(r.timeOfDay)
+        }
+    }
+
     // ------------------------------------------------------------------ while the voice reads
 
     @Volatile private var scheduledThisRun = false

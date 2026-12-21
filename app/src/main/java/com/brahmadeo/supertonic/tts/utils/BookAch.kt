@@ -66,6 +66,9 @@ object BookAch {
             val td = p.getString("today:$book", "")?.split(',')
             val todayMs = (if (td?.getOrNull(0)?.toLongOrNull() == day) td.getOrNull(1)?.toLongOrNull() ?: 0L else 0L) + ms
             e.putString("today:$book", "$day,$todayMs")
+            // the month's time with the book (the recap's «книга месяца»)
+            val bm = "bm:" + today.toString().take(7) + ":" + book
+            e.putLong(bm, p.getLong(bm, 0L) + ms)
             // the days in a row with it, and a return after a pause
             val last = p.getLong("last:$book", -1L)
             val fresh = HashSet<String>()

@@ -155,7 +155,13 @@ internal object Cards {
     fun grade(c: Context, card: Card, remembered: Boolean) {
         val box = if (remembered) minOf(card.box + 1, STEPS.size - 1) else 0
         val due = LocalDate.now().toEpochDay() + STEPS[box]
-        p(c).edit().putString("c:${card.key}", "$box,$due").putInt("reviews", reviews(c) + 1).apply()
+        val e = p(c).edit().putString("c:${card.key}", "$box,$due").putInt("reviews", reviews(c) + 1)
+        // a word just learnt: counted in its month (the recap)
+        if (box == LEARNT_BOX && card.box < LEARNT_BOX) {
+            val k = "learnt:" + LocalDate.now().toString().take(7)
+            e.putInt(k, p(c).getInt(k, 0) + 1)
+        }
+        e.apply()
     }
 
     /** How many times cards were answered, all in all (for the experience points). */
@@ -163,7 +169,8 @@ internal object Cards {
 
     fun learnt(c: Context): Int = all(c).count { it.box >= LEARNT_BOX }
 
-    fun goal(c: Context): Int = p(c).getInt("goal_min", 20)
+    /** The day's goal: small to start with (5–10 minutes are enough to make it a habit). */
+    fun goal(c: Context): Int = p(c).getInt("goal_min", 10)
     fun setGoal(c: Context, m: Int) = p(c).edit().putInt("goal_min", m).apply()
 }
 
@@ -518,11 +525,21 @@ private fun ProgressPane() {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         coach?.let { NudgeCard(GoalCoach.nudge(it.st)) }
+        // a week in a row: the goal may grow (asked once a week)
+        coach?.let { co ->
+            var raise by remember(co) { mutableStateOf(GoalCoach.raiseTo(c, co.st)) }
+            raise?.let { to ->
+                Spacer(Modifier.height(12.dp))
+                RaiseCard(goal, to,
+                    onYes = { goal = to; Cards.setGoal(c, to); GoalCoach.raiseAnswered(c); raise = null },
+                    onNo = { GoalCoach.raiseAnswered(c); raise = null })
+            }
+        }
         Spacer(Modifier.height(16.dp))
         GoalRing(dd.today, goal)
         Spacer(Modifier.height(12.dp))
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (m in listOf(10, 20, 30, 45, 60))
+            for (m in listOf(5, 10, 15, 20, 30, 45, 60))
                 FilterChip(selected = goal == m, onClick = { goal = m; Cards.setGoal(c, m) }, label = { Text("$m мин") })
         }
         Text("цель на день", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -550,6 +567,8 @@ private fun ProgressPane() {
             Spacer(Modifier.height(8.dp))
             BadgeGrid(co.badges, co.pop)
         }
+        Spacer(Modifier.height(24.dp))
+        RecapCard()
         Spacer(Modifier.height(24.dp))
         ReminderRow()
         if (dd.due > 0) {
@@ -790,7 +809,7 @@ private fun ReminderRow() {
 @Composable
 private fun BooksPane() {
     val c = LocalContext.current
-    class BookRow(val name: String, val title: String, val got: Set<String>, val minutes: Int)
+    class BookRow(val name: String, val path: String, val title: String, val got: Set<String>, val minutes: Int)
     var rows by remember { mutableStateOf<List<BookRow>?>(null) }
     var pop by remember { mutableStateOf<Set<String>>(emptySet()) }
     LaunchedEffect(Unit) {
@@ -798,7 +817,7 @@ private fun BooksPane() {
             com.brahmadeo.supertonic.tts.utils.EbookManager.getRecentBooks(c).map { b ->
                 val name = java.io.File(b.path).name
                 com.brahmadeo.supertonic.tts.utils.BookAch.refresh(c, name, b.path)
-                BookRow(name, com.brahmadeo.supertonic.tts.utils.EbookManager.displayTitle(c, b) ?: name.substringBeforeLast('.'),
+                BookRow(name, b.path, com.brahmadeo.supertonic.tts.utils.EbookManager.displayTitle(c, b) ?: name.substringBeforeLast('.'),
                     com.brahmadeo.supertonic.tts.utils.BookAch.earned(c, name),
                     com.brahmadeo.supertonic.tts.utils.BookAch.minutes(c, name))
             }.sortedByDescending { it.got.size * 100000 + it.minutes }
@@ -823,14 +842,14 @@ private fun BooksPane() {
         ) {
             items(list.size) { i ->
                 val r = list[i]
-                BookAchCard(r.title, r.got, r.minutes, r.name, pop, startOpen = i == 0, index = i)
+                BookAchCard(r.title, r.got, r.minutes, r.name, r.path, pop, startOpen = i == 0, index = i)
             }
         }
     }
 }
 
 @Composable
-private fun BookAchCard(title: String, got: Set<String>, minutes: Int, book: String, pop: Set<String>, startOpen: Boolean, index: Int) {
+private fun BookAchCard(title: String, got: Set<String>, minutes: Int, book: String, path: String, pop: Set<String>, startOpen: Boolean, index: Int) {
     var open by remember { mutableStateOf(startOpen || pop.any { it.startsWith("$book|") }) }
     // cards come in one after another: a fade and a short rise
     val k = remember { Animatable(0f) }
@@ -857,6 +876,7 @@ private fun BookAchCard(title: String, got: Set<String>, minutes: Int, book: Str
                 exit = fadeOut(tween(Motion.SHORT)) + androidx.compose.animation.shrinkVertically(tween(Motion.SHORT))
             ) {
                 Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    CoverageBlock(path)
                     for (row in all.chunked(4)) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             for (a in row) {
@@ -875,4 +895,167 @@ private fun BookAchCard(title: String, got: Set<String>, minutes: Int, book: Str
             }
         }
     }
+}
+
+
+// ============================================================== «you understand X % of this book»
+
+@Composable
+private fun CoverageBlock(path: String) {
+    val c = LocalContext.current
+    var cov by remember(path) { mutableStateOf<com.brahmadeo.supertonic.tts.utils.BookWords.Coverage?>(null) }
+    var none by remember(path) { mutableStateOf(false) }
+    LaunchedEffect(path) {
+        val r = withContext(Dispatchers.IO) {
+            val f = com.brahmadeo.supertonic.tts.utils.BookWords.freq(c, path) ?: return@withContext null
+            com.brahmadeo.supertonic.tts.utils.BookWords.coverage(f, com.brahmadeo.supertonic.tts.utils.BookWords.unknownWords(c))
+        }
+        if (r == null) none = true else cov = r
+    }
+    val v = cov
+    Card(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+        Column(Modifier.padding(14.dp)) {
+            when {
+                none -> Text("🧠 Откройте книгу в плеере — посчитаю, сколько слов вам понятно",
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                v == null -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("🧠 Считаю слова книги ", style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    Pulse()
+                }
+                else -> {
+                    // the share counts up when shown
+                    val shown = remember(v) { Animatable(0f) }
+                    LaunchedEffect(v) { shown.animateTo(v.share * 100f, tween(1100, easing = Motion.EaseOut)) }
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text(String.format(Locale("ru"), "%.1f %%", shown.value),
+                            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer)
+                        Text("  слов книги вам понятно", style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.padding(bottom = 4.dp))
+                    }
+                    if (v.top.isNotEmpty()) {
+                        Text("Чаще всего встречаются незнакомые: " + v.top.joinToString(", ") { "${it.first} (${it.second})" },
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(top = 6.dp))
+                        Text(String.format(Locale("ru"), "Выучите их в «Карточках» — станет %.1f %%", v.shareIfTop * 100f),
+                            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(top = 4.dp))
+                    } else Text("Все слова, что вы переводили, уже выучены 💪", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.padding(top = 6.dp))
+                }
+            }
+        }
+    }
+}
+
+// ============================================================== a bigger goal
+
+@Composable
+private fun RaiseCard(goal: Int, to: Int, onYes: () -> Unit, onNo: () -> Unit) {
+    val k = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { k.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = 300f)) }
+    Card(Modifier.fillMaxWidth().graphicsLayer { scaleX = 0.9f + 0.1f * k.value; scaleY = 0.9f + 0.1f * k.value; alpha = k.value.coerceIn(0f, 1f) },
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+        Column(Modifier.padding(16.dp)) {
+            Text("💪 Неделя подряд! $goal минут — уже легко", style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onTertiaryContainer)
+            Text("Поднять цель до $to минут?", style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onTertiaryContainer, modifier = Modifier.padding(top = 2.dp))
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onYes) { Text("Поднять до $to") }
+                androidx.compose.material3.TextButton(onClick = onNo) { Text("Пока нет") }
+            }
+        }
+    }
+}
+
+// ============================================================== the month's recap
+
+@Composable
+private fun RecapCard() {
+    val c = LocalContext.current
+    var months by remember { mutableStateOf<List<java.time.YearMonth>>(emptyList()) }
+    var at by remember { mutableIntStateOf(0) }
+    var recap by remember { mutableStateOf<GoalCoach.Recap?>(null) }
+    LaunchedEffect(Unit) {
+        months = withContext(Dispatchers.IO) { GoalCoach.recapMonths(c) }.ifEmpty { listOf(java.time.YearMonth.now()) }
+        // the first days of a month: last month's recap is the interesting one
+        at = if (LocalDate.now().dayOfMonth <= 7 && months.size > 1 && months[0] == java.time.YearMonth.now()) 1 else 0
+    }
+    LaunchedEffect(at, months) {
+        val m = months.getOrNull(at) ?: return@LaunchedEffect
+        recap = withContext(Dispatchers.IO) { GoalCoach.recap(c, m) }
+    }
+    val r = recap ?: return
+    val name = r.month.month.getDisplayName(java.time.format.TextStyle.FULL_STANDALONE, Locale("ru")).replaceFirstChar { it.uppercase() }
+    val current = r.month == java.time.YearMonth.now()
+    val grad = androidx.compose.ui.graphics.Brush.linearGradient(
+        listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary))
+    val on = MaterialTheme.colorScheme.onPrimary
+    Box(Modifier.fillMaxWidth().background(grad, MaterialTheme.shapes.extraLarge).padding(20.dp)) {
+        Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { if (at < months.size - 1) at++ }, enabled = at < months.size - 1) {
+                    Text("‹", style = MaterialTheme.typography.headlineSmall, color = on)
+                }
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("Итоги месяца", style = MaterialTheme.typography.labelLarge, color = on.copy(alpha = 0.8f))
+                    Text("$name ${r.month.year}" + if (current) " · пока" else "", style = MaterialTheme.typography.titleLarge, color = on)
+                }
+                IconButton(onClick = { if (at > 0) at-- }, enabled = at > 0) {
+                    Text("›", style = MaterialTheme.typography.headlineSmall, color = on)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            // the numbers count up one after another
+            val items = buildList {
+                add(Triple("⏱", r.minutes, if (r.minutes >= 60) "мин чтения (${r.minutes / 60} ч ${r.minutes % 60} мин)" else "мин чтения"))
+                add(Triple("📅", r.days, "${GoalCoach.days(r.days)} с книгой"))
+                if (r.bestDay > 0) add(Triple("🔥", r.bestDay, "мин — лучший день" + (r.bestDate?.let { " (${it.dayOfMonth} число)" } ?: "")))
+                add(Triple("🧠", r.wordsAdded, "новых слов, выучено ${r.wordsLearnt}"))
+                if (r.books > 0) add(Triple("🎓", r.books, "книг дочитано"))
+            }
+            items.forEachIndexed { i, (icon, value, label) -> RecapLine(icon, value, label, i, on) }
+            if (r.topBook != null) RecapText("🏆 Книга месяца: ${r.topBook}", items.size, on)
+            if (r.timeOfDay.isNotEmpty()) RecapText(r.timeOfDay, items.size + 1, on)
+            Spacer(Modifier.height(12.dp))
+            androidx.compose.material3.OutlinedButton(
+                onClick = {
+                    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+                        .putExtra(android.content.Intent.EXTRA_TEXT, GoalCoach.recapText(r))
+                    try { c.startActivity(android.content.Intent.createChooser(send, "Поделиться итогами")) } catch (_: Exception) {}
+                },
+                border = androidx.compose.foundation.BorderStroke(1.dp, on.copy(alpha = 0.6f)),
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) { Text("Поделиться", color = on) }
+        }
+    }
+}
+
+@Composable
+private fun RecapLine(icon: String, value: Int, label: String, index: Int, on: Color) {
+    val k = remember(value, label) { Animatable(0f) }
+    val n = remember(value, label) { Animatable(0f) }
+    LaunchedEffect(value, label) {
+        delay(index * 120L)
+        launch { k.animateTo(1f, tween(Motion.MEDIUM + 80, easing = Motion.EaseOut)) }
+        n.animateTo(value.toFloat(), tween(900, easing = Motion.EaseOut))
+    }
+    Row(Modifier.padding(vertical = 4.dp).graphicsLayer { alpha = k.value; translationX = (1f - k.value) * -24f },
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(icon, fontSize = 20.sp)
+        Text(" ${n.value.toInt()} ", style = MaterialTheme.typography.titleLarge, color = on, fontWeight = FontWeight.SemiBold)
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = on.copy(alpha = 0.9f))
+    }
+}
+
+@Composable
+private fun RecapText(text: String, index: Int, on: Color) {
+    val k = remember(text) { Animatable(0f) }
+    LaunchedEffect(text) { delay(index * 120L); k.animateTo(1f, tween(Motion.MEDIUM + 80, easing = Motion.EaseOut)) }
+    Text(text, style = MaterialTheme.typography.bodyLarge, color = on,
+        modifier = Modifier.padding(vertical = 4.dp).graphicsLayer { alpha = k.value; translationX = (1f - k.value) * -24f })
 }

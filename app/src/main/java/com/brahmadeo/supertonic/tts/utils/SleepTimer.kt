@@ -157,6 +157,8 @@ object SleepTimer {
     /** The voice's loudness: fading out over the last [fade] seconds (never quite silent: the phrase is finished). */
     fun volume(context: Context): Float {
         ensure(context)
+        // EchoReaderTAT: «one minute» is too short to fade
+        if (OneMinute.isArmed(context)) return 1f
         val f = fade(context) * 1000L
         if (f <= 0L || remain < 0L || remain >= f) return 1f
         return (remain.toFloat() / f).coerceIn(0.06f, 1f)

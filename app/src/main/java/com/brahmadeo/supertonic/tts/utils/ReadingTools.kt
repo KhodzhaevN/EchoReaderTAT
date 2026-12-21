@@ -53,6 +53,11 @@ object ReadingTools {
             if (wrote) p.edit().putLong("ms:$day", p.getLong("ms:$day", 0) + pending).apply()
             // EchoReaderTAT: the book's own minutes, hours and days — its funny achievements
             if (wrote) BookAch.onListened(c, pending)
+            // EchoReaderTAT: the hour of the day it was heard, by month (the month's recap: «ночной читатель»…)
+            if (wrote) {
+                val hk = "hr:" + day.take(7) + ":" + java.time.LocalTime.now().hour
+                p.edit().putLong(hk, p.getLong(hk, 0) + pending).apply()
+            }
             pending = 0
             // EchoReaderTAT: the day's goal just reached — «well done», a badge, the streak
             if (wrote) GoalCoach.onListened(c)

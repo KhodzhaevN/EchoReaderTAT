@@ -459,6 +459,21 @@ class EbookLibraryActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize().padding(paddingValues),
                     contentPadding = PaddingValues(bottom = 80.dp)
                 ) {
+                    // EchoReaderTAT: no wish to read today? Just one minute (the hardest part is to start)
+                    recentBooks.firstOrNull()?.let { last ->
+                        item {
+                            // (only two numbers from the settings: nothing slow on the screen's thread)
+                            val today = remember(tick) { com.brahmadeo.supertonic.tts.utils.GoalCoach.minutesOn(ctx, java.time.LocalDate.now()) }
+                            val goal = remember(tick) { com.brahmadeo.supertonic.tts.Cards.goal(ctx) }
+                            if (today < goal) com.brahmadeo.supertonic.tts.ui.OneMinuteCard(
+                                title = titleOf(last),
+                                line = if (today == 0) "Цель на сегодня — $goal мин. Начните с одной." else "Сегодня $today из $goal мин — ещё чуть-чуть.",
+                                onGo = {
+                                    com.brahmadeo.supertonic.tts.utils.OneMinute.start(ctx, 1)
+                                    onBookClick(last)
+                                })
+                        }
+                    }
                     items(recentBooks) { book ->
                         ListItem(
                             headlineContent = {

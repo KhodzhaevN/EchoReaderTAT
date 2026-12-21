@@ -565,6 +565,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
      * card stays (paused) and the phone listens for shaking that long. Returns: keep the card.
      */
     private fun sleepStopped(atChapterEnd: Boolean): Boolean {
+        // EchoReaderTAT: «one minute» was over — the player asks «Ещё минутку?»
+        com.brahmadeo.supertonic.tts.utils.OneMinute.onStopped(this)
         val st = com.brahmadeo.supertonic.tts.utils.SleepTimer
         st.stoppedReading(this)
         sleepNextChapter = atChapterEnd

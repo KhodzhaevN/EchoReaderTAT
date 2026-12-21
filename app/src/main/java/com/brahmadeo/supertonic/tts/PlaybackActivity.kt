@@ -660,6 +660,30 @@ class PlaybackActivity : ComponentActivity() {
             }
             SupertonicTheme(voiceFile = currentVoicePath) {
                 com.brahmadeo.supertonic.tts.ui.UpdateDialogHost()
+                // EchoReaderTAT: «one minute» is over — a little more?
+                if (com.brahmadeo.supertonic.tts.utils.OneMinute.ended.value) {
+                    val one = com.brahmadeo.supertonic.tts.utils.OneMinute
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { one.dismiss() },
+                        title = { androidx.compose.material3.Text("Минута прошла 🎉") },
+                        text = { androidx.compose.material3.Text("Вы уже читаете! Ещё минутку?") },
+                        confirmButton = {
+                            androidx.compose.material3.Button(onClick = {
+                                one.dismiss(); one.start(this@PlaybackActivity, 1); handlePlayPause()
+                            }) { androidx.compose.material3.Text("Ещё минутку") }
+                        },
+                        dismissButton = {
+                            androidx.compose.foundation.layout.Row {
+                                androidx.compose.material3.TextButton(onClick = {
+                                    one.dismiss(); com.brahmadeo.supertonic.tts.utils.SleepTimer.set(this@PlaybackActivity, 5); handlePlayPause()
+                                }) { androidx.compose.material3.Text("Ещё 5 мин") }
+                                androidx.compose.material3.TextButton(onClick = { one.dismiss() }) {
+                                    androidx.compose.material3.Text("Хватит")
+                                }
+                            }
+                        }
+                    )
+                }
                 com.brahmadeo.supertonic.tts.ui.CommonDictAskHost()
                 // the place in the whole book: its chapters counted once (in the background), then kept
                 var bookLens by remember { mutableStateOf<Map<Int, Int>?>(null) }
