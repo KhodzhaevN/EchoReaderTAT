@@ -446,6 +446,8 @@ object DialogueAnalyzer2 {
     // ------------------------------------------------------------------ API
 
     fun analyze(text: String, prior: Prior? = null): Result {
+        // EchoReaderTAT: an English book has its own rules (these are Russian)
+        if (EnglishDialogue.isEnglish(text)) return EnglishDialogue.analyze(text, prior)
         val proper = MID_CAPS.findAll(text).map { normHyphen(it.value) }.toHashSet()
         properTL.set(proper)
         // stems of those names: "Анна" seen only at sentence starts, but "Анне", "Анну" inside them
