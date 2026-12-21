@@ -31,5 +31,7 @@
         
         <!-- Splash -->
         <item name="android:windowBackground">@drawable/splash_background</item>
+        <!-- EchoReaderTAT: soft screen transitions (the style is in values/themes.xml) -->
+        <item name="android:windowAnimationStyle">@style/EchoScreenAnimation</item>
     </style>
 </resources>

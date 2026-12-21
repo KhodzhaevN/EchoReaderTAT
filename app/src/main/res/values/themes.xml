@@ -29,8 +29,18 @@
         <item name="android:statusBarColor">@color/md_theme_light_background</item>
         <item name="android:windowLightStatusBar">true</item>
         
+        <!-- EchoReaderTAT: soft screen transitions (fade + a short rise, 200–220 ms, ease-out) -->
+        <item name="android:windowAnimationStyle">@style/EchoScreenAnimation</item>
+
         <!-- Splash -->
         <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+
+    <style name="EchoScreenAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/echo_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/echo_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/echo_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/echo_close_exit</item>
     </style>
 
     <style name="ToolbarTitleText" parent="TextAppearance.Material3.TitleLarge">

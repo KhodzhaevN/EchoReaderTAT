@@ -57,6 +57,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -488,13 +489,27 @@ class EbookLibraryActivity : ComponentActivity() {
                             },
                             leadingContent = {
                                 // the book's cover (taken from it once and kept), else a book sign
-                                var cover by remember(book.path) { mutableStateOf<android.graphics.Bitmap?>(null) }
-                                LaunchedEffect(book.path) { cover = com.brahmadeo.supertonic.tts.utils.BookProgress.cover(ctx, book.path) }
+                                // (EchoReaderTAT: taken from memory at once when it was seen; else read in the
+                                // background and faded in — opacity only; the picture is converted once, not per frame)
+                                var cover by remember(book.path) {
+                                    mutableStateOf(com.brahmadeo.supertonic.tts.utils.BookProgress.cachedCover(book.path))
+                                }
+                                LaunchedEffect(book.path) {
+                                    if (cover == null) cover = com.brahmadeo.supertonic.tts.utils.BookProgress.cover(ctx, book.path)
+                                }
                                 Box(modifier = Modifier.width(48.dp).height(68.dp), contentAlignment = Alignment.Center) {
                                     val c = cover
-                                    if (c != null) androidx.compose.foundation.Image(c.asImageBitmap(), contentDescription = null,
+                                    val img = remember(c) { c?.asImageBitmap() }
+                                    val fade by androidx.compose.animation.core.animateFloatAsState(
+                                        targetValue = if (img != null) 1f else 0f,
+                                        animationSpec = androidx.compose.animation.core.tween(
+                                            com.brahmadeo.supertonic.tts.ui.theme.Motion.MEDIUM,
+                                            easing = com.brahmadeo.supertonic.tts.ui.theme.Motion.EaseOut),
+                                        label = "coverFade")
+                                    if (img != null) androidx.compose.foundation.Image(img, contentDescription = null,
                                         contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                        modifier = Modifier.fillMaxSize().clip(MaterialTheme.shapes.extraSmall))
+                                        modifier = Modifier.fillMaxSize().clip(MaterialTheme.shapes.extraSmall)
+                                            .graphicsLayer { alpha = fade })
                                     else Icon(Icons.Default.Book, contentDescription = null)
                                 }
                             },

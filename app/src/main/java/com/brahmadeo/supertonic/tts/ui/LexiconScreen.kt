@@ -2369,7 +2369,7 @@ private fun AppThemeSection() {
     Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
         Text(stringResource(AppR.string.theme_title), style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState())) {
-            for ((v, label) in listOf(t.AUTO to AppR.string.theme_auto, t.BROWN to AppR.string.theme_brown, t.INDIGO to AppR.string.theme_indigo))
+            for ((v, label) in listOf(t.ECHO to AppR.string.theme_echo, t.AUTO to AppR.string.theme_auto, t.BROWN to AppR.string.theme_brown, t.INDIGO to AppR.string.theme_indigo))
                 FilterChip(selected = t.style.value == v, onClick = { t.setStyle(context, v) }, label = { Text(stringResource(label)) })
         }
         Text(stringResource(AppR.string.theme_auto_hint), style = MaterialTheme.typography.bodySmall,

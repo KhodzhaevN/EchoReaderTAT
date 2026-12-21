@@ -25,10 +25,12 @@ object AppTheme {
     const val AUTO = "auto"
     const val BROWN = "brown"
     const val INDIGO = "indigo"
+    /** EchoReaderTAT's own calm palette — the default now */
+    const val ECHO = "echo"
     const val MODE_SYSTEM = "system"
     const val MODE_DARK = "dark"
     const val MODE_LIGHT = "light"
-    val style = androidx.compose.runtime.mutableStateOf(AUTO)
+    val style = androidx.compose.runtime.mutableStateOf(ECHO)
     val mode = androidx.compose.runtime.mutableStateOf(MODE_SYSTEM)
     @Volatile private var loaded = false
 
@@ -37,7 +39,8 @@ object AppTheme {
     fun load(c: android.content.Context) {
         if (loaded) return
         loaded = true
-        style.value = p(c).getString("app_theme", AUTO)?.takeIf { it == BROWN || it == INDIGO } ?: AUTO
+        // nothing chosen yet: EchoReaderTAT's palette; «auto» (by the voice / the wallpaper) only when chosen
+        style.value = p(c).getString("app_theme", null)?.takeIf { it == BROWN || it == INDIGO || it == AUTO || it == ECHO } ?: ECHO
         mode.value = p(c).getString("app_theme_mode", MODE_SYSTEM)?.takeIf { it == MODE_DARK || it == MODE_LIGHT } ?: MODE_SYSTEM
     }
 
@@ -68,6 +71,60 @@ private val BrownLightColorScheme = lightColorScheme(
     surfaceContainer = androidx.compose.ui.graphics.Color(0xFFEDE2CC),
     secondaryContainer = androidx.compose.ui.graphics.Color(0xFFE6D3B5),
     primaryContainer = androidx.compose.ui.graphics.Color(0xFFF0D7B4)
+)
+
+private val EchoLightColorScheme = lightColorScheme(
+    primary = EchoPrimaryLight,
+    onPrimary = androidx.compose.ui.graphics.Color.White,
+    primaryContainer = EchoPrimaryContainerLight,
+    onPrimaryContainer = EchoOnPrimaryContainerLight,
+    secondary = EchoSecondaryLight,
+    onSecondary = androidx.compose.ui.graphics.Color.White,
+    secondaryContainer = EchoSecondaryContainerLight,
+    onSecondaryContainer = EchoOnSecondaryContainerLight,
+    tertiary = EchoTertiaryLight,
+    onTertiary = androidx.compose.ui.graphics.Color.White,
+    tertiaryContainer = EchoTertiaryContainerLight,
+    onTertiaryContainer = EchoOnTertiaryContainerLight,
+    background = EchoBackgroundLight,
+    onBackground = EchoOnBackgroundLight,
+    surface = EchoBackgroundLight,
+    onSurface = EchoOnBackgroundLight,
+    surfaceVariant = EchoSurfaceVariantLight,
+    onSurfaceVariant = EchoOnSurfaceVariantLight,
+    surfaceContainerLowest = EchoContainerLowestLight,
+    surfaceContainerLow = EchoContainerLowLight,
+    surfaceContainer = EchoContainerLight,
+    surfaceContainerHigh = EchoContainerHighLight,
+    surfaceContainerHighest = EchoContainerHighestLight,
+    outline = EchoOutlineLight,
+    outlineVariant = EchoOutlineVariantLight
+)
+
+private val EchoDarkColorScheme = darkColorScheme(
+    primary = EchoPrimaryDark,
+    onPrimary = EchoOnPrimaryDark,
+    primaryContainer = EchoPrimaryContainerDark,
+    onPrimaryContainer = EchoOnPrimaryContainerDark,
+    secondary = EchoSecondaryDark,
+    secondaryContainer = EchoSecondaryContainerDark,
+    onSecondaryContainer = EchoOnSecondaryContainerDark,
+    tertiary = EchoTertiaryDark,
+    tertiaryContainer = EchoTertiaryContainerDark,
+    onTertiaryContainer = EchoOnTertiaryContainerDark,
+    background = EchoBackgroundDark,
+    onBackground = EchoOnBackgroundDark,
+    surface = EchoBackgroundDark,
+    onSurface = EchoOnBackgroundDark,
+    surfaceVariant = EchoSurfaceVariantDark,
+    onSurfaceVariant = EchoOnSurfaceVariantDark,
+    surfaceContainerLowest = EchoContainerLowestDark,
+    surfaceContainerLow = EchoContainerLowDark,
+    surfaceContainer = EchoContainerDark,
+    surfaceContainerHigh = EchoContainerHighDark,
+    surfaceContainerHighest = EchoContainerHighestDark,
+    outline = EchoOutlineDark,
+    outlineVariant = EchoOutlineVariantDark
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -136,6 +193,7 @@ fun SupertonicTheme(
     }
 
     val colorScheme = when {
+        chosen == AppTheme.ECHO -> if (darkTheme) EchoDarkColorScheme else EchoLightColorScheme
         chosen == AppTheme.BROWN -> if (darkTheme) BrownDarkColorScheme else BrownLightColorScheme
         chosen == AppTheme.INDIGO -> if (darkTheme) DarkColorScheme else LightColorScheme
         effectiveVoiceFile?.substringAfterLast('/')?.startsWith("F") == true -> {
@@ -166,7 +224,12 @@ fun SupertonicTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         shapes = ExpressiveShapes,
-        typography = Typography,
-        content = content
-    )
+        typography = Typography
+    ) {
+        // EchoReaderTAT: one press feedback for every plain clickable (see PressIndication)
+        androidx.compose.runtime.CompositionLocalProvider(
+            androidx.compose.foundation.LocalIndication provides PressIndication,
+            content = content
+        )
+    }
 }

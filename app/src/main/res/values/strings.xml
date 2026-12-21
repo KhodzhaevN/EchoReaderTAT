@@ -691,6 +691,7 @@
     <string name="settings_look">Appearance</string>
     <string name="settings_look_desc">App colours: warm brown, indigo or from the wallpaper; dark or light</string>
     <string name="theme_title">App colours</string>
+    <string name="theme_echo">EchoReaderTAT</string>
     <string name="theme_auto">Auto</string>
     <string name="theme_brown">Warm brown</string>
     <string name="theme_indigo">Indigo</string>

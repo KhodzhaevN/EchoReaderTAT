@@ -691,6 +691,7 @@
     <string name="settings_look">Оформление</string>
     <string name="settings_look_desc">Цвета программы: тёплая коричневая, индиго или по обоям; тёмная или светлая</string>
     <string name="theme_title">Цвета программы</string>
+    <string name="theme_echo">EchoReaderTAT</string>
     <string name="theme_auto">Авто</string>
     <string name="theme_brown">Тёплая коричневая</string>
     <string name="theme_indigo">Индиго</string>

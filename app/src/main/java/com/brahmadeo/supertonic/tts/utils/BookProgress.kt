@@ -82,7 +82,20 @@ object BookProgress {
     }
 
     /** The cover, small (kept as a JPEG in the app's folder), or null if the book has none. */
-    suspend fun cover(context: Context, path: String): Bitmap? = withContext(Dispatchers.IO) {
+    /** EchoReaderTAT: covers kept in memory (8 MB): scrolling the library back no longer reads and decodes them again. */
+    private val coverMem = object : android.util.LruCache<String, Bitmap>(8 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
+    }
+
+    /** The cover already in memory, or null — for the first frame, without waiting. */
+    fun cachedCover(path: String): Bitmap? = coverMem.get(path)
+
+    suspend fun cover(context: Context, path: String): Bitmap? {
+        coverMem.get(path)?.let { return it }
+        return coverFromDisk(context, path)?.also { coverMem.put(path, it) }
+    }
+
+    private suspend fun coverFromDisk(context: Context, path: String): Bitmap? = withContext(Dispatchers.IO) {
         val f = File(path)
         val dir = File(context.filesDir, "covers").apply { mkdirs() }
         val base = Integer.toHexString(key(f).hashCode())

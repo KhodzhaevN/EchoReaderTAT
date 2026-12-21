@@ -10,6 +10,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.res.stringResource
@@ -750,25 +752,14 @@ class EbookOutlineActivity : ComponentActivity() {
         onClick: () -> Unit,
         onLongClick: () -> Unit
     ) {
-        var thumbnail by remember { mutableStateOf<Bitmap?>(null) }
+        // EchoReaderTAT: one shared renderer and a memory cache (PdfThumbs) instead of opening the PDF per thumbnail
+        var thumbnail by remember(file, pageIndex) {
+            mutableStateOf<Bitmap?>(if (isPdf) com.brahmadeo.supertonic.tts.utils.PdfThumbs.cached(file, pageIndex) else null)
+        }
 
-        if (isPdf) {
+        if (isPdf && thumbnail == null) {
             LaunchedEffect(file, pageIndex) {
-                withContext(Dispatchers.IO) {
-                    try {
-                        val pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-                        val renderer = PdfRenderer(pfd)
-                        val page = renderer.openPage(pageIndex)
-                        val bitmap = createBitmap(300, 400)
-                        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                        thumbnail = bitmap
-                        page.close()
-                        renderer.close()
-                        pfd.close()
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
-                }
+                thumbnail = com.brahmadeo.supertonic.tts.utils.PdfThumbs.get(file, pageIndex)
             }
         }
 
@@ -795,17 +786,35 @@ class EbookOutlineActivity : ComponentActivity() {
                     )
             ) {
                 if (isPdf) {
-                    thumbnail?.let {
+                    // EchoReaderTAT: a softly pulsing placeholder while the page is drawn, then the picture fades in
+                    // (opacity only — no size or place changes)
+                    val shown = thumbnail
+                    val fade by androidx.compose.animation.core.animateFloatAsState(
+                        targetValue = if (shown != null) 1f else 0f,
+                        animationSpec = androidx.compose.animation.core.tween(
+                            com.brahmadeo.supertonic.tts.ui.theme.Motion.MEDIUM,
+                            easing = com.brahmadeo.supertonic.tts.ui.theme.Motion.EaseOut),
+                        label = "thumbFade")
+                    if (shown == null) {
+                        val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "thumbPulse")
+                        val a by pulse.animateFloat(
+                            initialValue = 0.35f, targetValue = 0.75f,
+                            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                                androidx.compose.animation.core.tween(700),
+                                androidx.compose.animation.core.RepeatMode.Reverse),
+                            label = "thumbPulseA")
+                        Box(modifier = Modifier.fillMaxSize()
+                            .graphicsLayer { alpha = a }
+                            .background(MaterialTheme.colorScheme.surfaceContainerHighest))
+                    } else {
+                        val img = remember(shown) { shown.asImageBitmap() }
                         Image(
-                            bitmap = it.asImageBitmap(),
+                            bitmap = img,
                             contentDescription = "Page ${pageIndex + 1}",
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = fade },
                             contentScale = ContentScale.Crop
                         )
-                    } ?: CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp).align(Alignment.Center),
-                        strokeWidth = 2.dp
-                    )
+                    }
                 } else {
                     Icon(
                         imageVector = Icons.Default.Description,
