@@ -109,6 +109,18 @@ class EbookOutlineActivity : ComponentActivity() {
         if (lookOnly) lookChapter = index
         else com.brahmadeo.supertonic.tts.utils.BookSession.start(this, book, index, text)
     }
+
+    /** EchoReaderTAT: pages [first]..[last] of a PDF were opened: the reading goes on with the pages after them. */
+    private fun startOrLookPdf(first: Int, last: Int, text: String) {
+        val book = bookPath ?: return
+        if (!com.brahmadeo.supertonic.tts.utils.BookSession.isPdf(book)) return
+        if (lookOnly) lookChapter = first
+        else com.brahmadeo.supertonic.tts.utils.BookSession.startPdf(this, book, first, last, text)
+    }
+
+    /** The page (0-based) a PDF's contents entry points to («…pdf#page=12»), or null. */
+    private fun pdfPageOf(link: Link): Int? =
+        Regex("""page=(\d+)""").find(link.url().toString())?.groupValues?.get(1)?.toIntOrNull()?.let { it - 1 }?.takeIf { it >= 0 }
     /** The book is continued at its saved place: the main screen opens the player there. */
     private var openPlayer = false
 
@@ -408,7 +420,8 @@ class EbookOutlineActivity : ComponentActivity() {
                 Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
             }
-            if (book != null && saved != null && saved.chapter in publication.readingOrder.indices) {
+            if (book != null && saved != null && saved.chapter in publication.readingOrder.indices &&
+                !com.brahmadeo.supertonic.tts.utils.BookSession.isPdf(book)) {
                 item {
                     val link = publication.readingOrder[saved.chapter]
                     ListItem(
@@ -488,6 +501,22 @@ class EbookOutlineActivity : ComponentActivity() {
                 containerColor = MaterialTheme.colorScheme.primaryContainer) else androidx.compose.material3.ListItemDefaults.colors(),
             modifier = Modifier.clickable {
                 setExtracting(true)
+                // EchoReaderTAT: a PDF chapter is its pages (the whole PDF is one «file»: reading it whole hung the app)
+                val pdf = bookPath?.takeIf { com.brahmadeo.supertonic.tts.utils.BookSession.isPdf(it) }
+                if (pdf != null) {
+                    CoroutineScope(Dispatchers.Main).launch {
+                        val first = pdfPageOf(link) ?: 0
+                        val starts = publication.tableOfContents.flatMap { listOf(it) + it.children }.mapNotNull { pdfPageOf(it) }
+                        val count = try { publication.positions().size } catch (e: Exception) { 0 }
+                        val next = starts.filter { it > first }.minOrNull() ?: (if (count > 0) count else first + 1)
+                        val last = (next - 1).coerceIn(first, first + 59)
+                        val result = ebookParser.extractPages(java.io.File(pdf), publication, (first..last).toList())
+                        setExtracting(false)
+                        result.onSuccess { text -> startOrLookPdf(first, last, text); onTextExtracted(text) }
+                            .onFailure { Toast.makeText(this@EbookOutlineActivity, it.message, Toast.LENGTH_SHORT).show() }
+                    }
+                    return@clickable
+                }
                 CoroutineScope(Dispatchers.Main).launch {
                     val result = ebookParser.extractText(publication, link)
                     setExtracting(false)
@@ -574,10 +603,14 @@ class EbookOutlineActivity : ComponentActivity() {
                         setExtracting(true)
                         multiSelectMode = false
                         CoroutineScope(Dispatchers.Main).launch {
-                            val result = ebookParser.extractPages(file, publication, selectedPages.toList())
+                            val chosen = selectedPages.toList()
+                            val result = ebookParser.extractPages(file, publication, chosen)
                             setExtracting(false)
                             selectedPages.clear()
-                            result.onSuccess { onTextExtracted(it) }
+                            result.onSuccess { text ->
+                                if (isPdf && chosen.isNotEmpty()) startOrLookPdf(chosen.min(), chosen.max(), text)
+                                onTextExtracted(text)
+                            }
                                 .onFailure { Toast.makeText(this@EbookOutlineActivity, it.message, Toast.LENGTH_SHORT).show() }
                         }
                     },
@@ -603,7 +636,10 @@ class EbookOutlineActivity : ComponentActivity() {
                     CoroutineScope(Dispatchers.Main).launch {
                         val result = ebookParser.extractPages(file, publication, listOf(pageIndexToLoad))
                         setExtracting(false)
-                        result.onSuccess { onTextExtracted(it) }
+                        result.onSuccess { text ->
+                            if (isPdf) startOrLookPdf(pageIndexToLoad, pageIndexToLoad, text)
+                            onTextExtracted(text)
+                        }
                             .onFailure { Toast.makeText(this@EbookOutlineActivity, it.message, Toast.LENGTH_SHORT).show() }
                     }
                 }

@@ -20,6 +20,69 @@ object BookSession {
 
     private fun prefixOf(text: String) = text.trim().take(PREFIX_LEN)
 
+    // ---- EchoReaderTAT: a PDF has one file in its reading order (the whole book): its «chapters» are runs of
+    // pages instead. The chapter's index is its first page (0-based); where it ends is kept (a chapter of the
+    // contents, a page or pages chosen by hand); the next one is the next PDF_STEP pages.
+    internal const val PDF_STEP = 5
+    private const val KEY_PDF_ENDS = "pdf_ends"
+
+    fun isPdf(path: String?) = path != null && path.endsWith(".pdf", ignoreCase = true)
+
+    /** Pages [first]..[last] of the PDF [path] were opened (the contents, «Читать страницу», pages chosen). */
+    fun startPdf(context: Context, path: String, first: Int, last: Int, text: String) {
+        start(context, path, first, text)
+        pdfSetEnd(context, first, last)
+    }
+
+    private fun pdfSetEnd(context: Context, first: Int, last: Int) {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val map = try { org.json.JSONObject(p.getString(KEY_PDF_ENDS, "{}") ?: "{}") } catch (e: Exception) { org.json.JSONObject() }
+        if (map.length() > 3000) return
+        map.put(first.toString(), last)
+        p.edit().putString(KEY_PDF_ENDS, map.toString()).apply()
+    }
+
+    private fun pdfEnd(context: Context, first: Int): Int {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val map = try { org.json.JSONObject(p.getString(KEY_PDF_ENDS, "{}") ?: "{}") } catch (e: Exception) { org.json.JSONObject() }
+        return map.optInt(first.toString(), first + PDF_STEP - 1)
+    }
+
+    private fun pdfPageCount(file: File): Int = try {
+        val pfd = android.os.ParcelFileDescriptor.open(file, android.os.ParcelFileDescriptor.MODE_READ_ONLY)
+        val r = android.graphics.pdf.PdfRenderer(pfd)
+        try { r.pageCount } finally { try { r.close() } catch (_: Exception) {}; try { pfd.close() } catch (_: Exception) {} }
+    } catch (e: Exception) { 0 }
+
+    /**
+     * The run of pages with words from page [from] on ([dir] = 1) or back to it ([dir] = -1): (first, last, text),
+     * or null past the book's end. Pages without words (pictures) are passed by.
+     */
+    private suspend fun pdfRun(context: Context, file: File, from: Int, dir: Int): Triple<Int, Int, String>? {
+        val n = pdfPageCount(file)
+        if (n <= 0) return null
+        val parser = EbookParser(context)
+        val publication = parser.openPublication(file).getOrNull() ?: return null
+        var at = from
+        var tries = 0
+        while (at in 0 until n && tries++ < 40) {
+            val first = if (dir > 0) at else maxOf(0, at - PDF_STEP + 1)
+            val last = if (dir > 0) minOf(n - 1, at + PDF_STEP - 1) else at
+            val text = parser.extractPages(file, publication, (first..last).toList()).getOrNull()?.trim()
+            if (text != null && text.length >= MIN_CHAPTER_CHARS) return Triple(first, last, text)
+            at = if (dir > 0) last + 1 else first - 1
+        }
+        return null
+    }
+
+    /** The PDF session moves to the run of pages [r]. */
+    private fun pdfTake(context: Context, r: Triple<Int, Int, String>) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt(KEY_INDEX, r.first).putString(KEY_PREFIX, prefixOf(r.third)).apply()
+        pdfSetEnd(context, r.first, r.second)
+        rememberChapter(context, prefixOf(r.third), r.first)
+    }
+
     /** Diagnostics: every step of moving between chapters goes to files/book.log. */
     fun log(context: Context, msg: String) {
         try {
@@ -178,6 +241,12 @@ object BookSession {
         if (index < 0) return null
         val file = File(path)
         if (!file.exists()) return null
+        if (isPdf(path)) {
+            val r = pdfRun(context, file, if (dir > 0) pdfEnd(context, index) + 1 else index - 1, dir) ?: return null
+            pdfTake(context, r)
+            log(context, "step $dir: pdf pages ${r.first + 1}–${r.second + 1}")
+            return r.third
+        }
         val parser = EbookParser(context)
         val publication = parser.openPublication(file).getOrNull() ?: return null
         val order = publication.readingOrder
@@ -206,6 +275,12 @@ object BookSession {
         if (from < 0) return null
         val file = File(path)
         if (!file.exists()) return null
+        if (isPdf(path)) {
+            val r = pdfRun(context, file, if (dir > 0) pdfEnd(context, from) + 1 else from - 1, dir) ?: return null
+            pdfSetEnd(context, r.first, r.second)
+            rememberChapter(context, prefixOf(r.third), r.first)
+            return r.first to r.third
+        }
         val parser = EbookParser(context)
         val publication = parser.openPublication(file).getOrNull() ?: return null
         val order = publication.readingOrder
@@ -227,6 +302,11 @@ object BookSession {
         val path = p.getString(KEY_PATH, null) ?: return null
         val file = File(path)
         if (!file.exists()) return null
+        if (isPdf(path)) {
+            val r = pdfRun(context, file, i, 1)?.takeIf { it.first == i } ?: return null
+            rememberChapter(context, prefixOf(r.third), r.first)
+            return r.third
+        }
         val parser = EbookParser(context)
         val publication = parser.openPublication(file).getOrNull() ?: return null
         val link = publication.readingOrder.getOrNull(i) ?: return null
@@ -242,6 +322,11 @@ object BookSession {
         val path = p.getString(KEY_PATH, null) ?: return null
         val file = File(path)
         if (!file.exists()) return null
+        if (isPdf(path)) {
+            val r = pdfRun(context, file, i, 1)?.takeIf { it.first == i } ?: return null
+            pdfTake(context, r)
+            return r.third
+        }
         val parser = EbookParser(context)
         val publication = parser.openPublication(file).getOrNull() ?: return null
         val link = publication.readingOrder.getOrNull(i) ?: return null
@@ -261,6 +346,20 @@ object BookSession {
         val path = currentPath(context) ?: return
         val file = File(path)
         if (!file.exists()) return
+        if (isPdf(path)) {
+            val n = pdfPageCount(file)
+            val total = (n + PDF_STEP - 1) / PDF_STEP
+            var at = 0
+            var k = 0
+            while (at < n) {
+                val r = pdfRun(context, file, at, 1) ?: return
+                if (!block(r.first, total, r.third)) return
+                pdfSetEnd(context, r.first, r.second)
+                at = r.second + 1
+                k++
+            }
+            return
+        }
         val parser = EbookParser(context)
         val publication = parser.openPublication(file).getOrNull() ?: return
         val order = publication.readingOrder
@@ -280,6 +379,8 @@ object BookSession {
      */
     suspend fun chaptersWithTitles(context: Context, bookPath: String? = null): List<TitledChapter> {
         val path = bookPath ?: currentPath(context) ?: return emptyList()
+        // EchoReaderTAT: a PDF is not gone through whole here (its one «file» is the whole book, read page by page)
+        if (isPdf(path)) return emptyList()
         val file = File(path)
         if (!file.exists()) return emptyList()
         val parser = EbookParser(context)
@@ -312,7 +413,7 @@ object BookSession {
 
     /** Text of the next chapter with real text (the session moves on to it), or null at the end. */
     /** The next chapter found ahead of time (the book, the chapter it follows, its index and text). */
-    private class Peeked(val path: String, val after: Int, val index: Int, val text: String)
+    private class Peeked(val path: String, val after: Int, val index: Int, val text: String, val last: Int = -1)
     @Volatile private var peeked: Peeked? = null
 
     /**
@@ -327,6 +428,11 @@ object BookSession {
         peeked?.let { if (it.path == path && it.after == index) return it.text }
         val file = File(path)
         if (!file.exists()) return null
+        if (isPdf(path)) {
+            val r = pdfRun(context, file, pdfEnd(context, index) + 1, 1) ?: return null
+            peeked = Peeked(path, index, r.first, r.third, r.second)
+            return r.third
+        }
         val parser = EbookParser(context)
         val publication = parser.openPublication(file).getOrNull() ?: return null
         val order = publication.readingOrder
@@ -347,12 +453,24 @@ object BookSession {
         peeked?.takeIf { it.path == path && it.after == index }?.let { k ->
             peeked = null
             p.edit().putInt(KEY_INDEX, k.index).putString(KEY_PREFIX, prefixOf(k.text)).apply()
+            if (k.last >= 0) pdfSetEnd(context, k.index, k.last)
             rememberChapter(context, prefixOf(k.text), k.index)
             log(context, "next: chapter ${k.index} (found ahead)")
             return k.text
         }
         val file = File(path)
         if (!file.exists()) { log(context, "next: book file is gone: $path"); return null }
+        if (isPdf(path)) {
+            val r = pdfRun(context, file, pdfEnd(context, index) + 1, 1)
+            if (r == null) {
+                if (completed) ReadingTools.finish(context, file.name)
+                clear(context)
+                return null
+            }
+            pdfTake(context, r)
+            log(context, "next: pdf pages ${r.first + 1}–${r.second + 1}")
+            return r.third
+        }
         val parser = EbookParser(context)
         val opened = parser.openPublication(file)
         val publication = opened.getOrNull()
