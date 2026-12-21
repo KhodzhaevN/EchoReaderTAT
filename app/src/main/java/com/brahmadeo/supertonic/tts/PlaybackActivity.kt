@@ -769,7 +769,7 @@ class PlaybackActivity : ComponentActivity() {
                     sleepMark = sleepMarkState.value,
                     onSleepMark = if (sleepHasMark.value) ({ goToSleepMark() }) else null,
                     // EchoReaderTAT: a double tap on a foreign word — its translation; on a Russian one — the stress
-                    onWordDoubleTap = { w, b, a -> if (isForeignWord(w)) askWord(w, b, a) else askStress(w, b, a) },
+                    onWordDoubleTap = { w, b, a -> if (isForeignWord(w)) askWord(w, b.firstOrNull(), a.firstOrNull()) else askStress(w, b, a) },
                     loopMode = loopModeState.intValue,
                     onLoopCycle = { setLoop((loopModeState.intValue + 1) % 3, currentIndexState.intValue.coerceAtLeast(0)) },
                     onLoopPhrase = { i -> setLoop(if (loopModeState.intValue == 2) 2 else 1, i) },
