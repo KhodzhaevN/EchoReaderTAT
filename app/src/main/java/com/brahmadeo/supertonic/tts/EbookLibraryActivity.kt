@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.SettingsBackupRestore
 import androidx.compose.material.icons.filled.EditNote
@@ -372,6 +373,10 @@ class EbookLibraryActivity : ComponentActivity() {
                                             onClick = { skinMenu = false; com.brahmadeo.supertonic.tts.utils.Skins.removeShelf(ctx) })
                                 }
                             }
+                        }
+                        // EchoReaderTAT: «Учёба» — the words to repeat and how much is read
+                        IconButton(onClick = { startActivity(android.content.Intent(ctx, com.brahmadeo.supertonic.tts.LearnActivity::class.java)) }) {
+                            Icon(Icons.Default.School, contentDescription = "Учёба: карточки и прогресс")
                         }
                         // 2.41: the reading copy — to another phone or just to keep
                         var backupMenu by remember { mutableStateOf(false) }

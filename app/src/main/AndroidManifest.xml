@@ -132,6 +132,10 @@
             android:parentActivityName=".MainActivity"
             android:label="Saved Audio" />
 
+        <!-- EchoReaderTAT: «Учёба» — word cards and reading progress -->
+        <activity android:name=".LearnActivity"
+            android:exported="false" />
+
         <activity android:name=".CharactersActivity"
             android:parentActivityName=".PlaybackActivity"
             android:exported="false" />
