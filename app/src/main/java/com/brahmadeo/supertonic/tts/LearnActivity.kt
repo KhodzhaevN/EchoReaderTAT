@@ -108,7 +108,8 @@ class LearnActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { SupertonicTheme { LearnScreen(onBack = { finish() }) } }
+        val tab = intent.getIntExtra("tab", 0)
+        setContent { SupertonicTheme { LearnScreen(startTab = tab, onBack = { finish() }) } }
     }
 }
 
@@ -170,8 +171,8 @@ internal object Cards {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LearnScreen(onBack: () -> Unit) {
-    var tab by remember { mutableIntStateOf(0) }
+private fun LearnScreen(startTab: Int = 0, onBack: () -> Unit) {
+    var tab by remember { mutableIntStateOf(startTab.coerceIn(0, 2)) }
     Scaffold(topBar = {
         Column {
             TopAppBar(
@@ -183,6 +184,7 @@ private fun LearnScreen(onBack: () -> Unit) {
             TabRow(selectedTabIndex = tab) {
                 Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Карточки") })
                 Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Прогресс") })
+                Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text("Книги") })
             }
         }
     }) { pad ->
@@ -198,7 +200,7 @@ private fun LearnScreen(onBack: () -> Unit) {
             label = "learnTab",
             modifier = Modifier.padding(pad).fillMaxSize()
         ) { t ->
-            if (t == 0) CardsPane() else ProgressPane()
+            when (t) { 0 -> CardsPane(); 1 -> ProgressPane(); else -> BooksPane() }
         }
     }
 }
@@ -777,6 +779,99 @@ private fun ReminderRow() {
             if (on) Row(Modifier.padding(top = 8.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 for (h in listOf(18, 19, 20, 21, 22))
                     FilterChip(selected = hour == h, onClick = { hour = h; GoalCoach.setRemind(c, on, h) }, label = { Text("$h:00") })
+            }
+        }
+    }
+}
+
+
+// ============================================================== the books' funny achievements
+
+@Composable
+private fun BooksPane() {
+    val c = LocalContext.current
+    class BookRow(val name: String, val title: String, val got: Set<String>, val minutes: Int)
+    var rows by remember { mutableStateOf<List<BookRow>?>(null) }
+    var pop by remember { mutableStateOf<Set<String>>(emptySet()) }
+    LaunchedEffect(Unit) {
+        rows = withContext(Dispatchers.IO) {
+            com.brahmadeo.supertonic.tts.utils.EbookManager.getRecentBooks(c).map { b ->
+                val name = java.io.File(b.path).name
+                com.brahmadeo.supertonic.tts.utils.BookAch.refresh(c, name, b.path)
+                BookRow(name, com.brahmadeo.supertonic.tts.utils.EbookManager.displayTitle(c, b) ?: name.substringBeforeLast('.'),
+                    com.brahmadeo.supertonic.tts.utils.BookAch.earned(c, name),
+                    com.brahmadeo.supertonic.tts.utils.BookAch.minutes(c, name))
+            }.sortedByDescending { it.got.size * 100000 + it.minutes }
+        }
+        pop = withContext(Dispatchers.IO) { com.brahmadeo.supertonic.tts.utils.BookAch.unseen(c) }
+        delay(2500)
+        withContext(Dispatchers.IO) { com.brahmadeo.supertonic.tts.utils.BookAch.markSeen(c) }
+    }
+    val list = rows
+    when {
+        list == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Pulse() }
+        list.isEmpty() -> Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("🏅", fontSize = 56.sp)
+            Text("Откройте книгу — у каждой свои ачивки", style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center, modifier = Modifier.padding(top = 12.dp))
+        }
+        else -> androidx.compose.foundation.lazy.LazyColumn(
+            Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(list.size) { i ->
+                val r = list[i]
+                BookAchCard(r.title, r.got, r.minutes, r.name, pop, startOpen = i == 0, index = i)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BookAchCard(title: String, got: Set<String>, minutes: Int, book: String, pop: Set<String>, startOpen: Boolean, index: Int) {
+    var open by remember { mutableStateOf(startOpen || pop.any { it.startsWith("$book|") }) }
+    // cards come in one after another: a fade and a short rise
+    val k = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { delay(minOf(index, 8) * 50L); k.animateTo(1f, tween(Motion.MEDIUM + 60, easing = Motion.EaseOut)) }
+    val all = com.brahmadeo.supertonic.tts.utils.BookAch.ALL
+    val arrow by animateFloatAsState(if (open) 180f else 0f, tween(Motion.MEDIUM, easing = Motion.EaseOut), label = "arrow")
+    Card(Modifier.fillMaxWidth().graphicsLayer { alpha = k.value; translationY = (1f - k.value) * 20f },
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
+        Column(Modifier.fillMaxWidth()) {
+            Row(Modifier.fillMaxWidth().clickable { open = !open }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 2)
+                    Text("🏅 ${got.size} из ${all.size}" + (if (minutes > 0) " · " + hours(minutes) else ""),
+                        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Text("⌄", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.graphicsLayer { rotationZ = arrow })
+            }
+            androidx.compose.animation.AnimatedVisibility(
+                visible = open,
+                enter = fadeIn(tween(Motion.MEDIUM, easing = Motion.EaseOut)) +
+                    androidx.compose.animation.expandVertically(tween(Motion.MEDIUM, easing = Motion.EaseOut)),
+                exit = fadeOut(tween(Motion.SHORT)) + androidx.compose.animation.shrinkVertically(tween(Motion.SHORT))
+            ) {
+                Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    for (row in all.chunked(4)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            for (a in row) {
+                                val earned = a.id in got
+                                Column(Modifier.weight(1f)) {
+                                    BadgeCell(GoalCoach.Badge(a.id, a.icon, a.title, a.hint), earned, earned && "$book|${a.id}" in pop, Modifier.fillMaxWidth())
+                                    Text(a.hint, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 3,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.fillMaxWidth().graphicsLayer { alpha = if (earned) 0.9f else 0.6f })
+                                }
+                            }
+                            repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                }
             }
         }
     }

@@ -51,6 +51,8 @@ object ReadingTools {
         if (day != now || flush || pending + ms >= 10000) {
             val wrote = pending > 0
             if (wrote) p.edit().putLong("ms:$day", p.getLong("ms:$day", 0) + pending).apply()
+            // EchoReaderTAT: the book's own minutes, hours and days — its funny achievements
+            if (wrote) BookAch.onListened(c, pending)
             pending = 0
             // EchoReaderTAT: the day's goal just reached — «well done», a badge, the streak
             if (wrote) GoalCoach.onListened(c)
@@ -62,6 +64,7 @@ object ReadingTools {
         val key = "done:" + LocalDate.now()
         val p = prefs(c)
         p.edit().putStringSet(key, p.getStringSet(key, emptySet()).orEmpty() + book).apply()
+        BookAch.onFinished(c, book)
     }
     fun totals(c: Context): List<String> {
         listen(c, 0, true)

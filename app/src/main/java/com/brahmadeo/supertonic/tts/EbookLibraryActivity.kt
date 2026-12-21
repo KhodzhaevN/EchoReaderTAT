@@ -529,6 +529,11 @@ class EbookLibraryActivity : ComponentActivity() {
                                             Icon(Icons.Default.MoreVert, contentDescription = getString(R.string.library_actions))
                                         }
                                         DropdownMenu(expanded = menuFor == book.path, onDismissRequest = { menuFor = null }) {
+                                            // EchoReaderTAT: the book's funny achievements
+                                            DropdownMenuItem(text = { Text("🏅 Ачивки книги") }, onClick = {
+                                                menuFor = null
+                                                startActivity(android.content.Intent(ctx, com.brahmadeo.supertonic.tts.LearnActivity::class.java).putExtra("tab", 2))
+                                            })
                                             DropdownMenuItem(text = { Text(getString(R.string.library_rename)) },
                                                 onClick = { menuFor = null; renaming = book })
                                             DropdownMenuItem(text = { Text(getString(R.string.delete)) },
