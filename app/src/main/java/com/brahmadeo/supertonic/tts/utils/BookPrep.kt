@@ -17,7 +17,7 @@ import java.io.RandomAccessFile
  * reading itself. When such a chapter is read, the player plays the file instead of the neural
  * network: as cheap as any audio player, and it never stalls on a phone that cuts the CPU.
  *
- * A chapter is kept as <text hash>.m4a (AAC; .wav on a phone without an encoder) with an index
+ * A chapter is kept as <text hash>.m4a (2.08: .webm, Opus 32 kbit/s, when voiced on the server) (AAC; .wav on a phone without an encoder) with an index
  * (.json): where every phrase starts and, inside it, every sentence (for the highlight), and the
  * "fingerprint" of the settings it was made with. Other settings (another voice, model, roles…) —
  * the file is not used; the chapter is read live and made again. A changed dictionary does not (1.89).
@@ -31,6 +31,8 @@ object BookPrep {
     const val MODE_HALF = "charging_or_half"
     const val ACTION_PREPARE = "PREPARE_BOOK"
     const val ACTION_STOP = "STOP_PREPARE"
+    /** 2.07: the chapter in the player made anew (its prepared audio let go; read live from the phrase heard). */
+    const val ACTION_REDO_CHAPTER = "PREP_REDO_CHAPTER"
     private const val TAG = "TeraPrep"
     private const val KEY_HOLD = "hold_until"
     private const val HOLD_MS = 3 * 60 * 60_000L
@@ -50,6 +52,17 @@ object BookPrep {
         val voiceDir = File(context.filesDir, "${AssetManager.MODEL_VERSION}/voice_styles")
         return prefs.getString("last_voice_path", "")?.takeIf { it.isNotEmpty() }
             ?: File(voiceDir, prefs.getString("selected_voice", "ru_f1.json") ?: "ru_f1.json").absolutePath
+    }
+
+    /**
+     * 2.42: the voice book [bookPath] is read in: the open book — the player's; another one (a book waiting in the
+     * server queue, the contents of a book not open) — its own (BookVoice), so it is not voiced in another book's voice.
+     */
+    fun voicePathFor(context: Context, bookPath: String): String {
+        if (BookSession.currentPath(context) == bookPath) return voicePath(context)
+        val own = BookVoice.get(context, File(bookPath).name)?.voice ?: return voicePath(context)
+        val f = File(File(context.filesDir, "${AssetManager.MODEL_VERSION}/voice_styles"), own)
+        return if (f.exists()) f.absolutePath else voicePath(context)
     }
 
     /** Stopped from the notification: the system's job does not start it again for a few hours. */
@@ -252,6 +265,70 @@ object BookPrep {
 
     fun textKey(text: String) = Integer.toHexString(text.hashCode()) + "_" + text.length
 
+    /**
+     * 2.16: each voice keeps its own files of a chapter (owner: a book voiced on the server in Pocket, then
+     * listened to with Ванёк for a while — the phone made Ванёк's chapters over the server's). A chapter's
+     * files are "<text key>.<voice tag>.json/.m4a/.mp4"; the tag is the engine, the voice and the Pocket
+     * model it was made with. Files from before 2.16 ("<text key>.json") are still found and kept until the
+     * same voice makes the chapter anew.
+     */
+    private val VOICE_KEYS = listOf("модель", "голос", "модель Pocket")
+    fun voiceTag(made: List<Pair<String, String>>): String =
+        Integer.toHexString(VOICE_KEYS.joinToString("|") { k -> k + "=" + (made.firstOrNull { it.first == k }?.second ?: "") }.hashCode())
+    private fun voiceTag(made: JSONObject?): String =
+        voiceTag(VOICE_KEYS.mapNotNull { k -> made?.optString(k, "")?.takeIf { it.isNotEmpty() }?.let { k to it } })
+    /** Where the chapter [text]'s audio made with [made] is kept. */
+    fun chapterAudio(context: Context, bookPath: String, text: String, made: List<Pair<String, String>>, ext: String): File =
+        File(bookDir(context, bookPath), textKey(text) + "." + voiceTag(made) + "." + ext)
+    /** The chapter's indexes that may be for [voicePath]: its own first, then one from before 2.16. */
+    private fun indexFiles(context: Context, bookPath: String, text: String, voicePath: String): List<File> {
+        val dir = bookDir(context, bookPath)
+        val key = textKey(text)
+        return listOf(File(dir, "$key.${voiceTag(settings(context, voicePath))}.json"), File(dir, "$key.json")).filter { it.isFile }
+    }
+
+    /**
+     * 2.37 (contents, as Libby shows what is downloaded): how long the made audio of chapter [raw] (its text as
+     * the book gives it) lasts for today's voice and settings, in seconds; null — not made for them.
+     */
+    fun readySeconds(context: Context, bookPath: String, raw: String, voicePath: String, lang: String = "ru"): Double? {
+        val t = raw.trim()
+        val text = if (lang.lowercase().startsWith("ko") || t.endsWith(" .")) t else "$t ."
+        val dir = bookDir(context, bookPath)
+        val fps = fingerprints(context, voicePath)
+        val now = settings(context, voicePath)
+        for (json in indexFiles(context, bookPath, text, voicePath)) try {
+            val o = JSONObject(json.readText())
+            if (!fits(o, fps, now)) continue
+            val audio = File(dir, o.getString("file"))
+            if (!audio.isFile || audio.extension == "webm") continue
+            val st = o.getJSONArray("starts")
+            if (st.length() < 2) continue
+            return st.getLong(st.length() - 1).toDouble() / o.getInt("rate")
+        } catch (_: Exception) { }
+        return null
+    }
+
+    /**
+     * 2.38: 2.37 set a chapter's old audio aside («….old») while the new one took its name; stopped midway, the old
+     * one stayed aside. It comes back to its name (the index was still the old one's).
+     */
+    fun recoverAside(context: Context, bookPath: String, text: String, made: List<Pair<String, String>>) {
+        for (x in listOf("mp4", "m4a")) {
+            val target = chapterAudio(context, bookPath, text, made, x)
+            val aside = File(target.path + ".old")
+            if (!aside.isFile) continue
+            // the index written after the new audio came: it is the new one's (stopped just before the old went)
+            val json = File(bookDir(context, bookPath), "${textKey(text)}.${voiceTag(made)}.json")
+            if (target.isFile && json.isFile && json.lastModified() >= target.lastModified()) aside.delete()
+            else { target.delete(); aside.renameTo(target) }
+        }
+    }
+
+    /** 2.36: when the chapter's index for [voicePath] was written (0 — none): for the server's «заново». */
+    fun madeAt(context: Context, bookPath: String, text: String, voicePath: String): Long =
+        indexFiles(context, bookPath, text, voicePath).firstOrNull()?.lastModified() ?: 0L
+
     /** All the settings that change how a chapter sounds (and the voice it is read in). */
     fun fingerprint(context: Context, voicePath: String): String =
         Integer.toHexString(settings(context, voicePath).joinToString("|") { it.second }.hashCode())
@@ -290,6 +367,33 @@ object BookPrep {
         return wasKeys == cur.map { it.first }.toSet() && cur.all { (k, v) -> was.optString(k, "\u0000") == v }
     }
 
+    /**
+     * 2.07: one chapter's prepared audio let go: it is read live and made again (its stress put right).
+     * [made] given (2.16): only that voice's files (a file cut short, a server chapter that did not save);
+     * null: every voice's (the stress put right concerns them all).
+     */
+    fun deleteChapter(context: Context, bookPath: String, text: String, made: List<Pair<String, String>>? = null): Boolean {
+        val dir = bookDir(context, bookPath)
+        val key = textKey(text)
+        val legacy = File(dir, "$key.json")
+        val legacyMine = legacy.isFile && (made == null ||
+            try { voiceTag(JSONObject(legacy.readText()).optJSONObject("settings")) == voiceTag(made) } catch (e: Exception) { true })
+        var had = false
+        if (legacyMine) {
+            val audio = try { JSONObject(legacy.readText()).optString("file") } catch (e: Exception) { "" }
+            had = true
+            legacy.delete()
+            for (x in listOf("m4a", "webm", "mp4")) File(dir, "$key.$x").delete()
+            if (audio.isNotEmpty()) File(dir, audio).delete()
+        }
+        val prefix = if (made == null) "$key." else "$key.${voiceTag(made)}."
+        dir.listFiles { f -> f.name.startsWith(prefix) && f.name.count { it == '.' } >= 2 }?.forEach { f ->
+            if (f.name.endsWith(".json")) had = true
+            f.delete()
+        }
+        return had
+    }
+
     /** The prepared audio of one book only (the open one): it is made again with today's settings. */
     fun deleteBook(context: Context, bookPath: String) {
         bookDir(context, bookPath).deleteRecursively()
@@ -321,6 +425,7 @@ object BookPrep {
             "английские слова" to EnglishTranscriber.let { it.load(context); it.enabled }
         )
         if (p.shtormSteps != 1) list.add("качество звука" to p.shtormSteps)
+        if (AssetManager.engine(context) == AssetManager.ENGINE_VANYA) list.add("выразительность Ванька" to p.vanyaPitchRange)
         if (AssetManager.engine(context) == AssetManager.ENGINE_SHTORM && AssetManager.shtormVariant(context) != AssetManager.VARIANT_FAST)
             list.add("модель Pocket" to AssetManager.shtormVariant(context))
         // 1.34: the main hero's / heroine's voices (only when set: chapters made before stay good)
@@ -343,8 +448,8 @@ object BookPrep {
      * settings (which, for chapters made from 1.26 on); or its text is not the same.
      */
     fun whyNot(context: Context, bookPath: String, text: String, phrases: Int, voicePath: String): String {
-        val json = File(bookDir(context, bookPath), textKey(text) + ".json")
-        if (!json.isFile) return context.getString(com.brahmadeo.supertonic.tts.R.string.src_not_made)
+        val json = indexFiles(context, bookPath, text, voicePath).firstOrNull()
+            ?: return context.getString(com.brahmadeo.supertonic.tts.R.string.src_not_made)
         return try {
             val o = JSONObject(json.readText())
             if (!fits(o, fingerprints(context, voicePath), settings(context, voicePath))) {
@@ -360,19 +465,37 @@ object BookPrep {
     }
 
     /** One prepared chapter: phrase i lies at samples [start[i], start[i+1]); [subs]: its sentences. */
-    class Index(val file: File, val rate: Int, val starts: LongArray, val subs: List<List<Pair<Int, Long>>>)
+    class Index(val file: File, val rate: Int, val starts: LongArray, val subs: List<List<Pair<Int, Long>>>) {
+        /**
+         * 2.07: the rate the samples really are at. Chapters voiced on the server before 12.12.2026 were
+         * labelled 24 kHz (Pocket's own rate) while holding the engine's 44.1 kHz: right in the player
+         * (it plays at the engine's rate), 1.84x slow outside it — such a chapter is saved at its real rate.
+         * [rate] stays what the file says: the reader seeks in the file's own time.
+         */
+        val pcmRate: Int get() = if (rate == 24_000) 44_100 else rate
+    }
 
     /** The chapter [text] of [bookPath], made with these settings, if it is there whole. */
     fun find(context: Context, bookPath: String, text: String, phrases: Int, voicePath: String): Index? {
         val dir = bookDir(context, bookPath)
-        val key = textKey(text)
-        val json = File(dir, "$key.json")
-        if (!json.isFile) return null
+        val fps = fingerprints(context, voicePath)
+        val now = settings(context, voicePath)
+        // 2.16: this voice's own index, or one from before 2.16 (whichever fits)
+        for (json in indexFiles(context, bookPath, text, voicePath)) {
+            findIn(dir, json, fps, now, phrases)?.let { return it }
+        }
+        return null
+    }
+
+    private fun findIn(dir: File, json: File, fps: Set<String>, now: List<Pair<String, String>>, phrases: Int): Index? {
         return try {
             val o = JSONObject(json.readText())
-            if (!fits(o, fingerprints(context, voicePath), settings(context, voicePath)) || o.getInt("phrases") != phrases) return null
+            if (!fits(o, fps, now) || o.getInt("phrases") != phrases) return null
             val audio = File(dir, o.getString("file"))
             if (!audio.isFile) return null
+            // 2.12: Opus in WebM (2.08–2.11) seeks badly on some phones (silence): read live; the server's
+            // Opus now comes in MP4, which seeks as AAC does
+            if (audio.extension == "webm") return null
             val st = o.getJSONArray("starts")
             val starts = LongArray(st.length()) { st.getLong(it) }
             val sb = o.getJSONArray("subs")
@@ -390,7 +513,7 @@ object BookPrep {
      * was being made (roles turned off) must not give it today's fingerprint.
      */
     fun saveIndex(context: Context, bookPath: String, text: String, audio: File, rate: Int, starts: List<Long>,
-                  subs: List<List<Pair<Int, Long>>>, voicePath: String, madeWith: List<Pair<String, String>>? = null) {
+                  subs: List<List<Pair<Int, Long>>>, voicePath: String, madeWith: List<Pair<String, String>>? = null): Boolean {
         val list = madeWith ?: settings(context, voicePath)
         val made = JSONObject().apply { list.forEach { (k, v) -> put(k, v) } }
         val o = JSONObject()
@@ -398,10 +521,63 @@ object BookPrep {
             .put("file", audio.name)
             .put("starts", JSONArray(starts))
             .put("subs", JSONArray(subs.map { s -> JSONArray(s.map { (c, at) -> JSONArray(listOf(c, at)) }) }))
-        val f = File(bookDir(context, bookPath), textKey(text) + ".json")
+        val dir = bookDir(context, bookPath)
+        val key = textKey(text)
+        val tag = voiceTag(list)
+        val f = File(dir, "$key.$tag.json")
         val part = File(f.path + ".part")
-        part.writeText(o.toString())
-        part.renameTo(f)
+        // 2.38: the audio the index pointed to until now (it may have a name of its own: a server chapter)
+        val before = try { if (f.isFile) JSONObject(f.readText()).optString("file") else "" } catch (_: Exception) { "" }
+        // 2.08: false if it could not be written (full memory): the chapter is not ready then
+        val ok = try {
+            part.writeText(o.toString())
+            part.renameTo(f) || run { part.delete(); false }
+        } catch (e: Exception) { Log.w(TAG, "index not saved: ${e.message}"); part.delete(); false }
+        if (ok) {
+            // the same voice's older files of this chapter go (another extension; one from before 2.16);
+            // other voices' stay
+            for (x in listOf("m4a", "mp4", "webm")) File(dir, "$key.$tag.$x").takeIf { it.name != audio.name }?.delete()
+            // 2.38: the old audio of its own name, and what a stop midway left of this chapter in this voice
+            if (before.isNotEmpty() && before != audio.name) File(dir, before).delete()
+            dir.listFiles { x -> x.name.startsWith("$key.$tag.") && x.name != audio.name && x.name != f.name &&
+                (Regex("\\.s[0-9a-z]+\\.(mp4|m4a)$").containsMatchIn(x.name) || x.name.endsWith(".old") || x.name.contains(".new.")) }
+                ?.forEach { it.delete() }
+            val legacy = File(dir, "$key.json")
+            if (legacy.isFile) try {
+                val lo = JSONObject(legacy.readText())
+                if (voiceTag(lo.optJSONObject("settings")) == tag) {
+                    lo.optString("file").takeIf { it.isNotEmpty() && it != audio.name }?.let { File(dir, it).delete() }
+                    legacy.delete()
+                }
+            } catch (_: Exception) { }
+        }
+        return ok
+    }
+
+    /**
+     * 2.08: a chapter just saved can really be read: the file gives its first and its last phrase whole
+     * (to the very end: a file cut short gave a fiftieth of the last phrase and passed). Only then is
+     * the server's copy let go. (A few ms may be missing: the codec's own delay.)
+     */
+    fun readable(index: Index): Boolean {
+        if (!index.file.isFile || index.file.length() == 0L || index.starts.size < 2) return false
+        val r = Reader(index)
+        val t0 = android.os.SystemClock.elapsedRealtime()
+        return try {
+            val last = index.starts.size - 2
+            listOf(0, last).distinct().all { i ->
+                val want = index.starts[i + 1] - index.starts[i]
+                val got = (r.phrase(i) ?: return@all false).sumOf { it.second.size.toLong() } / 2
+                got >= want - maxOf(want / 20, 1024L)
+            }.let { whole ->
+                // 2.12: and quickly: a file this phone reaches the end of only slowly (cannot seek in it)
+                // would be silence for seconds at every jump in the chapter
+                val ms = android.os.SystemClock.elapsedRealtime() - t0
+                if (!whole) Log.w(TAG, "not readable whole: ${index.file.name}")
+                if (ms > 5_000) Log.w(TAG, "read too slowly: ${index.file.name}, $ms ms")
+                whole && ms <= 5_000
+            }
+        } catch (e: Exception) { false } finally { r.close() }
     }
 
     /** Chapters of [bookPath] ready with today's settings, and the space all prepared audio takes. */
@@ -426,32 +602,57 @@ object BookPrep {
      * [phrase] returns the phrase's sentences as PCM 16-bit, each with where it starts in the phrase
      * text (for the highlight); null if the file cannot be read (then the phrase is voiced live).
      */
-    class Reader(private val index: Index) {
+    class Reader(private val index: Index, private val log: ((String) -> Unit)? = null) {
         private var ex: MediaExtractor? = null
         private var codec: MediaCodec? = null
         private var wav: RandomAccessFile? = null
         private var pos = -1L                       // the next sample the stream gives
         private val pending = java.io.ByteArrayOutputStream()
         private var eos = false
+        // 2.08: a file at another rate than the index (Opus: always 48 kHz) is brought to the index's rate
+        private var resampler: PcmResampler? = null
+        private var inEos = false   // the file's end handed to the codec (once: more after it threw)
 
         private fun openAt(sample: Long) {
             close()
-            pending.reset(); eos = false
+            pending.reset(); eos = false; inEos = false
             if (index.file.name.endsWith(".wav")) {
                 wav = RandomAccessFile(index.file, "r").also { it.seek(44 + sample * 2) }
                 pos = sample
                 return
             }
+            val t0 = android.os.SystemClock.elapsedRealtime()
             val e = MediaExtractor().also { it.setDataSource(index.file.path) }
             e.selectTrack(0)
-            e.seekTo(sample * 1_000_000L / index.rate, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+            val wantUs = sample * 1_000_000L / index.rate
+            e.seekTo(wantUs, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
+            val landedUs = e.sampleTime
             val fmt = e.getTrackFormat(0)
+            val fileRate = if (fmt.containsKey(MediaFormat.KEY_SAMPLE_RATE)) fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE) else index.rate
+            setOutRate(fileRate)
             val c = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)!!)
             c.configure(fmt, null, null, 0); c.start()
             ex = e; codec = c
             pos = -1L
+            firstPts = -1L
             // decode up to [sample]: what lies before it is dropped
             skipTo(sample)
+            // 2.12: the journal sees how a compressed chapter is opened: where the seek landed, the codec,
+            // what it gives, how long it took (Opus on a Huawei gave silence and nothing told why)
+            val ms = android.os.SystemClock.elapsedRealtime() - t0
+            if (log != null && (opens++ < 2 || ms > 700)) {
+                val of = try { c.outputFormat } catch (_: Exception) { null }
+                fun k(f: MediaFormat?, key: String) = try { if (f != null && f.containsKey(key)) f.getInteger(key).toString() else "-" } catch (_: Exception) { "?" }
+                log.invoke("file ${index.file.name}: ${fmt.getString(MediaFormat.KEY_MIME)} ${fileRate} Hz ch ${k(fmt, MediaFormat.KEY_CHANNEL_COUNT)}, " +
+                    "codec ${try { c.name } catch (_: Exception) { "?" }}, out ${k(of, MediaFormat.KEY_SAMPLE_RATE)} Hz ch ${k(of, MediaFormat.KEY_CHANNEL_COUNT)} pcm ${k(of, "pcm-encoding")}; " +
+                    "seek ${wantUs / 1000} ms → ${landedUs / 1000} ms, first out ${firstPts / 1000} ms, at ${pos} of ${sample}, $ms ms")
+            }
+        }
+        private var opens = 0
+        private var firstPts = -1L
+
+        private fun setOutRate(r: Int) {
+            resampler = if (r > 0 && r != index.rate) PcmResampler(r, index.rate) else null
         }
 
         private fun decodeMore(): Boolean {
@@ -459,23 +660,35 @@ object BookPrep {
             val c = codec ?: return false
             if (eos) return false
             val info = MediaCodec.BufferInfo()
-            repeat(50) {
-                val inIdx = c.dequeueInputBuffer(5_000)
-                if (inIdx >= 0) {
+            // 2.10: every free input buffer is filled at once, without waiting, and only the output is
+            // waited for — one packet in, then 5 ms waits each way, made a phrase of Opus (20 ms packets)
+            // take seconds to read: pauses between phrases played from the file
+            // (given up only after 15 s with no sound: a busy phone — the server's chapters being got ready,
+            // a hot CPU — once let it give up after half a second, and the phrase came out cut short)
+            val until = android.os.SystemClock.elapsedRealtime() + 15_000L
+            while (android.os.SystemClock.elapsedRealtime() < until) {
+                while (!inEos) {
+                    val inIdx = c.dequeueInputBuffer(0)
+                    if (inIdx < 0) break
                     val buf = c.getInputBuffer(inIdx)!!
                     val n = e.readSampleData(buf, 0)
-                    if (n < 0) c.queueInputBuffer(inIdx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                    if (n < 0) { c.queueInputBuffer(inIdx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inEos = true }
                     else { c.queueInputBuffer(inIdx, 0, n, e.sampleTime, 0); e.advance() }
                 }
-                val o = c.dequeueOutputBuffer(info, 5_000)
+                val o = c.dequeueOutputBuffer(info, 10_000)
+                if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    val f = c.outputFormat
+                    if (f.containsKey(MediaFormat.KEY_SAMPLE_RATE)) setOutRate(f.getInteger(MediaFormat.KEY_SAMPLE_RATE))
+                }
                 if (o >= 0) {
                     val out = c.getOutputBuffer(o)!!
-                    if (pos < 0) pos = info.presentationTimeUs * index.rate / 1_000_000L
+                    if (pos < 0) { pos = info.presentationTimeUs * index.rate / 1_000_000L; firstPts = info.presentationTimeUs }
                     val bytes = ByteArray(info.size)
                     out.position(info.offset); out.get(bytes)
                     c.releaseOutputBuffer(o, false)
-                    pending.write(bytes)
-                    if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) eos = true
+                    val last = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0
+                    pending.write(resampler?.push(bytes, end = last) ?: bytes)
+                    if (last) eos = true
                     return true
                 }
             }
@@ -485,6 +698,9 @@ object BookPrep {
         private fun skipTo(sample: Long) {
             while (true) {
                 if (pos >= 0 && pos + pending.size() / 2 > sample) break
+                // 2.12: what lies wholly before [sample] is dropped as it comes (a seek that landed far
+                // before — or at the start — kept minutes of sound in memory: tens of MB, long silence)
+                if (pos >= 0 && pending.size() > (1 shl 20)) { pos += pending.size() / 2; pending.reset() }
                 if (!decodeMore()) break
             }
             if (pos >= 0 && pos < sample) {
@@ -520,14 +736,17 @@ object BookPrep {
                 if (pos != at) openAt(at)
                 charAt to take(end - at)
             }
-        } catch (e: Exception) { Log.w(TAG, "read: ${e.message}"); close(); null }
+        } catch (e: Exception) { Log.w(TAG, "read: ${e.message}"); lastError = "${e.javaClass.simpleName}: ${e.message}"; close(); null }
+
+        /** 2.10: why the last [phrase] gave null (for the book's journal). */
+        var lastError: String? = null
 
         fun close() {
             try { codec?.stop() } catch (_: Exception) { }
             try { codec?.release() } catch (_: Exception) { }
             try { ex?.release() } catch (_: Exception) { }
             try { wav?.close() } catch (_: Exception) { }
-            codec = null; ex = null; wav = null; pos = -1L
+            codec = null; ex = null; wav = null; pos = -1L; resampler = null
         }
     }
 }

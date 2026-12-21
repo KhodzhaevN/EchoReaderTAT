@@ -182,8 +182,35 @@ internal object BookFont {
     const val DEFAULT = 19f
     val size = androidx.compose.runtime.mutableFloatStateOf(DEFAULT)
     val family = androidx.compose.runtime.mutableStateOf(SERIF)
-    /** Set like a book: words hyphenated, both edges even (HariHari, 4PDA). */
-    val typeset = androidx.compose.runtime.mutableStateOf(true)
+    /**
+     * 2.45: the app's own type (PT Serif / PT Sans) instead of the phone's (a theme's font) — the same on any
+     * phone. Off by default.
+     */
+    val builtin = androidx.compose.runtime.mutableStateOf(false)
+    /**
+     * Both edges even (justified). 2.29: off by default and a setting of its own — words are hyphenated
+     * always; stretched to the width, the gaps between words differed from line to line (4PDA).
+     */
+    val typeset = androidx.compose.runtime.mutableStateOf(false)
+    /** 2.13, «Аа»: the space between lines (in the type's heights) and the side margins (dp), as in Kobo. */
+    const val SP_MIN = 1.1f
+    const val SP_MAX = 2.2f
+    const val SP_DEFAULT = 1.45f
+    const val M_MIN = 4f
+    const val M_MAX = 120f
+    const val M_DEFAULT = 20f
+    val spacing = androidx.compose.runtime.mutableFloatStateOf(SP_DEFAULT)
+    val margin = androidx.compose.runtime.mutableFloatStateOf(M_DEFAULT)
+    /** 2.13: the screen stays on while the voice reads (to listen and read by eye at once). */
+    val awake = androidx.compose.runtime.mutableStateOf(true)
+    /** 2.26: «чтение глазами» — while the voice reads, the sentence heard stays mid-screen and the rest is paler. */
+    val focus = androidx.compose.runtime.mutableStateOf(false)
+    /**
+     * 2.36: looked away from the voice in the same chapter (scrolled, paged) while it reads: the screen goes
+     * back to it after this many seconds; 0 — only by «К голосу» (as Voice Dream: back by one's own hand).
+     */
+    val back = androidx.compose.runtime.mutableIntStateOf(15)
+    val BACKS = listOf(15, 60, 0)
     @Volatile private var loaded = false
 
     private fun prefs(c: Context) = c.getSharedPreferences("SupertonicPrefs", Context.MODE_PRIVATE)
@@ -193,27 +220,79 @@ internal object BookFont {
         loaded = true
         size.floatValue = prefs(c).getFloat("book_font_size", DEFAULT).coerceIn(MIN, MAX)
         family.value = prefs(c).getString("book_font_family", SERIF)?.takeIf { it == SANS } ?: SERIF
-        typeset.value = prefs(c).getBoolean("book_typeset", true)
+        builtin.value = prefs(c).getBoolean("book_font_builtin", false)
+        typeset.value = prefs(c).getBoolean("book_justify", false)
+        spacing.floatValue = prefs(c).getFloat("book_line_spacing", SP_DEFAULT).coerceIn(SP_MIN, SP_MAX)
+        margin.floatValue = prefs(c).getFloat("book_margin", M_DEFAULT).coerceIn(M_MIN, M_MAX)
+        awake.value = prefs(c).getBoolean("book_awake_voice", true)
+        focus.value = prefs(c).getBoolean("book_focus", false)
+        back.intValue = prefs(c).getInt("book_back_to_voice", 15).takeIf { it in BACKS } ?: 15
+    }
+
+    fun setBack(c: Context, v: Int) {
+        back.intValue = v
+        prefs(c).edit().putInt("book_back_to_voice", v).apply()
+    }
+
+    fun setSpacing(c: Context, v: Float) {
+        spacing.floatValue = v.coerceIn(SP_MIN, SP_MAX)
+        prefs(c).edit().putFloat("book_line_spacing", spacing.floatValue).apply()
+    }
+
+    fun setMargin(c: Context, v: Float) {
+        margin.floatValue = v.coerceIn(M_MIN, M_MAX)
+        prefs(c).edit().putFloat("book_margin", margin.floatValue).apply()
+    }
+
+    /**
+     * The side margin to use: the one chosen, or more on a wide screen (a tablet), so a line holds about
+     * 60–70 letters, as readers set it (a line across the whole tablet, ~95 letters, tires the eye going
+     * back to the next line). [widthDp] is the width of the place for the text.
+     */
+    fun sidePad(widthDp: Float, fontScale: Float): Float {
+        val line = LINE_EM * size.floatValue * fontScale
+        // 2.17: the margin chosen, at most ~15% of the width each side (on a narrow phone the largest left a
+        // quarter of the screen to the text)
+        return maxOf(minOf(margin.floatValue, widthDp * 0.15f), (widthDp - line) / 2f)
+    }
+    private const val LINE_EM = 34f
+
+    fun setAwake(c: Context, v: Boolean) {
+        awake.value = v
+        prefs(c).edit().putBoolean("book_awake_voice", v).apply()
+    }
+
+    fun setFocus(c: Context, v: Boolean) {
+        focus.value = v
+        prefs(c).edit().putBoolean("book_focus", v).apply()
     }
 
     fun setTypeset(c: Context, v: Boolean) {
         typeset.value = v
-        prefs(c).edit().putBoolean("book_typeset", v).apply()
+        prefs(c).edit().putBoolean("book_justify", v).apply()
     }
 
     /**
-     * The book's text style: the type chosen (size, kind) and, set like a book, hyphens by the
-     * language's own rules (Android has them for Russian and English) and both edges even.
+     * The book's text style: the type chosen (size, kind), words hyphenated by the language's own rules
+     * (Android has them for Russian and English) and, if chosen, both edges even.
+     * 2.29: justified text is broken into lines the simple way: the "paragraph" way lets Android squeeze
+     * the spaces of a line and take a line a little wider than the text — the squeezed lines were drawn
+     * shorter than the last line of their paragraph, and the gaps between words differed (4PDA).
      */
     fun style(base: androidx.compose.ui.text.TextStyle, cyrillic: Boolean): androidx.compose.ui.text.TextStyle {
         val s = base.copy(fontFamily = fontFamily(), fontSize = androidx.compose.ui.unit.TextUnit(size.floatValue, androidx.compose.ui.unit.TextUnitType.Sp),
-            lineHeight = androidx.compose.ui.unit.TextUnit(1.45f, androidx.compose.ui.unit.TextUnitType.Em))
-        if (!typeset.value) return s
-        return s.copy(
-            textAlign = androidx.compose.ui.text.style.TextAlign.Justify,
+            lineHeight = androidx.compose.ui.unit.TextUnit(spacing.floatValue, androidx.compose.ui.unit.TextUnitType.Em),
             hyphens = androidx.compose.ui.text.style.Hyphens.Auto,
-            lineBreak = androidx.compose.ui.text.style.LineBreak.Paragraph,
-            localeList = androidx.compose.ui.text.intl.LocaleList(if (cyrillic) "ru" else "en")
+            // 2.46: no spacing between letters (bodyLarge has 0.5 sp): lines were laid out with it and ended
+            // short of the right margin — the right margin a letter's spacing × letters wider than the left (4PDA)
+            letterSpacing = androidx.compose.ui.unit.TextUnit(0f, androidx.compose.ui.unit.TextUnitType.Sp),
+            localeList = androidx.compose.ui.text.intl.LocaleList(if (cyrillic) "ru" else "en"))
+        return if (typeset.value) s.copy(
+            textAlign = androidx.compose.ui.text.style.TextAlign.Justify,
+            lineBreak = androidx.compose.ui.text.style.LineBreak.Simple
+        ) else s.copy(
+            textAlign = androidx.compose.ui.text.style.TextAlign.Start,
+            lineBreak = androidx.compose.ui.text.style.LineBreak.Paragraph
         )
     }
 
@@ -237,6 +316,18 @@ internal object BookFont {
         prefs(c).edit().putString("book_font_family", family.value).apply()
     }
 
-    fun fontFamily(): androidx.compose.ui.text.font.FontFamily =
-        if (family.value == SANS) androidx.compose.ui.text.font.FontFamily.SansSerif else androidx.compose.ui.text.font.FontFamily.Serif
+    fun setBuiltin(c: Context, v: Boolean) {
+        builtin.value = v
+        prefs(c).edit().putBoolean("book_font_builtin", v).apply()
+    }
+
+    private val ptSerif by lazy { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.brahmadeo.supertonic.tts.R.font.pt_serif)) }
+    private val ptSans by lazy { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.brahmadeo.supertonic.tts.R.font.pt_sans)) }
+
+    fun fontFamily(): androidx.compose.ui.text.font.FontFamily = when {
+        builtin.value && family.value == SANS -> ptSans
+        builtin.value -> ptSerif
+        family.value == SANS -> androidx.compose.ui.text.font.FontFamily.SansSerif
+        else -> androidx.compose.ui.text.font.FontFamily.Serif
+    }
 }

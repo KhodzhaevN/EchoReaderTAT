@@ -23,6 +23,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Book
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.SettingsBackupRestore
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.GridView
@@ -52,6 +53,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.runtime.getValue
@@ -90,6 +92,11 @@ class EbookLibraryActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         resumeTick.intValue++
+        val sync = com.brahmadeo.supertonic.tts.utils.PlaceSync
+        if (sync.folder(this) != null) uiScope.launch {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { sync.exchange(this@EbookLibraryActivity) }
+            resumeTick.intValue++
+        }
     }
 
     override fun onDestroy() {
@@ -133,6 +140,45 @@ class EbookLibraryActivity : ComponentActivity() {
         if (uri != null) { com.brahmadeo.supertonic.tts.utils.BookFolder.set(this, uri); folderTick.intValue++ }
     }
 
+    /** 2.07: books from the folder that could not be copied (shown with «Повторить»). */
+    private var folderFailed by androidx.compose.runtime.mutableStateOf<List<com.brahmadeo.supertonic.tts.utils.BookFolder.Found>>(emptyList())
+
+    /**
+     * Books from the folder copied in and put in the library (they were copied but not listed — the
+     * library got a book only when it was opened); those that failed are given back.
+     */
+    private suspend fun addFromFolder(add: List<com.brahmadeo.supertonic.tts.utils.BookFolder.Found>):
+            List<com.brahmadeo.supertonic.tts.utils.BookFolder.Found> =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val bf = com.brahmadeo.supertonic.tts.utils.BookFolder
+            val ok = ArrayList<com.brahmadeo.supertonic.tts.utils.BookFolder.Found>()
+            val bad = ArrayList<com.brahmadeo.supertonic.tts.utils.BookFolder.Found>()
+            // the first one found goes on top of the library, as it was in the folder's list
+            for (f in add.reversed()) {
+                val path = try { EbookManager.importBook(this@EbookLibraryActivity, f.uri) } catch (e: Exception) { null }
+                if (path == null) { bad.add(0, f); continue }
+                EbookManager.addBook(this@EbookLibraryActivity,
+                    f.name.replace(Regex("""(?i)(\.(fb2|fb3|epub|pdf|txt))?(\.zip)?$"""), "").trim().ifEmpty { f.name }, path)
+                ok.add(f)
+            }
+            bf.markSeen(this@EbookLibraryActivity, ok)
+            bad
+        }
+
+    // 2.41: the reading copy (places, quotes with notes, books' voices, characters, stresses, dictionary)
+    private val backupSave = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
+        if (uri != null) Toast.makeText(this, if (com.brahmadeo.supertonic.tts.utils.ReadingBackup.save(this, uri))
+            "Копия сохранена. На другом телефоне: Библиотека → значок копии → «Восстановить из копии»." else "Не удалось сохранить копию.",
+            Toast.LENGTH_LONG).show()
+    }
+    private val backupOpen = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri == null) return@registerForActivityResult
+        val r = com.brahmadeo.supertonic.tts.utils.ReadingBackup.restore(this, uri)
+        Toast.makeText(this, if (r == null) "Это не копия TeraTTS." else
+            "Восстановлено: мест в книгах ${r.places}, цитат ${r.quotes}, слов словаря ${r.words}, прочих настроек ${r.other}. " +
+                "Книги добавьте те же файлы — место найдётся само.", Toast.LENGTH_LONG).show()
+    }
+
     /** The user's own shelf picture (a .9.png shelf, as AlReader's skins, or any picture of the wall). */
     private val shelfSkinLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null && !com.brahmadeo.supertonic.tts.utils.Skins.importShelf(this, uri))
@@ -142,6 +188,7 @@ class EbookLibraryActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        com.brahmadeo.supertonic.tts.utils.ReadingTools.load(this)
         com.brahmadeo.supertonic.tts.utils.NoAutofill.apply(this)
         setContent {
             SupertonicTheme {
@@ -187,6 +234,12 @@ class EbookLibraryActivity : ComponentActivity() {
         val ctx = this@EbookLibraryActivity
         val untitled = getString(R.string.library_untitled)
         fun titleOf(book: RecentBook) = EbookManager.displayTitle(ctx, book) ?: untitled
+        var extra by remember { mutableStateOf<String?>(null) }
+        extra?.let { page ->
+            com.brahmadeo.supertonic.tts.ui.ReaderExtras(page,
+                remember(recentBooks) { recentBooks.associate { java.io.File(it.path).name to titleOf(it) } },
+                { resumeTick.intValue++ }, { extra = null })
+        }
         // a list or a shelf of covers (the button above switches, the choice is kept)
         var view by remember { mutableStateOf(com.brahmadeo.supertonic.tts.ui.LibraryView.get(ctx)) }
         // books in the user's folder not in the library yet: offered once
@@ -215,22 +268,39 @@ class EbookLibraryActivity : ComponentActivity() {
                 confirmButton = {
                     TextButton(onClick = {
                         val add = found.filterIndexed { i, _ -> chosen[i] }
-                        bf.markSeen(ctx, found)
+                        // the ones not wanted are not offered again; the wanted ones — once in the library
+                        bf.markSeen(ctx, found.filterIndexed { i, _ -> !chosen[i] })
                         found = emptyList()
                         if (add.isNotEmpty()) {
                             Toast.makeText(ctx, getString(R.string.folder_adding, add.size), Toast.LENGTH_SHORT).show()
-                            uiScope.launch {
-                                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                                    for (f in add) try { EbookManager.importBook(ctx, f.uri) } catch (e: Exception) { }
-                                }
-                                recentBooks = EbookManager.getRecentBooks(ctx)
-                            }
+                            uiScope.launch { folderFailed = addFromFolder(add) ; recentBooks = EbookManager.getRecentBooks(ctx) }
                         }
                     }) { Text(getString(R.string.folder_add)) }
                 },
                 dismissButton = {
                     TextButton(onClick = { bf.markSeen(ctx, found); found = emptyList() }) { Text(getString(R.string.folder_skip)) }
                 }
+            )
+        }
+
+        // 2.07: books from the folder that could not be added: said, and tried again on a tap
+        val failed = folderFailed
+        if (failed.isNotEmpty()) {
+            AlertDialog(
+                onDismissRequest = { folderFailed = emptyList() },
+                title = { Text(getString(R.string.folder_failed_title, failed.size)) },
+                text = {
+                    LazyColumn(modifier = Modifier.heightIn(max = 300.dp)) {
+                        items(failed.size) { i -> Text(failed[i].name, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        folderFailed = emptyList()
+                        uiScope.launch { folderFailed = addFromFolder(failed); recentBooks = EbookManager.getRecentBooks(ctx) }
+                    }) { Text(getString(R.string.folder_retry)) }
+                },
+                dismissButton = { TextButton(onClick = { folderFailed = emptyList() }) { Text(getString(R.string.cancel_action)) } }
             )
         }
 
@@ -300,6 +370,29 @@ class EbookLibraryActivity : ComponentActivity() {
                                         DropdownMenuItem(text = { Text(getString(R.string.shelf_skin_default)) },
                                             onClick = { skinMenu = false; com.brahmadeo.supertonic.tts.utils.Skins.removeShelf(ctx) })
                                 }
+                            }
+                        }
+                        // 2.41: the reading copy — to another phone or just to keep
+                        var backupMenu by remember { mutableStateOf(false) }
+                        Box {
+                            IconButton(onClick = { backupMenu = true }) {
+                                Icon(Icons.Default.SettingsBackupRestore, contentDescription = "Чтение, синхронизация и копии")
+                            }
+                            DropdownMenu(expanded = backupMenu, onDismissRequest = { backupMenu = false }) {
+                                for (page in listOf("Все цитаты", "Статистика", "Что пропускать", "Синхронизация")) {
+                                    DropdownMenuItem(text = { Text(page) }, onClick = { backupMenu = false; extra = page })
+                                }
+                                androidx.compose.material3.HorizontalDivider()
+                                Text("Места в книгах, цитаты и заметки, голоса книг, ударения, словарь", style = MaterialTheme.typography.labelMedium,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                                DropdownMenuItem(text = { Text("Сохранить копию…") }, onClick = {
+                                    backupMenu = false
+                                    backupSave.launch("TeraTTS-копия-" + java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) + ".json")
+                                })
+                                DropdownMenuItem(text = { Text("Восстановить из копии…") }, onClick = {
+                                    backupMenu = false
+                                    backupOpen.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*"))
+                                })
                             }
                         }
                         // the folder looked through for new books (Download, the card…)

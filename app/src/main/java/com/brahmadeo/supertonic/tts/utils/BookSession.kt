@@ -44,6 +44,32 @@ object BookSession {
         log(context, "start: chapter $index of $path, ${chapterText.length} chars, begins «${chapterText.trim().take(40)}»")
     }
 
+    /**
+     * 2.23: the chapter looked at ([index], reading order, of the same book) becomes the book's — «Читать отсюда»:
+     * the voice then goes on to the chapter after IT, even if it was never opened from the contents (adopt knew
+     * only chapters seen before, and such a chapter's end stopped the reading).
+     */
+    fun moveTo(context: Context, index: Int, chapterText: String) {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (index < 0 || p.getString(KEY_PATH, null) == null) return
+        p.edit().putInt(KEY_INDEX, index).putString(KEY_PREFIX, prefixOf(chapterText)).apply()
+        rememberChapter(context, prefixOf(chapterText), index)
+        log(context, "read from here: chapter $index")
+    }
+
+    /** 2.19: where the session stands (book, chapter, its beginning), to be put back after the contents moved it. */
+    fun mark(context: Context): Triple<String?, Int, String?> {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        return Triple(p.getString(KEY_PATH, null), p.getInt(KEY_INDEX, -1), p.getString(KEY_PREFIX, null))
+    }
+
+    fun restore(context: Context, m: Triple<String?, Int, String?>) {
+        val path = m.first ?: return
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_PATH, path).putInt(KEY_INDEX, m.second).putString(KEY_PREFIX, m.third).apply()
+        log(context, "back to the voice's chapter ${m.second} (another one was only looked at)")
+    }
+
     /** Beginnings of all chapters of the current book seen so far: prefix → reading-order index. */
     private const val KEY_CHAPTERS = "chapters"
 
@@ -86,6 +112,18 @@ object BookSession {
                 return idx
             }
         }
+        return null
+    }
+
+    /** 2.27: reading-order index of chapter [text] (the chapter on the screen), or null — the session does NOT move. */
+    fun indexOf(context: Context, text: String): Int? {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (p.getString(KEY_PATH, null) == null) return null
+        val t = text.trim()
+        val cur = p.getString(KEY_PREFIX, null)
+        if (!cur.isNullOrEmpty() && t.startsWith(cur)) return p.getInt(KEY_INDEX, -1).takeIf { it >= 0 }
+        val map = try { org.json.JSONObject(p.getString(KEY_CHAPTERS, "{}") ?: "{}") } catch (e: Exception) { return null }
+        for (prefix in map.keys()) if (prefix.isNotEmpty() && t.startsWith(prefix)) return map.getInt(prefix)
         return null
     }
 
@@ -157,6 +195,47 @@ object BookSession {
         return null
     }
 
+    /**
+     * 2.17: the chapter before ([dir] = -1) or after (+1) chapter [from], with real text, to look at by eye
+     * while the voice reads its own: the session does NOT move (the voice goes on to its own next chapter);
+     * the chapter is only remembered, so that «Читать отсюда» can make it the session's later.
+     */
+    suspend fun peekChapter(context: Context, from: Int, dir: Int): Pair<Int, String>? {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val path = p.getString(KEY_PATH, null) ?: return null
+        if (from < 0) return null
+        val file = File(path)
+        if (!file.exists()) return null
+        val parser = EbookParser(context)
+        val publication = parser.openPublication(file).getOrNull() ?: return null
+        val order = publication.readingOrder
+        var i = from + dir
+        while (i in order.indices) {
+            val text = parser.extractText(publication, order[i]).getOrNull()?.trim()
+            if (text != null && text.length >= MIN_CHAPTER_CHARS) {
+                rememberChapter(context, prefixOf(text), i)
+                return i to text
+            }
+            i += dir
+        }
+        return null
+    }
+
+    /** 2.18: chapter [i] of the current book to look at (search, a bookmark) — the session does NOT move. */
+    suspend fun peekAt(context: Context, i: Int): String? {
+        val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val path = p.getString(KEY_PATH, null) ?: return null
+        val file = File(path)
+        if (!file.exists()) return null
+        val parser = EbookParser(context)
+        val publication = parser.openPublication(file).getOrNull() ?: return null
+        val link = publication.readingOrder.getOrNull(i) ?: return null
+        val text = parser.extractText(publication, link).getOrNull()?.trim() ?: return null
+        if (text.length < MIN_CHAPTER_CHARS) return null
+        rememberChapter(context, prefixOf(text), i)
+        return text
+    }
+
     /** Chapter [i] (reading order) of the current book; the session moves to it. null if it has no text. */
     suspend fun chapterAt(context: Context, i: Int): String? {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -199,8 +278,8 @@ object BookSession {
      * Every chapter of the current book with real text and its title from the table of contents
      * (the first entry pointing to that file), for saving the book to audio files. The session is not moved.
      */
-    suspend fun chaptersWithTitles(context: Context): List<TitledChapter> {
-        val path = currentPath(context) ?: return emptyList()
+    suspend fun chaptersWithTitles(context: Context, bookPath: String? = null): List<TitledChapter> {
+        val path = bookPath ?: currentPath(context) ?: return emptyList()
         val file = File(path)
         if (!file.exists()) return emptyList()
         val parser = EbookParser(context)
@@ -260,7 +339,7 @@ object BookSession {
         return null
     }
 
-    suspend fun nextChapter(context: Context): String? {
+    suspend fun nextChapter(context: Context, completed: Boolean = false): String? {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val path = p.getString(KEY_PATH, null) ?: return null
         val index = p.getInt(KEY_INDEX, -1)
@@ -280,8 +359,10 @@ object BookSession {
         if (publication == null) { log(context, "next: cannot open book: ${opened.exceptionOrNull()?.message}"); return null }
         val order = publication.readingOrder
         log(context, "next: current $index, reading order has ${order.size} files")
+        var failed = false
         for (i in index + 1 until order.size) {
             val res = parser.extractText(publication, order[i])
+            if (res.isFailure) failed = true
             val text = res.getOrNull()?.trim()
             log(context, "  file $i: ${text?.length ?: -1} chars ${res.exceptionOrNull()?.message ?: ""}")
             if (text == null || text.length < MIN_CHAPTER_CHARS) continue
@@ -289,6 +370,7 @@ object BookSession {
             rememberChapter(context, prefixOf(text), i)
             return text
         }
+        if (completed && !failed && index in order.indices) ReadingTools.finish(context, file.name)
         clear(context)   // end of the book
         return null
     }

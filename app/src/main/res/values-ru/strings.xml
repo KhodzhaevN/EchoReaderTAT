@@ -165,7 +165,7 @@
     <string name="lexicon_master_desc">Когда включено — правила ниже переписывают текст до того, как его увидит модель. Выключите, чтобы временно отключить все свои правила, не удаляя их.</string>
     <string name="dict_help_title">Справка по словарю</string>
     <string name="dict_help_desc">Как поставить ударение, ё, все окончания слова сразу, регулярные выражения</string>
-    <string name="dict_help_text">Как это работает. Каждое правило: что найти → чем заменить. Плюс «+» ставится перед ударной гласной.\n\n1. Ударение в слове. Слово: замок, замена: зам+ок. Регистр сохраняется сам: «Замок» тоже станет «Зам+ок».\n\n2. Буква ё. Слово: все равно, замена: всё равн+о.\n\n3. Все окончания слова сразу — звёздочка. Слово: настороженн*, замена: настор+оженн*. Сработает для «настороженный», «настороженного», «настороженными» и т. д. Звёздочка — только в конце; окончание берётся из текста.\n\n4. Фраза. Слово: у ворот, замена: у вор+от. Фразы проверяются раньше отдельных слов.\n\n5. Точно в таком регистре. Выключите «Без учёта регистра» — правило сработает только для написания как есть (например, имя с большой буквы).\n\n6. Регулярное выражение (для опытных). Включите «Режим регулярного выражения». $1, $2 — то, что найдено в скобках. Пример: \\bнастороженн(ый|ого|ому|ым|ая|ой|ую|ые|ых|ыми)\\b → настор+оженн$1. Для большинства случаев проще звёздочка (п. 3).\n\nПорядок. Сначала ваш словарь, потом народный, потом словарь Silero. Ваше правило всегда главнее.\n\nПроверка. Кнопка «Проверить» в окне правила произносит замену — так слышно, верно ли стоит ударение.\n\nФайл для импорта (⋮ → Импорт): по правилу на строку — «слово=замена» или «слово замена»; «$» в начале — только в точном регистре; строка с \\b, скобками или | считается регулярным выражением; «#» — комментарий.</string>
+    <string name="dict_help_text">Как это работает. Каждое правило: что найти → чем заменить. Плюс «+» ставится перед ударной гласной.\n\n1. Ударение в слове. Слово: замок, замена: зам+ок. Регистр сохраняется сам: «Замок» тоже станет «Зам+ок».\n\n2. Буква ё. Слово: все равно, замена: всё равн+о.\n\n3. Все окончания слова сразу — звёздочка. Слово: настороженн*, замена: настор+оженн*. Сработает для «настороженный», «настороженного», «настороженными» и т. д. Звёздочка — только в конце; окончание берётся из текста.\n\n4. Фраза. Слово: у ворот, замена: у вор+от. Фразы проверяются раньше отдельных слов. Запятые между словами не мешают: «все кто» найдёт и «все, кто». «…» — любые слова между ними в пределах предложения: слово «все … знают», замена «вс+е … знают» сработает в «Все, кто был там, знают». В замене столько же слов, «…» — на тех же местах.\n\n5. Точно в таком регистре. Выключите «Без учёта регистра» — правило сработает только для написания как есть (например, имя с большой буквы).\n\n6. Регулярное выражение (для опытных). Включите «Режим регулярного выражения». $1, $2 — то, что найдено в скобках. Пример: \\bнастороженн(ый|ого|ому|ым|ая|ой|ую|ые|ых|ыми)\\b → настор+оженн$1. Для большинства случаев проще звёздочка (п. 3).\n\nПорядок. Сначала ваш словарь, потом народный, потом словарь Silero. Ваше правило всегда главнее.\n\nПроверка. Кнопка «Проверить» в окне правила произносит замену — так слышно, верно ли стоит ударение.\n\nФайл для импорта (⋮ → Импорт): по правилу на строку — «слово=замена» или «слово замена»; «$» в начале — только в точном регистре; строка с \\b, скобками или | считается регулярным выражением; «#» — комментарий.</string>
     <string name="sync_load_title">Блокировать первый синтез до загрузки словаря</string>
     <string name="sync_load_desc">Выкл: словарь грузится в фоне после холодного старта, первое предложение может быть без ударений. Вкл: служба ждёт ~5–10 с при первом запуске, чтобы каждая фраза была с ударениями с самого начала. Рекомендуется только если важно именно первое предложение (короткие реплики автоматизаций, чтение отдельных слов).</string>
     <string name="punct_tight_qe_title">Без пробела перед ? и !</string>
@@ -210,9 +210,9 @@
     <string name="speaker_unknown">Неизвестный</string>
     <string name="speaker_narrator">Это не реплика (читает рассказчик)</string>
     <string name="speaker_no_line">В этой фразе нет прямой речи</string>
-    <string name="player_to_current">К текущему месту</string>
+    <string name="player_to_current">К голосу</string>
     <string name="player_nav_lock">Заблокировать переходы</string>
-    <string name="player_lock_hint">Переходы закрыты. Касание по тексту прячет и возвращает панель</string>
+    <string name="player_lock_hint">Переходы закрыты: кнопки и ползунок не сработают от случайного касания</string>
     <string name="player_nav_unlock">Разблокировать переходы</string>
     <string name="characters_reset">Сбросить голоса и пересобрать персонажей</string>
     <string name="characters_reset_done">Голоса сброшены. Персонажи книги пересоберутся при следующем запуске чтения; ваши поправки и объединения сохранены.</string>
@@ -299,6 +299,7 @@
     <string name="clear_history_msg">Удалить все записи из истории?</string>
     <string name="search_history_placeholder">Поиск в истории…</string>
     <string name="action_retry_download">Повторить загрузку</string>
+    <string name="download_use_vanya">Вместо неё — «Малёк Ванёк» (около 105 МБ, меньше и быстрее)</string>
     <string name="download_intro">Загрузка моделей TeraTTS (~390 МБ, русский и английский). Это разовая загрузка.</string>
     <string name="download_failed">Ошибка загрузки</string>
     <string name="download_in_progress">Загрузка моделей</string>
@@ -334,6 +335,7 @@
     <string name="stress_save">В словарь</string>
     <string name="stress_own">Произносить как</string>
     <string name="stress_own_hint">Как слово должно звучать: можно писать по-своему, «+» — перед ударной гласной. Например: «Ло+рейн», «ай-ти»</string>
+    <string name="stress_context_hint">Слова рядом — ударение только рядом с ними. Запятые между словами не мешают; пропустите слово — «…» заменит любые слова до конца предложения</string>
     <string name="stress_saved">Добавлено в словарь: %1$s</string>
     <string name="search_title">Поиск по книге</string>
     <string name="search_hint">Слово или фраза</string>
@@ -356,6 +358,7 @@
     <string name="export_this_chapter">Эту главу</string>
     <string name="export_whole_book">Всю книгу</string>
     <string name="export_book_progress">Глава %1$d из %2$d</string>
+    <string name="export_book_progress_pct">Глава %1$d из %2$d · %3$d%%</string>
     <string name="export_book_default_name">Книга</string>
     <string name="export_need_permission">Чтобы сохранять аудиофайлы, разрешите программе доступ к памяти</string>
     <string name="crash_title">TeraTTS завершился с ошибкой</string>
@@ -375,7 +378,7 @@
     <string name="noise_scale_stable">ровно</string>
     <string name="noise_scale_lively">живо</string>
     <string name="speed_test_title">Тест скорости</string>
-    <string name="speed_test_desc">Сейчас: %1$s. Нажмите — программа по очереди попробует все ядра, только быстрые ядра и ускоритель XNNPACK (около минуты) и оставит самый быстрый вариант.</string>
+    <string name="speed_test_desc">Для движка, который выбран сейчас (у каждого движка свой режим). Сейчас: %1$s. Нажмите — программа по очереди попробует все ядра и только быстрые ядра (для TeraTTS ещё ускоритель XNNPACK), около 1–2 минут, и оставит самый быстрый вариант.</string>
     <string name="speed_test_last">Последний тест: %1$s</string>
     <string name="speed_test_busy">Сначала остановите чтение или сохранение</string>
     <string name="speed_test_starting">Начинаю…</string>
@@ -427,6 +430,14 @@
     <string name="engine_shtorm_desc_download">Русская модель Pocket TTS (автор ArtShtorm): говорит голосом любой короткой записи, хорошо ставит ударения. Скачивается при выборе, около 215 МБ</string>
     <string name="engine_shtorm_desc_ready">Русская модель Pocket TTS (автор ArtShtorm): говорит голосом любой короткой записи. Свою запись добавьте через «Импорт голоса». Скачана</string>
     <string name="engine_shtorm_delete">Удалить Pocket TTS (%1$d МБ)</string>
+    <string name="engine_vanya">Малёк Ванёк (маленькая и быстрая)</string>
+    <string name="engine_vanya_desc_download">Маленькая русская модель Tiny Vanya (автор region23): два голоса, мужской и женский, быстро читает даже на слабом телефоне. Скачивается при выборе, около 105 МБ</string>
+    <string name="engine_vanya_desc_ready">Маленькая русская модель Tiny Vanya (автор region23): два голоса, мужской и женский, быстро читает даже на слабом телефоне. Скачана</string>
+    <string name="engine_vanya_delete">Удалить Малька Ванька (%1$d МБ)</string>
+    <string name="vanya_range_title">Выразительность</string>
+    <string name="vanya_range_desc">Насколько голос поднимается и опускается: %1$s (1 — как обучена модель, 0 — ровно). Со следующей фразы.</string>
+    <string name="vanya_range_flat">Ровно</string>
+    <string name="vanya_range_lively">Живо</string>
     <string name="shtorm_liveliness_title">Живость Pocket TTS</string>
     <string name="shtorm_liveliness_desc">Влево — ровнее и спокойнее, меньше оговорок. Вправо — живее и выразительнее, но чаще запинается. Сейчас %1$s, обычно 0,30</string>
     <string name="shtorm_liveliness_reset">Вернуть обычную (0,30)</string>
@@ -468,6 +479,7 @@
     <string name="tera_teacher_desc_download">Местами чище звук, но примерно в 3 раза медленнее. Включение скачает 256 МБ (один раз)</string>
     <string name="tera_teacher_delete">Удалить «учителя» (256 МБ)</string>
     <string name="voice_tera_only_note">· для TeraTTS</string>
+    <string name="player_voice_in">голос: гл. %1$d</string>
     <string name="player_read_here">Читать отсюда</string>
     <string name="player_who_says">Кто говорит</string>
     <string name="player_stop_reading">Остановить чтение</string>
@@ -520,6 +532,7 @@
     <string name="sheet_view_page">Страница</string>
     <string name="sheet_model">Модель</string>
     <string name="sheet_engine_pocket">Pocket TTS</string>
+    <string name="sheet_engine_vanya">Ванёк</string>
     <string name="sheet_all_settings">Все настройки</string>
     <string name="sleep_chapter_chip">Глава</string>
     <string name="sleep_strip_minutes">Выключится через %1$d мин</string>
@@ -527,6 +540,9 @@
     <string name="sleep_plus15">+15 мин</string>
     <string name="player_prev_para">Абзац назад</string>
     <string name="player_next_para">Абзац вперёд</string>
+    <string name="player_back_time">Назад на %1$d с (долгое нажатие: на фразу)</string>
+    <string name="player_on_time">Вперёд на %1$d с (долгое нажатие: на фразу)</string>
+    <string name="skip_short">Шаг перемотки</string>
     <string name="player_quote">★ В словарик</string>
     <string name="quote_add_short">В словарик</string>
     <string name="quotes_title">Словарик</string>
@@ -597,6 +613,7 @@
     <string name="voice_note_short">Чистой речи меньше 6 секунд — лучше 6–10 секунд законченными фразами.</string>
     <string name="shtorm_quality_title">Качество звука</string>
     <string name="shtorm_quality_desc">Сколько шагов нейросеть делает на каждый кусочек звука: больше — чище, но медленнее (2 шага — примерно +10% времени, 4 — +20%). С новой фразы.</string>
+    <string name="shtorm_quality_fast">В быстром движке (q4k) не действует: он делает один шаг. Выключите быстрый движок, чтобы выбирать качество.</string>
     <string name="shtorm_quality_1">Обычное</string>
     <string name="shtorm_quality_2">Высокое</string>
     <string name="shtorm_quality_4">Наилучшее</string>
@@ -707,8 +724,10 @@
     <string name="voice_rating_title">Голоса для персонажей</string>
     <string name="voice_rating_desc">★ — любимые: их первыми получают персонажи с наибольшим числом реплик. • — обычные. ⛔ — не давать персонажам автоматически (рассказчиком и вручную — можно). Голоса Шторма, записанные TeraTTS, по умолчанию ⛔.</string>
     <string name="voice_rating_done">Готово</string>
-    <string name="typeset_title">Книжная вёрстка</string>
-    <string name="typeset_desc">Переносы слов и выравнивание по ширине</string>
+    <string name="typeset_title">Выравнивание по ширине</string>
+    <string name="typeset_desc">Оба края текста ровные, но пробелы между словами в разных строках разные. Переносы слов есть всегда</string>
+    <string name="font_builtin_title">Встроенный шрифт</string>
+    <string name="font_builtin_desc">Шрифт самого приложения (PT Serif / PT Sans), а не телефона: одинаковый на любом телефоне, тема его не меняет</string>
     <string name="prep_min_level">От батареи — при заряде не ниже %1$d процентов</string>
     <string name="prep_speed_note">На зарядке книга озвучивается в полную силу. От батареи — медленно, в фоне, чтобы телефон не тормозил и не грелся.</string>
     <string name="role_bench_title">Скорость модели ролей (опыт)</string>
@@ -788,6 +807,48 @@
     <string name="sound_own_failed">Импульс не загружен: %1$s</string>
     <string name="app_language_title">Язык программы</string>
     <string name="app_language_system">Как в системе</string>
+    <!-- 2.00: RUAccent -->
+    <string name="ruaccent_title">Омографы по RUAccent</string>
+    <string name="ruaccent_desc">Большая нейросеть для ударений в словах вроде «за́мок / замо́к»: ошибается примерно вдвое реже встроенной и знает больше таких слов, но готовит текст медленнее.</string>
+    <string name="ruaccent_desc_download">Большая нейросеть для ударений в словах вроде «за́мок / замо́к»: ошибается примерно вдвое реже встроенной, но медленнее. Скачать ≈ 97 МБ.</string>
+    <string name="ruaccent_downloading">Скачивается RUAccent: %1$d%%</string>
+    <string name="ruaccent_delete">Удалить RUAccent (%1$d МБ)</string>
+    <!-- 2.00: sleep timer -->
+    <string name="sleep_notif_minutes">⏾ %1$d мин</string>
+    <string name="sleep_to_mark">К месту, где включили таймер</string>
+    <string name="sleep_mark_here">Здесь включили таймер сна</string>
+    <string name="sleep_mark_other">Таймер включали в другой книге</string>
+    <string name="sleep_settings">Настройки таймера</string>
+    <string name="sleep_auto">Включать при каждом запуске чтения</string>
+    <string name="sleep_auto_desc">Берётся время, выбранное последним</string>
+    <string name="sleep_fade">Плавно затихать в конце</string>
+    <string name="sleep_none">Нет</string>
+    <string name="sleep_seconds_fmt">%1$d с</string>
+    <string name="sleep_shake">Встряхнуть телефон</string>
+    <string name="sleep_shake_desc">В последнюю минуту — таймер начинается заново; вскоре после остановки — чтение продолжается</string>
+    <string name="sleep_shake_after">Продолжить чтение встряхиванием в течение</string>
+    <string name="sleep_shake_sens">Насколько сильно трясти</string>
+    <string name="sleep_sens_light">Слегка</string>
+    <string name="sleep_sens_medium">Средне</string>
+    <string name="sleep_sens_strong">Сильно</string>
+    <string name="sleep_vibrate">Коротко вибрировать в ответ</string>
+    <string name="sleep_mark">Отмечать место включения</string>
+    <string name="sleep_mark_desc">Фраза подчёркивается, и к ней можно вернуться, если уснули раньше</string>
+    <string name="boost_title">Усиление громкости: +%1$d дБ</string>
+    <string name="boost_desc">Синтезированная речь тише музыки: в наушниках приходится выкручивать громкость телефона почти до максимума, а потом музыка бьёт по ушам. Усиление делает чтение громче (громкие места не хрипят). Действует и на живое чтение, и на подготовленные главы.</string>
+    <string name="boost_short">Усиление громкости</string>
+    <string name="boost_off">Выкл</string>
+    <string name="folder_failed_title">Не удалось добавить книг: %1$d</string>
+    <string name="folder_retry">Повторить</string>
+    <string name="stress_phrase">Ударения во фразе</string>
+    <string name="stress_chapter_short">Ударения</string>
+    <string name="line_spacing_title">Между строками</string>
+    <string name="margins_title">Поля</string>
+    <string name="focus_title">Чтение глазами</string>
+    <string name="focus_desc">При прокрутке читаемое предложение держится ближе к середине экрана. При прокрутке и листании страниц остальной текст приглушён.</string>
+    <string name="awake_title">Не гасить экран, пока звучит голос</string>
+    <string name="awake_desc">Чтобы слушать и читать глазами</string>
+    <string name="look_title">Оформление</string>
     <string name="player_translate">Перевод</string>
     <string name="player_translate_error">Не удалось перевести (в первый раз нужен интернет, чтобы скачать язык)</string>
     <string name="word_listen">🔊 Послушать</string>

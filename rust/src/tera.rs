@@ -99,7 +99,8 @@ pub const PAUSE_DASH: f32 = 0.25;
 pub const PAUSE_SEMICOLON: f32 = 0.30;
 pub const PAUSE_COLON: f32 = 0.35;
 pub const PAUSE_SENTENCE: f32 = 0.50;
-pub const PAUSE_ELLIPSIS: f32 = 0.65;
+/// 1.91: 1 s (was 0.65): owner asked for a clearly longer stop than a full stop's.
+pub const PAUSE_ELLIPSIS: f32 = 1.0;
 
 /// Scene break ("* * *", "***", "⁂", "— — —"): a longer stop, like a narrator's.
 pub const PAUSE_SCENE: f32 = 1.3;
@@ -693,6 +694,15 @@ fn abbrev_before(ch: &[char], dot: usize) -> bool {
 /// its punctuation (except a spaced dash, which becomes the pause itself) and
 /// carries the pause owed after it. Commas are left to the model.
 pub fn pause_split(text: &str) -> Vec<(String, f32)> {
+    pause_split_for(text, false)
+}
+
+/// 1.90: [pause_split] for Pocket ([comma_dash_joins] = true): a spaced dash right after a comma
+/// («…действием, - и придумать…», «- Похоже, - сказал он») does not cut the phrase. Cut there, Pocket
+/// got a piece ending in a comma and now and then did not end it: it said the last word again, two or
+/// three times (4PDA, 2.12.2026; the reader's way out was to delete the dash). The comma already makes
+/// the pause.
+pub fn pause_split_for(text: &str, comma_dash_joins: bool) -> Vec<(String, f32)> {
     let ch: Vec<char> = text.chars().collect();
     let mut out: Vec<(String, f32)> = Vec::new();
     let push = |piece: String, pause: f32, out: &mut Vec<(String, f32)>| {
@@ -715,7 +725,8 @@ pub fn pause_split(text: &str) -> Vec<(String, f32)> {
                 push(piece, p, &mut out);
                 start = i + 1;
             }
-            '—' | '–' | '-' if i > 0 && ch[i - 1].is_whitespace() && ws_after => {
+            '—' | '–' | '-' if i > 0 && ch[i - 1].is_whitespace() && ws_after
+                && !(comma_dash_joins && ch[..i].iter().rev().find(|c| !c.is_whitespace()) == Some(&',')) => {
                 let piece: String = ch[start..i].iter().collect();
                 let p = trailing_pause(&piece).max(PAUSE_DASH);
                 push(piece, p, &mut out);
@@ -730,8 +741,13 @@ pub fn pause_split(text: &str) -> Vec<(String, f32)> {
                 while k < ch.len() && ch[k].is_whitespace() {
                     k += 1;
                 }
+                // 1.91: an ellipsis cuts the phrase before any word, a small letter too («Я думал… что ты
+                // придёшь»): left inside, Pocket voiced «…» itself, and there it clicked (owner, 5.12.2026).
+                let run: String = ch[i..=j].iter().collect();
+                let ellipsis = run.contains('…') || run.contains("..");
                 let boundary = k > j + 1 && k < ch.len()
-                    && (ch[k].is_uppercase() || ch[k].is_numeric() || matches!(ch[k], '—' | '–' | '-' | '«' | '"' | '“'));
+                    && (ellipsis || ch[k].is_uppercase() || ch[k].is_numeric()
+                        || matches!(ch[k], '—' | '–' | '-' | '«' | '"' | '“'));
                 let is_abbrev = c == '.' && j == i && abbrev_before(&ch, i);
                 if boundary && !is_abbrev {
                     let piece: String = ch[start..=j].iter().collect();
@@ -861,15 +877,74 @@ pub fn prepare_pocket(text: &str, lang: &str) -> Option<String> {
     }
     let (t, _) = common_front(text, lang);
     let t = respell_homographs(&t);
+    let t = sh_cluster(&t);
     let t = plus_to_acute(&t, true);
     let t: String = t.chars().filter(|c| !c.is_ascii_alphabetic()).collect();
+    // 1.90: a spaced dash after a comma is said as the comma alone (as «—» already is, common_front)
+    let t = COMMA_DASH.replace_all(&t, ", ");
     let t = COMMA_RUN.replace_all(&t, ",");
     let t = WS.replace_all(&t, " ").trim().to_string();
     let t = t.trim_start_matches(|c: char| ",;:".contains(c) || c.is_whitespace()).to_string();
     if !t.chars().any(|c| matches!(c, 'А'..='я' | 'Ё' | 'ё')) {
         return None;
     }
-    Some(trailing_off(&t))
+    Some(trailing_off(&comma_end_to_stop(&t)))
+}
+
+/// Front-end for Малёк Ванёк (vanya.rs): the common one with stress as "+" before the vowel; no respelling
+/// (its pronunciation table and eSpeak know the reduced vowels). Latin left over goes to eSpeak's English;
+/// None without Russian letters.
+pub fn prepare_vanya(text: &str, lang: &str) -> Option<String> {
+    if lang.to_lowercase().starts_with("en") {
+        return None;
+    }
+    let (t, _) = common_front(text, lang);
+    let t = WS.replace_all(&t, " ").trim().to_string();
+    let t = t.trim_start_matches(|c: char| ",;:".contains(c) || c.is_whitespace()).to_string();
+    if !t.chars().any(|c| matches!(c, 'А'..='я' | 'Ё' | 'ё')) {
+        return None;
+    }
+    Some(t)
+}
+
+/// 1.91: «сш», «зш» inside a word are said as a long «ш» (вы́сшая [вы́ш:ая], бесшу́мный, ни́зший); Shtorm
+/// said the «с» apart in the rarer words (несшая, спасшая, пасшая — owner, 4.12.2026). Written as «шш».
+pub fn sh_cluster(t: &str) -> String {
+    if !t.contains(|c| matches!(c, 'ш' | 'Ш')) {
+        return t.to_string();
+    }
+    let ch: Vec<char> = t.chars().collect();
+    ch.iter().enumerate().map(|(i, &c)| {
+        let next_sh = matches!(ch.get(i + 1), Some('ш' | 'Ш'));
+        match c {
+            'с' | 'з' if next_sh => 'ш',
+            'С' | 'З' if next_sh => 'Ш',
+            _ => c,
+        }
+    }).collect()
+}
+
+/// «, -», «, –», «, —» with a space after the dash.
+static COMMA_DASH: Lazy<Regex> = Lazy::new(|| Regex::new(r",\s*[-–—]\s+").unwrap());
+
+/// 1.90: a short phrase (up to 4 words) that ends in a comma — mostly a line of speech cut off from the
+/// author's words («Похоже, — сказал он» → «Похоже,»): there the comma stands for a full stop, and
+/// with it Pocket now and then did not end the phrase and said the word again («Похоже, похоже»).
+/// The comma becomes a full stop; a dash hanging at the end goes. Longer phrases keep their comma.
+fn comma_end_to_stop(t: &str) -> String {
+    let close = |c: char| c.is_whitespace() || matches!(c, '»' | '"' | '“' | '”' | ')');
+    let mut body = t.trim_end_matches(close);
+    // a dash at the very end, after a space or a comma: «Похоже, -»
+    let without_dash = body.trim_end_matches(|c: char| matches!(c, '-' | '–' | '—'));
+    if without_dash.len() < body.len() && without_dash.ends_with(|c: char| c.is_whitespace() || c == ',') {
+        body = without_dash.trim_end();
+    }
+    let Some(head) = body.strip_suffix(',') else { return t.to_string() };
+    if head.split_whitespace().count() > 4 || !head.ends_with(|c: char| c.is_alphanumeric() || c == '\u{301}') {
+        return t.to_string();
+    }
+    let tail = &t[t.trim_end_matches(close).len()..];
+    format!("{head}.{tail}")
 }
 
 /// A phrase that trails off («…даже возможно…»): Shtorm ends "..." with a fall deeper than at a full
@@ -1228,6 +1303,13 @@ mod tests {
         assert_eq!(prepare_pocket("даже возможно…", "ru").unwrap(), "даже возможно,");
         assert_eq!(prepare_pocket("Ну... да", "ru").unwrap(), "Ну... да");
         assert_eq!(prepare_pocket("Как же так?..", "ru").unwrap(), "Как же так?..");
+        // 1.90: a short line cut off from the author's words ends with a full stop, not a comma
+        assert_eq!(prepare_pocket("- Похоже, -", "ru").unwrap(), "- Похоже.");
+        assert_eq!(prepare_pocket("Озон,", "ru").unwrap(), "Озон.");
+        assert_eq!(prepare_pocket("Да ну, -", "ru").unwrap(), "Да ну.");
+        assert_eq!(prepare_pocket("он шёл по длинной дороге домой,", "ru").unwrap(), "он шёл по длинной дороге домой,");
+        assert_eq!(prepare_pocket("Он нашёл, - и ушёл.", "ru").unwrap(), "Он нашёл, и ушёл.");
+        assert_eq!(prepare_pocket("какой-то дом", "ru").unwrap(), "какой-то дом");
         // a homograph: the vowels before the stress as heard; the other stress and plain words stay
         assert_eq!(prepare_pocket("у стены́, у сте́ны, СТЕН+Ы", "ru").unwrap(), "у стины\u{301}, у сте\u{301}ны, СТИНЫ\u{301}");
         assert_eq!(respell_homographs("Голов+ы и дом+а, мост"), "Галав+ы и дом+а, мост");
@@ -1320,11 +1402,26 @@ mod tests {
                                "это все знают", "правда?", "Да..."]);
         let pauses: Vec<f32> = p.iter().map(|x| x.1).collect();
         assert_eq!(pauses, vec![PAUSE_COLON, PAUSE_SENTENCE, PAUSE_SEMICOLON, PAUSE_DASH, PAUSE_SENTENCE, PAUSE_ELLIPSIS]);
+        // 1.91: «сш/зш» → a long «ш»
+        assert_eq!(sh_cluster("Вы́сшая, ни́зший, Сшить, бесшу́мный"), "Вы́шшая, ни́шший, Шшить, бешшу́мный");
+        // 1.91: an ellipsis cuts before a small letter too; one long pause; «?..» likewise
+        let e = pause_split("Я думал… что ты придёшь. Ну... да, конечно. Как?.. зачем");
+        assert_eq!(e.iter().map(|x| x.0.as_str()).collect::<Vec<_>>(),
+                   vec!["Я думал…", "что ты придёшь.", "Ну...", "да, конечно.", "Как?..", "зачем"]);
+        assert_eq!(e[0].1, PAUSE_ELLIPSIS);
+        assert_eq!(e[2].1, PAUSE_ELLIPSIS);
+        // a single full stop before a small letter still does not cut (abbreviations, «и т.д. и»)
+        assert_eq!(pause_split("см. выше и т. д. ниже").len(), 1);
         // dialogue dash at the start is not a split point; "т. е." is not a sentence end
         let d = pause_split("— Привет, — сказал он, т. е. наш гость.");
         assert_eq!(d.iter().map(|x| x.0.as_str()).collect::<Vec<_>>(), vec!["— Привет,", "сказал он, т. е. наш гость."]);
         assert_eq!(d[0].1, PAUSE_DASH);
         assert_eq!(pause_split("Время 3.14 и 12:05 тут")[0].0, "Время 3.14 и 12:05 тут");
+        // 1.90: for Pocket a dash after a comma does not cut the phrase; other dashes still do
+        let j = pause_split_for("Он нашёл вещество с необычным действием, - и ушёл домой.", true);
+        assert_eq!(j.len(), 1);
+        assert_eq!(pause_split("Он нашёл вещество с необычным действием, - и ушёл домой.").len(), 2);
+        assert_eq!(pause_split_for("Стрелки — двенадцать часов.", true).len(), 2);
     }
 
     #[test]

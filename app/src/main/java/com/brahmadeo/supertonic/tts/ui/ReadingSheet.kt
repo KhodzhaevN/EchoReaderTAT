@@ -16,18 +16,24 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FormatQuote
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Spellcheck
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Subject
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Toc
+import androidx.compose.material.icons.filled.LinearScale
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RadioButton
@@ -66,6 +72,7 @@ internal fun ReadingSheet(
     onSpeedChange: (Float) -> Unit,
     sleepLeft: Int?,
     onSleepTimer: (Int) -> Unit,
+    onSleepMark: (() -> Unit)? = null,
     voiceNow: String,
     onVoicePick: (String) -> Unit,
     onEngine: (String) -> Unit,
@@ -74,7 +81,10 @@ internal fun ReadingSheet(
     onQuotes: (() -> Unit)?,
     onToc: (() -> Unit)?,
     onSearch: (() -> Unit)?,
+    // 2.39: the whole book on one line
+    onTimeline: (() -> Unit)? = null,
     onCharacters: () -> Unit,
+    onStress: (() -> Unit)? = null,
     showList: Boolean,
     onToggleList: () -> Unit,
     onSettings: () -> Unit,
@@ -105,12 +115,13 @@ internal fun ReadingSheet(
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var engine by remember { mutableStateOf(assets.engine(context)) }
     val pocketReady = remember { assets.shtormReady(context) }
+    val vanyaReady = remember { assets.vanyaReady(context) }
+    val teraReady = remember { assets.teraReady(context) }
     val voices = remember(engine) { com.brahmadeo.supertonic.tts.utils.RolePrefs.availableVoices(context) }
     var voice by remember { mutableStateOf(voiceNow) }
     var voicesOpen by remember { mutableStateOf(false) }
     var roles by remember { mutableStateOf(com.brahmadeo.supertonic.tts.utils.RolePrefs.enabled(context)) }
     var pace by remember(speed) { mutableStateOf(speed) }
-    var size by remember(fontSize) { mutableStateOf(fontSize) }
     fun stem(f: String) = f.substringAfterLast('/').substringBeforeLast('.')
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet) {
@@ -123,96 +134,44 @@ internal fun ReadingSheet(
                 .padding(bottom = 12.dp)
         ) {
             // ---- at hand: the phrase to the quotes, the quotes, the contents, the search, the characters, the view ----
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            // (2.07: seven at most — scrolls sideways on a narrow screen)
+            Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.SpaceEvenly) {
                 if (onQuote != null) SheetAction(Icons.Default.Star, stringResource(AppR.string.quote_add_short)) { onQuote() }
                 if (onQuotes != null) SheetAction(Icons.Default.FormatQuote, stringResource(AppR.string.quotes_title)) { onDismiss(); onQuotes() }
                 if (onToc != null) SheetAction(Icons.Default.Toc, stringResource(AppR.string.player_toc)) { onDismiss(); onToc() }
+                if (onTimeline != null) SheetAction(Icons.Default.LinearScale, "Шкала") { onDismiss(); onTimeline() }
                 if (onSearch != null) SheetAction(Icons.Default.Search, stringResource(AppR.string.sheet_search)) { onDismiss(); onSearch() }
                 SheetAction(Icons.Default.People, stringResource(AppR.string.characters_title)) { onDismiss(); onCharacters() }
+                if (onStress != null) SheetAction(Icons.Default.Spellcheck, stringResource(AppR.string.stress_chapter_short)) { onDismiss(); onStress() }
                 SheetAction(Icons.Default.Subject, stringResource(if (showList) AppR.string.sheet_view_phrase else AppR.string.sheet_view_page)) {
                     onDismiss(); onToggleList()
                 }
             }
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
-            if (!speaking) {
-            // ---- the page under the text: the app's ones or the user's own picture ----
-            Text(stringResource(AppR.string.page_style_title), style = MaterialTheme.typography.titleSmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                for ((st, name) in listOf(PageStyles.PLAIN to AppR.string.page_style_plain, PageStyles.PAPER to AppR.string.page_style_paper,
-                        PageStyles.PARCHMENT to AppR.string.page_style_parchment, PageStyles.DARK to AppR.string.page_style_dark)) {
-                    FilterChip(selected = pageStyle == st, onClick = { onPageStyle(st) }, label = { Text(stringResource(name)) })
-                }
-                if (hasCustomPage) FilterChip(selected = pageStyle == PageStyles.CUSTOM, onClick = { onPageStyle(PageStyles.CUSTOM) },
-                    label = { Text(stringResource(AppR.string.page_style_custom)) })
-                FilterChip(selected = false, onClick = { onPickPage() },
-                    label = { Text(stringResource(if (hasCustomPage) AppR.string.page_style_custom_change else AppR.string.page_style_custom_pick)) })
-            }
-            // ---- the type: its size and kind ----
-            Spacer(modifier = Modifier.padding(top = 6.dp))
-            Text(stringResource(AppR.string.font_title) + "  " + String.format(java.util.Locale.US, "%.0f", size),
-                style = MaterialTheme.typography.titleSmall)
-            Slider(
-                value = size,
-                onValueChange = { size = Math.round(it).toFloat() },
-                onValueChangeFinished = { onFontSize(size) },
-                valueRange = BookFont.MIN..BookFont.MAX,
-                steps = (BookFont.MAX - BookFont.MIN).toInt() - 1
+            if (!speaking) LookControls(
+                pageStyle = pageStyle, onPageStyle = onPageStyle, hasCustomPage = hasCustomPage, onPickPage = onPickPage,
+                fontSize = fontSize, onFontSize = onFontSize, fontFamily = fontFamily, onFontFamily = onFontFamily,
+                typeset = typeset, onTypeset = onTypeset, paged = paged, onPaged = onPaged,
+                pageAnim = pageAnim, onPageAnim = onPageAnim, pageSound = pageSound, onPageSound = onPageSound
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                FilterChip(selected = fontFamily == BookFont.SERIF, onClick = { onFontFamily(BookFont.SERIF) },
-                    label = { Text(stringResource(AppR.string.font_serif), fontFamily = androidx.compose.ui.text.font.FontFamily.Serif) })
-                FilterChip(selected = fontFamily == BookFont.SANS, onClick = { onFontFamily(BookFont.SANS) },
-                    label = { Text(stringResource(AppR.string.font_sans), fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif) })
-            }
-            // set like a book: hyphens and both edges even
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(stringResource(AppR.string.typeset_title), style = MaterialTheme.typography.bodyMedium)
-                    Text(stringResource(AppR.string.typeset_desc), style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = typeset, onCheckedChange = onTypeset)
-            }
-            // ---- the text: a ribbon to scroll or pages to turn (how they turn, with a rustle or not) ----
-            Spacer(modifier = Modifier.padding(top = 6.dp))
-            Text(stringResource(AppR.string.text_view_title), style = MaterialTheme.typography.titleSmall)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                FilterChip(selected = !paged, onClick = { onPaged(false) }, label = { Text(stringResource(AppR.string.text_view_ribbon)) })
-                FilterChip(selected = paged, onClick = { onPaged(true) }, label = { Text(stringResource(AppR.string.text_view_pages)) })
-                if (paged) {
-                    FilterChip(selected = pageAnim == PageMode.FLIP, onClick = { onPageAnim(PageMode.FLIP) },
-                        label = { Text(stringResource(AppR.string.page_anim_flip)) })
-                    FilterChip(selected = pageAnim == PageMode.SLIDE, onClick = { onPageAnim(PageMode.SLIDE) },
-                        label = { Text(stringResource(AppR.string.page_anim_slide)) })
-                }
-            }
-            if (paged) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(AppR.string.page_sound), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                    Switch(checked = pageSound, onCheckedChange = { onPageSound(it) })
-                }
-            }
-            }
 
             if (speaking) {
 
             // ---- the pace ----
-            Text(
-                stringResource(AppR.string.speed_label) + "  " + String.format(java.util.Locale.US, "%.1f×", pace),
-                style = MaterialTheme.typography.titleSmall
-            )
+            Text(stringResource(AppR.string.speed_label), style = MaterialTheme.typography.titleSmall)
             Slider(
                 value = pace,
                 onValueChange = { pace = Math.round(it * 10f) / 10f },
                 onValueChangeFinished = { onSpeedChange(pace) },
-                valueRange = 0.5f..2.5f,
+                valueRange = SPEED_MIN..SPEED_MAX,
                 steps = 19
             )
+            SpeedFine(pace, { pace = it; onSpeedChange(it) }, Modifier.align(Alignment.CenterHorizontally))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
                 for (v in listOf(0.8f, 1.0f, 1.3f, 1.6f, 2.0f)) {
                     FilterChip(
-                        selected = Math.abs(pace - v) < 0.05f,
+                        selected = Math.abs(pace - v) < 0.005f,
                         onClick = { pace = v; onSpeedChange(v) },
                         label = { Text(String.format(java.util.Locale.US, "%.1f", v)) }
                     )
@@ -224,7 +183,7 @@ internal fun ReadingSheet(
             Text(stringResource(AppR.string.sleep_title), style = MaterialTheme.typography.titleSmall)
             val chapterEnd = com.brahmadeo.supertonic.tts.utils.SleepTimer.CHAPTER_END
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                for (m in listOf(15, 30, 60)) {
+                for (m in com.brahmadeo.supertonic.tts.utils.SleepTimer.MINUTES) {
                     FilterChip(selected = false, onClick = { onSleepTimer(m) },
                         label = { Text(stringResource(AppR.string.sleep_minutes_fmt, m)) })
                 }
@@ -235,6 +194,13 @@ internal fun ReadingSheet(
                         label = { Text(stringResource(AppR.string.sleep_off)) })
                 }
             }
+            if (onSleepMark != null) {
+                TextButton(onClick = { onDismiss(); onSleepMark() }) {
+                    Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(stringResource(AppR.string.sleep_to_mark), modifier = Modifier.padding(start = 6.dp))
+                }
+            }
+            SleepSettings()
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
@@ -274,7 +240,11 @@ internal fun ReadingSheet(
                 Text(stringResource(AppR.string.sheet_model), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                 FilterChip(
                     selected = engine == assets.ENGINE_TERA,
-                    onClick = { if (engine != assets.ENGINE_TERA) { engine = assets.ENGINE_TERA; onEngine(engine) } },
+                    onClick = {
+                        // 1.93: TeraTTS not downloaded (Pocket or Vanya alone): its download is in the settings
+                        if (!teraReady) { onDismiss(); onVoiceSettings() }
+                        else if (engine != assets.ENGINE_TERA) { engine = assets.ENGINE_TERA; onEngine(engine) }
+                    },
                     label = { Text(stringResource(AppR.string.engine_tera)) }
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -286,6 +256,15 @@ internal fun ReadingSheet(
                         else if (engine != assets.ENGINE_SHTORM) { engine = assets.ENGINE_SHTORM; onEngine(engine) }
                     },
                     label = { Text(stringResource(AppR.string.sheet_engine_pocket)) }
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                FilterChip(
+                    selected = engine == assets.ENGINE_VANYA,
+                    onClick = {
+                        if (!vanyaReady) { onDismiss(); onVoiceSettings() }
+                        else if (engine != assets.ENGINE_VANYA) { engine = assets.ENGINE_VANYA; onEngine(engine) }
+                    },
+                    label = { Text(stringResource(AppR.string.sheet_engine_vanya)) }
                 )
             }
             // Pocket's two models (when both are here): fast or slow — the reading goes on in the chosen one
@@ -321,6 +300,43 @@ internal fun ReadingSheet(
                             for (id in sc.choices(context)) androidx.compose.material3.DropdownMenuItem(
                                 text = { Text(sc.label(context, id)) },
                                 onClick = { sound = id; sc.setPreset(context, id); open = false }
+                            )
+                        }
+                    }
+                }
+            }
+            // ---- 2.06: «Усиление громкости» at hand — set while listening ----
+            run {
+                val vb = com.brahmadeo.supertonic.tts.utils.VoiceBoost
+                var boost by remember { mutableStateOf(vb.db(context)) }
+                var open by remember { mutableStateOf(false) }
+                fun label(v: Int) = if (v == 0) context.getString(AppR.string.boost_off) else "+$v дБ"
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    Text(stringResource(AppR.string.boost_short), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    androidx.compose.foundation.layout.Box {
+                        TextButton(onClick = { open = true }) { Text(label(boost), maxLines = 1) }
+                        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                            for (v in listOf(0, 3, 6, 9, 12)) androidx.compose.material3.DropdownMenuItem(
+                                text = { Text(label(v)) },
+                                onClick = { boost = v; vb.setDb(context, v); open = false }
+                            )
+                        }
+                    }
+                }
+            }
+            // ---- 2.09: the step of ⏪ ⏩ (and of the headphones' buttons) ----
+            run {
+                val ss = com.brahmadeo.supertonic.tts.utils.SkipStep
+                var sec by remember { mutableStateOf(ss.seconds(context)) }
+                var open by remember { mutableStateOf(false) }
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    Text(stringResource(AppR.string.skip_short), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    androidx.compose.foundation.layout.Box {
+                        TextButton(onClick = { open = true }) { Text("$sec с", maxLines = 1) }
+                        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                            for (v in ss.CHOICES) androidx.compose.material3.DropdownMenuItem(
+                                text = { Text("$v с") },
+                                onClick = { sec = v; ss.setSeconds(context, v); open = false }
                             )
                         }
                     }
@@ -370,7 +386,7 @@ private fun SheetAction(icon: ImageVector, label: String, onClick: () -> Unit) {
  * (as in eReader Prestigio — the timer is in sight and is put off with one tap).
  */
 @Composable
-internal fun SleepStrip(left: Int, onSet: (Int) -> Unit) {
+internal fun SleepStrip(left: Int, onSet: (Int) -> Unit, onMark: (() -> Unit)? = null) {
     val chapterEnd = com.brahmadeo.supertonic.tts.utils.SleepTimer.CHAPTER_END
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
         Icon(Icons.Default.Timer, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
@@ -380,9 +396,70 @@ internal fun SleepStrip(left: Int, onSet: (Int) -> Unit) {
             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f).padding(start = 6.dp)
         )
-        TextButton(onClick = { onSet(if (left > 0) left + 15 else 15) }) { Text(stringResource(AppR.string.sleep_plus15)) }
+        if (onMark != null) IconButton(onClick = onMark) {
+            Icon(Icons.Default.Timer, contentDescription = stringResource(AppR.string.sleep_to_mark), tint = MaterialTheme.colorScheme.tertiary)
+        }
+        TextButton(onClick = { onSet(com.brahmadeo.supertonic.tts.utils.SleepTimer.PLUS15) }) { Text(stringResource(AppR.string.sleep_plus15)) }
         TextButton(onClick = { onSet(0) }) { Text(stringResource(AppR.string.sleep_off)) }
     }
+}
+
+/**
+ * 2.00: the sleep timer's settings, folded under the times: always on, fading out, shaking, the mark.
+ */
+@Composable
+private fun SleepSettings() {
+    val context = LocalContext.current
+    val st = com.brahmadeo.supertonic.tts.utils.SleepTimer
+    var open by remember { mutableStateOf(false) }
+    var auto by remember { mutableStateOf(st.auto(context)) }
+    var fade by remember { mutableStateOf(st.fade(context)) }
+    var shake by remember { mutableStateOf(st.shake(context)) }
+    var after by remember { mutableStateOf(st.shakeAfter(context)) }
+    var sens by remember { mutableStateOf(st.shakeSens(context)) }
+    var vibrate by remember { mutableStateOf(st.shakeVibrate(context)) }
+    var mark by remember { mutableStateOf(st.markOn(context)) }
+    Row(verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().clickable { open = !open }.padding(vertical = 6.dp)) {
+        Text(stringResource(AppR.string.sleep_settings), style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+        Icon(if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore, contentDescription = null)
+    }
+    if (!open) return
+    @Composable
+    fun SwitchRow(title: Int, desc: Int?, on: Boolean, set: (Boolean) -> Unit) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(stringResource(title), style = MaterialTheme.typography.bodyMedium)
+                if (desc != null) Text(stringResource(desc), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(checked = on, onCheckedChange = set)
+        }
+    }
+    @Composable
+    fun Chips(values: List<Int>, now: Int, label: @Composable (Int) -> String, set: (Int) -> Unit) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+            for (v in values) FilterChip(selected = v == now, onClick = { set(v) }, label = { Text(label(v)) })
+        }
+    }
+    SwitchRow(AppR.string.sleep_auto, AppR.string.sleep_auto_desc, auto) { auto = it; st.setAuto(context, it) }
+    Text(stringResource(AppR.string.sleep_fade), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 6.dp))
+    Chips(st.FADES, fade, { v -> if (v == 0) stringResource(AppR.string.sleep_none) else stringResource(AppR.string.sleep_seconds_fmt, v) }) {
+        fade = it; st.setFade(context, it)
+    }
+    SwitchRow(AppR.string.sleep_shake, AppR.string.sleep_shake_desc, shake) { shake = it; st.setShake(context, it) }
+    if (shake) {
+        Text(stringResource(AppR.string.sleep_shake_after), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+        Chips(st.SHAKE_AFTER, after, { v -> if (v == 0) stringResource(AppR.string.sleep_none) else stringResource(AppR.string.sleep_minutes_fmt, v) }) {
+            after = it; st.setShakeAfter(context, it)
+        }
+        Text(stringResource(AppR.string.sleep_shake_sens), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+        val sensNames = listOf(AppR.string.sleep_sens_light, AppR.string.sleep_sens_medium, AppR.string.sleep_sens_strong)
+        Chips(listOf(0, 1, 2), sens, { v -> stringResource(sensNames[v]) }) { sens = it; st.setShakeSens(context, it) }
+        SwitchRow(AppR.string.sleep_vibrate, null, vibrate) { vibrate = it; st.setShakeVibrate(context, it) }
+    }
+    SwitchRow(AppR.string.sleep_mark, AppR.string.sleep_mark_desc, mark) { mark = it; st.setMarkOn(context, it) }
 }
 
 /**
@@ -390,24 +467,69 @@ internal fun SleepStrip(left: Int, onSet: (Int) -> Unit) {
  */
 @Composable
 internal fun QuotesDialog(
+    history: List<com.brahmadeo.supertonic.tts.utils.Quotes.Quote>,
     quotes: List<com.brahmadeo.supertonic.tts.utils.Quotes.Quote>,
     onGo: (com.brahmadeo.supertonic.tts.utils.Quotes.Quote) -> Unit,
     onShare: (com.brahmadeo.supertonic.tts.utils.Quotes.Quote) -> Unit,
     onDelete: (com.brahmadeo.supertonic.tts.utils.Quotes.Quote) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    // 2.39: a note to a quote, and all of them out (as Voice Dream)
+    onNote: (com.brahmadeo.supertonic.tts.utils.Quotes.Quote, String) -> Unit = { _, _ -> },
+    onExport: (() -> Unit)? = null,
+    // EchoReaderTAT: words and phrases with translations out as a table (TSV) for word lists
+    exporting: Boolean = false,
+    onExportTable: (() -> Unit)? = null
 ) {
+    var showHistory by remember { mutableStateOf(false) }
+    var noteFor by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<com.brahmadeo.supertonic.tts.utils.Quotes.Quote?>(null) }
+    noteFor?.let { q ->
+        var t by androidx.compose.runtime.remember(q) { androidx.compose.runtime.mutableStateOf(q.note) }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { noteFor = null },
+            title = { Text("Заметка к цитате") },
+            text = {
+                Column {
+                    Text("«" + q.text + "»", style = MaterialTheme.typography.bodySmall, maxLines = 4, overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    androidx.compose.material3.OutlinedTextField(value = t, onValueChange = { t = it }, minLines = 3,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp), placeholder = { Text("Ваша мысль, вопрос, связь с другим местом…") })
+                }
+            },
+            confirmButton = { TextButton(onClick = { onNote(q, t); noteFor = null }) { Text("Сохранить") } },
+            dismissButton = { TextButton(onClick = { noteFor = null }) { Text(stringResource(android.R.string.cancel)) } }
+        )
+    }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(AppR.string.quotes_title)) },
+        title = {
+            Column {
+                Text(if (showHistory) "История переходов" else stringResource(AppR.string.quotes_title))
+                TextButton(onClick = { showHistory = !showHistory }) {
+                    Text(if (showHistory) "К цитатам" else "История переходов")
+                }
+            }
+        },
         text = {
-            if (quotes.isEmpty()) Text(stringResource(AppR.string.quotes_empty), style = MaterialTheme.typography.bodyMedium)
+            if (showHistory) HistoryList(history, onGo)
+            else if (quotes.isEmpty()) Text(stringResource(AppR.string.quotes_empty), style = MaterialTheme.typography.bodyMedium)
             else Column(modifier = Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
+                if (exporting) androidx.compose.material3.LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp))
                 for (q in quotes) {
                     Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                         Column(modifier = Modifier.weight(1f).clickable { onGo(q) }.padding(end = 4.dp)) {
-                            Text("«" + q.text + "»", style = MaterialTheme.typography.bodyMedium, maxLines = 6, overflow = TextOverflow.Ellipsis)
+                            // EchoReaderTAT: a word in bold, a phrase in «»; its translation under it
+                            if (q.isWord) Text(q.text, style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                            else Text("«" + q.text + "»", style = MaterialTheme.typography.bodyMedium, maxLines = 6, overflow = TextOverflow.Ellipsis)
+                            if (q.tr.isNotEmpty()) Text(q.tr, style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.primary, maxLines = 6, overflow = TextOverflow.Ellipsis)
                             if (q.chapter.isNotEmpty()) Text(q.chapter, style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (q.note.isNotEmpty()) Text("✎ " + q.note, style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                        }
+                        androidx.compose.material3.IconButton(onClick = { noteFor = q }, modifier = Modifier.size(36.dp)) {
+                            Icon(Icons.Default.Edit, contentDescription = "Заметка", modifier = Modifier.size(20.dp))
                         }
                         androidx.compose.material3.IconButton(onClick = { onShare(q) }, modifier = Modifier.size(36.dp)) {
                             Icon(Icons.Default.Share, contentDescription = stringResource(AppR.string.quotes_share), modifier = Modifier.size(20.dp))
@@ -420,6 +542,14 @@ internal fun QuotesDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(AppR.string.quotes_close)) } }
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(AppR.string.quotes_close)) } },
+        dismissButton = if (showHistory || quotes.isEmpty() || (onExport == null && onExportTable == null)) null else { {
+            Row {
+                if (onExportTable != null) TextButton(enabled = !exporting, onClick = onExportTable) {
+                    Text(stringResource(if (exporting) AppR.string.words_exporting else AppR.string.words_export))
+                }
+                if (onExport != null) TextButton(onClick = onExport) { Text("Выгрузить") }
+            }
+        } }
     )
 }

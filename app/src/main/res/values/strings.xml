@@ -47,6 +47,7 @@
     <!-- Playback Activity -->
     <string name="now_playing_title">Now Playing</string>
     <string name="saving_audio">Saving Audio…</string>
+    <string name="export_book_progress_pct">Chapter %1$d of %2$d · %3$d%%</string>
     <string name="saved_to_fmt">Saved to %1$s</string>
     <string name="export_failed">Export Failed</string>
 
@@ -153,7 +154,7 @@
     <string name="lexicon_master_desc">When on, the rules below rewrite text before the model sees it. Turn off to disable all custom rules at once without deleting them.</string>
     <string name="dict_help_title">Dictionary help</string>
     <string name="dict_help_desc">Stress, ё, all endings of a word at once, regular expressions</string>
-    <string name="dict_help_text">How it works. Each rule: what to find → what to put instead. A «+» goes before the stressed vowel.\n\n1. Stress in a word. Word: замок, replacement: зам+ок. Case is kept: «Замок» becomes «Зам+ок».\n\n2. The letter ё. Word: все равно, replacement: всё равн+о.\n\n3. All endings at once — an asterisk. Word: настороженн*, replacement: настор+оженн*. Works for every ending; the asterisk only at the end, the ending is taken from the text.\n\n4. A phrase. Word: у ворот, replacement: у вор+от. Phrases go before single words.\n\n5. Exact case. Turn off «ignore case» — the rule works only for the spelling as written.\n\n6. Regular expression (advanced). Turn on regex mode. $1, $2 — what was found in brackets. Example: \\bнастороженн(ый|ого|ые)\\b → настор+оженн$1. The asterisk (3) is simpler for most cases.\n\nOrder. Your dictionary first, then the common one, then Silero. Your rule always wins.\n\nCheck. The «Test» button in the rule window speaks the replacement.\n\nImport file (⋮ → Import): one rule per line — «word=replacement» or «word replacement»; «$» at the start — exact case only; a line with \\b, brackets or | is a regular expression; «#» — a comment.</string>
+    <string name="dict_help_text">How it works. Each rule: what to find → what to put instead. A «+» goes before the stressed vowel.\n\n1. Stress in a word. Word: замок, replacement: зам+ок. Case is kept: «Замок» becomes «Зам+ок».\n\n2. The letter ё. Word: все равно, replacement: всё равн+о.\n\n3. All endings at once — an asterisk. Word: настороженн*, replacement: настор+оженн*. Works for every ending; the asterisk only at the end, the ending is taken from the text.\n\n4. A phrase. Word: у ворот, replacement: у вор+от. Phrases go before single words. Commas between the words do not matter: «все кто» also finds «все, кто». «…» — any words in between, within one sentence: word «все … знают», replacement «вс+е … знают» finds «Все, кто был там, знают». The replacement needs as many words (and «…» in the same places).\n\n5. Exact case. Turn off «ignore case» — the rule works only for the spelling as written.\n\n6. Regular expression (advanced). Turn on regex mode. $1, $2 — what was found in brackets. Example: \\bнастороженн(ый|ого|ые)\\b → настор+оженн$1. The asterisk (3) is simpler for most cases.\n\nOrder. Your dictionary first, then the common one, then Silero. Your rule always wins.\n\nCheck. The «Test» button in the rule window speaks the replacement.\n\nImport file (⋮ → Import): one rule per line — «word=replacement» or «word replacement»; «$» at the start — exact case only; a line with \\b, brackets or | is a regular expression; «#» — a comment.</string>
     <string name="sync_load_title">Block first synthesis until dictionary loads</string>
     <string name="sync_load_desc">Off: dictionary parses in the background after a cold start; the very first sentence may go without stress marks. On: the service waits ~5-10 s on first launch so every sentence is stressed from the start. Recommended only if the first sentence really matters (short automation TTS, single-word readouts).</string>
     <string name="punct_tight_qe_title">Tight ?/!</string>
@@ -198,9 +199,9 @@
     <string name="speaker_unknown">Unknown</string>
     <string name="speaker_narrator">Not a line (narrator reads it)</string>
     <string name="speaker_no_line">There is no direct speech in this phrase</string>
-    <string name="player_to_current">Back to the voice</string>
+    <string name="player_to_current">To the voice</string>
     <string name="player_nav_lock">Lock the jumps</string>
-    <string name="player_lock_hint">Jumps locked. A tap on the text hides or shows the panel</string>
+    <string name="player_lock_hint">Jumps locked: buttons and the slider ignore stray taps</string>
     <string name="player_nav_unlock">Unlock the jumps</string>
     <string name="characters_reset">Reset voices and rebuild characters</string>
     <string name="characters_reset_done">Voices reset. The book is re-analysed next time reading starts; your corrections and merges are kept.</string>
@@ -287,6 +288,7 @@
     <string name="clear_history_msg">Are you sure you want to delete all history items?</string>
     <string name="search_history_placeholder">Search history...</string>
     <string name="action_retry_download">Retry Download</string>
+    <string name="download_use_vanya">Use «Tiny Vanya» instead (about 105 MB, smaller and faster)</string>
     <string name="download_intro">Downloading TeraTTS models (~390 MB, Russian and English). This happens only once.</string>
     <string name="download_failed">Download Failed</string>
     <string name="download_in_progress">Downloading Models</string>
@@ -334,6 +336,7 @@
     <string name="stress_save">Save to dictionary</string>
     <string name="stress_own">Pronounce as</string>
     <string name="stress_own_hint">How the word should sound: spell it your way, «+» before the stressed vowel. E.g. «Lo+rane»</string>
+    <string name="stress_context_hint">Words around it: the stress only next to them. Commas between do not matter; skip a word and «…» stands for any words up to the end of the sentence</string>
     <string name="stress_saved">Saved to the dictionary: %1$s</string>
     <string name="search_title">Search in the book</string>
     <string name="search_hint">Word or phrase</string>
@@ -375,7 +378,7 @@
     <string name="noise_scale_stable">steady</string>
     <string name="noise_scale_lively">lively</string>
     <string name="speed_test_title">Speed test</string>
-    <string name="speed_test_desc">Now: %1$s. Tap: the app tries all cores, fast cores only and the XNNPACK accelerator in turn (about a minute) and keeps the fastest.</string>
+    <string name="speed_test_desc">For the engine chosen now (each engine has its own mode). Now: %1$s. Tap: the app tries all cores and fast cores only (for TeraTTS also the XNNPACK accelerator), about 1–2 minutes, and keeps the fastest.</string>
     <string name="speed_test_last">Last test: %1$s</string>
     <string name="speed_test_busy">Stop reading or saving first</string>
     <string name="speed_test_starting">Starting…</string>
@@ -427,6 +430,14 @@
     <string name="engine_shtorm_desc_download">Russian PocketTTS by ArtShtorm: speaks in the voice of any short recording, places stress well. Downloaded when chosen, about 215 MB</string>
     <string name="engine_shtorm_desc_ready">Russian PocketTTS by ArtShtorm: speaks in the voice of any short recording. Your own recording is added under «Import voice». Downloaded</string>
     <string name="engine_shtorm_delete">Delete Pocket TTS (%1$d MB)</string>
+    <string name="engine_vanya">Malyok Vanyok (small and fast)</string>
+    <string name="engine_vanya_desc_download">A small Russian model (Tiny Vanya by region23): two voices, male and female, quick even on a weak phone. Downloaded when chosen, about 105 MB</string>
+    <string name="engine_vanya_desc_ready">A small Russian model (Tiny Vanya by region23): two voices, male and female, quick even on a weak phone. Downloaded</string>
+    <string name="engine_vanya_delete">Delete Malyok Vanyok (%1$d MB)</string>
+    <string name="vanya_range_title">Expressiveness</string>
+    <string name="vanya_range_desc">How much the voice rises and falls: %1$s (1 — as the model was trained, 0 — flat). From the next phrase.</string>
+    <string name="vanya_range_flat">Flat</string>
+    <string name="vanya_range_lively">Lively</string>
     <string name="shtorm_liveliness_title">Pocket TTS liveliness</string>
     <string name="shtorm_liveliness_desc">Left: steadier and calmer, fewer slips. Right: livelier and more expressive, but it stumbles more. Now %1$s, usually 0.30</string>
     <string name="shtorm_liveliness_reset">Back to usual (0.30)</string>
@@ -468,6 +479,7 @@
     <string name="tera_teacher_desc_download">Cleaner sound in places, but about 3 times slower. Switching on downloads 256 MB (once)</string>
     <string name="tera_teacher_delete">Delete the teacher (256 MB)</string>
     <string name="voice_tera_only_note">· for TeraTTS</string>
+    <string name="player_voice_in">voice: ch. %1$d</string>
     <string name="player_read_here">Read from here</string>
     <string name="player_who_says">Who says this</string>
     <string name="player_stop_reading">Stop reading</string>
@@ -520,6 +532,7 @@
     <string name="sheet_view_page">Page</string>
     <string name="sheet_model">Model</string>
     <string name="sheet_engine_pocket">Pocket TTS</string>
+    <string name="sheet_engine_vanya">Vanyok</string>
     <string name="sheet_all_settings">All settings</string>
     <string name="sleep_chapter_chip">Chapter</string>
     <string name="sleep_strip_minutes">Stops in %1$d min</string>
@@ -527,6 +540,9 @@
     <string name="sleep_plus15">+15 min</string>
     <string name="player_prev_para">Paragraph back</string>
     <string name="player_next_para">Paragraph on</string>
+    <string name="player_back_time">%1$d seconds back (long press: a phrase)</string>
+    <string name="player_on_time">%1$d seconds on (long press: a phrase)</string>
+    <string name="skip_short">Rewind step</string>
     <string name="player_quote">★ To my words</string>
     <string name="quote_add_short">To my words</string>
     <string name="quotes_title">My words</string>
@@ -597,6 +613,7 @@
     <string name="voice_note_short">Less than 6 seconds of clean speech: 6–10 seconds of whole phrases is better.</string>
     <string name="shtorm_quality_title">Sound quality</string>
     <string name="shtorm_quality_desc">How many steps the network takes for each bit of sound: more is cleaner but slower (2 steps about +10% time, 4 about +20%). From the next phrase.</string>
+    <string name="shtorm_quality_fast">Has no effect with the fast engine (q4k): it takes one step. Turn the fast engine off to choose quality.</string>
     <string name="shtorm_quality_1">Usual</string>
     <string name="shtorm_quality_2">High</string>
     <string name="shtorm_quality_4">Best</string>
@@ -707,8 +724,10 @@
     <string name="voice_rating_title">Voices for characters</string>
     <string name="voice_rating_desc">★ favourite: the characters with the most lines get them first. • normal. ⛔ never given to characters automatically (as the narrator or by hand it can be). Shtorm’s voices recorded by TeraTTS are ⛔ by default.</string>
     <string name="voice_rating_done">Done</string>
-    <string name="typeset_title">Book-like layout</string>
-    <string name="typeset_desc">Hyphenation and justified text</string>
+    <string name="typeset_title">Justify</string>
+    <string name="typeset_desc">Both edges even, but the gaps between words differ from line to line. Words are always hyphenated</string>
+    <string name="font_builtin_title">Built-in font</string>
+    <string name="font_builtin_desc">The app\'s own font (PT Serif / PT Sans) instead of the phone\'s: the same on any phone, a theme does not change it</string>
     <string name="prep_min_level">On the battery — when at least %1$d per cent charged</string>
     <string name="prep_speed_note">On the charger the book is voiced at full speed. On the battery — slowly, in the background, so the phone is neither slowed down nor heated.</string>
     <string name="role_bench_title">Role model speed (experiment)</string>
@@ -788,6 +807,48 @@
     <string name="sound_own_failed">Impulse not loaded: %1$s</string>
     <string name="app_language_title">App language</string>
     <string name="app_language_system">As the phone</string>
+    <!-- 2.00: RUAccent -->
+    <string name="ruaccent_title">Homographs by RUAccent</string>
+    <string name="ruaccent_desc">A larger network for stress in words like «за́мок» / «замо́к»: about half the mistakes of the built-in one, knows more such words, but slower to prepare text.</string>
+    <string name="ruaccent_desc_download">A larger network for stress in words like «за́мок» / «замо́к»: about half the mistakes of the built-in one, but slower. Download ≈ 97 MB.</string>
+    <string name="ruaccent_downloading">Downloading RUAccent: %1$d%%</string>
+    <string name="ruaccent_delete">Delete RUAccent (%1$d MB)</string>
+    <!-- 2.00: sleep timer -->
+    <string name="sleep_notif_minutes">⏾ %1$d min</string>
+    <string name="sleep_to_mark">Back to where the timer was set</string>
+    <string name="sleep_mark_here">The sleep timer was set here</string>
+    <string name="sleep_mark_other">The timer was set in another book</string>
+    <string name="sleep_settings">Timer settings</string>
+    <string name="sleep_auto">Turn on whenever reading starts</string>
+    <string name="sleep_auto_desc">With the time chosen last</string>
+    <string name="sleep_fade">Fade out at the end</string>
+    <string name="sleep_none">No</string>
+    <string name="sleep_seconds_fmt">%1$d s</string>
+    <string name="sleep_shake">Shake the phone</string>
+    <string name="sleep_shake_desc">In the last minute the timer starts again; soon after the stop reading goes on</string>
+    <string name="sleep_shake_after">Shaking goes on reading for</string>
+    <string name="sleep_shake_sens">How hard to shake</string>
+    <string name="sleep_sens_light">Lightly</string>
+    <string name="sleep_sens_medium">Medium</string>
+    <string name="sleep_sens_strong">Hard</string>
+    <string name="sleep_vibrate">A short buzz in reply</string>
+    <string name="sleep_mark">Mark where it was set</string>
+    <string name="sleep_mark_desc">The phrase is underlined, to go back to it if you fell asleep earlier</string>
+    <string name="boost_title">Volume boost: +%1$d dB</string>
+    <string name="boost_desc">Synthesized speech is quieter than music: in headphones it needs the phone volume near maximum. The boost makes the reading louder (loud places are kept clean), so music after it does not hit the ears. Works for live reading and prepared chapters alike.</string>
+    <string name="boost_short">Volume boost</string>
+    <string name="boost_off">Off</string>
+    <string name="folder_failed_title">Could not add %1$d books</string>
+    <string name="folder_retry">Try again</string>
+    <string name="stress_phrase">Stress in this phrase</string>
+    <string name="stress_chapter_short">Stress</string>
+    <string name="line_spacing_title">Line spacing</string>
+    <string name="margins_title">Margins</string>
+    <string name="focus_title">Read along</string>
+    <string name="focus_desc">In scrolling mode, the spoken sentence stays near the middle of the screen. The rest of the text is dimmed in both scrolling and page modes.</string>
+    <string name="awake_title">Keep the screen on while the voice reads</string>
+    <string name="awake_desc">To listen and read along</string>
+    <string name="look_title">Appearance</string>
     <string name="player_translate">Translate</string>
     <string name="player_translate_error">Could not translate (the first time needs internet to download the language)</string>
     <string name="word_listen">🔊 Listen</string>

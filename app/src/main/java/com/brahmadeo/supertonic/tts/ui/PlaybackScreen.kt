@@ -6,6 +6,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.*
@@ -25,6 +26,13 @@ import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.FastRewind
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.Replay5
+import androidx.compose.material.icons.filled.Replay10
+import androidx.compose.material.icons.filled.Replay30
+import androidx.compose.material.icons.filled.Forward5
+import androidx.compose.material.icons.filled.Forward10
+import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.Pause
@@ -57,6 +65,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.zIndex
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
@@ -64,6 +73,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -186,6 +196,7 @@ private fun mapSub(text: String, r: IntRange, chunk: String, sub: IntRange): Int
 @Composable
 fun PlaybackScreen(
     sentences: List<String>,
+    chapterText: String = "",   // 2.08: «Исправить только здесь» is kept for this book and chapter
     currentIndex: Int,
     isPlaying: Boolean,
     isServiceActive: Boolean,
@@ -211,12 +222,18 @@ fun PlaybackScreen(
     // a book: its contents and the chapters around this one (null — not a book)
     onToc: (() -> Unit)? = null,
     onPrevChapter: (() -> Unit)? = null,
+    // 2.09: a step past the chapter's start / end goes on in the chapter before / after; [pick] gives
+    // the phrase to start from in it (from its text and phrases)
+    onCrossChapter: ((dir: Int, pick: (String, List<String>) -> Int) -> Unit)? = null,
     onNextChapter: (() -> Unit)? = null,
     // sleep timer: minutes left, SleepTimer.CHAPTER_END, or null (off); set: minutes / CHAPTER_END / 0
     sleepLeft: Int? = null,
     onSleepTimer: (Int) -> Unit = {},
+    // 2.00: the phrase of this text where the timer was started (-1 — not here), and «back there» (null — no mark)
+    sleepMark: Int = -1,
+    onSleepMark: (() -> Unit)? = null,
     // a double tap on a word of the book page: its stress, for the user's dictionary
-    onWordDoubleTap: (String, String?, String?) -> Unit = { _, _, _ -> },
+    onWordDoubleTap: (String, List<String>, List<String>) -> Unit = { _, _, _ -> },
     // search the whole book (null — not a book)
     onSearch: (() -> Unit)? = null,
     // the chapter's number in the book and how many there are ("3/37"), null — not a book / not known yet
@@ -241,6 +258,25 @@ fun PlaybackScreen(
     onEyePlace: (Int) -> Unit = {},
     // bumped when a place in this chapter is chosen (search, contents, a quote): the screen goes to it
     jumpSeq: Int = 0,
+    // 2.17: another chapter is looked at while the voice reads its own; past the last page (to look on);
+    // «К голосу» back to the voice's chapter; «Читать отсюда» — the voice moves to phrase i of the screen
+    peeking: Boolean = false,
+    onPageEnd: (() -> Unit)? = null,
+    onToVoice: () -> Unit = {},
+    onReadHere: (Int) -> Unit = {},
+    // 2.18: show phrase lookAt (bumped lookSeq) without the voice going there; the voice's chapter number
+    // while another is looked at
+    lookSeq: Int = 0,
+    lookAt: Int = -1,
+    voiceChapterNo: Int? = null,
+    // 2.19: another chapter looked at — what the voice has left of its own (characters), -1 — not so
+    voiceLeftChars: Int = -1,
+    voiceLeftSec: Int = -1,
+    onSkipTime: (Int) -> Boolean = { false },
+    // 2.36: «Вернуть на прежнее место» after a jump the reader made (null — nothing to go back to)
+    onUndoJump: (() -> Unit)? = null,
+    // 2.39: the book's timeline (null — not a book)
+    onTimeline: (() -> Unit)? = null,
     // repeating a phrase: 0 off, 1 again and again, 2 again and again slowly; the button cycles them
     loopMode: Int = 0,
     onLoopCycle: (() -> Unit)? = null,
@@ -249,6 +285,9 @@ fun PlaybackScreen(
 ) {
     // ⚙ while reading: the sheet of the reading's settings
     var sheetOpen by remember { mutableStateOf(false) }
+    // 2.13: «Аа» — the look of the book, also while listening
+    var lookOpen by remember { mutableStateOf(false) }
+    var panelPx by remember { mutableStateOf(0) }
     // the page under the text: plain, paper, parchment, dark (chosen in the reading's sheet)
     val pageCtx = androidx.compose.ui.platform.LocalContext.current
     // the type, and the user's own page picture (taken again when it is changed)
@@ -287,11 +326,22 @@ fun PlaybackScreen(
     var followVoice by remember(text) { mutableStateOf(true) }
     val dragged by listState.interactionSource.collectIsDraggedAsState()
     LaunchedEffect(dragged) { if (dragged) followVoice = false }
+    // 2.30: moved away by hand (or a page turned): after a quiet while the text goes back to the voice by
+    // itself, as in Moon+ Reader and Voice Dream — before, it stayed away until «К голосу» was pressed and
+    // the place being read was lost. A place looked up (search, contents, a bookmark) is left longer.
+    var awayTouch by remember { mutableIntStateOf(0) }
+    var awayLong by remember { mutableStateOf(false) }
+    LaunchedEffect(listState.isScrollInProgress) { if (listState.isScrollInProgress) awayTouch++ }
+    // looking at another chapter: the screen does not follow the voice (it is elsewhere)
+    LaunchedEffect(peeking, text) { if (peeking) followVoice = false }
+    // the phrase shaded as heard: none in a chapter only looked at
+    val heardIdx = if (peeking) -1 else currentIndex
     // read by eye: the phrase at the top after scrolling / turning by hand — the place shown (%, the
     // line, ★) follows it, not the voice's place; and where the pages stand (kept through a rotation)
     var eyeAt by remember(text) { mutableStateOf<Int?>(null) }
     var pageAnchor by remember(text) { mutableIntStateOf(-1) }
-    val eyePlace: (Int) -> Unit = { i -> eyeAt = i; onEyePlace(i) }
+    // (2.24: in a chapter looked at while the voice reads, only the slider follows — the book's place is the voice's)
+    val eyePlace: (Int) -> Unit = { i -> eyeAt = i; if (!peeking) onEyePlace(i) }
     // the chapter cut into pages, kept while the voice reads in the ribbon (cutting it again on every
     // stop made the screen freeze for a moment)
     val pageCache = remember(book) { PageCache() }
@@ -308,8 +358,19 @@ fun PlaybackScreen(
             ?.let { mapSub(book.text, r, sentences[index], it) } ?: r
     } else null
     val heardKey = heard?.first ?: -1
-    LaunchedEffect(currentIndex, heardKey, showList, followVoice, book, isServiceActive || isPlaying) {
+    // 2.26: «чтение глазами» on — while the voice reads its own chapter
+    val focusOn = BookFont.focus.value && (isServiceActive || isPlaying) && !peeking
+    // 2.14: the word being heard (an estimate inside the phrase): the page turns when the voice reaches the
+    // next page, also in the middle of a sentence running over the page's end
+    val heardWord: Int? = if (book != null && index in sentences.indices && currentFraction >= 0f) {
+        book.ranges.getOrNull(index)?.let { r ->
+            com.brahmadeo.supertonic.tts.utils.SpokenProgress.wordAt(sentences[index], currentFraction)
+                ?.let { mapSub(book.text, r, sentences[index], it)?.first }
+        }
+    } else null
+    LaunchedEffect(currentIndex, heardKey, showList, followVoice, book, isServiceActive || isPlaying, focusOn) {
         if (!showList || !followVoice || currentIndex !in sentences.indices || (pageMode && book != null && !(isServiceActive || isPlaying))) return@LaunchedEffect
+        if (focusOn && !pageMode && book != null) return@LaunchedEffect      // (kept mid-screen below)
         if (book == null) { listState.animateScrollToItem(currentIndex); return@LaunchedEffect }
         val target = heard ?: return@LaunchedEffect
         val p1 = book.paraAt(target.first)
@@ -334,7 +395,41 @@ fun PlaybackScreen(
         val pad = view / 8
         listState.animateScrollToItem(p1, ((top ?: 0f).toInt() - pad).coerceAtLeast(0))
     }
+    // 2.26: «чтение глазами»: the sentence heard is kept at two fifths of the screen's height (the line read
+    // stays where the eye is; the text moves under it, sentence by sentence)
+    LaunchedEffect(heardKey, focusOn, followVoice, showList, pageMode) {
+        if (!focusOn || !followVoice || !showList || pageMode || book == null) return@LaunchedEffect
+        val target = heard ?: return@LaunchedEffect
+        val p1 = book.paraAt(target.first)
+        val lay = layouts[p1]
+        val info = listState.layoutInfo
+        val view = info.viewportEndOffset - info.viewportStartOffset
+        val item = info.visibleItemsInfo.firstOrNull { it.index == p1 }
+        if (item == null || lay == null) { listState.scrollToItem(p1); return@LaunchedEffect }
+        val len = lay.layoutInput.text.length
+        val line = lay.getLineForOffset((target.first - book.paragraphs[p1].first).coerceIn(0, (len - 1).coerceAtLeast(0)))
+        val y = item.offset + lay.getLineTop(line) - info.viewportStartOffset
+        val delta = y - view * 0.4f
+        if (kotlin.math.abs(delta) > 4f) listState.animateScrollBy(delta, androidx.compose.animation.core.tween(450))
+    }
+    val backAfter = BookFont.back.intValue
+    LaunchedEffect(followVoice, isServiceActive || isPlaying, peeking, awayTouch, backAfter) {
+        if (followVoice) { awayLong = false; return@LaunchedEffect }
+        if (!(isServiceActive || isPlaying) || peeking) return@LaunchedEffect
+        // 2.36: the reader's choice («Аа»): 15 s, a minute, or only by «К голосу»
+        if (backAfter <= 0) return@LaunchedEffect
+        kotlinx.coroutines.delay(if (awayLong) maxOf(60_000L, backAfter * 1000L) else backAfter * 1000L)
+        if (!listState.isScrollInProgress) followVoice = true
+    }
     val playFrom: (Int) -> Unit = { i -> followVoice = true; onItemClick(i) }
+    LaunchedEffect(lookSeq) {
+        if (lookSeq <= 0 || lookAt !in sentences.indices) return@LaunchedEffect
+        followVoice = false
+        awayLong = true
+        val j = pagedJump
+        if (pageMode && showList && book != null && j != null) j(lookAt)
+        else onItemClickSilently(lookAt, book, layouts, listState, scope)
+    }
     // the phrase at the top of the screen (after scrolling by hand)
     fun topVisibleChunk(): Int {
         // pages: the first phrase of the page shown
@@ -363,11 +458,45 @@ fun PlaybackScreen(
         while (s > 0 && pc.getOrElse(s - 1) { -1 } == pp) s--
         return s
     }
+    // a step asked while another chapter was looked at: made once the voice's chapter is on the screen again
+    var pendingSkip by remember { mutableStateOf<String?>(null) }
+    // 2.09: the steps go through chapters: past the start — the chapter before (its last paragraph,
+    // or the last seconds), past the end — the next chapter from its start
+    fun paraGo(d: Int) {
+        if (peeking) { pendingSkip = "p$d"; onToVoice(); return }
+        val atStart = index <= 0
+        val atEnd = index >= n - 1
+        if (d < 0 && atStart && onCrossChapter != null) onCrossChapter(-1) { t, s -> com.brahmadeo.supertonic.tts.utils.SkipStep.lastParagraph(t, s) }
+        else if (d > 0 && atEnd && onCrossChapter != null) onCrossChapter(1) { _, _ -> 0 }
+        else playFrom(paraStep(d))
+    }
+    fun timeGo(d: Int) {
+        // 2.20: another chapter looked at — the step is the voice's: back to it first, then the step
+        if (peeking) { pendingSkip = "t$d"; onToVoice(); return }
+        if (onSkipTime(d)) { followVoice = true; return }
+        val sec = com.brahmadeo.supertonic.tts.utils.SkipStep.seconds(pageCtx)
+        val to = com.brahmadeo.supertonic.tts.utils.SkipStep.byTime(sentences, index, d, sec, speed)
+        when {
+            to != null -> playFrom(to)
+            onCrossChapter == null -> playFrom(if (d < 0) 0 else (n - 1).coerceAtLeast(0))
+            d < 0 -> onCrossChapter(-1) { _, s -> com.brahmadeo.supertonic.tts.utils.SkipStep.fromEnd(s, sec, speed) }
+            else -> onCrossChapter(1) { _, _ -> 0 }
+        }
+    }
+    LaunchedEffect(peeking, text) {
+        val p = pendingSkip ?: return@LaunchedEffect
+        if (peeking) return@LaunchedEffect
+        pendingSkip = null
+        val d = p.substring(1).toInt()
+        when (p[0]) { 't' -> timeGo(d); 'p' -> paraGo(d); else -> playFrom((index + d).coerceIn(0, (n - 1).coerceAtLeast(0))) }
+    }
 
     // time left: remaining characters at the current pace
     var sliderSpeed by remember(speed) { mutableStateOf(speed) }
-    val remainingChars = remember(sentences, index) { sentences.drop(index).sumOf { it.length } }
-    val remainingSeconds = (remainingChars / (CHARS_PER_SECOND * sliderSpeed.coerceAtLeast(0.3f))).toInt()
+    val screenLeftChars = remember(sentences, index) { sentences.drop(index).sumOf { it.length } }
+    val remainingChars = if (voiceLeftChars >= 0) voiceLeftChars else screenLeftChars
+    val remainingSeconds = if (voiceLeftSec >= 0) voiceLeftSec
+        else (remainingChars / (CHARS_PER_SECOND * sliderSpeed.coerceAtLeast(0.3f))).toInt()
 
     // As in Moon+ Reader: the text takes the whole screen. Not reading aloud — a tap shows the bars
     // (title above; below: the place in the book and the buttons, 🔊 first); reading aloud — the
@@ -375,8 +504,8 @@ fun PlaybackScreen(
     val speaking = isServiceActive || isPlaying
     // read by eye: where the ribbon was left after scrolling by hand is the book's place (the next
     // opening of the book comes back to it, as after listening)
-    LaunchedEffect(listState, speaking, book) {
-        if (speaking) return@LaunchedEffect
+    LaunchedEffect(listState, speaking, book, peeking) {
+        if (speaking && !peeking) return@LaunchedEffect
         snapshotFlow { listState.isScrollInProgress }.collect { moving ->
             if (!moving && !followVoice && !(pageMode && book != null)) eyePlace(topVisibleChunk())
         }
@@ -386,13 +515,16 @@ fun PlaybackScreen(
     // 🔒 while reading: the jumps are locked — ‹ › ⏪ ⏮ ⏭ ⏩, the slider, a tap on the text and
     // «К текущему месту»; a stray tap while looking for a place lost the place (4PDA, 11.2026).
     // Pause, ⚙ and ■ still work.
-    var navLocked by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // 2.15: the lock is gone (owner): a tap no longer jumps, so there is nothing left to lock
+    val navLocked = false
     // 1.89: with the lock on, a tap on the text hides the voice's panel and the phone's buttons below —
     // only the text, the time and the battery stay; a tap again brings them back (4PDA: «только ты и
     // книга», handy lying on the side). The lock already means "I read, don't jump", so no new setting.
+    // 2.13 («Читать и слушать», as Voice Dream): a tap on the text never moves the voice — it hides or shows
+    // the panel, lock or not; the voice goes elsewhere only by «Читать отсюда» (long press) or the buttons
     var barsHidden by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(navLocked, speaking) { if (!navLocked || !speaking) barsHidden = false }
-    val hideBars = speaking && navLocked && barsHidden
+    LaunchedEffect(speaking) { if (!speaking) barsHidden = false }
+    val hideBars = speaking && barsHidden
     val barsView = androidx.compose.ui.platform.LocalView.current
     DisposableEffect(hideBars) {
         val win = (barsView.context as? android.app.Activity
@@ -412,14 +544,28 @@ fun PlaybackScreen(
         wasSpeaking = speaking
     }
     // the place shown: the voice's, or, read by eye after scrolling, the phrase at the top
-    val shown = if (!speaking && !followVoice) (eyeAt ?: index) else index
+    // (2.24: and in a chapter looked at while the voice reads — the slider's thumb sprang back to the phrase
+    // the chapter was opened at after each move)
+    val shown = if ((!speaking || peeking) && !followVoice) (eyeAt ?: index) else index
     // a long press on the text: read from here / who says this
     var longFor by remember { mutableStateOf<Int?>(null) }
-    val tapText: (Int) -> Unit = { i -> if (speaking) { if (!navLocked) playFrom(i) else barsHidden = !barsHidden } else chrome = !chrome }
-    // reading by eye: the screen stays on; listening: it may go dark
+    // 2.07: «Ударения»: -1 — the whole chapter, else one phrase
+    var stressFor by remember { mutableStateOf<Int?>(null) }
+    stressFor?.let { at ->
+        HomographDialog(chapterText = chapterText, sentences = sentences, only = at.takeIf { it >= 0 }, onDismiss = { stressFor = null }, onRedoChapter = {
+            try {
+                pageCtx.startService(android.content.Intent(pageCtx, com.brahmadeo.supertonic.tts.service.PlaybackService::class.java)
+                    .setAction(com.brahmadeo.supertonic.tts.utils.BookPrep.ACTION_REDO_CHAPTER))
+            } catch (_: Exception) { }
+        })
+    }
+    val tapText: (Int) -> Unit = { _ -> if (speaking) barsHidden = !barsHidden else chrome = !chrome }
+    // reading by eye: the screen stays on; listening: too, unless turned off in «Аа» (2.13: listening
+    // and reading at once, the screen went dark under the eyes)
     val view = androidx.compose.ui.platform.LocalView.current
-    DisposableEffect(speaking) {
-        view.keepScreenOn = !speaking
+    val awake = BookFont.awake.value
+    DisposableEffect(speaking, awake) {
+        view.keepScreenOn = !speaking || awake
         onDispose { view.keepScreenOn = false }
     }
     // the place: share of this chapter (by characters where the text is laid out) and of the whole book
@@ -433,6 +579,7 @@ fun PlaybackScreen(
         if (it == stringResource(AppR.string.src_file)) stringResource(AppR.string.src_file_short) else stringResource(AppR.string.src_live_short)
     }
     val placeLabel = listOfNotNull(
+        voiceChapterNo?.let { stringResource(AppR.string.player_voice_in, it) },
         chapterNumber?.let { "${it.first}/${it.second}" },
         (bookShare?.invoke(chapterShare) ?: chapterShare).let { String.format(java.util.Locale.getDefault(), "%.1f %%", it * 100f) },
         sourceShort
@@ -474,6 +621,7 @@ fun PlaybackScreen(
                     if (onLoopPhrase != null) TextButton(onClick = { longFor = null; followVoice = true; onLoopPhrase(i) }) {
                         Text(stringResource(AppR.string.player_loop_phrase))
                     }
+                    TextButton(onClick = { longFor = null; stressFor = i }) { Text(stringResource(AppR.string.stress_phrase)) }
                 }
             },
             confirmButton = { TextButton(onClick = { longFor = null; playFrom(i) }) { Text(stringResource(AppR.string.player_read_here)) } },
@@ -488,6 +636,7 @@ fun PlaybackScreen(
             onSpeedChange = { v -> sliderSpeed = v; onSpeedChange(v) },
             sleepLeft = sleepLeft,
             onSleepTimer = onSleepTimer,
+            onSleepMark = onSleepMark,
             voiceNow = voiceNow,
             onVoicePick = onVoicePick,
             onEngine = onEngine,
@@ -497,7 +646,9 @@ fun PlaybackScreen(
             onQuotes = onQuotes,
             onToc = onToc,
             onSearch = onSearch,
+            onTimeline = onTimeline,
             onCharacters = onCharactersClick,
+            onStress = { stressFor = -1 },
             showList = showList,
             onToggleList = { showList = !showList },
             onSettings = onSettings,
@@ -513,6 +664,22 @@ fun PlaybackScreen(
             pageAnim = pageAnim, onPageAnim = { a -> pageAnim = a; PageMode.setAnim(pageCtx, a) },
             pageSound = pageSound, onPageSound = { v -> pageSound = v; PageMode.setSound(pageCtx, v) },
             typeset = BookFont.typeset.value, onTypeset = { v -> BookFont.setTypeset(pageCtx, v) }
+        )
+    }
+
+    if (lookOpen) {
+        LookSheet(
+            onDismiss = { lookOpen = false },
+            pageStyle = pageStyle,
+            onPageStyle = { st -> pageStyle = st; PageStyles.set(pageCtx, st) },
+            hasCustomPage = com.brahmadeo.supertonic.tts.utils.Skins.version.intValue >= 0 && com.brahmadeo.supertonic.tts.utils.Skins.hasPage(pageCtx),
+            onPickPage = { pagePicker.launch(arrayOf("image/*")) },
+            fontSize = BookFont.size.floatValue, onFontSize = { v -> BookFont.setSize(pageCtx, v) },
+            fontFamily = BookFont.family.value, onFontFamily = { f -> BookFont.setFamily(pageCtx, f) },
+            typeset = BookFont.typeset.value, onTypeset = { v -> BookFont.setTypeset(pageCtx, v) },
+            paged = pageMode, onPaged = { v -> pageMode = v; PageMode.setPaged(pageCtx, v) },
+            pageAnim = pageAnim, onPageAnim = { an -> pageAnim = an; PageMode.setAnim(pageCtx, an) },
+            pageSound = pageSound, onPageSound = { v -> pageSound = v; PageMode.setSound(pageCtx, v) }
         )
     }
 
@@ -549,8 +716,9 @@ fun PlaybackScreen(
             }
         }
     ) { paddingValues ->
-        // reading aloud: always the ribbon (it scrolls after the voice, the phrase heard is lit); pages — by eye
-        val paged = pageMode && showList && book != null && !speaking
+        // 2.13: pages stay pages while the voice reads (they turn after it, as Kindle's Immersion Reading);
+        // the voice's panel gets its own room under the page, so the lines being read are never under it
+        val paged = pageMode && showList && book != null
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -561,27 +729,35 @@ fun PlaybackScreen(
         ) {
             if (paged && book != null) {
                 PagedBookView(
-                    book = book, sentences = sentences, index = index,
+                    book = book, sentences = sentences, index = if (peeking) -1 else index,
                     fraction = currentFraction,
-                    heardAt = if (pageAnchor >= 0) pageAnchor else heard?.first ?: book.ranges.getOrNull(index)?.first ?: -1,
-                    speaking = speaking, followVoice = followVoice, onFollow = { followVoice = it },
-                    toCurrent = !navLocked,
+                    heardAt = if (pageAnchor >= 0) pageAnchor else heardWord ?: heard?.first ?: book.ranges.getOrNull(index)?.first ?: -1,
+                    speaking = speaking, followVoice = followVoice, onFollow = { followVoice = it; if (!it) awayTouch++ },
+                    toCurrent = true, peeking = peeking,
+                    onToVoice = { if (peeking) onToVoice() else followVoice = true },
+                    onReadHere = { i -> if (peeking) onReadHere(i) else playFrom(i) },
                     anim = pageAnim, pageStyle = pageStyle,
-                    // only the line of the place under the text: the bars, when shown, lie over the page
-                    reserve = 28.dp,
+                    // not reading: only the line of the place under the text (the bars, when shown, lie over
+                    // the page); reading: the panel's height (the largest seen, so the pages are not cut anew
+                    // each time it changes)
+                    // (2.14: hidden by a tap — the page takes the whole screen again; the pages are cut anew,
+                    // the phrase heard or the page being looked at stays in sight)
+                    reserve = if (speaking && !hideBars) maxOf(28.dp, with(LocalDensity.current) { panelPx.toDp() }) else 28.dp,
                     cache = pageCache, onAnchor = { a -> pageAnchor = a },
-                    onBlankTap = { chrome = !chrome },
+                    onBlankTap = { if (speaking) barsHidden = !barsHidden else chrome = !chrome },
                     footer = if (!speaking && !chrome) placeLabel else null,
                     onTap = { i -> tapText(i) }, onLongPress = { i -> longFor = i }, onWord = onWordDoubleTap,
-                    onNextChapter = onNextChapter,
+                    onNextChapter = onPageEnd ?: onNextChapter,
                     register = { t, j -> pagedTop = t; pagedJump = j },
                     onPageShown = eyePlace,
+                    focus = focusOn,
                     modifier = Modifier.fillMaxSize()
                 )
             }
             Column(modifier = Modifier.fillMaxSize()) {
                 // ---- the text ----
-                Box(modifier = Modifier.weight(1f).fillMaxWidth().pageTexture(if (paged) PageStyles.PLAIN else pageStyle).padding(horizontal = 20.dp)) {
+                val side = BookFont.sidePad(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.toFloat(), LocalDensity.current.fontScale).dp
+                Box(modifier = Modifier.weight(1f).fillMaxWidth().pageTexture(if (paged) PageStyles.PLAIN else pageStyle).padding(horizontal = side)) {
                     if (paged) {
                         // the pages are drawn under this column (PagedBookView)
                     } else if (showList && book != null) {
@@ -594,13 +770,15 @@ fun PlaybackScreen(
                             contentPadding = PaddingValues(vertical = 12.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                             modifier = Modifier.fillMaxSize().pointerInput(Unit) {
-                                detectTapGestures(onTap = { if (!(isServiceActive || isPlaying)) chrome = !chrome else if (navLocked) barsHidden = !barsHidden })
+                                detectTapGestures(onTap = { if (!(isServiceActive || isPlaying)) chrome = !chrome else barsHidden = !barsHidden })
                             }
                         ) {
                             items(book.paragraphs.size) { p ->
                                 BookParagraph(
                                     book = book, p = p, sentences = sentences,
-                                    current = if (p in curParas) index else -1,
+                                    current = if (p in curParas && heardIdx >= 0) index else -1,
+                                    mark = sleepMark,
+                                    focus = focusOn,
                                     fraction = if (p in curParas) currentFraction else -1f,
                                     onLayout = { layouts[p] = it },
                                     onTap = { i -> tapText(i) },
@@ -609,7 +787,9 @@ fun PlaybackScreen(
                                 )
                             }
                         }
-                        ToCurrentButton(!followVoice && speaking && !navLocked, listState.isScrollInProgress) { followVoice = true }
+                        AwayButtons(!followVoice && speaking, listState.isScrollInProgress, stay = peeking,
+                            onToVoice = { if (peeking) onToVoice() else followVoice = true },
+                            onReadHere = { val i = topVisibleChunk(); if (peeking) onReadHere(i) else playFrom(i) })
                     } else if (showList) {
                         LazyColumn(
                             state = listState,
@@ -618,13 +798,15 @@ fun PlaybackScreen(
                             modifier = Modifier.fillMaxSize()
                         ) {
                             itemsIndexed(sentences) { i, sentence ->
-                                SentenceItem(text = sentence, isActive = i == currentIndex,
+                                SentenceItem(text = sentence, isActive = i == heardIdx, sleepMark = i == sleepMark,
                                     spokenFraction = if (i == currentIndex) currentFraction else -1f, onClick = {
                                     tapText(i)
                                 }, onLongClick = { longFor = i })
                             }
                         }
-                        ToCurrentButton(!followVoice && speaking && !navLocked, listState.isScrollInProgress) { followVoice = true }
+                        AwayButtons(!followVoice && speaking, listState.isScrollInProgress, stay = peeking,
+                            onToVoice = { if (peeking) onToVoice() else followVoice = true },
+                            onReadHere = { val i = topVisibleChunk(); if (peeking) onReadHere(i) else playFrom(i) })
                     } else {
                         KaraokeText(sentences, index, onClick = { if (speaking) { if (navLocked) barsHidden = !barsHidden else showList = true } else chrome = !chrome },
                             onLongClick = { longFor = index }, fraction = currentFraction)
@@ -638,34 +820,51 @@ fun PlaybackScreen(
                             modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 2.dp)
                         )
                     }
+                    // 2.36 (as KOReader's «back», Smart AudioBook Player's «undo»): a skip, «Читать отсюда»,
+                    // the contents or the search moved the place — one tap takes it back
+                    if (onUndoJump != null) androidx.compose.material3.FilledTonalButton(onClick = onUndoJump,
+                        modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)) {
+                        Text("↶ Вернуть на прежнее место")
+                    }
                 }
 
                 if ((speaking && !hideBars) || chrome) {
                     // ---- the place and the buttons: one narrow panel ----
-                    Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()) {
+                    Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()
+                        .onSizeChanged { if (speaking && it.height > panelPx) panelPx = it.height }) {
                         Column(modifier = Modifier.padding(horizontal = 12.dp).padding(top = 2.dp, bottom = 6.dp)) {
                             var seeking by remember { mutableStateOf<Float?>(null) }
                             val fraction = if (n > 1) shown.toFloat() / (n - 1) else 0f
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (speaking) {
-                                    val lockCtx = androidx.compose.ui.platform.LocalContext.current
-                                    IconButton(onClick = {
-                                        navLocked = !navLocked
-                                        if (navLocked) android.widget.Toast.makeText(lockCtx, AppR.string.player_lock_hint, android.widget.Toast.LENGTH_SHORT).show()
-                                    }, modifier = Modifier.size(36.dp)) {
-                                        Icon(if (navLocked) Icons.Default.Lock else Icons.Default.LockOpen,
-                                            contentDescription = stringResource(if (navLocked) AppR.string.player_nav_unlock else AppR.string.player_nav_lock),
-                                            tint = if (navLocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
-                                    // 🔁 the phrase being heard again and again: off → repeat → repeat slowly → off
+                            // 2.14 (as Moon+): while reading, a thin line above — the place, the time left, «Аа»;
+                            // then ‹ the slider ›; then the buttons. Everything on one line each, nothing pushed off.
+                            if (speaking) {
+                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(30.dp)) {
+                                    // EchoReaderTAT: 🔁 the phrase being heard again and again: off → repeat → slowly → off
                                     if (onLoopCycle != null) {
-                                        IconButton(onClick = onLoopCycle, modifier = Modifier.size(36.dp)) {
+                                        IconButton(onClick = onLoopCycle, modifier = Modifier.size(30.dp)) {
                                             Icon(if (loopMode == 2) Icons.Default.SlowMotionVideo else Icons.Default.RepeatOne,
                                                 contentDescription = stringResource(AppR.string.player_loop),
+                                                modifier = Modifier.size(20.dp),
                                                 tint = if (loopMode != 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
-                                    }
+                                    } else Spacer(modifier = Modifier.width(30.dp))
+                                    Text(
+                                        placeLabel,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    Text(
+                                        "-" + formatTime(remainingSeconds),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    AaButton { lookOpen = true }
                                 }
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
                                 val jumpsOn = !(speaking && navLocked)
                                 // ‹ › around the line: the chapter before / after, as in Moon+
                                 if (onPrevChapter != null) {
@@ -674,13 +873,6 @@ fun PlaybackScreen(
                                             contentDescription = stringResource(AppR.string.player_prev_chapter))
                                     }
                                 }
-                                if (speaking) {
-                                    Text(
-                                        "-" + formatTime(remainingSeconds),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
                                 Slider(
                                     value = seeking ?: fraction,
                                     onValueChange = { seeking = it },
@@ -688,8 +880,9 @@ fun PlaybackScreen(
                                         seeking?.let { v ->
                                             if (n > 1) {
                                                 val i = Math.round(v * (n - 1))
-                                                // reading: go on from there; not: just show that place
-                                                if (speaking) playFrom(i) else {
+                                                // reading: go on from there; not (or another chapter looked at, 2.23:
+                                                // the voice moves only by «Читать отсюда»): just show that place
+                                                if (speaking && !peeking) playFrom(i) else {
                                                     followVoice = false
                                                     eyePlace(i)
                                                     val jump = pagedJump
@@ -703,10 +896,11 @@ fun PlaybackScreen(
                                     enabled = n > 1 && jumpsOn,
                                     modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
                                 )
-                                Text(
+                                if (!speaking) Text(
                                     placeLabel,
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1
                                 )
                                 if (onNextChapter != null) {
                                     IconButton(onClick = onNextChapter, enabled = jumpsOn, modifier = Modifier.size(36.dp)) {
@@ -721,29 +915,34 @@ fun PlaybackScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 if (speaking) {
-                                    // the voice (after eReader Prestigio): ⚙ the reading's sheet, ⏪ paragraph back,
-                                    // ⏮ phrase back, play/pause, ⏭ phrase on, ⏩ paragraph on, ■ stop (stay with the text)
+                                    // the voice: ⚙ the reading's sheet, ⏮ paragraph back, ↺ 30 s back (long press: a
+                                    // phrase), play/pause, ↻ 30 s on (long press: a phrase), ⏭ paragraph on, ■ stop
+                                    // (2.09, as audiobook players; all of them go through chapters)
                                     IconButton(onClick = { sheetOpen = true }, modifier = Modifier.size(44.dp)) {
                                         Icon(Icons.Default.Settings, contentDescription = stringResource(AppR.string.sheet_title))
                                     }
-                                    SkipButton(
-                                        icon = Icons.Default.FastRewind,
-                                        description = stringResource(AppR.string.player_prev_para),
-                                        enabled = !navLocked && index > 0,
-                                        onClick = { playFrom(paraStep(-1)) },
-                                        onLongClick = { playFrom(paraStep(-1)) }
-                                    )
+                                    val canBack = !navLocked && (index > 0 || onCrossChapter != null)
+                                    val canOn = !navLocked && (index < n - 1 || onCrossChapter != null)
+                                    val sec = remember(sheetOpen) { com.brahmadeo.supertonic.tts.utils.SkipStep.seconds(pageCtx) }
                                     SkipButton(
                                         icon = Icons.Default.SkipPrevious,
-                                        description = stringResource(AppR.string.player_prev),
-                                        enabled = !navLocked && index > 0,
-                                        onClick = { playFrom((index - 1).coerceAtLeast(0)) },
-                                        onLongClick = { playFrom((index - 5).coerceAtLeast(0)) }
+                                        description = stringResource(AppR.string.player_prev_para),
+                                        enabled = canBack,
+                                        onClick = { paraGo(-1) },
+                                        onLongClick = { paraGo(-1) }
+                                    )
+                                    SkipButton(
+                                        icon = when (sec) { 10 -> Icons.Default.Replay10; 30 -> Icons.Default.Replay30; 5 -> Icons.Default.Replay5; else -> Icons.Default.Replay },
+                                        description = stringResource(AppR.string.player_back_time, sec),
+                                        enabled = canBack,
+                                        onClick = { timeGo(-1) },
+                                        onLongClick = { if (peeking) { pendingSkip = "l-1"; onToVoice() } else playFrom((index - 1).coerceAtLeast(0)) }
                                     )
                                     FilledIconButton(
                                         onClick = {
-                                            if (!isPlaying && showList && !followVoice && n > 0) {
-                                                // scrolled by hand: start from the top phrase on screen
+                                            // 2.17: a pause goes on where it stopped (another place: «Читать отсюда»);
+                                            // stopped, read by eye and scrolled: from the top phrase on screen
+                                            if (!isServiceActive && !isPlaying && showList && !followVoice && n > 0) {
                                                 playFrom(topVisibleChunk())
                                             } else onPlayPauseClick()
                                         },
@@ -757,18 +956,18 @@ fun PlaybackScreen(
                                         )
                                     }
                                     SkipButton(
-                                        icon = Icons.Default.SkipNext,
-                                        description = stringResource(AppR.string.player_next),
-                                        enabled = !navLocked && index < n - 1,
-                                        onClick = { playFrom((index + 1).coerceAtMost(n - 1)) },
-                                        onLongClick = { playFrom((index + 5).coerceAtMost(n - 1)) }
+                                        icon = when (sec) { 10 -> Icons.Default.Forward10; 30 -> Icons.Default.Forward30; 5 -> Icons.Default.Forward5; else -> Icons.Default.FastForward },
+                                        description = stringResource(AppR.string.player_on_time, sec),
+                                        enabled = canOn,
+                                        onClick = { timeGo(1) },
+                                        onLongClick = { if (peeking) { pendingSkip = "l1"; onToVoice() } else playFrom((index + 1).coerceAtMost((n - 1).coerceAtLeast(0))) }
                                     )
                                     SkipButton(
-                                        icon = Icons.Default.FastForward,
+                                        icon = Icons.Default.SkipNext,
                                         description = stringResource(AppR.string.player_next_para),
-                                        enabled = !navLocked && index < n - 1,
-                                        onClick = { playFrom(paraStep(1)) },
-                                        onLongClick = { playFrom(paraStep(1)) }
+                                        enabled = canOn,
+                                        onClick = { paraGo(1) },
+                                        onLongClick = { paraGo(1) }
                                     )
                                     IconButton(onClick = onStopReading, modifier = Modifier.size(44.dp)) {
                                         Icon(Icons.Default.Stop, contentDescription = stringResource(AppR.string.player_stop_reading))
@@ -792,7 +991,8 @@ fun PlaybackScreen(
                                     IconButton(onClick = onCharactersClick) {
                                         Icon(Icons.Default.People, contentDescription = stringResource(AppR.string.characters_title))
                                     }
-                                    SleepButton(sleepLeft, onSleepTimer)
+                                    SleepButton(sleepLeft, onSleepTimer, onSleepMark)
+                                    AaButton { lookOpen = true }
                                     // the reading's sheet here too (the page, the voice…; all the settings from it)
                                     IconButton(onClick = { sheetOpen = true }) {
                                         Icon(Icons.Default.Settings, contentDescription = stringResource(AppR.string.sheet_title))
@@ -800,7 +1000,7 @@ fun PlaybackScreen(
                                 }
                             }
                             // the sleep timer while it is on: how long is left, +15 min, off
-                            if (speaking && sleepLeft != null) SleepStrip(sleepLeft, onSleepTimer)
+                            if (speaking && sleepLeft != null) SleepStrip(sleepLeft, onSleepTimer, onSleepMark)
                         }
                     }
                 }
@@ -827,7 +1027,7 @@ fun PlaybackScreen(
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
                                 Text(
-                                    text = "Saving Audio...",
+                                    text = stringResource(AppR.string.saving_audio),
                                     style = MaterialTheme.typography.titleMedium
                                 )
                                 Spacer(modifier = Modifier.height(24.dp))
@@ -841,7 +1041,9 @@ fun PlaybackScreen(
                                             waveAmplitude = 3.dp
                                         )
                                         Text(
-                                            text = "${(progress * 100).toInt()}%",
+                                            // 1.94: a whole book (chapters × 1000) — with tenths, else 0% stood for minutes
+                                            text = if (exportTotal >= 1000) String.format(java.util.Locale.getDefault(), "%.1f%%", progress * 100)
+                                                else "${(progress * 100).toInt()}%",
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -887,17 +1089,20 @@ private class BookPageOut(val frags: List<PageFrag>, val start: Int)
  * a few seconds of no scrolling (it covered the text: pallado, 4PDA) — back on the next scroll.
  */
 @Composable
-private fun androidx.compose.foundation.layout.BoxScope.ToCurrentButton(show: Boolean, scrolling: Boolean, onClick: () -> Unit) {
+private fun androidx.compose.foundation.layout.BoxScope.AwayButtons(
+    show: Boolean, scrolling: Boolean, stay: Boolean = false, onToVoice: () -> Unit, onReadHere: () -> Unit
+) {
     var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(show, scrolling) {
+    LaunchedEffect(show, scrolling, stay) {
         visible = show
-        if (show && !scrolling) { kotlinx.coroutines.delay(5000); visible = false }
+        if (show && !scrolling && !stay) { kotlinx.coroutines.delay(5000); visible = false }
     }
     if (visible) {
-        ExtendedFloatingActionButton(
-            onClick = onClick,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp)
-        ) { Text(stringResource(AppR.string.player_to_current)) }
+        // 2.17 (as Voice Dream): the screen apart from the voice — back to it, or the voice comes here
+        Row(modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.FilledTonalButton(onClick = onReadHere) { Text(stringResource(AppR.string.player_read_here)) }
+            ExtendedFloatingActionButton(onClick = onToVoice) { Text(stringResource(AppR.string.player_to_current)) }
+        }
     }
 }
 
@@ -962,7 +1167,7 @@ private fun PagedBookView(
     footer: String?,
     onTap: (Int) -> Unit,
     onLongPress: (Int) -> Unit,
-    onWord: (String, String?, String?) -> Unit,
+    onWord: (String, List<String>, List<String>) -> Unit,
     onNextChapter: (() -> Unit)?,
     register: (top: (() -> Int)?, jump: ((Int) -> Unit)?) -> Unit,
     onPageShown: (Int) -> Unit = {},
@@ -970,6 +1175,10 @@ private fun PagedBookView(
     onAnchor: (Int) -> Unit = {},
     onBlankTap: () -> Unit = {},
     toCurrent: Boolean = true,      // «К текущему месту» may be shown (not while the jumps are locked)
+    peeking: Boolean = false,
+    focus: Boolean = false,         // 2.26: «чтение глазами» — all but what is heard paler
+    onToVoice: () -> Unit = { onFollow(true) },
+    onReadHere: (Int) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val dens = LocalDensity.current
@@ -981,7 +1190,8 @@ private fun PagedBookView(
     val bg = MaterialTheme.colorScheme.background
     Column(modifier = modifier.background(bg).pageTexture(pageStyle).windowInsetsPadding(WindowInsets.statusBars)) {
         BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            val padX = with(dens) { 20.dp.roundToPx() }
+            val side = BookFont.sidePad(with(dens) { constraints.maxWidth.toDp().value }, dens.fontScale).dp
+            val padX = with(dens) { side.roundToPx() }
             val padTop = with(dens) { 12.dp.roundToPx() }
             val padBottom = with(dens) { 6.dp.roundToPx() }
             val gap = with(dens) { 10.dp.roundToPx() }
@@ -1009,8 +1219,11 @@ private fun PagedBookView(
                 return ans
             }
             val extra = if (onNextChapter != null) 1 else 0
+            // the first letter of the page on screen, kept over a new cut of the pages
+            var lookedAt by remember(book) { mutableStateOf(-1) }
             if (pages.isNotEmpty()) key(pages) {
-                val pager = rememberPagerState(initialPage = pageOf(heardAt.coerceAtLeast(0))) { pages.size + extra }
+                // cut anew (the panel shown or hidden, the type changed): the voice's page, or the page looked at
+                val pager = rememberPagerState(initialPage = pageOf((if (!followVoice && lookedAt >= 0) lookedAt else heardAt).coerceAtLeast(0))) { pages.size + extra }
                 val scope = rememberCoroutineScope()
                 // a swipe by hand: the pages no longer follow the voice (the button brings them back)
                 val dragged by pager.interactionSource.collectIsDraggedAsState()
@@ -1025,11 +1238,28 @@ private fun PagedBookView(
                 var lastSettled by remember { mutableStateOf(pager.settledPage) }
                 LaunchedEffect(pager.settledPage) {
                     val s = pager.settledPage
+                    // 2.27: the pager keeps its page over a restart (an update of the app): a page number of a
+                    // longer chapter is cut down to the page after the last one, and the screen opened on
+                    // «Следующая глава» with no text. Not turned there by hand: the page of the place instead.
+                    if (s >= pages.size && s == lastSettled) {
+                        val to = pageOf((if (!followVoice && lookedAt >= 0) lookedAt else heardAt).coerceAtLeast(0))
+                        lastSettled = to
+                        pager.scrollToPage(to)
+                        return@LaunchedEffect
+                    }
+                    if (s < pages.size) lookedAt = starts[s]
                     val lastSettled0 = lastSettled
                     if (s != lastSettled && !speaking) PageSound.play(ctx)
                     lastSettled = s
                     if (s != lastSettled0 && !speaking && s < pages.size) { onAnchor(starts[s]); onPageShown(book.chunkAt(starts[s])) }
-                    if (s >= pages.size) onNextChapter?.invoke()
+                    else if (s != lastSettled0 && peeking && s < pages.size) onPageShown(book.chunkAt(starts[s]))
+                    if (s >= pages.size) {
+                        onNextChapter?.invoke()
+                        // 2.27: no next chapter came (none, or it could not be opened): back to the last page,
+                        // not left on a page with nothing to do
+                        kotlinx.coroutines.delay(2500)
+                        if (pager.settledPage >= pages.size) pager.animateScrollToPage(pages.size - 1)
+                    }
                 }
                 DisposableEffect(pages) {
                     register(
@@ -1087,14 +1317,17 @@ private fun PagedBookView(
                                 stringResource(AppR.string.page_next_chapter),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.primary,
+                                // 2.27: a tap on it opens the next chapter too
                                 modifier = Modifier.align(Alignment.Center)
+                                    .clickable { onNextChapter?.invoke() }
+                                    .padding(16.dp)
                             )
                         } else {
                             // a tap on what is not text (between paragraphs, the margins, below the last line):
                             // the bars come and go, as on the text
                             Column(modifier = Modifier.fillMaxSize()
                                 .pointerInput(Unit) { detectTapGestures(onTap = { onBlankTap() }) }
-                                .padding(horizontal = 20.dp).padding(top = 12.dp)) {
+                                .padding(horizontal = side).padding(top = 12.dp)) {
                                 val frags = pages[page].frags
                                 for ((k, f) in frags.withIndex()) {
                                     if (k > 0) Spacer(modifier = Modifier.height(10.dp))
@@ -1107,6 +1340,7 @@ private fun PagedBookView(
                                                 book = book, p = f.p, sentences = sentences,
                                                 current = if (f.p in curParas) index else -1,
                                                 fraction = if (f.p in curParas) fraction else -1f,
+                                                focus = focus,
                                                 onLayout = { },
                                                 onTap = onTap, onLongPress = onLongPress, onWord = onWord
                                             )
@@ -1121,11 +1355,13 @@ private fun PagedBookView(
                         }
                     }
                 }
-                if (!followVoice && speaking && toCurrent) {
-                    ExtendedFloatingActionButton(
-                        onClick = { onFollow(true) },
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp)
-                    ) { Text(stringResource(AppR.string.player_to_current)) }
+                if ((!followVoice || peeking) && speaking && toCurrent) {
+                    Row(modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        androidx.compose.material3.FilledTonalButton(onClick = {
+                            onReadHere(book.chunkAt(starts[pager.currentPage.coerceIn(0, pages.size - 1)]))
+                        }) { Text(stringResource(AppR.string.player_read_here)) }
+                        ExtendedFloatingActionButton(onClick = onToVoice) { Text(stringResource(AppR.string.player_to_current)) }
+                    }
                 }
                 // under the text: the page of the chapter and the place in the book (the panel covers it)
                 if (footer != null) {
@@ -1210,20 +1446,37 @@ internal fun wordAt(s: String, i: Int): String? {
     return s.substring(st, en).filter { it.isLetter() || it == '-' }.takeIf { w -> w.any { it.isLetter() } }
 }
 
-/** The word at [i] and the words right before and after it (only across spaces, not punctuation). */
-internal fun wordsAround(s: String, i: Int): Triple<String?, String, String?>? {
+/**
+ * The word at [i] and up to [n] words before it (nearest first) and after it. 1.91: across commas,
+ * dashes and quotes too (a context word for «все/всё» is often behind a comma), but not past the end
+ * of the sentence (. ! ? …).
+ */
+internal fun wordsAround(s: String, i: Int, n: Int = 3): Triple<List<String>, String, List<String>>? {
     val w = wordAt(s, i) ?: return null
     fun isW(c: Char) = c.isLetter() || c == '\u0301' || c == '\u00AD' || c == '+' || c == '-'
+    fun end(c: Char) = c == '.' || c == '!' || c == '?' || c == '…' || c == '\n' || c == '\u2029'
     var a = i.coerceIn(0, s.length - 1)
     if (!isW(s[a]) && a > 0) a--
     var st = a; while (st > 0 && isW(s[st - 1])) st--
     var en = a + 1; while (en < s.length && isW(s[en])) en++
+    val before = ArrayList<String>()
     var j = st - 1
-    while (j >= 0 && (s[j] == ' ' || s[j] == '\u00A0')) j--
-    val before = if (j in 0 until st - 1 && isW(s[j])) wordAt(s, j) else null
+    while (before.size < n) {
+        while (j >= 0 && !isW(s[j]) && !end(s[j])) j--
+        if (j < 0 || end(s[j])) break
+        var b = j; while (b > 0 && isW(s[b - 1])) b--
+        wordAt(s, j)?.let { before += it }
+        j = b - 1
+    }
+    val after = ArrayList<String>()
     var k = en
-    while (k < s.length && (s[k] == ' ' || s[k] == '\u00A0')) k++
-    val after = if (k > en && k < s.length && isW(s[k])) wordAt(s, k) else null
+    while (after.size < n) {
+        while (k < s.length && !isW(s[k]) && !end(s[k])) k++
+        if (k >= s.length || end(s[k])) break
+        var e = k; while (e < s.length && isW(s[e])) e++
+        wordAt(s, k)?.let { after += it }
+        k = e
+    }
     return Triple(before, w, after)
 }
 
@@ -1235,14 +1488,22 @@ private fun BookParagraph(
     sentences: List<String>,
     current: Int,
     fraction: Float,
+    mark: Int = -1,                 // 2.00: the phrase where the sleep timer was started — underlined
+    focus: Boolean = false,         // 2.26: «чтение глазами» — all but what is heard paler
     onLayout: (TextLayoutResult) -> Unit,
     onTap: (Int) -> Unit,
     onLongPress: (Int) -> Unit,
-    onWord: (String, String?, String?) -> Unit = { _, _, _ -> }
+    onWord: (String, List<String>, List<String>) -> Unit = { _, _, _ -> }
 ) {
     val pr = book.paragraphs[p]
-    val shade = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-    val strong = MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    // 2.30: a marker, as in Moon+ Reader: the theme's colour at a fifth was hardly seen on the paper pages.
+    // 2.32: a calm blue, as Google Play Books reads aloud (the yellow of 2.30 was too loud on the paper);
+    // the word being heard a little deeper, as in Voice Dream.
+    val darkPage = onSurface.luminance() > 0.5f
+    val blue = androidx.compose.ui.graphics.Color(if (darkPage) 0xFF6E9BE0 else 0xFF4A7FC9)
+    val shade = blue.copy(alpha = if (darkPage) 0.20f else 0.12f)
+    val strong = blue.copy(alpha = if (darkPage) 0.30f else 0.20f)
     val ann = buildAnnotatedString {
         withStyle(ParagraphStyle(textIndent = TextIndent(firstLine = 1.5.em))) {
             append(book.text.substring(pr.first, pr.last + 1))
@@ -1259,6 +1520,20 @@ private fun BookParagraph(
                 com.brahmadeo.supertonic.tts.utils.SpokenProgress.sentenceAt(sentences[current], fraction)
                     ?.let { mapSub(book.text, r, sentences[current], it) }
             if (heard != null) shadeRange(heard.first, heard.last, strong) else shadeRange(r.first, r.last, shade)
+            // (2.33: no word lit inside the sentence — it ran not quite with the voice and drew the eye; the
+            // sentence is enough, owner's choice)
+            if (focus) {
+                val f = heard ?: r
+                val s = maxOf(f.first, pr.first) - pr.first
+                val e = minOf(f.last, pr.last) + 1 - pr.first
+                if (e > s) addStyle(SpanStyle(color = onSurface), s, e)
+            }
+        }
+        val m = book.ranges.getOrNull(mark)
+        if (m != null && m.last >= pr.first && m.first <= pr.last) {
+            val s = maxOf(m.first, pr.first) - pr.first
+            val e = minOf(m.last, pr.last) + 1 - pr.first
+            if (e > s) addStyle(SpanStyle(textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline), s, e)
         }
     }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
@@ -1268,7 +1543,7 @@ private fun BookParagraph(
     Text(
         ann,
         style = BookFont.style(MaterialTheme.typography.bodyLarge, remember(book) { BookFont.isCyrillic(book.text) }),
-        color = MaterialTheme.colorScheme.onSurface,
+        color = if (focus) onSurface.copy(alpha = 0.42f) else onSurface,
         onTextLayout = { layout = it; onLayout(it) },
         modifier = Modifier
             .fillMaxWidth()
@@ -1290,7 +1565,7 @@ private fun BookParagraph(
 
 /** Sleep timer: a clock (or the minutes left); tap — 15…60 minutes, to the end of the chapter, off. */
 @Composable
-private fun SleepButton(left: Int?, onSet: (Int) -> Unit) {
+private fun SleepButton(left: Int?, onSet: (Int) -> Unit, onMark: (() -> Unit)? = null) {
     var open by remember { mutableStateOf(false) }
     val chapterEnd = com.brahmadeo.supertonic.tts.utils.SleepTimer.CHAPTER_END
     Box {
@@ -1303,7 +1578,7 @@ private fun SleepButton(left: Int?, onSet: (Int) -> Unit) {
             }
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            for (m in listOf(15, 30, 45, 60)) {
+            for (m in com.brahmadeo.supertonic.tts.utils.SleepTimer.MINUTES) {
                 DropdownMenuItem(text = { Text(stringResource(AppR.string.sleep_minutes_fmt, m)) },
                     onClick = { open = false; onSet(m) })
             }
@@ -1312,6 +1587,12 @@ private fun SleepButton(left: Int?, onSet: (Int) -> Unit) {
             if (left != null) {
                 DropdownMenuItem(text = { Text(stringResource(AppR.string.sleep_off)) },
                     onClick = { open = false; onSet(0) })
+            }
+            if (onMark != null) {
+                HorizontalDivider()
+                DropdownMenuItem(text = { Text(stringResource(AppR.string.sleep_to_mark)) },
+                    leadingIcon = { Icon(Icons.Default.Timer, contentDescription = null) },
+                    onClick = { open = false; onMark() })
             }
         }
     }
@@ -1323,21 +1604,19 @@ private fun SpeedButton(speed: Float, onChange: (Float) -> Unit, onDone: () -> U
     var open by remember { mutableStateOf(false) }
     Box {
         TextButton(onClick = { open = true }) {
-            Text(String.format(java.util.Locale.US, "%.1f×", speed), style = MaterialTheme.typography.titleSmall)
+            Text(speedText(speed) + "×", style = MaterialTheme.typography.titleSmall)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false; onDone() }) {
             Column(modifier = Modifier.width(290.dp).padding(horizontal = 16.dp, vertical = 4.dp)) {
-                Text(
-                    stringResource(AppR.string.speed_label) + "  " + String.format(java.util.Locale.US, "%.1f×", speed),
-                    style = MaterialTheme.typography.titleSmall
-                )
+                Text(stringResource(AppR.string.speed_label), style = MaterialTheme.typography.titleSmall)
                 Slider(
                     value = speed,
                     onValueChange = { onChange(Math.round(it * 10f) / 10f) },
                     onValueChangeFinished = onDone,
-                    valueRange = 0.5f..2.5f,
+                    valueRange = SPEED_MIN..SPEED_MAX,
                     steps = 19
                 )
+                SpeedFine(speed, { onChange(it); onDone() }, Modifier.align(Alignment.CenterHorizontally))
                 Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                     for (v in listOf(1.0f, 1.3f, 1.6f, 2.0f)) {
                         TextButton(onClick = { onChange(v); onDone(); open = false }) {
@@ -1432,7 +1711,8 @@ fun SentenceItem(
     isActive: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit = {},
-    spokenFraction: Float = -1f
+    spokenFraction: Float = -1f,
+    sleepMark: Boolean = false       // 2.00: the sleep timer was started at this phrase
 ) {
     val containerColor by animateColorAsState(
         if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f) else MaterialTheme.colorScheme.surface
@@ -1470,6 +1750,16 @@ fun SentenceItem(
                 style = if (isActive) MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f)
             )
+            if (sleepMark) Icon(Icons.Default.Timer, contentDescription = stringResource(AppR.string.sleep_mark_here),
+                tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.padding(start = 8.dp).size(18.dp))
         }
+    }
+}
+
+/** 2.13: «Аа» on the panel — the look of the book (type, lines, margins, page), as in Kobo and Moon+. */
+@Composable
+private fun AaButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.size(36.dp)) {
+        Text("Аа", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

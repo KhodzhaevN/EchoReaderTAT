@@ -86,6 +86,18 @@ pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_nativeSet
     crate::pocketq::set_enabled(on != 0);
 }
 
+/// 2.00: homographs by RUAccent (settings switch) and the folder with its files ("" — not downloaded).
+#[no_mangle]
+pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_nativeSetRuAccent(
+    mut env: JNIEnv,
+    _class: JClass,
+    on: jni::sys::jboolean,
+    dir: JString,
+) {
+    let d: String = env.get_string(&dir).map(|s| s.into()).unwrap_or_default();
+    crate::ruaccent::set(on != 0, &d);
+}
+
 /// 1.81: can Pocket's fast engine run here (the processor has dotprod/fp16 and libpocketq.so loads)? For Settings.
 #[no_mangle]
 pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_nativePocketFastSupported(
@@ -113,6 +125,16 @@ pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_setPocket
     value: jfloat,
 ) {
     crate::pocket::set_temperature(value);
+}
+
+/// Малёк Ванёк's expressiveness: the pitch range around the phrase's mean (settings slider, 1.93).
+#[no_mangle]
+pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_setVanyaPitchRange(
+    _env: JNIEnv,
+    _class: JClass,
+    value: jfloat,
+) {
+    crate::vanya::set_pitch_range(value);
 }
 
 /// "Voice repair" for TeraTTS: voice file name → a native TeraTTS voice whose rhythm (style_dp)
@@ -178,10 +200,12 @@ mod helper;
 mod cores;
 mod tera;
 mod homo;
+mod ruaccent;
 mod stretch;
 mod pocket;
 mod pocketq;
 mod denoise;
+mod vanya;
 mod thermal;
 
 use helper::{load_text_to_speech, load_voice_style, load_and_mix_voice_styles, TextToSpeech, Style};
@@ -328,7 +352,11 @@ pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_synthesiz
 
     // Shtorm: the voice is a recording (.wav); a TeraTTS voice file asked for is said in the
     // default Shtorm voice — Kotlin normally sends the right one
-    let style = if engine.tts.kind == helper::ModelKind::Pocket {
+    // Малёк Ванёк: the voice file only names the voice (vanya_m1 / vanya_f1)
+    let style = if engine.tts.kind == helper::ModelKind::Vanya {
+        engine.tts.voice_path = style_path.split(';').next().unwrap_or("").to_string();
+        Style { ttl: ndarray::Array3::zeros((1, 50, 256)), dp: ndarray::Array3::zeros((1, 8, 16)) }
+    } else if engine.tts.kind == helper::ModelKind::Pocket {
         let voice = style_path.split(';').next().unwrap_or("").to_string();
         engine.tts.voice_path = if voice.ends_with(".wav") && std::path::Path::new(&voice).exists() {
             voice
@@ -463,6 +491,41 @@ pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_getSample
     if ptr == 0 { return 24000; }
     let engine = unsafe { &mut *(ptr as *mut SupertonicEngine) };
     engine.tts.sample_rate as jint
+}
+
+/// 2.07: the homographs of a whole sentence decided before it is cut into the pieces voiced one by
+/// one; the text comes back with '+' before the stressed vowels (as the pieces will carry it).
+#[no_mangle]
+pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_nativeStress<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    ptr: jlong,
+    text: JString<'local>,
+    lang: JString<'local>,
+) -> jni::sys::jstring {
+    let text: String = env.get_string(&text).map(|s| s.into()).unwrap_or_default();
+    let lang: String = env.get_string(&lang).map(|s| s.into()).unwrap_or_default();
+    let out = if ptr == 0 { text } else {
+        let engine = unsafe { &mut *(ptr as *mut SupertonicEngine) };
+        engine.tts.stress_text(&text, &lang)
+    };
+    env.new_string(out).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
+}
+
+/// 2.07: a word's stress variants as a homograph ('+' marked, one per line); "" — not a homograph.
+#[no_mangle]
+pub extern "system" fn Java_com_brahmadeo_supertonic_tts_SupertonicTTS_nativeVariants<'local>(
+    mut env: JNIEnv<'local>,
+    _class: JClass<'local>,
+    ptr: jlong,
+    word: JString<'local>,
+) -> jni::sys::jstring {
+    let word: String = env.get_string(&word).map(|s| s.into()).unwrap_or_default();
+    let out = if ptr == 0 { String::new() } else {
+        let engine = unsafe { &mut *(ptr as *mut SupertonicEngine) };
+        engine.tts.homograph_variants(&word.to_lowercase().replace('+', "")).join("\n")
+    };
+    env.new_string(out).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
 }
 
 #[no_mangle]

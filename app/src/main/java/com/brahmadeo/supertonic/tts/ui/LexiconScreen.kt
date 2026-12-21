@@ -343,6 +343,8 @@ fun LexiconScreen(
 
             // 1.87: справка — как писать правила словаря
             item { DictHelpRow() }
+            // 2.00: омографы по RUAccent (скачивается по включению)
+            item { RuAccentRow() }
             // (1.78) народный словарь: делиться своими ударениями и пользоваться общими
             item { CommonDictCard() }
 
@@ -508,7 +510,7 @@ private fun PrepSection() {
     LaunchedEffect(tick, on, mode) {
         while (true) {
             status = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                try { if (book != null) prep.status(context, book, prep.voicePath(context)) else 0 to 0L } catch (e: Exception) { 0 to 0L }
+                try { if (book != null) prep.status(context, book, prep.voicePathFor(context, book)) else 0 to 0L } catch (e: Exception) { 0 to 0L }
             }
             note = prep.note(context)
             bgAllowed = prep.mayRunInBackground(context)
@@ -614,6 +616,7 @@ private fun PrepSection() {
                 }
             }
         }
+        RemotePrepRow(book)
     }
 }
 
@@ -664,12 +667,120 @@ private fun UpdateRow() {
     }
 }
 
+/** 2.03: the author's own server voicing books (RemotePrep): shown only when it is set up. */
+@Composable
+private fun RemotePrepRow(book: String?) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val rp = com.brahmadeo.supertonic.tts.utils.RemotePrep
+    if (!rp.configured(context)) return
+    val working = rp.now.value
+    val nowBook = rp.nowBook.value
+    val queued = rp.queued.value
+    // 2.05: several books, one after another: this book is being voiced, waits its turn, or neither
+    val mine = book != null && nowBook == book
+    val place = if (book == null) -1 else queued.indexOf(book)
+    var note by remember { mutableStateOf(book?.let { rp.note(context, it) }) }
+    LaunchedEffect(working, nowBook, queued) { note = book?.let { rp.note(context, it) } }
+    Column(modifier = Modifier.padding(horizontal = 28.dp, vertical = 4.dp)) {
+        when {
+            mine && working != null -> Text(working, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            place >= 0 -> Text("Книга в очереди на сервер: перед ней ${place + if (nowBook != null) 1 else 0} кн. Начнётся сама, когда дойдёт черёд.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            else -> {
+                note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                if (nowBook != null) Text("Сервер сейчас озвучивает другую книгу" + (if (queued.isNotEmpty()) ", в очереди ещё ${queued.size}" else "") +
+                    ". Эта встанет в очередь за ними.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        when {
+            mine -> TextButton(onClick = { rp.stop(context) }) {
+                Text(if (queued.isEmpty()) stringResource(AppR.string.prep_stop) else "Остановить (и очередь)")
+            }
+            place >= 0 -> TextButton(onClick = { rp.dequeue(context, book!!) }) { Text("Убрать из очереди") }
+            else -> {
+                TextButton(onClick = { rp.start(context) }, enabled = book != null) {
+                    Text(if (nowBook != null) "Поставить в очередь на сервер" else "Озвучить книгу на сервере")
+                }
+                // 2.34: the button above skips the chapters made already — a book voiced through stayed as it was
+                // (after the dictionary or the stress were put right). Here what is made goes, and it is sent again.
+                var askRedo by remember { mutableStateOf(false) }
+                val pocket = com.brahmadeo.supertonic.tts.utils.AssetManager.engine(context) == com.brahmadeo.supertonic.tts.utils.AssetManager.ENGINE_SHTORM
+                if (book != null) TextButton(onClick = { askRedo = true }) { Text("Озвучить на сервере заново") }
+                if (askRedo && book != null) androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { askRedo = false },
+                    title = { Text("Озвучить на сервере заново") },
+                    // 2.36: nothing is deleted beforehand: each chapter is replaced only when the server's new one has come
+                    // (2.34 deleted the whole book — every voice's chapters — and then voiced only from the chapter read)
+                    text = { Text(if (!pocket) "Сервер озвучивает только моделью Pocket (Шторм), а сейчас выбрана другая. " +
+                            "Выберите Pocket в настройках — тогда книгу можно озвучить заново. Готовые главы не тронуты."
+                        else "Сервер озвучит книгу снова — с нынешним словарём, ударениями и голосом: с главы, которую вы читаете, " +
+                            "до конца, потом начало. Старые главы остаются и читаются, пока новые не готовы: каждая заменяется, " +
+                            "только когда сервер её прислал. Записи другими голосами не трогаются.") },
+                    confirmButton = { TextButton(onClick = {
+                        askRedo = false
+                        if (pocket) {
+                            rp.setRedo(context, book, System.currentTimeMillis())
+                            rp.setNote(context, book, null); note = null
+                            rp.start(context)
+                        }
+                    }) { Text(if (pocket) "Озвучить заново" else stringResource(android.R.string.ok)) } },
+                    dismissButton = if (!pocket) null else { { TextButton(onClick = { askRedo = false }) { Text(stringResource(android.R.string.cancel)) } } }
+                )
+            }
+        }
+    }
+}
+
+/** The server voicing's address and key: asked for after seven taps on the version. */
+@Composable
+private fun RemotePrepDialog(onDone: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val rp = com.brahmadeo.supertonic.tts.utils.RemotePrep
+    var url by remember { mutableStateOf(rp.url(context)) }
+    var key by remember { mutableStateOf(rp.key(context)) }
+    val up = com.brahmadeo.supertonic.tts.utils.Updater
+    var trials by remember { mutableStateOf(up.trials(context)) }
+    // 2.21: who says each line, asked of a language model (empty key — off)
+    val llm = com.brahmadeo.supertonic.tts.utils.RoleLlm
+    var llmKey by remember { mutableStateOf(llm.key(context)) }
+    var llmModel by remember { mutableStateOf(llm.model(context)) }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDone,
+        title = { Text("Сервер") },
+        text = {
+            Column {
+                androidx.compose.material3.OutlinedTextField(value = url, onValueChange = { url = it }, singleLine = true,
+                    label = { Text("Адрес") })
+                androidx.compose.material3.OutlinedTextField(value = key, onValueChange = { key = it }, singleLine = true,
+                    label = { Text("Ключ") }, modifier = Modifier.padding(top = 8.dp))
+                // 2.07: trial versions on this phone only
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                    Text("Пробные версии", modifier = Modifier.weight(1f))
+                    Switch(checked = trials, onCheckedChange = { trials = it; up.setTrials(context, it) })
+                }
+                Text("Роли через языковую модель", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 12.dp))
+                androidx.compose.material3.OutlinedTextField(value = llmKey, onValueChange = { llmKey = it }, singleLine = true,
+                    label = { Text("Ключ z.ai (пусто — выключено)") }, modifier = Modifier.padding(top = 4.dp),
+                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation())
+                androidx.compose.material3.OutlinedTextField(value = llmModel, onValueChange = { llmModel = it }, singleLine = true,
+                    label = { Text("Модель") }, modifier = Modifier.padding(top = 8.dp))
+            }
+        },
+        confirmButton = { TextButton(onClick = { rp.set(context, url, key); llm.set(context, llmKey, llmModel); onDone() }) { Text(stringResource(android.R.string.ok)) } },
+        dismissButton = { TextButton(onClick = { rp.set(context, "", ""); onDone() }) { Text("Выключить") } }
+    )
+}
+
 /** The version, and where the program lives. */
 @Composable
 private fun AboutRow() {
     val context = androidx.compose.ui.platform.LocalContext.current
     val version = try { context.packageManager.getPackageInfo(context.packageName, 0).versionName } catch (e: Exception) { "?" }
+    var taps by remember { mutableIntStateOf(0) }
+    var server by remember { mutableStateOf(false) }
+    if (server) RemotePrepDialog { server = false; taps = 0 }
     ListItem(
+        modifier = Modifier.clickable { if (++taps >= 7) server = true },
         headlineContent = { Text("EchoReaderTAT $version") },
         supportingContent = { Text(stringResource(AppR.string.settings_about_text), style = MaterialTheme.typography.bodySmall) }
     )
@@ -884,6 +995,49 @@ private fun FixTyposRow() {
         checked = on,
         onToggle = { v -> on = v; com.brahmadeo.supertonic.tts.utils.WordFixer.setTypos(context, v) }
     )
+}
+
+/** 2.00: «Омографы по RUAccent» — точнее встроенной сети, но тяжелее; скачивается по включению (≈97 МБ). */
+@Composable
+private fun RuAccentRow() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val assets = com.brahmadeo.supertonic.tts.utils.AssetManager
+    val scope = rememberCoroutineScope()
+    var on by remember { mutableStateOf(assets.ruAccentOn(context)) }
+    var progress by remember { mutableStateOf<Float?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(stringResource(AppR.string.ruaccent_title), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(if (assets.ruAccentReady(context)) AppR.string.ruaccent_desc else AppR.string.ruaccent_desc_download),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Switch(checked = on, enabled = progress == null, onCheckedChange = { v ->
+                error = null
+                if (v && !assets.ruAccentReady(context)) progress = 0f
+                scope.launch {
+                    try {
+                        assets.setRuAccent(context, v) { x -> scope.launch { progress = x } }
+                    } catch (ex: Exception) {
+                        error = context.getString(AppR.string.engine_download_failed, ex.message ?: "?")
+                    }
+                    on = assets.ruAccentOn(context)
+                    progress = null
+                }
+            })
+        }
+        progress?.let { p ->
+            LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
+            Text(stringResource(AppR.string.ruaccent_downloading, (p * 100).toInt()), style = MaterialTheme.typography.bodySmall)
+        }
+        error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+        if (!on && progress == null && assets.ruAccentReady(context)) {
+            TextButton(onClick = { assets.deleteRuAccent(context); on = false }) {
+                Text(stringResource(AppR.string.ruaccent_delete, assets.ruAccentSizeMb(context)))
+            }
+        }
+    }
 }
 
 /** "Экономить память": the models without ONNX Runtime's memory pools (CpuCores.setLean). */
@@ -1102,10 +1256,14 @@ private fun EngineSection() {
     remember { engineShown.value = assets.engine(context); 0 }
     var engine by engineShown
     var ready by remember { mutableStateOf(assets.shtormReady(context)) }
+    var vanyaReady by remember { mutableStateOf(assets.vanyaReady(context)) }
     var precision by remember { mutableStateOf(assets.shtormPrecision(context)) }
     var liveliness by remember { mutableStateOf(com.brahmadeo.supertonic.tts.utils.PunctuationPrefs.shtormLiveliness) }
+    var vanyaRange by remember { mutableStateOf(com.brahmadeo.supertonic.tts.utils.PunctuationPrefs.vanyaPitchRange) }
     var brightness by remember { mutableStateOf(com.brahmadeo.supertonic.tts.utils.PunctuationPrefs.shtormBrightness) }
     var quality by remember { mutableStateOf(com.brahmadeo.supertonic.tts.utils.PunctuationPrefs.shtormSteps) }
+    // 1.95: the fast engine (q4k) does not take the quality steps — the chips are off while it is on
+    var pqOn by remember { mutableStateOf(assets.shtormFastOn(context)) }
     var denoise by remember { mutableStateOf(com.brahmadeo.supertonic.tts.utils.PunctuationPrefs.shtormDenoise) }
     var commaQuotes by remember { assets.loadCommaQuotes(context); mutableStateOf(assets.commaQuotes) }
     var teacher by remember { mutableStateOf(assets.teacherOn(context)) }
@@ -1114,6 +1272,21 @@ private fun EngineSection() {
     var error by remember { mutableStateOf<String?>(null) }
     fun restart() = restartEngine(context)
     fun choose(e: String) {
+        if (e == assets.ENGINE_VANYA && !vanyaReady) {
+            if (progress != null) return
+            error = null; progress = 0f
+            scope.launch {
+                try {
+                    assets.downloadVanya(context) { p -> scope.launch { progress = p } }
+                    vanyaReady = assets.vanyaReady(context)
+                    if (vanyaReady) { assets.setEngine(context, e); engine = e; restart() }
+                } catch (ex: Exception) {
+                    error = context.getString(AppR.string.engine_download_failed, ex.message ?: "?")
+                }
+                progress = null
+            }
+            return
+        }
         if (e == assets.ENGINE_SHTORM && !ready) {
             if (progress != null) return
             error = null; progress = 0f
@@ -1130,6 +1303,14 @@ private fun EngineSection() {
             return
         }
         if (engine == e) return
+        // 1.93: TeraTTS itself not downloaded (Pocket or Vanya alone): the main screen downloads it
+        if (e == assets.ENGINE_TERA && !assets.teraReady(context)) {
+            assets.setEngine(context, e); engine = e
+            context.startActivity(android.content.Intent(context, com.brahmadeo.supertonic.tts.MainActivity::class.java)
+                .putExtra(com.brahmadeo.supertonic.tts.MainActivity.EXTRA_DOWNLOAD_TERA, true)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP or android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            return
+        }
         assets.setEngine(context, e); engine = e; restart()
     }
     Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
@@ -1137,7 +1318,9 @@ private fun EngineSection() {
         for ((id, title, desc) in listOf(
             Triple(assets.ENGINE_TERA, stringResource(AppR.string.engine_tera), stringResource(AppR.string.engine_tera_desc)),
             Triple(assets.ENGINE_SHTORM, stringResource(AppR.string.engine_shtorm), stringResource(
-                if (ready) AppR.string.engine_shtorm_desc_ready else AppR.string.engine_shtorm_desc_download))
+                if (ready) AppR.string.engine_shtorm_desc_ready else AppR.string.engine_shtorm_desc_download)),
+            Triple(assets.ENGINE_VANYA, stringResource(AppR.string.engine_vanya), stringResource(
+                if (vanyaReady) AppR.string.engine_vanya_desc_ready else AppR.string.engine_vanya_desc_download))
         )) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -1196,6 +1379,30 @@ private fun EngineSection() {
                 }
             }
         }
+        // 1.93: Vanya's expressiveness — how far the pitch moves (the owner: at 1 he reads almost flat)
+        if (engine == assets.ENGINE_VANYA) {
+            val pp = com.brahmadeo.supertonic.tts.utils.PunctuationPrefs
+            Text(stringResource(AppR.string.vanya_range_title), style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 8.dp))
+            Text(stringResource(AppR.string.vanya_range_desc, "%.1f".format(vanyaRange)),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(AppR.string.vanya_range_flat), style = MaterialTheme.typography.labelSmall)
+                Slider(
+                    value = vanyaRange,
+                    onValueChange = { vanyaRange = Math.round(it * 10f) / 10f },
+                    onValueChangeFinished = { pp.setVanyaPitchRange(context, vanyaRange) },
+                    valueRange = 0f..3f,
+                    steps = 29,
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
+                )
+                Text(stringResource(AppR.string.vanya_range_lively), style = MaterialTheme.typography.labelSmall)
+            }
+            TextButton(onClick = {
+                vanyaRange = pp.VANYA_PITCH_RANGE_DEFAULT
+                pp.setVanyaPitchRange(context, vanyaRange)
+            }, enabled = vanyaRange != pp.VANYA_PITCH_RANGE_DEFAULT) { Text(stringResource(AppR.string.shtorm_liveliness_reset)) }
+        }
         // Shtorm: liveliness — the noise of each frame (takes effect from the next phrase)
         if (engine == assets.ENGINE_SHTORM) {
             Text(stringResource(AppR.string.shtorm_liveliness_title), style = MaterialTheme.typography.bodyMedium,
@@ -1242,13 +1449,14 @@ private fun EngineSection() {
             // quality: the flow head's steps for each 80 ms of sound (from the next phrase)
             Text(stringResource(AppR.string.shtorm_quality_title), style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = 8.dp))
-            Text(stringResource(AppR.string.shtorm_quality_desc),
+            Text(stringResource(if (pqOn) AppR.string.shtorm_quality_fast else AppR.string.shtorm_quality_desc),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
                 for ((n, label) in listOf(1 to stringResource(AppR.string.shtorm_quality_1),
                         2 to stringResource(AppR.string.shtorm_quality_2), 4 to stringResource(AppR.string.shtorm_quality_4))) {
                     FilterChip(
-                        selected = quality == n,
+                        selected = quality == n && !pqOn,
+                        enabled = !pqOn,
                         onClick = { quality = n; com.brahmadeo.supertonic.tts.utils.PunctuationPrefs.setShtormSteps(context, n) },
                         label = { Text(label) }
                     )
@@ -1337,6 +1545,7 @@ private fun EngineSection() {
             if (fastOk) {
                 // 1.82: для любой модели Pocket; своё на каждую (скачивается для выбранной)
                 var fastOn by remember(variant) { mutableStateOf(assets.shtormFastOn(context)) }
+                SideEffect { pqOn = fastOn }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(stringResource(AppR.string.shtorm_fast_title), style = MaterialTheme.typography.bodyMedium)
@@ -1349,6 +1558,7 @@ private fun EngineSection() {
                         scope.launch {
                             try {
                                 assets.setShtormFast(context, on) { x -> scope.launch { progress = x } }
+                                com.brahmadeo.supertonic.tts.utils.SpeedTest.version.intValue++
                                 restart()
                             } catch (ex: Exception) {
                                 error = context.getString(AppR.string.engine_download_failed, ex.message ?: "?")
@@ -1394,6 +1604,11 @@ private fun EngineSection() {
         if (ready && engine != assets.ENGINE_SHTORM && progress == null) {
             TextButton(onClick = { assets.deleteShtorm(context); ready = false }) {
                 Text(stringResource(AppR.string.engine_shtorm_delete, assets.shtormSizeMb(context)))
+            }
+        }
+        if (vanyaReady && engine != assets.ENGINE_VANYA && progress == null) {
+            TextButton(onClick = { assets.deleteVanya(context); vanyaReady = false }) {
+                Text(stringResource(AppR.string.engine_vanya_delete, assets.vanyaSizeMb(context)))
             }
         }
     }
@@ -1529,6 +1744,18 @@ private fun SoundSection() {
                 )
             }
         }
+        // 2.06: louder speech in headphones without the phone's volume at the top
+        val vb = com.brahmadeo.supertonic.tts.utils.VoiceBoost
+        var boost by remember { mutableStateOf(vb.db(context).toFloat()) }
+        Text(stringResource(AppR.string.boost_title, boost.toInt()), style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.padding(top = 12.dp))
+        Text(stringResource(AppR.string.boost_desc), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Slider(
+            value = boost,
+            onValueChange = { boost = Math.round(it).toFloat(); vb.setDb(context, boost.toInt()) },
+            valueRange = 0f..vb.MAX_DB.toFloat(), steps = vb.MAX_DB - 1
+        )
     }
 }
 

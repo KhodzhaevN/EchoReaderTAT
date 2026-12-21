@@ -134,7 +134,7 @@ class SupertonicTextToSpeechService : TextToSpeechService() {
      * (.json) for TeraTTS. Shtorm voices used to be looked up as "my_Папа.wav.json" and were never found.
      */
     private fun voiceFileFor(name: String): String {
-        val stem = File(name).name.removeSuffix(".json").removeSuffix(".wav")
+        val stem = File(name).name.removeSuffix(".json").removeSuffix(".wav").removeSuffix(AssetManager.VANYA_EXT)
         val dir = File(filesDir, "${AssetManager.MODEL_VERSION}/voice_styles")
         val ext = AssetManager.voiceExtension(this)
         return listOf("$stem$ext", "$stem.json", "$stem.wav").firstOrNull { File(dir, it).isFile } ?: "$stem$ext"
@@ -150,7 +150,7 @@ class SupertonicTextToSpeechService : TextToSpeechService() {
     override fun onGetDefaultVoiceNameFor(lang: String?, country: String?, variant: String?): String {
         val prefs = getSharedPreferences("SupertonicPrefs", MODE_PRIVATE)
         val selected = prefs.getString("selected_voice", "ru_f1.json") ?: "ru_f1.json"
-        val voiceName = selected.removeSuffix(".json").removeSuffix(".wav")
+        val voiceName = selected.removeSuffix(".json").removeSuffix(".wav").removeSuffix(AssetManager.VANYA_EXT)
         val prefix = normalizeLanguage(lang)
         return "$prefix-supertonic-$voiceName"
     }
@@ -167,7 +167,7 @@ class SupertonicTextToSpeechService : TextToSpeechService() {
             ?.map { it.removeSuffix(ext) }?.sorted() ?: emptyList()
         val voiceNames = if (ext == ".json")
             (AssetManager.VOICES + AssetManager.SUPERTONIC_VOICES.map { "st3_$it" } + onDisk).distinct()
-        else onDisk.ifEmpty { listOf(AssetManager.SHTORM_DEFAULT_VOICE.removeSuffix(".wav")) }
+        else onDisk.ifEmpty { listOf(AssetManager.defaultVoiceFor(ext).removeSuffix(ext)) }
         if (!AssetManager.isReady(this)) return voicesList
 
         ANDROID_LOCALE_TRIPLES.forEach { (twoLetter, _, _) ->
@@ -383,8 +383,9 @@ class SupertonicTextToSpeechService : TextToSpeechService() {
         }
         try {
             java.io.File(filesDir, "rtf.log").appendText(String.format(java.util.Locale.US,
-                "%tT  RTF %.2f  speed %.2f  screen %s  cores %s%n", java.util.Date(), rtf, speed, if (screenOn) "on" else "off",
-                if (com.brahmadeo.supertonic.tts.SupertonicTTS.fastCoresOnly) "fast" else "all"))
+                "%tT  RTF %.2f  speed %.2f  screen %s  cores %s  %s%n", java.util.Date(), rtf, speed, if (screenOn) "on" else "off",
+                if (com.brahmadeo.supertonic.tts.SupertonicTTS.fastCoresOnly) "fast" else "all",
+                com.brahmadeo.supertonic.tts.SupertonicTTS.phoneState() ?: ""))
         } catch (e: Exception) { }
     }
 
@@ -429,9 +430,18 @@ class SupertonicTextToSpeechService : TextToSpeechService() {
                 initJob?.join()
             }
         }
-        val rawText = request.charSequenceText?.toString() ?: return
+        val rawText = request.charSequenceText?.toString() ?: run { callback.error(); return }
         val effectiveSpeed = (request.speechRate / 100.0f).coerceIn(0.5f, 2.5f)
-        callback.start(SupertonicTTS.getAudioSampleRate(), android.media.AudioFormat.ENCODING_PCM_16BIT, 1)
+        // 1.95: Android may refuse the audio (the reader stopped, the audio system said no): the return values were
+        // ignored and done() reported a success with no sound — a reader then went on in silence, no error shown
+        if (callback.start(SupertonicTTS.getAudioSampleRate(), android.media.AudioFormat.ENCODING_PCM_16BIT, 1)
+                != android.speech.tts.TextToSpeech.SUCCESS) {
+            android.util.Log.w("TeraTTS", "reader request: Android refused to start the audio")
+            callback.error()
+            return
+        }
+        // set when Android refuses a piece of audio: synthesis stops, the request ends with error()
+        val refused = java.util.concurrent.atomic.AtomicBoolean(false)
 
         val requestedVoice = request.voiceName
         val requestedLang = detectLanguage(rawText, normalizeLanguage(request.language))
@@ -518,12 +528,18 @@ class SupertonicTextToSpeechService : TextToSpeechService() {
             for (raw in ttsChannel) {
                 // stopped: the rest is drained, not played — leaving the loop stranded the engine in a
                 // full channel's send (a reader's stop() during a long paragraph locked the engine for good)
-                if (SupertonicTTS.isCancelled()) continue
+                if (SupertonicTTS.isCancelled() || refused.get()) continue
                 val data = color?.process(raw) ?: raw
                 var offset = 0
                 while (offset < data.size) {
                     val length = 4096.coerceAtMost(data.size - offset)
-                    callback.audioAvailable(data, offset, length)
+                    val r = callback.audioAvailable(data, offset, length)
+                    if (r != android.speech.tts.TextToSpeech.SUCCESS) {
+                        android.util.Log.w("TeraTTS", "reader request: Android refused the audio (code $r), stopping")
+                        refused.set(true)
+                        SupertonicTTS.setCancelled(true)
+                        break
+                    }
                     offset += length
                 }
             }
@@ -590,6 +606,7 @@ class SupertonicTextToSpeechService : TextToSpeechService() {
             ttsChannel.close()
             runBlocking { consumerJob.join() }
         }
-        if (success) callback.done() else callback.error()
+        if (success && !refused.get() && callback.done() == android.speech.tts.TextToSpeech.SUCCESS) return
+        if (!success || refused.get()) callback.error()
     }
 }

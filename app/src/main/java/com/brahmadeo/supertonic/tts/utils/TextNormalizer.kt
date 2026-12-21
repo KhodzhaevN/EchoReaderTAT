@@ -333,7 +333,8 @@ class TextNormalizer {
         t = footnoteSuperscript.replace(t, "")
         t = footnoteAsterisk.replace(t, "")
         t = footnoteGlued.replace(t, "")
-        t = urlOrMail.replace(t, "")
+        if (ReadingTools.links) t = urlOrMail.replace(t, "")
+        if (ReadingTools.brackets) t = ReadingFilters.withoutBrackets(t)
         return t
     }
 
@@ -364,6 +365,10 @@ class TextNormalizer {
                 // church Slavonic words of Gospel quotes («аще», «иже», «грядет») with their stress (after the
                 // user's rules, so a rule of the user's own still wins; dictionary of mr430, 4PDA)
                 t = ChurchSlavonic.apply(t)
+                // 2.40: «на́ руку», «бе́з вести», «не́ был»: the stress on the preposition / «не» in set phrases
+                t = StressShift.apply(t)
+                // 1.91: «-сший/-зший» (высшая, несшая, заросшая): their regular stress, «ё» in «нёсший»
+                t = SshWords.apply(t)
                 // English words inside Russian text → Russian letters (after the user's rules,
                 // so a rule for "Windows" still wins)
                 t = EnglishTranscriber.apply(t)
@@ -437,20 +442,24 @@ class TextNormalizer {
         return normalized
     }
 
-    fun splitIntoSentences(text: String, lang: String = "en"): List<String> {
+    fun splitIntoSentences(
+        text: String,
+        lang: String = "en",
+        mode: PlaybackPrefs.ChunkMode = PlaybackPrefs.chunkMode
+    ): List<String> {
         // a paragraph is a hard border: no phrase runs over a line break. A line with no full stop
         // ("Ну, а теперь давайте рассмотрим…" opening a chapter) ran into the next sentence, and short
         // phrases of two paragraphs were joined into one piece — with no pause between (4PDA, 11.2026)
         if (text.indexOf('\n') >= 0) {
             val paras = text.split('\n').filter { it.isNotBlank() }
-            if (paras.size > 1) return paras.flatMap { splitIntoSentences(it, lang) }
+            if (paras.size > 1) return paras.flatMap { splitIntoSentences(it, lang, mode) }
         }
         // Per-call chunk limit. SMALL gives sub-second first-audio for short
         // notifications; LARGE merges multiple sentences for audiobook
         // narration with continuous intonation; DEFAULT is the legacy 300-char
         // balance. Re-read on every call so the user can flip the toggle
         // between sessions without restarting.
-        val chunkLimit = PlaybackPrefs.chunkMode.limit
+        val chunkLimit = mode.limit
 
         var protectedText = text
 

@@ -88,6 +88,11 @@ import java.io.File
 import kotlin.math.max
 import androidx.core.graphics.createBitmap
 
+/** 2.37: «42 мин», «1 ч 05 мин». */
+private fun hm(mins: Int): String = if (mins < 60) "$mins мин" else "${mins / 60} ч %02d мин".format(mins % 60)
+/** 2.38: «55 с», then as [hm]. */
+private fun dur(sec: Int): String = if (sec < 60) "$sec с" else hm(sec / 60)
+
 class EbookOutlineActivity : ComponentActivity() {
     // 1.88: the app's own language on Android 12 and older
     override fun attachBaseContext(newBase: android.content.Context) =
@@ -96,6 +101,14 @@ class EbookOutlineActivity : ComponentActivity() {
     private var bookPath: String? = null
     /** "Continue": the main screen starts reading right away, from the saved place. */
     private var autoPlay = false
+    // 2.20: opened from the player while the voice reads — a chapter chosen is only looked at: the book's
+    // chapter (the voice's) is not moved; the chapter's number goes back with the text
+    private val lookOnly by lazy { intent.getBooleanExtra(EXTRA_LOOK, false) }
+    private var lookChapter = -1
+    private fun startOrLook(book: String, index: Int, text: String) {
+        if (lookOnly) lookChapter = index
+        else com.brahmadeo.supertonic.tts.utils.BookSession.start(this, book, index, text)
+    }
     /** The book is continued at its saved place: the main screen opens the player there. */
     private var openPlayer = false
 
@@ -123,13 +136,14 @@ class EbookOutlineActivity : ComponentActivity() {
                     onTextExtracted = { text ->
                         // a chapter has just started a book session; pages picked by hand
                         // (PDF) do not continue into the book, so the session ends
-                        if (!com.brahmadeo.supertonic.tts.utils.BookSession.matches(this, text)) {
+                        if (!lookOnly && !com.brahmadeo.supertonic.tts.utils.BookSession.matches(this, text)) {
                             com.brahmadeo.supertonic.tts.utils.BookSession.clear(this)
                         }
                         val resultIntent = Intent()
                         resultIntent.putExtra(EXTRA_TEXT, com.brahmadeo.supertonic.tts.utils.TextHandoff.wrap(this, text))
                         resultIntent.putExtra("auto_play", autoPlay)
                         resultIntent.putExtra("open_player", openPlayer)
+                        if (lookOnly) resultIntent.putExtra(EXTRA_LOOK_CHAPTER, lookChapter)
                         setResult(RESULT_OK, resultIntent)
                         finish()
                     },
@@ -190,7 +204,7 @@ class EbookOutlineActivity : ComponentActivity() {
                     val text = ebookParser.extractText(pub, pub.readingOrder[saved.chapter]).getOrNull()
                     isExtracting = false
                     if (!text.isNullOrBlank()) {
-                        com.brahmadeo.supertonic.tts.utils.BookSession.start(this@EbookOutlineActivity, book, saved.chapter, text)
+                        startOrLook(book, saved.chapter, text)
                         openPlayer = true
                         onTextExtracted(text)
                     }
@@ -331,11 +345,69 @@ class EbookOutlineActivity : ComponentActivity() {
                 best
             }
         }
+        // 2.37 (as Libby shows what is downloaded): the chapters made for the voice chosen now, and how long the
+        // made audio lasts on from the place reached — e.g. before a trip
+        var ready by remember(publication) { mutableStateOf<Map<Int, Double>?>(null) }
+        // 2.38: chapters with no words (a picture, a blank page): the voice passes them by — so does the count
+        var wordless by remember(publication) { mutableStateOf<Set<Int>>(emptySet()) }
+        LaunchedEffect(publication, book) {
+            if (book == null) return@LaunchedEffect
+            ready = kotlinx.coroutines.withContext(Dispatchers.IO) {
+                try {
+                    val ctx = this@EbookOutlineActivity
+                    val voice = com.brahmadeo.supertonic.tts.utils.BookPrep.voicePathFor(ctx, book)
+                    val lang = ctx.getSharedPreferences("SupertonicPrefs", MODE_PRIVATE).getString("last_lang", "ru") ?: "ru"
+                    val all = com.brahmadeo.supertonic.tts.utils.BookSession.chaptersWithTitles(ctx, book)
+                    // 2.42: what the voice passes by: a page without words, and a page so short the reading skips it
+                    // (a cover, a picture: it is not among the chapters at all — 2.41 broke the count there). A short
+                    // chapter the voice does read (with words, not made) breaks it, as it should.
+                    val listed = all.map { it.index }.toSet()
+                    wordless = all.filter { c -> c.text.none { it.isLetterOrDigit() } }.map { it.index }.toSet() +
+                        order.indices.filter { it !in listed }
+                    all.mapNotNull { c ->
+                        com.brahmadeo.supertonic.tts.utils.BookPrep.readySeconds(ctx, book, c.text, voice, lang)?.let { c.index to it }
+                    }.toMap()
+                } catch (e: Exception) { emptyMap() }
+            }
+        }
+        val bookPace = book?.let {
+            com.brahmadeo.supertonic.tts.utils.BookVoice.get(this, java.io.File(it).name)?.speed
+        }
+        val defaultPace = getSharedPreferences("SupertonicPrefs", MODE_PRIVATE).getFloat("last_speed", 1f)
+        val pace = bookPace?.takeIf { it in 0.3f..3f } ?: defaultPace.takeIf { it in 0.3f..3f } ?: 1f
+        fun indexOf(l: Link): Int {
+            val path = l.url().toString().substringBefore('#')
+            return order.indexOfFirst { sameResource(it.url().toString().substringBefore('#'), path) }
+        }
         val topIndex = links.indexOfFirst { it === current || it.children.any { c -> c === current } }
         val listState = androidx.compose.foundation.lazy.rememberLazyListState(
             initialFirstVisibleItemIndex = if (topIndex < 0) 0
                 else (topIndex + (if (book != null && saved != null) 1 else 0) - 2).coerceAtLeast(0))
         LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+            if (book != null) item {
+                val r = ready
+                val line = when {
+                    r == null -> "Смотрю, какие главы уже озвучены…"
+                    r.isEmpty() -> "Для выбранного голоса готовых глав нет: книга читается вживую."
+                    else -> {
+                        // on from the place reached: the rest of its chapter, then the next ones while they are made
+                        val from = if (reading >= 0) reading else 0
+                        var sec = 0.0
+                        var i = from
+                        while (i < order.size) {
+                            val d = r[i] ?: if (i in wordless) { i++; continue } else break
+                            sec += if (i == reading && saved?.chapter == reading) d * (1f - saved!!.progression.coerceIn(0f, 1f)) else d
+                            i++
+                        }
+                        // 2.38: under a minute in seconds (55 s showed as «нет»)
+                        val left = (sec / pace).toInt()
+                        (if (left > 0) "Готово ещё ${dur(left)} подряд от текущего места" else "С текущего места готового звука нет") +
+                            " · всего готово глав: ${r.size} из ${order.size}"
+                    }
+                }
+                Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+            }
             if (book != null && saved != null && saved.chapter in publication.readingOrder.indices) {
                 item {
                     val link = publication.readingOrder[saved.chapter]
@@ -351,7 +423,7 @@ class EbookOutlineActivity : ComponentActivity() {
                                 val result = ebookParser.extractText(publication, link)
                                 setExtracting(false)
                                 result.onSuccess { text ->
-                                    com.brahmadeo.supertonic.tts.utils.BookSession.start(this@EbookOutlineActivity, book, saved.chapter, text)
+                                    startOrLook(book, saved.chapter, text)
                                     autoPlay = true
                                     openPlayer = true
                                     onTextExtracted(text)
@@ -365,9 +437,11 @@ class EbookOutlineActivity : ComponentActivity() {
                 }
             }
             items(links) { link ->
-                ChapterItem(link, publication, onTextExtracted, setExtracting, current = link === current)
+                ChapterItem(link, publication, onTextExtracted, setExtracting, current = link === current,
+                    readySec = ready?.get(indexOf(link))?.div(pace))
                 link.children.forEach { child ->
-                    ChapterItem(child, publication, onTextExtracted, setExtracting, level = 1, current = child === current)
+                    ChapterItem(child, publication, onTextExtracted, setExtracting, level = 1, current = child === current,
+                        readySec = ready?.get(indexOf(child))?.div(pace))
                 }
             }
         }
@@ -385,12 +459,17 @@ class EbookOutlineActivity : ComponentActivity() {
         onTextExtracted: (String) -> Unit,
         setExtracting: (Boolean) -> Unit,
         level: Int = 0,
-        current: Boolean = false
+        current: Boolean = false,
+        // 2.37: the chapter's made audio for the voice chosen now (seconds at today's pace); null — not made
+        readySec: Double? = null
     ) {
-        val readingNow: (@Composable () -> Unit)? = if (current) {
+        val readyText = readySec?.let { "✓ озвучена · " + dur(maxOf(1, it.toInt())) }
+        val readingNow: (@Composable () -> Unit)? = if (current || readyText != null) {
             {
-                Text(stringResource(R.string.outline_reading_now), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.padding(start = (level * 16).dp))
+                Text(listOfNotNull(if (current) stringResource(R.string.outline_reading_now) else null, readyText).joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (current) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(start = (level * 16).dp))
             }
         } else null
         ListItem(
@@ -428,7 +507,7 @@ class EbookOutlineActivity : ComponentActivity() {
                         }
                         val book = bookPath
                         if (index >= 0 && book != null) {
-                            com.brahmadeo.supertonic.tts.utils.BookSession.start(this@EbookOutlineActivity, book, index, text)
+                            startOrLook(book, index, text)
                         }
                         onTextExtracted(text)
                     }
@@ -733,5 +812,7 @@ class EbookOutlineActivity : ComponentActivity() {
         const val EXTRA_URI = "ebook_uri"
         const val EXTRA_TEXT = "extracted_text"
         const val EXTRA_CONTINUE = "continue_book"
+        const val EXTRA_LOOK = "look_only"
+        const val EXTRA_LOOK_CHAPTER = "look_chapter"
     }
 }

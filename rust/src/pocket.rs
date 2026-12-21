@@ -39,6 +39,13 @@ pub fn temperature() -> f32 {
     f32::from_bits(TEMPERATURE_BITS.load(std::sync::atomic::Ordering::Relaxed))
 }
 
+/// A new take of each phrase (the fast engine): its noise from a random seed, not the fixed one — the same
+/// phrase is then said a little differently each time (a take that dropped words is said again). Off: the
+/// fixed seed, the same take every time (as always in the app).
+static NEW_TAKE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_new_take(on: bool) { NEW_TAKE.store(on, std::sync::atomic::Ordering::Relaxed); }
+
 /// Steps of the flow head for each 80 ms frame ("Качество" in the settings). The head turns noise
 /// into the frame's latent; one step jumps there at once, more walk there in smaller steps (Kyutai:
 /// "more steps for higher quality", their example is 5). The head is small next to the transformer:
@@ -427,6 +434,10 @@ impl Pocket {
                 t = up + &t[c.len_utf8()..];
             }
         }
+        // 1.99 (as ptts 0.8.3): a text ending in «)», «;» or «:» (or a comma, a dash) ends on a full stop —
+        // otherwise the model reads it as unfinished and sometimes keeps talking after it
+        let cut = t.trim_end_matches(|c: char| matches!(c, ')' | ']' | '}' | ';' | ':' | ',' | '-' | '—' | '–' | ' '));
+        if !cut.is_empty() && cut.len() < t.len() { t = cut.to_string(); }
         if t.chars().last().map_or(false, |c| c.is_alphanumeric() || c == '\u{301}') {
             t.push('.');
         }
@@ -500,7 +511,7 @@ impl Pocket {
         let fast = self.fast.as_mut().unwrap();
         let mut out = Vec::new();
         for attempt in 0..2u64 {
-            let seed = if attempt == 0 { 0 } else { rand::random::<u64>() | 1 };
+            let seed = if attempt == 0 && !NEW_TAKE.load(std::sync::atomic::Ordering::Relaxed) { 0 } else { rand::random::<u64>() | 1 };
             out = fast.say(prepared.trim_start(), voice, temperature, seed).with_context(|| OFF)?;
             let secs = out.len() as f32 / POCKET_RATE as f32;
             if secs <= limit_s { break; }
@@ -656,6 +667,18 @@ mod tests {
         assert_eq!(Pocket::prepare("«Он у\u{301}лыбнулся» и кивну\u{301}л, вышел из ко\u{301}мнаты").0,
             "Он у\u{301}лыбнулся и кивну\u{301}л, вышел из ко\u{301}мнаты.");
         assert_eq!(Pocket::prepare("Он ушёл, а мы остались ждать").1, 3);
+    }
+
+    #[test]
+    fn prepare_ends_on_a_full_stop() {
+        let p = |t: &str| Pocket::prepare(t).0.trim_start().to_string();
+        assert_eq!(p("Она взяла с собой всё (книги, тетради и карандаши)"), "Она взяла с собой всё (книги, тетради и карандаши.");
+        assert_eq!(p("Список вещей был короткий:"), "Список вещей был короткий.");
+        assert_eq!(p("Дождь шёл весь день;"), "Дождь шёл весь день.");
+        assert_eq!(p("Он замолчал и задумался —"), "Он замолчал и задумался.");
+        assert_eq!(p("Неужели это правда?)"), "Неужели это правда?");
+        assert_eq!(p("(Тишина…)"), "(Тишина…");
+        assert_eq!(p("Всё как обычно."), "Всё как обычно.");
     }
 
     #[test]

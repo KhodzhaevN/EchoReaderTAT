@@ -610,7 +610,16 @@ impl HomoRuntime {
     }
 
     /// Put context-dependent stress on homographs ("замок" → "з+амок"/"зам+ок").
-    pub fn resolve(&mut self, text: &str) -> Result<String> {
+    pub fn resolve(&mut self, text: &str) -> Result<String> { self.resolve_with(text, true) }
+
+    /// 2.07: the stress variants of a homograph (lowercase word), none if it is not one.
+    pub fn variants(&self, word_lower: &str) -> Vec<String> { self.data.variants(word_lower).cloned().unwrap_or_default() }
+
+    /// 2.07: only what the rules decide (a phrase, the neighbours: "у сестры́" / "мои сёстры"), the
+    /// rest left as it is — for RUAccent, which goes after them.
+    pub fn resolve_rules(&mut self, text: &str) -> Result<String> { self.resolve_with(text, false) }
+
+    fn resolve_with(&mut self, text: &str, net: bool) -> Result<String> {
         let candidates = self.data.find(text);
         if candidates.is_empty() {
             return Ok(text.to_string());
@@ -624,9 +633,11 @@ impl HomoRuntime {
             }
             // the neighbours first (a feminine noun's case: "у сестры" / "мои сёстры"), then the network
             let by_case = self.data.variants(&c.word_lower).and_then(|vars|
-                crate::homo::case_rule(text, &c, vars).or_else(|| crate::homo::vse_rule(text, &c, vars)));
+                crate::homo::case_rule(text, &c, vars).or_else(|| crate::homo::vse_rule(text, &c, vars))
+                    .or_else(|| crate::homo::neut_rule(text, &c, vars)));
             let variant = match c.phrase_choice.clone().or(by_case) {
                 Some(v) => v,
+                None if !net => continue,
                 None => {
                     let Some(vars) = self.data.variants(&c.word_lower).cloned() else { continue };
                     let ids = self.data.encode(&c.raw_mark);
@@ -673,6 +684,8 @@ impl HomoRuntime {
 pub enum ModelKind {
     Tera,
     Pocket,
+    /// Малёк Ванёк (vanya.rs): phonemes through eSpeak, one small graph per voice.
+    Vanya,
 }
 
 struct TeraGraphs {
@@ -686,8 +699,12 @@ struct TeraGraphs {
 pub struct TextToSpeech {
     pub kind: ModelKind,
     homo: Option<HomoRuntime>,
+    /// 2.00: RUAccent for homographs when switched on in the settings (loaded on first use, see ruaccent.rs)
+    rua: Option<crate::ruaccent::RuaRuntime>,
+    rua_dir: String,
     tera: Option<TeraGraphs>,
     pocket: Option<crate::pocket::Pocket>,
+    vanya: Option<crate::vanya::Vanya>,
     /// Shtorm: the voice recording to speak with (set before each call).
     pub voice_path: String,
     /// Output rate of the engine — TeraTTS's 44.1 kHz for both (Shtorm's 24 kHz is converted).
@@ -696,7 +713,64 @@ pub struct TextToSpeech {
 
 impl TextToSpeech {
     fn new(kind: ModelKind, homo: Option<HomoRuntime>, tera: Option<TeraGraphs>, pocket: Option<crate::pocket::Pocket>) -> Self {
-        TextToSpeech { kind, homo, tera, pocket, voice_path: String::new(), sample_rate: tera::SAMPLE_RATE }
+        TextToSpeech { kind, homo, rua: None, rua_dir: String::new(), tera, pocket, vanya: None, voice_path: String::new(), sample_rate: tera::SAMPLE_RATE }
+    }
+
+    /// 2.00: RUAccent switched on (and downloaded) — load it once; switched off — free its memory.
+    /// A load that failed is not retried for the same folder (silero decides meanwhile).
+    fn sync_rua(&mut self) {
+        match crate::ruaccent::wanted() {
+            Some(d) if d != self.rua_dir => {
+                self.rua_dir = d.clone();
+                self.rua = match crate::ruaccent::RuaRuntime::load(Path::new(&d), 2) {
+                    Ok(r) => Some(r),
+                    Err(e) => { log::warn!("RUAccent unavailable: {e:?}"); None }
+                };
+            }
+            None if !self.rua_dir.is_empty() => { self.rua = None; self.rua_dir.clear(); }
+            _ => {}
+        }
+    }
+
+    /// Context-dependent stress on the homographs of a Russian text (stress already written stays).
+    fn homographs(&mut self, mut source: String) -> String {
+        if let Some(ra) = self.rua.as_mut() {
+            // 2.07: RUAccent no longer takes the place of the built-in pass wholly: the clear cases
+            // by the rules first (RUAccent left "сестры" undecided every time, the rules tell
+            // "у сестры́" from "мои сёстры"), then RUAccent (better on "замок", "мука", "атлас"),
+            // then silero's network for the homographs RUAccent does not know. A word given its
+            // stress by one is left alone by the next.
+            if let Some(h) = self.homo.as_mut() {
+                match h.resolve_rules(&source) { Ok(t) => source = t, Err(e) => log::warn!("homograph rules failed: {e:?}") }
+            }
+            match ra.resolve(&source) { Ok(t) => source = t, Err(e) => log::warn!("RUAccent pass failed: {e:?}") }
+            if let Some(h) = self.homo.as_mut() {
+                match h.resolve(&source) { Ok(t) => source = t, Err(e) => log::warn!("homograph pass failed: {e:?}") }
+            }
+        } else if let Some(h) = self.homo.as_mut() {
+            match h.resolve(&source) { Ok(t) => source = t, Err(e) => log::warn!("homograph pass failed: {e:?}") }
+        }
+        source
+    }
+
+    /// 2.07: the stress variants of a word (lowercase, without stress) from the homograph data in
+    /// use (silero's and, when on, RUAccent's), each once; fewer than two — not a homograph.
+    pub fn homograph_variants(&mut self, word_lower: &str) -> Vec<String> {
+        self.sync_rua();
+        let mut out: Vec<String> = Vec::new();
+        let mut add = |v: &String| { if !out.iter().any(|o| o.to_lowercase() == v.to_lowercase()) { out.push(v.clone()) } };
+        if let Some(h) = self.homo.as_ref() { for v in h.variants(word_lower) { add(&v) } }
+        if let Some(r) = self.rua.as_ref() { if let Some(vs) = r.data().variants(word_lower) { for v in vs { add(v) } } }
+        out
+    }
+
+    /// 2.07: the homographs of a whole sentence decided at once, before the reader cuts it into the
+    /// pieces it voices one by one (RUAccent lost right answers on the pieces: less context); the
+    /// pieces then carry the stress already written. Not Russian — as it is.
+    pub fn stress_text(&mut self, text: &str, lang: &str) -> String {
+        if !lang.starts_with("ru") { return text.to_string() }
+        self.sync_rua();
+        self.homographs(tera::pre_normalize(text))
     }
 
     /// One utterance through the TeraTTS graphs (spec: teratts.py `_generate_latent`).
@@ -718,14 +792,25 @@ impl TextToSpeech {
         let lang = lang_list.first().map(String::as_str).unwrap_or("ru").to_string();
         let mut source = tera::pre_normalize(&text_list[0]);
         if lang.starts_with("ru") {
-            if let Some(h) = self.homo.as_mut() {
-                match h.resolve(&source) {
-                    Ok(t) => source = t,
-                    Err(e) => log::warn!("homograph pass failed: {e:?}"),
-                }
-            }
+            self.sync_rua();
+            source = self.homographs(source);
         }
 
+        if self.kind == ModelKind::Vanya {
+            // Малёк Ванёк: stress as "+" (the table and eSpeak read the rest); its own tempo control
+            let Some(text) = tera::prepare_vanya(&source, &lang) else {
+                return Ok((Vec::new(), vec![0.0]));
+            };
+            let voice = crate::vanya::Vanya::voice_of(&self.voice_path);
+            let vanya = self.vanya.as_mut().ok_or_else(|| anyhow::anyhow!("Vanya not loaded"))?;
+            vanya.set_voice(voice)?;
+            let raw = vanya.say(&text, crate::vanya::DEFAULT_SPEED * speed, crate::vanya::DEFAULT_PITCH_SHIFT)?;
+            let wav = crate::pocket::resample(&raw, crate::vanya::RATE, tera::SAMPLE_RATE as u32);
+            let mut wav = tera::trim_edges(&wav, 0.02, 0.10);
+            tera::fade_out(&mut wav);
+            let kept = wav.len() as f32 / tera::SAMPLE_RATE as f32;
+            return Ok((wav, vec![kept]));
+        }
         if self.kind == ModelKind::Pocket {
             // Shtorm: stress as U+0301; it speaks at its own pace — the reading speed is a
             // pitch-preserving stretch of the finished audio
@@ -878,7 +963,7 @@ impl TextToSpeech {
         // real pause (. ! ? … : ; —); text in round brackets is its own phrase.
         let mut chunks: Vec<(String, bool, f32)> = Vec::new();
         for (segment, aside) in tera::split_asides(text) {
-            for (phrase, pause) in tera::pause_split(&segment) {
+            for (phrase, pause) in tera::pause_split_for(&segment, self.kind == ModelKind::Pocket) {
                 let parts = chunk_text(&phrase, Some(max_len));
                 let n = parts.len();
                 for (k, c) in parts.into_iter().enumerate() {
@@ -1152,7 +1237,7 @@ fn remove_cache(cache: &str) {
 }
 
 /// Create an ONNX session with the specified execution providers
-fn create_session(model_path: &str, use_xnnpack: bool, ort_threads: usize, _xnn_threads: usize) -> Result<Session> {
+pub(crate) fn create_session(model_path: &str, use_xnnpack: bool, ort_threads: usize, _xnn_threads: usize) -> Result<Session> {
     let cache = optimized_copy(model_path);
     // the first kind of copy (graph only, weights not packed) is replaced by this one
     let _ = std::fs::remove_file(format!("{}.opt", model_path));
@@ -1210,7 +1295,8 @@ pub fn load_text_to_speech(onnx_dir: &str, use_gpu: bool, use_xnnpack: bool, ort
     }
 
     // Shtorm PocketTTS RU: its own folder (flow_lm_main.onnx …)
-    let kind = if crate::pocket::is_pocket_dir(onnx_dir) { ModelKind::Pocket } else { ModelKind::Tera };
+    let kind = if crate::vanya::is_vanya_dir(onnx_dir) { ModelKind::Vanya }
+        else if crate::pocket::is_pocket_dir(onnx_dir) { ModelKind::Pocket } else { ModelKind::Tera };
     log::info!("model: {:?}", kind);
     let dp_path = format!("{}/duration_predictor.onnx", onnx_dir);
     let text_enc_path = format!("{}/text_encoder.onnx", onnx_dir);
@@ -1252,6 +1338,17 @@ pub fn load_text_to_speech(onnx_dir: &str, use_gpu: bool, use_xnnpack: bool, ort
             }
         }
     };
+    if kind == ModelKind::Vanya {
+        let (vanya, homo) = std::thread::scope(|s| {
+            let hd = homo_dir.clone();
+            let ho = s.spawn(move || load_homo(hd));
+            (crate::vanya::Vanya::load(onnx_dir, ort_threads, crate::vanya::ESPEAK_LIB), ho.join().ok().flatten())
+        });
+        log::info!("engine models loaded in {} ms", started.elapsed().as_millis());
+        let mut t = TextToSpeech::new(kind, homo, None, None);
+        t.vanya = Some(vanya?);
+        return Ok(t);
+    }
     if kind == ModelKind::Pocket {
         let (pocket, homo) = std::thread::scope(|s| {
             let hd = homo_dir.clone();

@@ -3,6 +3,7 @@ package com.brahmadeo.supertonic.tts.utils
 import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
@@ -57,7 +58,14 @@ object AssetManager {
         MODEL_FILES.map { it.second } + VOICES.map { "voice_styles/$it.json" } +
             SUPERTONIC_VOICES.map { supertonicLocal(it) }
 
-    fun isReady(context: Context): Boolean {
+    /**
+     * Can the app speak: TeraTTS's files are here, or another model is chosen and downloaded (1.93: with
+     * Pocket or Vanya alone the app asked for TeraTTS again and again — the owner, 06.12.2026).
+     */
+    fun isReady(context: Context): Boolean = teraReady(context) || engine(context) != ENGINE_TERA
+
+    /** TeraTTS's own files are all here. */
+    fun teraReady(context: Context): Boolean {
         val baseDir = File(context.filesDir, MODEL_VERSION)
         if (!baseDir.exists()) return false
         val ready = localTargets().all { File(baseDir, it).exists() }
@@ -111,6 +119,9 @@ object AssetManager {
         }
     }
 
+    /** Set to stop TeraTTS's download (another model is taken instead); cleared when it starts again. */
+    @Volatile var teraCancelled = false
+
     /** Download to a .part file first, so an interrupted download never looks complete. */
     private fun fetch(url: String, target: File) {
         target.parentFile?.mkdirs()
@@ -118,7 +129,15 @@ object AssetManager {
         try {
             Log.d(TAG, "Downloading $url")
             URL(url).openStream().use { input ->
-                FileOutputStream(part).use { output -> input.copyTo(output) }
+                FileOutputStream(part).use { output ->
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        if (teraCancelled) throw java.util.concurrent.CancellationException("TeraTTS download stopped")
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        output.write(buf, 0, n)
+                    }
+                }
             }
             if (!part.renameTo(target)) throw java.io.IOException("rename failed: $part")
         } catch (e: Exception) {
@@ -283,10 +302,21 @@ object AssetManager {
 
     private fun shtormMain(precision: String) = if (precision == "32") SHTORM_MAIN_FP32 else SHTORM_MAIN_INT8
 
-    /** Another precision: its main graph is downloaded, the other one deleted (it only takes space). */
+    /**
+     * Another precision: its main graph is downloaded, the other one deleted (it only takes space).
+     * The download failed (no internet) — the choice goes back to the one still on the phone, so the
+     * switch never shows a precision that is not there (2.01).
+     */
     suspend fun setShtormPrecision(context: Context, precision: String, onProgress: (Float) -> Unit) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_PRECISION, precision).apply()
-        downloadShtorm(context, onProgress)
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val before = shtormPrecision(context)
+        prefs.edit().putString(KEY_PRECISION, precision).apply()
+        try {
+            downloadShtorm(context, onProgress)
+        } catch (e: Exception) {
+            prefs.edit().putString(KEY_PRECISION, before).apply()
+            throw e
+        }
     }
 
     // ---- Pocket TTS: cleaning its speech with a speech-enhancement network (rust/src/denoise.rs) ----
@@ -368,10 +398,136 @@ object AssetManager {
         onProgress(1f)
     }
 
+    // ---- 2.00: омографы по RUAccent (ruaccent/accentuator turbo3.1, MIT; сжата до 8 бит) — точнее silero-stress
+    // (на 1741 фразе: 90% против 66% на одних и тех же омографах), но тяжелее: ≈30 мс на фразу на сервере против 2.
+    // Скачивается по включению (≈97 МБ, с проверкой), в памяти — только когда включена. ----
+    private const val KEY_RUA = "homo_ruaccent"
+    private const val RUA_URL = "https://github.com/9208499-ship-it/teratts-android/releases/download/models-ruaccent-v1"
+    private val RUA_FILES = listOf(
+        Remote("model.onnx", 90207095L, "ddfb7f292cab650f43698cd101c89ddd27debf1dd3423a7e2f42fc4eee342e0a"),
+        Remote("tokenizer.json", 5532343L, "eb84a77af38a91f6f327486c7827d8541f8d446250f8d408909999b6be817afa"),
+        Remote("omographs.json", 1256612L, "d4989ae1a04e16454186cfd562da658b5c7be8e26e48760a1c50a8b8e51c8a44")
+    )
+    fun ruaDir(context: Context) = File(context.filesDir, "$MODEL_VERSION/rua")
+    fun ruAccentReady(context: Context) = RUA_FILES.all { File(ruaDir(context), it.name).length() == it.size }
+    fun ruAccentOn(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_RUA, false) &&
+        ruAccentReady(context)
+
+    /** Включить (сначала скачать ≈97 МБ, с проверкой) или выключить; движок берёт со следующей фразы. */
+    // 2.03: one download at a time (a double tap started two, and one took the other's file away:
+    // «rename failed: …tokenizer.json.part»)
+    private val ruaLock = kotlinx.coroutines.sync.Mutex()
+
+    suspend fun setRuAccent(context: Context, on: Boolean, onProgress: (Float) -> Unit) = ruaLock.withLock {
+        if (on) withContext(Dispatchers.IO) {
+            val dir = ruaDir(context).apply { mkdirs() }
+            val missing = RUA_FILES.filter { File(dir, it.name).length() != it.size }
+            val total = missing.sumOf { it.size }.coerceAtLeast(1L)
+            var done = 0L
+            for (f in missing) {
+                val target = File(dir, f.name)
+                fetchCounting("$RUA_URL/${f.name}", target) { n -> onProgress(((done + n).toFloat() / total).coerceIn(0f, 0.99f)) }
+                if (target.length() != f.size || sha256(target) != f.sha) {
+                    target.delete()
+                    throw java.io.IOException("файл ${f.name} повреждён, попробуйте ещё раз")
+                }
+                done += f.size
+            }
+            onProgress(1f)
+        }
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_RUA, on).apply()
+        com.brahmadeo.supertonic.tts.SupertonicTTS.setRuAccent(if (ruAccentOn(context)) ruaDir(context).absolutePath else "")
+    }
+
+    /** Освободить место RUAccent (омографы снова решает встроенная сеть). */
+    fun deleteRuAccent(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_RUA, false).apply()
+        com.brahmadeo.supertonic.tts.SupertonicTTS.setRuAccent("")
+        ruaDir(context).deleteRecursively()
+    }
+
+    fun ruAccentSizeMb(context: Context): Long = (ruaDir(context).listFiles()?.sumOf { it.length() } ?: 0L) / (1024 * 1024)
+
     /** Frees the slow model's space; the fast one speaks again. */
     fun deleteShtormSlow(context: Context) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_VARIANT, VARIANT_FAST).apply()
         slowDir(context).deleteRecursively()
+    }
+
+    // ---- 1.92: «Малёк Ванёк» (Tiny Vanya, region23/tiny-vanya v0.4.12: code Apache-2.0, weights Dialogs OpenRAIL):
+    // a small Russian voice, two voices (male, female), ≈105 MB. Its graphs in 8 bits (not told apart by ear),
+    // its pronunciation table and eSpeak NG's Russian data, hosted with the app's releases (rust/src/vanya.rs). ----
+    const val ENGINE_VANYA = "vanya"
+    private const val VANYA_URL = "https://github.com/9208499-ship-it/teratts-android/releases/download/models-vanya-v1"
+    private val VANYA_FILES = listOf(
+        Remote("m1.onnx", 46631965L, "266c1c65bfeb3d35bd392420b0b508de344717c526f46938f17355a5b2ca1092"),
+        Remote("f1.onnx", 46631965L, "0f6e9e66536c51d0f3abac4cec3fdcb169239c15a3f0e496d9583e8c70543f40"),
+        Remote("vanya.json", 6311446L, "4eaccec019b1ce0b1d4bb794a0e58c17356857a1c363c3559de4f38ad83a353d"),
+        Remote("vanya-espeak-ng-data.zip", 5222971L, "91b7dcfb720ce77c7bc5eee26fecd8e5a411094d85a2b7e058722d3db7572638")
+    )
+    /** The voices: files that only name them (the engine picks the graph by the name). */
+    val VANYA_VOICES = listOf("vanya_m1", "vanya_f1")
+    const val VANYA_EXT = ".vanya"
+    const val VANYA_DEFAULT_VOICE = "vanya_m1.vanya"
+
+    private fun vanyaDir(context: Context) = File(context.filesDir, "$MODEL_VERSION/vanya")
+
+    /** Vanya is here: the graphs, the table and eSpeak's data (unpacked), and its voices in the list. */
+    fun vanyaReady(context: Context): Boolean {
+        val dir = vanyaDir(context)
+        return VANYA_FILES.filter { !it.name.endsWith(".zip") }.all { File(dir, it.name).length() == it.size } &&
+            File(dir, "espeak-ng-data/ru_dict").isFile && File(dir, "espeak-ng-data/phontab").isFile
+    }
+
+    fun vanyaSizeMb(context: Context): Long =
+        (vanyaDir(context).walkTopDown().filter { it.isFile }.sumOf { it.length() }) / (1024 * 1024)
+
+    /** Downloads Vanya (≈105 MB, checked): only what is missing; eSpeak's data is unpacked and its archive deleted. */
+    suspend fun downloadVanya(context: Context, onProgress: (Float) -> Unit) = withContext(Dispatchers.IO) {
+        val dir = vanyaDir(context).apply { mkdirs() }
+        val needData = !File(dir, "espeak-ng-data/ru_dict").isFile
+        val missing = VANYA_FILES.filter { if (it.name.endsWith(".zip")) needData else File(dir, it.name).length() != it.size }
+        val total = missing.sumOf { it.size }.coerceAtLeast(1L)
+        var done = 0L
+        for (f in missing) {
+            val target = File(dir, f.name)
+            fetchCounting("$VANYA_URL/${f.name}", target) { n -> onProgress(((done + n).toFloat() / total).coerceIn(0f, 0.97f)) }
+            if (target.length() != f.size || sha256(target) != f.sha) {
+                target.delete()
+                throw java.io.IOException("файл ${f.name} повреждён, попробуйте ещё раз")
+            }
+            done += f.size
+        }
+        val zip = File(dir, "vanya-espeak-ng-data.zip")
+        if (zip.isFile) {
+            File(dir, "espeak-ng-data").deleteRecursively()
+            unzipInto(zip, dir)
+            zip.delete()
+        }
+        val voices = voiceDir(context).apply { mkdirs() }
+        for (v in VANYA_VOICES) File(voices, "$v$VANYA_EXT").takeIf { !it.exists() }?.writeText("Малёк Ванёк\n")
+        onProgress(1f)
+    }
+
+    private fun unzipInto(zip: File, dir: File) {
+        val root = dir.canonicalPath + File.separator
+        java.util.zip.ZipInputStream(zip.inputStream().buffered()).use { z ->
+            while (true) {
+                val e = z.nextEntry ?: break
+                val out = File(dir, e.name)
+                if (!out.canonicalPath.startsWith(root)) throw java.io.IOException("архив eSpeak повреждён")
+                if (e.isDirectory) { out.mkdirs(); continue }
+                out.parentFile?.mkdirs()
+                out.outputStream().use { z.copyTo(it) }
+            }
+        }
+    }
+
+    /** Frees the space Vanya takes (back to TeraTTS). */
+    fun deleteVanya(context: Context) {
+        if (engine(context) == ENGINE_VANYA) setEngine(context, ENGINE_TERA)
+        vanyaDir(context).deleteRecursively()
+        for (v in VANYA_VOICES) File(voiceDir(context), "$v$VANYA_EXT").delete()
     }
 
     // ---- 1.81–1.82: быстрый движок Pocket — та же модель (бодрая v2 fast или спокойная v2 slow) в q4k на движке ptts
@@ -442,11 +598,15 @@ object AssetManager {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val e = p.getString(KEY_ENGINE, ENGINE_TERA) ?: ENGINE_TERA
         if (e == "st3") dropSupertonic3(context)
+        if (e == ENGINE_VANYA && vanyaReady(context)) return ENGINE_VANYA
         return if (e == ENGINE_SHTORM && shtormReady(context)) ENGINE_SHTORM else ENGINE_TERA
     }
 
-    fun setEngine(context: Context, engine: String) =
+    fun setEngine(context: Context, engine: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_ENGINE, engine).apply()
+        // 1.95: the cores mode and the speed test's result are each engine's own — the rows read them again
+        SpeedTest.version.intValue++
+    }
 
     /** Supertonic 3 was the second model in 1.6.21–1.7.x: its files (≈400 MB) go, TeraTTS takes over. */
     private fun dropSupertonic3(context: Context) {
@@ -458,6 +618,11 @@ object AssetManager {
     fun modelDir(context: Context): File {
         VoiceRhythm.load(context)
         loadCommaQuotes(context)
+        if (engine(context) == ENGINE_VANYA) {
+            engineKey = "vanya:"
+            com.brahmadeo.supertonic.tts.SupertonicTTS.pocketFast = false
+            return vanyaDir(context)
+        }
         val shtorm = engine(context) == ENGINE_SHTORM
         // the teacher has its own loudness and tempo: what was learned for the fast sampler must not
         // be applied to it (ka3ak78: «звук идёт волной» with the teacher on)
@@ -465,6 +630,7 @@ object AssetManager {
         val slow = shtorm && shtormVariant(context) == VARIANT_SLOW
         engineKey = if (slow) "shtorm2:" else if (shtorm) "shtorm:" else if (teacherOn(context)) "tt:" else ""
         com.brahmadeo.supertonic.tts.SupertonicTTS.pocketFast = shtorm && shtormFastOn(context)
+        com.brahmadeo.supertonic.tts.SupertonicTTS.ruAccentDir = if (ruAccentOn(context)) ruaDir(context).absolutePath else ""
         if (slow) { denoiserInto(context, slowDir(context)); return slowDir(context) }
         return if (shtorm) shtormDir(context) else File(context.filesDir, "$MODEL_VERSION/onnx")
     }
@@ -472,8 +638,22 @@ object AssetManager {
     /** Is the engine (as last started) Shtorm? */
     val shtormActive: Boolean get() = engineKey.startsWith("shtorm")
 
+    /** Is the engine (as last started) Vanya? */
+    val vanyaActive: Boolean get() = engineKey.startsWith("vanya")
+
     /** Voice files the current model speaks with: recordings (.wav) for Shtorm, voice files (.json) for TeraTTS. */
-    fun voiceExtension(context: Context) = if (engine(context) == ENGINE_SHTORM) ".wav" else ".json"
+    fun voiceExtension(context: Context) = when (engine(context)) {
+        ENGINE_SHTORM -> ".wav"
+        ENGINE_VANYA -> VANYA_EXT
+        else -> ".json"
+    }
+
+    /** The default voice of the chosen model. */
+    fun defaultVoiceFor(ext: String) = when (ext) {
+        ".wav" -> SHTORM_DEFAULT_VOICE
+        VANYA_EXT -> VANYA_DEFAULT_VOICE
+        else -> DEFAULT_VOICE_FILE
+    }
 
     /**
      * The voice for the model that runs: the same name in its form (ru_m5.json ↔ ru_m5.wav) if there
@@ -485,6 +665,12 @@ object AssetManager {
         val f = File(first)
         val dir = f.parentFile ?: return path
         val stem = f.name.substringBeforeLast('.')
+        if (vanyaActive) {
+            if (first.endsWith(VANYA_EXT)) return first
+            // the male or female voice by the voice asked for
+            val female = CharacterVoices.isFemaleVoice(f.name)
+            return File(dir, if (female) "vanya_f1$VANYA_EXT" else VANYA_DEFAULT_VOICE).path
+        }
         return if (shtormActive) {
             listOf(f.takeIf { it.name.endsWith(".wav") }, File(dir, "$stem.wav"), File(dir, SHTORM_DEFAULT_VOICE))
                 .firstOrNull { it != null && it.isFile }?.path ?: first
@@ -543,7 +729,8 @@ object AssetManager {
 
     private fun fetchCounting(url: String, target: File, onBytes: (Long) -> Unit) {
         target.parentFile?.mkdirs()
-        val part = File(target.path + ".part")
+        // a name of its own: two downloads of one file at once no longer take each other's file away
+        val part = File(target.path + ".part" + android.os.Process.myTid())
         try {
             URL(url).openStream().use { input ->
                 FileOutputStream(part).use { output ->
