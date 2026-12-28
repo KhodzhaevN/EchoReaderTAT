@@ -24,3 +24,6 @@
   Сама таблица — CC BY-SA 4.0.
 - Быстрый Pocket: библиотеки ptts (Phonon, gradium-ai/xn-ptts) и xn (Laurent Mazare), MIT/Apache-2.0, с небольшими
   дополнениями — rust-pocketq/vendor.
+- Рисунки на медалях (app/src/main/assets/ach/icons.txt) — game-icons.net, CC BY 3.0 (creativecommons.org/licenses/by/3.0).
+  Авторы: Lorc, Delapouite, Skoll, John Colburn, Caro Asercion и другие. Взяты только контуры, координаты округлены.
+- Список частых английских слов (app/src/main/assets/ach/common_en.txt) — отобран из wordfreq (CC BY-SA 4.0); сам список — CC BY-SA 4.0.

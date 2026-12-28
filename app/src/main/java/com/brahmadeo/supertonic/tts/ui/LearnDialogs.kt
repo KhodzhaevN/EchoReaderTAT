@@ -50,6 +50,9 @@ fun WordDialog(
 ) {
     var translation by remember(word) { mutableStateOf<String?>(null) }
     var failed by remember(word) { mutableStateOf(false) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val dicts = remember(word) { com.brahmadeo.supertonic.tts.utils.DictStore.any(context) }
+    var meaning by remember(word) { mutableStateOf(false) }
     LaunchedEffect(word) {
         try {
             translation = PhraseTranslator.translate(word, phrase ?: word)
@@ -62,7 +65,8 @@ fun WordDialog(
         onDismissRequest = onDismiss,
         title = { Text(word) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            // (the articles scroll by themselves: no scroll around them)
+            Column(modifier = if (meaning) Modifier else Modifier.verticalScroll(rememberScrollState())) {
                 when {
                     tr != null -> Text(tr, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                     failed -> Text(stringResource(AppR.string.player_translate_error), style = MaterialTheme.typography.bodyMedium)
@@ -75,6 +79,11 @@ fun WordDialog(
                 }
                 TextButton(onClick = onListen, modifier = Modifier.padding(top = 4.dp)) {
                     Text(stringResource(AppR.string.word_listen))
+                }
+                // 3.16: what the reader's own dictionaries (StarDict, DSL, MDX) say of it
+                if (dicts) {
+                    if (meaning) WordMeaning(word)
+                    else TextButton(onClick = { meaning = true }) { Text(stringResource(AppR.string.dict_meaning)) }
                 }
             }
         },

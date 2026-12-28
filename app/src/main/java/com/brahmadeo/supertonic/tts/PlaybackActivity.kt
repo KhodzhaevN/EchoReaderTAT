@@ -238,8 +238,13 @@ class PlaybackActivity : ComponentActivity() {
     private fun loopSpeed(): Float =
         if (loopModeState.intValue == 2) (currentSpeed * 0.75f).coerceAtLeast(0.5f) else currentSpeed
 
+    private var loopHeard = -1       // the phrase repeated and how many times in a row (ten — a medal)
+    private var loopTimes = 0
+
     private fun playLoopPhrase() {
         if (currentText.isEmpty() || loopIndex < 0) return
+        if (loopIndex != loopHeard) { loopHeard = loopIndex; loopTimes = 0 }
+        if (++loopTimes == 10) com.brahmadeo.supertonic.tts.utils.Achievements.flag(this, "echo")
         loopArmed = false
         restartOnPlay = false
         saveState()
@@ -678,6 +683,7 @@ class PlaybackActivity : ComponentActivity() {
             }
             SupertonicTheme(voiceFile = currentVoicePath) {
                 com.brahmadeo.supertonic.tts.ui.UpdateDialogHost()
+                com.brahmadeo.supertonic.tts.ui.AchPopHost()
                 // EchoReaderTAT: «one minute» is over — a little more?
                 if (com.brahmadeo.supertonic.tts.utils.OneMinute.ended.value) {
                     val one = com.brahmadeo.supertonic.tts.utils.OneMinute

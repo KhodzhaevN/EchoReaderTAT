@@ -21,7 +21,9 @@ object ReadingBackup {
     /** 3.6: the listening statistics and «Что пропускать» — some of the store's entries ([ReadingTools.copied]). */
     private const val TOOLS = "ReadingTools"
     /** Kept whole (added where the phone has no such entry). */
-    private val FIXED = listOf("TeraBookPositions", "TeraReadingPositions", "BookVoice", "StressHere", TOOLS)
+    private val FIXED = listOf("TeraBookPositions", "TeraReadingPositions", "BookVoice", "StressHere", TOOLS,
+        // EchoReaderTAT: the medals and the cards' memory (what was learnt)
+        "AchGlobal", "BookAch", "LearnCards")
     /** The characters' voices, names, paces: one store per book («…@<hash of the book>») and a common one. */
     private val PER_BOOK = listOf("TeraCharacterVoices", "TeraCharacterAliases", "TeraCharacterSpeeds", "TeraCharacterManual")
 
@@ -110,6 +112,11 @@ object ReadingBackup {
                     other++
                     continue
                 }
+                // EchoReaderTAT: a book's medals — those of both; its minutes — the longer
+                if (name == "BookAch" && mine is Set<*> && item.optString("t") == "set") {
+                    e.putStringSet(k, mine.map { it.toString() }.toSet() + (item.optJSONArray("v")?.let { a -> (0 until a.length()).map { a.optString(it) } } ?: emptyList())); other++; continue
+                }
+                if (name == "BookAch" && mine is Long && k.startsWith("ms:")) { if (item.optLong("v") > mine) e.putLong(k, item.optLong("v")); continue }
                 if (mine != null) {
                     // a book's place: the later one wins
                     val newer = name == "TeraBookPositions" && (mine as? String)?.let { m ->

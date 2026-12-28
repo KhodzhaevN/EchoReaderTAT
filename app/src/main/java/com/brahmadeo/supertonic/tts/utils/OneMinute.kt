@@ -17,7 +17,11 @@ object OneMinute {
 
     /** [minutes] of listening, then the question. */
     fun start(c: Context, minutes: Int = 1) {
-        p(c).edit().putBoolean("one_min", true).apply()
+        val today = java.time.LocalDate.now()
+        val e = p(c).edit().putBoolean("one_min", true)
+        // (how long «one minute» grows into — a medal of its own: counted from the day's first one)
+        if (p(c).getLong("one_day", -1L) != today.toEpochDay()) e.putLong("one_day", today.toEpochDay()).putInt("one_from", GoalCoach.minutesOn(c, today))
+        e.apply()
         ended.value = false
         SleepTimer.set(c, minutes, remember = false)
     }

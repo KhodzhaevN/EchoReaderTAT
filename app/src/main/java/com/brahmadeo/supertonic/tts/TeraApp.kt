@@ -14,9 +14,10 @@ class TeraApp : Application() {
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             private var shown = 0
             override fun onActivityResumed(a: Activity) {
+                com.brahmadeo.supertonic.tts.utils.Achievements.front = true
                 if (shown++ == 0) try { com.brahmadeo.supertonic.tts.utils.RemotePrep.resume(applicationContext) } catch (e: Exception) { }
             }
-            override fun onActivityPaused(a: Activity) { shown = (shown - 1).coerceAtLeast(0) }
+            override fun onActivityPaused(a: Activity) { shown = (shown - 1).coerceAtLeast(0); com.brahmadeo.supertonic.tts.utils.Achievements.front = shown > 0 }
             override fun onActivityCreated(a: Activity, b: Bundle?) {}
             override fun onActivityStarted(a: Activity) {}
             override fun onActivityStopped(a: Activity) {}

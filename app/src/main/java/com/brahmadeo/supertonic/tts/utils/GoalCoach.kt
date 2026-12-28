@@ -20,9 +20,8 @@ import java.time.ZoneId
  * EchoReaderTAT: what keeps the reading going day after day.
  *  - An evening reminder (20:00 by default) — only when today's goal is not reached yet: the streak at stake,
  *    the cards waiting, or a word of encouragement (a different one each day).
- *  - «Goal reached» when the voice has read the day's minutes: the streak, a new badge if one was earned.
- *  - Experience and levels: minutes read + cards repeated + books finished; badges for streaks, hours,
- *    words learnt, books.
+ *  - «Goal reached» when the voice has read the day's minutes: the streak.
+ *  - Experience and levels: minutes read + cards repeated + books finished (the medals: [Achievements]).
  * The numbers come from ReadingTools (listening minutes by day) and the cards (LearnActivity).
  */
 object GoalCoach {
@@ -77,48 +76,12 @@ object GoalCoach {
             50 * (level - 1) * (level - 1), 50 * level * level)
     }
 
-    // ------------------------------------------------------------------ badges
-
-    class Badge(val id: String, val icon: String, val title: String, val hint: String)
-
-    /** Every badge and whether it is earned. */
-    fun badges(st: Stats, bestStreak: Int): List<Pair<Badge, Boolean>> = listOf(
-        Badge("first", "🌱", "Первый шаг", "Цель дня выполнена") to (bestStreak >= 1),
-        Badge("s3", "🔥", "3 дня подряд", "Серия из 3 дней") to (bestStreak >= 3),
-        Badge("s7", "⚡", "Неделя", "Серия из 7 дней") to (bestStreak >= 7),
-        Badge("s30", "🏆", "Месяц", "Серия из 30 дней") to (bestStreak >= 30),
-        Badge("s100", "👑", "100 дней", "Серия из 100 дней") to (bestStreak >= 100),
-        Badge("h1", "🎧", "Первый час", "1 час чтения") to (st.totalMin >= 60),
-        Badge("h10", "📖", "10 часов", "10 часов чтения") to (st.totalMin >= 600),
-        Badge("h50", "🚀", "50 часов", "50 часов чтения") to (st.totalMin >= 3000),
-        Badge("w10", "🧠", "10 слов", "10 слов выучено") to (st.learnt >= 10),
-        Badge("w100", "💎", "100 слов", "100 слов выучено") to (st.learnt >= 100),
-        Badge("w500", "🌟", "500 слов", "500 слов выучено") to (st.learnt >= 500),
-        Badge("b1", "📕", "Книга", "Первая дочитанная книга") to (st.books >= 1),
-        Badge("b5", "📚", "5 книг", "5 дочитанных книг") to (st.books >= 5)
-    )
+    // ------------------------------------------------------------------ the best streak
 
     fun bestStreak(c: Context, st: Stats): Int {
         val best = maxOf(p(c).getInt("best_streak", 0), st.streak)
         if (best != p(c).getInt("best_streak", 0)) p(c).edit().putInt("best_streak", best).apply()
         return best
-    }
-
-    /** Badges earned since they were last looked at (and marks them as known). */
-    fun newBadges(c: Context, st: Stats): List<Badge> {
-        val known = p(c).getStringSet("badges", emptySet()).orEmpty()
-        val earned = badges(st, bestStreak(c, st)).filter { it.second }.map { it.first }
-        val fresh = earned.filter { it.id !in known }
-        if (fresh.isNotEmpty()) p(c).edit().putStringSet("badges", known + fresh.map { it.id }).apply()
-        return fresh
-    }
-
-    /** Badges not yet shown in «Прогресс» (they pop there once). */
-    fun unseen(c: Context): Set<String> = p(c).getStringSet("badges_unseen", emptySet()).orEmpty()
-    fun markSeen(c: Context) = p(c).edit().remove("badges_unseen").apply()
-    private fun addUnseen(c: Context, ids: List<String>) {
-        if (ids.isEmpty()) return
-        p(c).edit().putStringSet("badges_unseen", unseen(c) + ids).apply()
     }
 
     // ------------------------------------------------------------------ the words
@@ -244,11 +207,11 @@ object GoalCoach {
             val st = stats(c)
             if (st.today < st.goal) return
             p(c).edit().putString("celebrated", today).apply()
-            val fresh = newBadges(c, st)
-            addUnseen(c, fresh.map { it.id })
+            // reached with the day almost over: a medal of its own; the streak's medals — at once
+            val now = java.time.LocalTime.now()
+            Achievements.check(c, if (now.hour == 23 && now.minute >= 30) setOf("lastcall") else emptySet())
             val title = if (st.streak > 1) "🎉 Цель выполнена! 🔥 ${st.streak} ${days(st.streak)} подряд" else "🎉 Цель на сегодня выполнена!"
-            val text = if (fresh.isNotEmpty()) "Новый значок: ${fresh.first().icon} ${fresh.first().title}. Уровень ${st.level}."
-                else "${st.today} мин сегодня · уровень ${st.level}. Так держать!"
+            val text = "${st.today} мин сегодня · уровень ${st.level}. Так держать!"
             notify(c, ID_DONE, title, text)
             // nothing to remind of tonight
             NotificationManagerCompat.from(c).cancel(ID_REMIND)

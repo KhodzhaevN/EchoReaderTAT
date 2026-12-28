@@ -266,6 +266,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SupertonicTheme(voiceFile = viewModel.selectedVoiceFile.value) {
+                com.brahmadeo.supertonic.tts.ui.AchPopHost()
                 if (choosingVoice.value) {
                     com.brahmadeo.supertonic.tts.ui.FirstVoiceScreen(
                         lifecycle = lifecycle,
