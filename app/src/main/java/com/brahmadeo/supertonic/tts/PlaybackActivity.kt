@@ -228,6 +228,7 @@ class PlaybackActivity : ComponentActivity() {
         val added = com.brahmadeo.supertonic.tts.utils.Quotes.add(this, book, chapterTitle(), word, tr = tr, ex = phrase ?: word)
         Toast.makeText(this, getString(if (added) R.string.word_saved else R.string.word_already), Toast.LENGTH_SHORT).show()
         quotesTick.intValue++
+        if (added) com.brahmadeo.supertonic.tts.utils.ContexLink.soon(this, force = true)
     }
 
     // ---- one phrase again and again (🔁), at the reading's pace or slower ----

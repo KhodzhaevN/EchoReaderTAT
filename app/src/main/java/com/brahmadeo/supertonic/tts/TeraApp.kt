@@ -15,6 +15,7 @@ class TeraApp : Application() {
             private var shown = 0
             override fun onActivityResumed(a: Activity) {
                 com.brahmadeo.supertonic.tts.utils.Achievements.front = true
+                com.brahmadeo.supertonic.tts.utils.ContexLink.soon(applicationContext)
                 if (shown++ == 0) try { com.brahmadeo.supertonic.tts.utils.RemotePrep.resume(applicationContext) } catch (e: Exception) { }
             }
             override fun onActivityPaused(a: Activity) { shown = (shown - 1).coerceAtLeast(0); com.brahmadeo.supertonic.tts.utils.Achievements.front = shown > 0 }

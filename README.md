@@ -105,7 +105,8 @@ flowchart LR
 - **[EchoReaderTAT для iPhone](https://github.com/KhodzhaevN/EchoReaderTAT-iOS)** — родное приложение на Swift
 - **[ContexTAT](https://github.com/KhodzhaevN/ContexTAT)** — перевод слов с экрана в играх и программах для Windows
 
-Словарик переносится между ними таблицей TSV.
+С [ContexTAT для Android](https://github.com/KhodzhaevN/ContexTAT-Android) словарь общий: слова из книг и ответы в карточках передаются сами,
+а через него — и на компьютер. С остальными словарик переносится таблицей TSV.
 
 ## Благодарности и лицензия
 

@@ -107,6 +107,11 @@ class LearnActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) =
         super.attachBaseContext(com.brahmadeo.supertonic.tts.utils.AppLanguage.wrap(newBase))
 
+    override fun onStop() {
+        super.onStop()
+        com.brahmadeo.supertonic.tts.utils.ContexLink.soon(this, force = true)      // the answers — to the common dictionary
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val tab = intent.getIntExtra("tab", 0)
@@ -119,7 +124,7 @@ class LearnActivity : ComponentActivity() {
 internal object Cards {
     private fun p(c: Context) = c.getSharedPreferences("LearnCards", Context.MODE_PRIVATE)
     /** days to the next showing, by box */
-    private val STEPS = intArrayOf(0, 1, 3, 7, 14, 30, 60)
+    internal val STEPS = intArrayOf(0, 1, 3, 7, 14, 30, 60)
     const val LEARNT_BOX = 3
 
     class Card(
@@ -128,6 +133,18 @@ internal object Cards {
     )
 
     private fun keyOf(q: Quotes.Quote) = q.text.trim().lowercase(Locale.ROOT)
+
+    /** For the common dictionary with ContexTAT: the box, the day due, when it was answered (ms); null — never answered. */
+    fun record(c: Context, word: String): Triple<Int, Long, Long>? {
+        val r = p(c).getString("c:" + word.trim().lowercase(Locale.ROOT), null)?.split(',') ?: return null
+        val box = (r.getOrNull(0)?.toIntOrNull() ?: return null).coerceIn(0, STEPS.size - 1)
+        val due = r.getOrNull(1)?.toLongOrNull() ?: return null
+        // (answers of the older versions have no time: the day it was moved to this box, at noon)
+        return Triple(box, due, r.getOrNull(2)?.toLongOrNull() ?: ((due - STEPS[box]) * 86_400_000L + 43_200_000L))
+    }
+    /** An answer given in ContexTAT. */
+    fun keep(c: Context, word: String, box: Int, due: Long, at: Long) =
+        p(c).edit().putString("c:" + word.trim().lowercase(Locale.ROOT), "$box,$due,$at").apply()
 
     fun all(c: Context): List<Card> {
         val prefs = p(c)
@@ -158,7 +175,7 @@ internal object Cards {
         val due = LocalDate.now().toEpochDay() + STEPS[box]
         // (remembered in a row: a medal of its own)
         val combo = if (remembered) p(c).getInt("combo", 0) + 1 else 0
-        val e = p(c).edit().putString("c:${card.key}", "$box,$due").putInt("reviews", reviews(c) + 1).putInt("combo", combo)
+        val e = p(c).edit().putString("c:${card.key}", "$box,$due,${System.currentTimeMillis()}").putInt("reviews", reviews(c) + 1).putInt("combo", combo)
         if (combo > p(c).getInt("combo_best", 0)) e.putInt("combo_best", combo)
         // a word just learnt: counted in its month (the recap)
         if (box == LEARNT_BOX && card.box < LEARNT_BOX) {
