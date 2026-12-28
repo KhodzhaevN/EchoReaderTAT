@@ -22,10 +22,20 @@ object BookProgress {
     private val lock = Mutex()
 
     private fun key(f: File) = f.name + "#" + f.length()
+    private fun oldKey(c: Context, f: File) = key(f) + if (ReadingTools.footnotes(c)) "#notes" else ""
+    // 3.9: the text put right anew has other keys (see OldHyphens)
+    private fun lengthKey(c: Context, f: File) = oldKey(c, f) + if (OldHyphens.has(c, f.name)) "" else "#39"
+
+    // The other mode can have a different text key or a separate endnotes chapter.
+    fun chapterKeys(context: Context, path: String): Set<String>? =
+        context.getSharedPreferences(PREFS, 0).getStringSet("keys:" + lengthKey(context, File(path)), null)
 
     /** Characters of each chapter with real text (reading-order index → length), if known already. */
-    fun cachedLengths(context: Context, path: String): Map<Int, Int>? {
-        val s = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(key(File(path)), null) ?: return null
+    fun cachedLengths(context: Context, path: String): Map<Int, Int>? =
+        lengthsAt(context, lengthKey(context, File(path))) ?: lengthsAt(context, oldKey(context, File(path)))
+
+    private fun lengthsAt(context: Context, key: String): Map<Int, Int>? {
+        val s = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(key, null) ?: return null
         return try {
             s.split(',').filter { it.contains(':') }.associate { p -> p.substringBefore(':').toInt() to p.substringAfter(':').toInt() }
                 .takeIf { it.isNotEmpty() }
@@ -34,22 +44,28 @@ object BookProgress {
 
     /** As [cachedLengths], worked out (the book opened, every chapter's text taken) if not known yet. */
     suspend fun lengths(context: Context, path: String): Map<Int, Int>? = withContext(Dispatchers.IO) {
-        cachedLengths(context, path)?.let { return@withContext it }
+        lengthsAt(context, lengthKey(context, File(path)))?.let { return@withContext it }
         lock.withLock {
-            cachedLengths(context, path)?.let { return@withLock it }
+            lengthsAt(context, lengthKey(context, File(path)))?.let { return@withLock it }
             val f = File(path)
             if (!f.exists()) return@withLock null
+            val cacheKey = lengthKey(context, f)
             val parser = EbookParser(context)
             val pub = parser.openPublication(f).getOrNull() ?: return@withLock null
             try {
                 val m = LinkedHashMap<Int, Int>()
+                val keys = HashSet<String>()
                 for ((i, link) in pub.readingOrder.withIndex()) {
                     val t = parser.extractText(pub, link).getOrNull()?.trim() ?: continue
-                    if (t.length >= BookSession.MIN_CHAPTER_CHARS) m[i] = t.length
+                    if (t.length < BookSession.MIN_CHAPTER_CHARS) continue
+                    m[i] = t.length
+                    keys.add(BookPrep.textKey(t))
+                    if (!t.endsWith(" .")) keys.add(BookPrep.textKey("$t ."))
                 }
-                if (m.isEmpty()) return@withLock null
+                if (m.isEmpty() || cacheKey != lengthKey(context, f)) return@withLock null
                 context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                    .putString(key(f), m.entries.joinToString(",") { "${it.key}:${it.value}" }).apply()
+                    .putStringSet("keys:$cacheKey", keys)
+                    .putString(cacheKey, m.entries.joinToString(",") { "${it.key}:${it.value}" }).apply()
                 m
             } catch (e: Throwable) {
                 Log.w("TeraBook", "lengths: ${e.message}"); null

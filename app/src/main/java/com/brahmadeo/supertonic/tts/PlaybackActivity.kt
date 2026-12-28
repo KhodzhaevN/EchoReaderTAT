@@ -19,6 +19,9 @@ import com.brahmadeo.supertonic.tts.service.PlaybackService
 import com.brahmadeo.supertonic.tts.ui.PlaybackScreen
 import com.brahmadeo.supertonic.tts.ui.theme.SupertonicTheme
 import com.brahmadeo.supertonic.tts.utils.TextNormalizer
+import com.brahmadeo.supertonic.tts.utils.BookSpeech
+import com.brahmadeo.supertonic.tts.utils.DialogueAnalyzer2
+import com.brahmadeo.supertonic.tts.utils.mainPhrase
 import java.io.File
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,6 +45,7 @@ class PlaybackActivity : ComponentActivity() {
     private var isBound = false
 
     // Reactive State
+    private val notesMode = mutableStateOf(false)
     private var sentencesState = mutableStateOf<List<String>>(emptyList())
     private var textState = mutableStateOf("")   // the chapter as it is, for the book page
     private var isBookState = mutableStateOf(false)  // the text is a chapter of the open book
@@ -133,7 +137,7 @@ class PlaybackActivity : ComponentActivity() {
                     val pr = prepared(text)
                     lookAside(chapter, text, -1, pick = { s ->
                         val ranges = com.brahmadeo.supertonic.tts.utils.DialogueAnalyzer2.locateRanges(pr, s)
-                        ranges.indexOfLast { it != null && it.first <= offset }.coerceAtLeast(0)
+                        s.mainPhrase(ranges.indexOfLast { it != null && it.first <= offset }.coerceAtLeast(0))
                     })
                 } else openChapterAt(text, offset)
             }
@@ -162,7 +166,7 @@ class PlaybackActivity : ComponentActivity() {
             .putLong("last_text_time", System.currentTimeMillis().also { textLoadedAt = it }).apply()
         setupList(prepared)
         val ranges = com.brahmadeo.supertonic.tts.utils.DialogueAnalyzer2.locateRanges(prepared, sentencesState.value)
-        val idx = ranges.indexOfLast { it != null && it.first <= offset }.coerceAtLeast(0)
+        val idx = sentencesState.value.mainPhrase(ranges.indexOfLast { it != null && it.first <= offset }.coerceAtLeast(0))
         currentIndexState.intValue = idx
         jumpSeq.intValue++
         if (wasPlaying) playFromIndex(idx)
@@ -338,6 +342,8 @@ class PlaybackActivity : ComponentActivity() {
         endPeek(show = true)
         val path = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this) ?: return
         tocLauncher.launch(Intent(this, EbookOutlineActivity::class.java).putExtra(EbookOutlineActivity.EXTRA_URI, path)
+            // the contents themselves, even of a book that opens straight at its text (3.15)
+            .putExtra(EbookOutlineActivity.EXTRA_CONTINUE, false)
             .putExtra(EbookOutlineActivity.EXTRA_LOOK, voiceAlive()))
     }
 
@@ -486,6 +492,8 @@ class PlaybackActivity : ComponentActivity() {
                 if (isExportingState.value) {
                     exportCurrentState.intValue = current
                     exportTotalState.intValue = total
+                } else if (PlaybackService.exporting) {
+                    // a book being saved by itself or from the settings (3.18): not the reading's place
                 } else if (peekState.value != null) {
                     voiceIndex = current
                     updateIndexState(current)
@@ -610,6 +618,16 @@ class PlaybackActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         com.brahmadeo.supertonic.tts.utils.NoAutofill.apply(this)
         recreated = savedInstanceState != null
+        // 3.8: made anew (the phone closed the app overnight): the Intent still held the chapter the book was
+        // OPENED at. The voice had gone on to later chapters since — and the book went back to that old chapter,
+        // from its start, and the place reached was written over. The text read last is taken instead, at its
+        // place, and waits for "Play".
+        if (recreated && !getSharedPreferences("SupertonicPrefs", MODE_PRIVATE).getString("last_text", "").isNullOrEmpty()) {
+            intent.removeExtra(EXTRA_TEXT)
+            intent.removeExtra("fresh")
+            intent.putExtra("is_resume", true).putExtra("no_autoplay", true)
+        }
+        notesMode.value = com.brahmadeo.supertonic.tts.utils.ReadingTools.footnotes(this)
 
         currentText = com.brahmadeo.supertonic.tts.utils.TextHandoff.unwrap(this, intent.getStringExtra(EXTRA_TEXT)) ?: ""
         currentVoicePath = intent.getStringExtra(EXTRA_VOICE_PATH) ?: ""
@@ -645,9 +663,9 @@ class PlaybackActivity : ComponentActivity() {
             com.brahmadeo.supertonic.tts.utils.BookSession.log(this, "reader opened to resume" +
                 if (savedInstanceState != null) " (recreated after the app was closed by the system)" else "")
             com.brahmadeo.supertonic.tts.utils.BookSession.adopt(this, currentText)
-            PlaybackService.resumeIndex(this, currentText, sentencesState.value, currentSpeed)?.let {
-                currentIndexState.intValue = it
-            }
+            val at = PlaybackService.resumeIndex(this, currentText, sentencesState.value, currentSpeed)
+            // (3.8: made anew with no place kept for this text: its start, not the phrase number of another book)
+            if (at != null) currentIndexState.intValue = at else if (recreated) currentIndexState.intValue = 0
         }
 
         setContent {
@@ -688,7 +706,7 @@ class PlaybackActivity : ComponentActivity() {
                 // the place in the whole book: its chapters counted once (in the background), then kept
                 var bookLens by remember { mutableStateOf<Map<Int, Int>?>(null) }
                 var chapterIdx by remember { mutableStateOf(-1) }
-                LaunchedEffect(textState.value, isBookState.value) {
+                LaunchedEffect(textState.value, isBookState.value, notesMode.value) {
                     if (!isBookState.value) { bookLens = null; return@LaunchedEffect }
                     chapterIdx = peekState.value?.shown ?: com.brahmadeo.supertonic.tts.utils.BookSession.currentIndex(this@PlaybackActivity)
                     val path = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this@PlaybackActivity) ?: return@LaunchedEffect
@@ -712,6 +730,7 @@ class PlaybackActivity : ComponentActivity() {
                         com.brahmadeo.supertonic.tts.utils.AssetManager.chooseShtormVariant(this@PlaybackActivity, v)
                         try { startService(Intent(this@PlaybackActivity, PlaybackService::class.java).setAction("RESET_ENGINE")) } catch (_: Exception) { }
                     },
+                    onFootnotes = { on -> changeFootnotes(on) },
                     onRoles = { on -> com.brahmadeo.supertonic.tts.utils.RolePrefs.setEnabled(this@PlaybackActivity, on); restartReading() },
                     onQuote = { i -> addQuote(i) },
                     onQuotes = { quotesOpenState.value = true },
@@ -936,6 +955,7 @@ class PlaybackActivity : ComponentActivity() {
                                 if (lm.stressOf(this@PlaybackActivity, w) >= 0) null else lm.replacementOf(this@PlaybackActivity, w)
                             }
                         },
+                        meaning = remember(w) { com.brahmadeo.supertonic.tts.utils.DictStore.any(this@PlaybackActivity) },
                         onListen = { stressed ->
                             startService(Intent(this@PlaybackActivity, PlaybackService::class.java)
                                 .setAction(PlaybackService.ACTION_PREVIEW)
@@ -1016,6 +1036,12 @@ class PlaybackActivity : ComponentActivity() {
 
     private var watch: kotlinx.coroutines.Job? = null
 
+    /** 3.17: a touch or a key — the screen stays on for reading by eye (see EYE_MINUTES). */
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        com.brahmadeo.supertonic.tts.ui.BookFont.touch()
+    }
+
     override fun onPause() {
         super.onPause()
         watch?.cancel(); watch = null
@@ -1062,11 +1088,49 @@ class PlaybackActivity : ComponentActivity() {
         }
     }
 
-    private fun splitOf(text: String): List<String> = TextNormalizer().splitIntoSentences(text, currentLang)
+    private fun splitOf(text: String): List<String> {
+        val peekBook = if (peekState.value != null)
+            com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this)?.let { File(it).name } else null
+        return BookSpeech.split(this, TextNormalizer(), text, currentLang, peekBook)
+    }
+
+    private fun changeFootnotes(on: Boolean) {
+        val bs = com.brahmadeo.supertonic.tts.utils.BookSession
+        endPeek(show = true)
+        com.brahmadeo.supertonic.tts.utils.ReadingTools.set(this, "footnotes", on)
+        notesMode.value = on
+        val path = bs.currentPath(this) ?: return
+        val before = currentText
+        val chapter = bs.indexOf(this, before) ?: return
+        val old = sentencesState.value
+        uiScope.launch {
+            val raw = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                val parser = com.brahmadeo.supertonic.tts.utils.EbookParser(this@PlaybackActivity)
+                val pub = parser.openPublication(File(path)).getOrNull() ?: return@withContext null
+                try {
+                    val link = pub.readingOrder.getOrNull(chapter) ?: return@withContext null
+                    parser.extractText(pub, link).getOrNull()
+                } finally { pub.close() }
+            }
+            if (raw.isNullOrBlank() || currentText != before || bs.currentPath(this@PlaybackActivity) != path ||
+                com.brahmadeo.supertonic.tts.utils.ReadingTools.footnotes(this@PlaybackActivity) != on) return@launch
+            val idx = currentIndexState.intValue.coerceAtLeast(0)
+            val offset = DialogueAnalyzer2.locateRanges(before, old).getOrNull(idx)?.first ?: 0
+            val position = com.brahmadeo.supertonic.tts.utils.BookPositions
+            val place = com.brahmadeo.supertonic.tts.utils.BookPositions.Pos(chapter, offset.toFloat() / before.length.coerceAtLeast(1), before.drop(offset).take(80))
+            bs.moveTo(this@PlaybackActivity, chapter, raw)
+            if (prepared(raw) == before && splitOf(before) == old) return@launch
+            backState.value = null
+            pendingAt = -1.0
+            openChapter(raw, atPlace = false, play = isPlayingState.value, mark = false, pick = { text, phrases ->
+                val at = position.offsetIn(text, place)
+                DialogueAnalyzer2.locateRanges(text, phrases).indexOfFirst { it != null && it.last >= at }.coerceAtLeast(0)
+            })
+        }
+    }
 
     private fun setupList(text: String, adopt: Boolean = true) {
-        val normalizer = TextNormalizer()
-        val sentences = normalizer.splitIntoSentences(text, currentLang)
+        val sentences = splitOf(text)
         if (text != textState.value) loopOff()
         textState.value = text
         // a chapter of the open book (seen before): contents and chapter arrows are offered
@@ -1291,9 +1355,10 @@ class PlaybackActivity : ComponentActivity() {
     /** (seq, phrase): show the phrase without the voice going there. */
     private val lookAtState = mutableStateOf(0 to -1)
 
-    /** ★: phrase [i] (the one being heard) to the book's quotes. */
-    private fun addQuote(i: Int) {
+    /** ★: phrase [index] (the one being heard) to the book's quotes. */
+    private fun addQuote(index: Int) {
         val phrases = sentencesState.value
+        val i = phrases.mainPhrase(index)
         val s = phrases.getOrNull(i) ?: return
         val text = currentText
         val book = com.brahmadeo.supertonic.tts.utils.BookSession.scopeFor(this, text)
@@ -1346,7 +1411,8 @@ class PlaybackActivity : ComponentActivity() {
         val ch = bs.indexOf(this, text)
         if (ch != null && ch >= 0 && idx in phrases.indices) {
             com.brahmadeo.supertonic.tts.utils.ReadingTools.rememberPlace(this, bs.scopeFor(this, text),
-                ch, idx, phrases[idx], -1)
+                ch, phrases.mainPhrase(idx), phrases[phrases.mainPhrase(idx)],
+                DialogueAnalyzer2.locateRanges(text, phrases).getOrNull(idx)?.first ?: -1)
         }
         backState.value?.let { b -> if (now - b.at < BACK_SHOWN) { b.at = now; backTick.intValue++; return } }
         // 2.37: the very second heard (a chapter from its file), not only the phrase
@@ -1391,7 +1457,8 @@ class PlaybackActivity : ComponentActivity() {
         val voiceCh = bs.currentIndex(this)
         val p = peekState.value
         val vIdx = if (p != null) voiceIndex else currentIndexState.intValue.coerceAtLeast(0)
-        val vCount = (p?.voiceSentences ?: sentencesState.value).size.coerceAtLeast(1)
+        val voicePhrases = p?.voiceSentences ?: sentencesState.value
+        val voiceText = p?.voiceText ?: currentText
         val qBook = bs.scopeFor(this, p?.voiceText ?: currentText)
         uiScope.launch {
             val ctx = this@PlaybackActivity
@@ -1413,8 +1480,11 @@ class PlaybackActivity : ComponentActivity() {
                         if (at !in t.indices) return@mapNotNull null
                         com.brahmadeo.supertonic.tts.utils.BookProgress.share(lens, q.ch, at.toFloat() / t.length.coerceAtLeast(1))?.let { it to q.text }
                     }
+                    val voiceOffset = DialogueAnalyzer2.locateRanges(voiceText, voicePhrases).getOrNull(vIdx)?.first
+                    val share = if (voiceOffset != null) voiceOffset.toFloat() / voiceText.length.coerceAtLeast(1)
+                        else vIdx.toFloat() / voicePhrases.size.coerceAtLeast(1)
                     com.brahmadeo.supertonic.tts.ui.TimelineData(lens, chapters.associate { it.index to (it.title ?: "") }, ready, quotes) to
-                        com.brahmadeo.supertonic.tts.utils.BookProgress.share(lens, voiceCh, vIdx.toFloat() / vCount)
+                        com.brahmadeo.supertonic.tts.utils.BookProgress.share(lens, voiceCh, share)
                 } catch (e: Exception) { null }
             }
             timelineVoice.value = got?.second
@@ -1424,11 +1494,11 @@ class PlaybackActivity : ComponentActivity() {
 
     /** The phrase of [s] at [share] of its letters. */
     private fun phraseAt(s: List<String>, share: Float): Int {
-        val total = s.sumOf { it.length }.coerceAtLeast(1)
+        val total = s.indices.sumOf { if (it == s.mainPhrase(it)) s[it].length else 0 }.coerceAtLeast(1)
         val want = share * total
         var acc = 0
-        for ((k, x) in s.withIndex()) { acc += x.length; if (acc > want) return k }
-        return (s.size - 1).coerceAtLeast(0)
+        for ((k, x) in s.withIndex()) { if (s.mainPhrase(k) == k) acc += x.length; if (acc > want) return k }
+        return s.mainPhrase(s.lastIndex.coerceAtLeast(0))
     }
 
     /** Chapter [ch] at [share]: looked at (the voice reads on) or read from ([read]). */
@@ -1610,14 +1680,7 @@ class PlaybackActivity : ComponentActivity() {
         File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "Supertonic Audio")
 
     /** The book's name, fit for a folder name; null if no book is being read. */
-    private fun bookFileName(): String? {
-        val path = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this) ?: return null
-        val utils = com.brahmadeo.supertonic.tts.utils.EbookManager
-        val title = utils.getRecentBooks(this).firstOrNull { it.path == path }?.let { utils.displayTitle(this, it) }
-            ?: utils.readableTitle(utils.originalName(this, path)) ?: getString(R.string.export_book_default_name)
-        return com.brahmadeo.supertonic.tts.utils.AudioPublisher.safeName(title)
-            .ifEmpty { getString(R.string.export_book_default_name) }
-    }
+    private fun bookFileName(): String? = com.brahmadeo.supertonic.tts.utils.BookSession.folderName(this)
 
     /**
      * The text on screen to an audio file. A chapter of a book goes to the book's folder as

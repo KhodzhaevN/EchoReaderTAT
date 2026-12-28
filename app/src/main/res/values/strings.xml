@@ -38,10 +38,10 @@
     <string name="added_to_queue">Added to queue</string>
 
     <string name="model_download_title">Download TeraTTS models?</string>
-    <string name="model_download_message">TeraTTS speaks Russian and English and needs a one-time download (~390 MB). Download now?</string>
+    <string name="model_download_message">TeraTTS speaks Russian and English and needs a one-time download (~206 MB). Download now?</string>
     <string name="model_download_button">Download</string>
     <string name="model_delete_title">Delete TTS Models?</string>
-    <string name="model_delete_message">This will remove the TeraTTS models and voices to free up space (~390 MB). You can download them again later.</string>
+    <string name="model_delete_message">This will remove the TeraTTS models and voices to free up space. You can download them again later.</string>
     <string name="model_deleted_msg">TTS models deleted</string>
 
     <!-- Playback Activity -->
@@ -208,11 +208,13 @@
     <string name="open_player">Player</string>
     <string name="outline_continue">▶ Continue where you stopped</string>
     <string name="outline_chapter_n">Chapter %1$d</string>
-    <string name="fast_cores_title">Fast cores only</string>
+    <string name="threads_title">Threads used by the voice</string>
+    <string name="threads_all">All cores (%1$d)</string>
+    <string name="threads_fast">Fast cores (%1$d)</string>
+    <string name="threads_two">2 threads</string>
     <string name="lean_memory_title">Save memory</string>
     <string name="lean_memory_desc">The voice and roles models run without ONNX Runtime memory pools: less memory while a book is read, a little slower. Applied from the next phrase.</string>
-    <string name="fast_cores_desc">Synthesis on %1$d fast cores of %2$d instead of all. Faster on some phones, slower on others — compare the speed in the notification. Applies from the next phrase.</string>
-    <string name="fast_cores_same">Fast cores could not be told apart on this device: the switch changes nothing.</string>
+    <string name="threads_desc">More threads are not always faster. Pocket was made for 2: on many phones the speed is the same with less load and heat. The speed test shows what suits your phone. Applies from the next phrase.</string>
     <string name="keep_ready_title">Keep the engine ready</string>
     <string name="keep_ready_desc">The engine stays in memory with a “Running…” notification: instant start and reliable screen-off reading on Huawei. Off: memory is freed 3 minutes after reading and the system may close the process.</string>
     <string name="roles_title">Reading by roles</string>
@@ -289,11 +291,12 @@
     <string name="search_history_placeholder">Search history...</string>
     <string name="action_retry_download">Retry Download</string>
     <string name="download_use_vanya">Use «Tiny Vanya» instead (about 105 MB, smaller and faster)</string>
-    <string name="download_intro">Downloading TeraTTS models (~390 MB, Russian and English). This happens only once.</string>
+    <string name="download_intro">Downloading TeraTTS models (~206 MB, Russian and English). This happens only once.</string>
     <string name="download_failed">Download Failed</string>
     <string name="download_in_progress">Downloading Models</string>
     <string name="edit_rule_title">Edit Rule</string>
     <string name="regex_mode_label">Regex Mode</string>
+    <string name="regex_inside_words">This will also change the insides of other words. For a separate word or abbreviation turn the regex mode off.</string>
     <string name="regex_pattern_label">Regex Pattern</string>
     <string name="fields_empty_msg">Fields cannot be empty</string>
     <string name="connecting">Connecting…</string>
@@ -378,7 +381,7 @@
     <string name="noise_scale_stable">steady</string>
     <string name="noise_scale_lively">lively</string>
     <string name="speed_test_title">Speed test</string>
-    <string name="speed_test_desc">For the engine chosen now (each engine has its own mode). Now: %1$s. Tap: the app tries all cores and fast cores only (for TeraTTS also the XNNPACK accelerator), about 1–2 minutes, and keeps the fastest.</string>
+    <string name="speed_test_desc">For the engine chosen now (each engine has its own mode). Now: %1$s. Tap: the app tries all cores, the fast cores and 2 threads (for TeraTTS also the XNNPACK accelerator), about 2 minutes, and keeps the fastest; 2 threads if they are nearly as fast.</string>
     <string name="speed_test_last">Last test: %1$s</string>
     <string name="speed_test_busy">Stop reading or saving first</string>
     <string name="speed_test_starting">Starting…</string>
@@ -386,6 +389,7 @@
     <string name="speed_test_measuring">%1$s: measuring…</string>
     <string name="speed_test_mode_all">all cores</string>
     <string name="speed_test_mode_fast">fast cores only</string>
+    <string name="speed_test_mode_two">2 threads</string>
     <string name="speed_test_mode_xnn">XNNPACK</string>
     <string name="speed_test_line">%1$s — ×%2$s</string>
     <string name="speed_test_failed">%1$s — did not start</string>
@@ -498,7 +502,7 @@
     <string name="settings_reading">Reading aloud</string>
     <string name="settings_reading_desc">Pauses, punctuation, English words, music, text splitting</string>
     <string name="settings_stress">Stress and dictionary</string>
-    <string name="settings_stress_desc">Stress dictionary, your own pronunciation rules</string>
+    <string name="settings_stress_desc">Offline dictionaries, stress, your own pronunciation rules</string>
     <string name="settings_roles">Reading by roles</string>
     <string name="settings_roles_desc">Narrator and character voices, loudness and pace</string>
     <string name="settings_perf">Performance</string>
@@ -612,7 +616,7 @@
     <string name="voice_note_noisy">Background noise is heard (the voice is only %1$d dB louder): the voice will carry it into the reading. Record in silence.</string>
     <string name="voice_note_short">Less than 6 seconds of clean speech: 6–10 seconds of whole phrases is better.</string>
     <string name="shtorm_quality_title">Sound quality</string>
-    <string name="shtorm_quality_desc">How many steps the network takes for each bit of sound: more is cleaner but slower (2 steps about +10% time, 4 about +20%). From the next phrase.</string>
+    <string name="shtorm_quality_desc" formatted="false">How many steps the network takes for each bit of sound: more is cleaner but slower (2 steps about +10% time, 4 about +20%). From the next phrase.</string>
     <string name="shtorm_quality_fast">Has no effect with the fast engine (q4k): it takes one step. Turn the fast engine off to choose quality.</string>
     <string name="shtorm_quality_1">Usual</string>
     <string name="shtorm_quality_2">High</string>
@@ -642,7 +646,7 @@
     <string name="prep_failed_chapter">chapter %1$d: %2$s</string>
     <string name="prep_why_engine">the voice engine could not be loaded</string>
     <string name="prep_why_write">chapter %1$d could not be saved (out of space?)</string>
-    <string name="prep_note_done_except">Ready, except: %1$s. These chapters are read live and prepared again next time.</string>
+    <string name="prep_note_done_except">Ready, except: %1$s. These chapters are read live. To try them again tap «Start now».</string>
     <string name="prep_note_reading">Stopped: the reading started. It goes on after it, if the phone is on the charger.</string>
     <string name="prep_note_hand">Stopped by hand.</string>
     <string name="prep_note_failed">Error: %1$s</string>
@@ -676,6 +680,13 @@
     <string name="folder_watching">Watching folder «%1$s»</string>
     <string name="folder_other">Another folder…</string>
     <string name="folder_stop">Stop watching</string>
+    <string name="prep_save_ready">Save the ready book to the folder</string>
+    <string name="prep_save_ready_hint">When every chapter is voiced, the book is written to files in the audiobook folder (below). Chapters before your place are voiced too. The book takes its space twice: here and in the folder</string>
+    <string name="prep_save_now">Save the book to the folder</string>
+    <string name="prep_save_ask">Chapters ready: %1$d. They are taken as they are; the rest are voiced first, which may take hours. Reading stops meanwhile.</string>
+    <string name="prep_saving">Saving the book: chapter %1$d of %2$d</string>
+    <string name="prep_save_failed">The book is not saved whole: %1$s. Tap «Save the book to the folder» again — what is ready is skipped.</string>
+    <string name="prep_silent">The voice could not say (a short pause instead): %1$s.</string>
     <string name="prep_clean_read">Delete audio of finished books</string>
     <string name="prep_clean_read_hint">Read 90 percent or more and not opened for two weeks</string>
     <string name="update_beta_mark">(beta)</string>
@@ -809,9 +820,12 @@
     <string name="app_language_title">App language</string>
     <string name="app_language_system">As the phone</string>
     <!-- 2.00: RUAccent -->
-    <string name="ruaccent_title">Homographs by RUAccent</string>
-    <string name="ruaccent_desc">A larger network for stress in words like «за́мок» / «замо́к»: about half the mistakes of the built-in one, knows more such words, but slower to prepare text.</string>
-    <string name="ruaccent_desc_download">A larger network for stress in words like «за́мок» / «замо́к»: about half the mistakes of the built-in one, but slower. Download ≈ 97 MB.</string>
+    <string name="ruaccent_title">Homographs by RUAccent 1.6 (previous)</string>
+    <string name="ruaccent_desc">The previous network for stress. Switch on the new one above: it is more accurate, and this one deletes itself.</string>
+    <string name="ruaccent2s_title">Homographs by RUAccent 2.0 (small)</string>
+    <string name="ruaccent2_title">Homographs by RUAccent 2.0</string>
+    <string name="ruaccent2_desc">A larger network for stress in words like «за́мок» / «замо́к»: far fewer mistakes than the built-in one, writes «ё».</string>
+    <string name="ruaccent2_desc_download">A larger network for stress in words like «за́мок» / «замо́к»: far fewer mistakes than the built-in one, writes «ё». Download ≈ 48 MB.</string>
     <string name="ruaccent_downloading">Downloading RUAccent: %1$d%%</string>
     <string name="ruaccent_delete">Delete RUAccent (%1$d MB)</string>
     <!-- 2.00: sleep timer -->
@@ -863,4 +877,36 @@
     <string name="loop_off">Repeat off</string>
     <string name="words_export">Export table</string>
     <string name="words_exporting">Translating…</string>
+    <string name="footnotes">Footnotes</string>
+    <string name="footnotes_skip">Do not read</string>
+    <string name="footnotes_read">Read right after the sentence</string>
+    <string name="footnotes_hint">In FB2 and EPUB books, notes are read after the sentence containing the reference.</string>
+    <string name="footnotes_inline">These notes are read at their references in the text.</string>
+    <string name="auto_copy_title">Automatic copy</string>
+    <string name="auto_copy_ask">Save places in books, quotes, notes, book voices, stresses, the dictionary and reading statistics to Download/TeraTTS once a day? The copy stays if the app is removed. The last three are kept.\n\nIt is a plain file: it contains excerpts from books and your notes, and other apps with access to files can open it. In case the phone is lost, move a copy to a computer or the cloud.</string>
+    <string name="auto_copy_yes">Turn on</string>
+    <string name="auto_copy_no">No, thanks</string>
+    <string name="auto_copy_off">Off</string>
+    <string name="auto_copy_where">Once a day, to Download/TeraTTS</string>
+    <string name="auto_copy_failed">The last one was not saved, it will be tried again</string>
+    <string name="auto_copy_last">Last: %1$s, Download/TeraTTS</string>
+    <string name="dict_title">Offline dictionaries</string>
+    <string name="dict_desc">StarDict (.ifo, .idx and .dict together, or a .zip with them), Lingvo DSL, MDX. Tap a word twice in the book to see what it means; a word form is found too: “went” → “go”.</string>
+    <string name="dict_add">Add a dictionary</string>
+    <string name="dict_adding">Adding… A big dictionary takes a minute or two.</string>
+    <string name="dict_added">Added: %1$s</string>
+    <string name="dict_size">%1$s · %2$,d words · %3$.1f MB</string>
+    <string name="dict_delete">Delete</string>
+    <string name="dict_delete_ask">Delete “%1$s”?</string>
+    <string name="dict_meaning">Meaning</string>
+    <string name="dict_close">Close</string>
+    <string name="dict_look">Look up</string>
+    <string name="dict_none">Nothing found. You can correct the word and look again.</string>
+    <string name="dict_err_parts">A StarDict dictionary has several files: choose .ifo, .idx and .dict (or .dict.dz) together, or a .zip with them.</string>
+    <string name="dict_err_locked">This dictionary is locked with a key and cannot be opened.</string>
+    <string name="dict_err_mdx3">MDX version 3 is not supported yet; versions 1 and 2 are.</string>
+    <string name="dict_err_space">Not enough free space.</string>
+    <string name="dict_err_big">The dictionary is too big for this phone’s memory.</string>
+    <string name="dict_err_unknown">No StarDict, DSL or MDX dictionary was found in the file.</string>
+    <string name="dict_err_broken">The dictionary could not be read: the file may be damaged.</string>
 </resources>

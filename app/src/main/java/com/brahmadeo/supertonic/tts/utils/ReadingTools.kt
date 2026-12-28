@@ -15,6 +15,7 @@ object ReadingTools {
         links = prefs(c).getBoolean("links", true)
         brackets = prefs(c).getBoolean("brackets", false)
     }
+    fun footnotes(c: Context) = prefs(c).getBoolean("footnotes", false)
     fun headers(c: Context) = prefs(c).getBoolean("headers", false)
     fun set(c: Context, key: String, on: Boolean) {
         prefs(c).edit().putBoolean(key, on).apply()
@@ -41,6 +42,28 @@ object ReadingTools {
             .put("index", index).put("offset", offset).put("time", System.currentTimeMillis()))
         for (i in 0 until minOf(29, old.length())) entries.put(old.getJSONObject(i))
         prefs(c).edit().putString(key, entries.toString()).apply()
+    }
+
+    /**
+     * 3.6: what of this store goes into the reading copy, by the kind each must be of (ReadingBackup's
+     * letters): the listening time of a day, the books finished on it, «Что пропускать» and the footnotes.
+     * Not the jumps between places: they are of this phone's moment.
+     */
+    private val DAY = Regex("""(ms|done):\d{4}-\d\d-\d\d""")
+    fun copied(key: String): String? = when {
+        DAY.matches(key) -> if (key.startsWith("ms:")) "l" else "set"
+        key in setOf("links", "brackets", "headers", "footnotes") -> "b"
+        else -> null
+    }
+
+    /**
+     * Of a day both here and in the copy: the longer time (the same listening is not counted twice), the books
+     * of both. null — what is here stays (a setting chosen on this phone).
+     */
+    fun merged(key: String, mine: Any, copy: Any): Any? = when {
+        key.startsWith("ms:") && mine is Long && copy is Long -> copy.takeIf { it > mine }
+        key.startsWith("done:") && mine is Set<*> && copy is Set<*> -> (mine + copy).takeIf { it.size > mine.size }
+        else -> null
     }
 
     private var pending = 0L

@@ -174,12 +174,22 @@ internal fun Modifier.pageTexture(style: String): Modifier {
 }
 
 /** The book's type: its size and its kind (with serifs or without), as chosen in the reading sheet. */
+/** 3.17: minutes without a touch when reading by eye no longer keeps the screen on. */
+internal const val EYE_MINUTES = 10
+
 internal object BookFont {
     const val SERIF = "serif"
     const val SANS = "sans"
     const val MIN = 14f
-    const val MAX = 30f
+    /** 3.15: up to 64 (was 30) — for readers with weak eyes. */
+    const val MAX = 64f
     const val DEFAULT = 19f
+    /** 3.17: when the screen was last touched (elapsed ms, no oftener than every 5 s). */
+    val touched = androidx.compose.runtime.mutableLongStateOf(0L)
+    fun touch() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - touched.longValue > 5_000L) touched.longValue = now
+    }
     val size = androidx.compose.runtime.mutableFloatStateOf(DEFAULT)
     val family = androidx.compose.runtime.mutableStateOf(SERIF)
     /**
@@ -274,10 +284,7 @@ internal object BookFont {
 
     /**
      * The book's text style: the type chosen (size, kind), words hyphenated by the language's own rules
-     * (Android has them for Russian and English) and, if chosen, both edges even.
-     * 2.29: justified text is broken into lines the simple way: the "paragraph" way lets Android squeeze
-     * the spaces of a line and take a line a little wider than the text — the squeezed lines were drawn
-     * shorter than the last line of their paragraph, and the gaps between words differed (4PDA).
+     * (Android has them for English, for Russian since version 13: before it, utils/SoftHyphens) and, if chosen, both edges even.
      */
     fun style(base: androidx.compose.ui.text.TextStyle, cyrillic: Boolean): androidx.compose.ui.text.TextStyle {
         val s = base.copy(fontFamily = fontFamily(), fontSize = androidx.compose.ui.unit.TextUnit(size.floatValue, androidx.compose.ui.unit.TextUnitType.Sp),
@@ -287,11 +294,10 @@ internal object BookFont {
             // short of the right margin — the right margin a letter's spacing × letters wider than the left (4PDA)
             letterSpacing = androidx.compose.ui.unit.TextUnit(0f, androidx.compose.ui.unit.TextUnitType.Sp),
             localeList = androidx.compose.ui.text.intl.LocaleList(if (cyrillic) "ru" else "en"))
-        return if (typeset.value) s.copy(
-            textAlign = androidx.compose.ui.text.style.TextAlign.Justify,
-            lineBreak = androidx.compose.ui.text.style.LineBreak.Simple
-        ) else s.copy(
-            textAlign = androidx.compose.ui.text.style.TextAlign.Start,
+        // 3.21: the simple way of breaking lines (2.29) never broke a word, and justified text had wide gaps. What it
+        // was chosen for, uneven right edges, came from the spacing between letters (gone since 2.46).
+        return s.copy(
+            textAlign = if (typeset.value) androidx.compose.ui.text.style.TextAlign.Justify else androidx.compose.ui.text.style.TextAlign.Start,
             lineBreak = androidx.compose.ui.text.style.LineBreak.Paragraph
         )
     }

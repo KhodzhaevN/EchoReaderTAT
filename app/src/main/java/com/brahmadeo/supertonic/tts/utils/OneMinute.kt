@@ -19,7 +19,7 @@ object OneMinute {
     fun start(c: Context, minutes: Int = 1) {
         p(c).edit().putBoolean("one_min", true).apply()
         ended.value = false
-        SleepTimer.set(c, minutes)
+        SleepTimer.set(c, minutes, remember = false)
     }
 
     /** The sleep timer stopped the voice: if it was our minute — the question. */

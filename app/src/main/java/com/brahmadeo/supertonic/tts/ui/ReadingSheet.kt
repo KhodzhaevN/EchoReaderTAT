@@ -4,6 +4,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -77,6 +79,7 @@ internal fun ReadingSheet(
     onVoicePick: (String) -> Unit,
     onEngine: (String) -> Unit,
     onRoles: (Boolean) -> Unit,
+    onFootnotes: (Boolean) -> Unit,
     onQuote: (() -> Unit)?,
     onQuotes: (() -> Unit)?,
     onToc: (() -> Unit)?,
@@ -149,6 +152,18 @@ internal fun ReadingSheet(
             }
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
+            val notesOn = remember { com.brahmadeo.supertonic.tts.utils.ReadingTools.footnotes(context) }
+            Text(stringResource(AppR.string.footnotes), style = MaterialTheme.typography.titleSmall)
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (on in listOf(false, true)) {
+                    FilterChip(selected = notesOn == on, onClick = {
+                        if (on != notesOn) { onDismiss(); onFootnotes(on) }
+                    }, label = { Text(stringResource(if (on) AppR.string.footnotes_read else AppR.string.footnotes_skip)) })
+                }
+            }
+            Text(stringResource(AppR.string.footnotes_hint), style = MaterialTheme.typography.bodySmall)
+            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+
             if (!speaking) LookControls(
                 pageStyle = pageStyle, onPageStyle = onPageStyle, hasCustomPage = hasCustomPage, onPickPage = onPickPage,
                 fontSize = fontSize, onFontSize = onFontSize, fontFamily = fontFamily, onFontFamily = onFontFamily,
@@ -182,12 +197,17 @@ internal fun ReadingSheet(
             Spacer(modifier = Modifier.padding(top = 6.dp))
             Text(stringResource(AppR.string.sleep_title), style = MaterialTheme.typography.titleSmall)
             val chapterEnd = com.brahmadeo.supertonic.tts.utils.SleepTimer.CHAPTER_END
+            val sleepCtx = androidx.compose.ui.platform.LocalContext.current
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                for (m in com.brahmadeo.supertonic.tts.utils.SleepTimer.MINUTES) {
-                    FilterChip(selected = false, onClick = { onSleepTimer(m) },
+                // the last choice first; the order does not jump while the sheet is open
+                val times = remember { com.brahmadeo.supertonic.tts.utils.SleepTimer.choices(sleepCtx) }
+                for (m in times) {
+                    if (m == chapterEnd) FilterChip(selected = sleepLeft == chapterEnd, onClick = { onSleepTimer(m) },
+                        label = { Text(stringResource(AppR.string.sleep_chapter_chip)) })
+                    else FilterChip(selected = false, onClick = { onSleepTimer(m) },
                         label = { Text(stringResource(AppR.string.sleep_minutes_fmt, m)) })
                 }
-                FilterChip(selected = sleepLeft == chapterEnd, onClick = { onSleepTimer(chapterEnd) },
+                if (chapterEnd !in times) FilterChip(selected = sleepLeft == chapterEnd, onClick = { onSleepTimer(chapterEnd) },
                     label = { Text(stringResource(AppR.string.sleep_chapter_chip)) })
                 if (sleepLeft != null) {
                     FilterChip(selected = false, onClick = { onSleepTimer(0) },
@@ -385,22 +405,32 @@ private fun SheetAction(icon: ImageVector, label: String, onClick: () -> Unit) {
  * The sleep timer while it is on, a thin line under the buttons: how long is left, "+15 min" and off
  * (as in eReader Prestigio — the timer is in sight and is put off with one tap).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun SleepStrip(left: Int, onSet: (Int) -> Unit, onMark: (() -> Unit)? = null) {
     val chapterEnd = com.brahmadeo.supertonic.tts.utils.SleepTimer.CHAPTER_END
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
-        Icon(Icons.Default.Timer, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-        Text(
-            if (left == chapterEnd) stringResource(AppR.string.sleep_strip_chapter)
-            else stringResource(AppR.string.sleep_strip_minutes, left),
-            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.weight(1f).padding(start = 6.dp)
-        )
-        if (onMark != null) IconButton(onClick = onMark) {
-            Icon(Icons.Default.Timer, contentDescription = stringResource(AppR.string.sleep_to_mark), tint = MaterialTheme.colorScheme.tertiary)
+    // 3.14: with a large font the text was squeezed into a narrow column between the buttons; now the buttons
+    // go to the next line when they do not fit beside it.
+    FlowRow(
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 48.dp)) {
+            Icon(Icons.Default.Timer, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+            Text(
+                if (left == chapterEnd) stringResource(AppR.string.sleep_strip_chapter)
+                else stringResource(AppR.string.sleep_strip_minutes, left),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 6.dp)
+            )
         }
-        TextButton(onClick = { onSet(com.brahmadeo.supertonic.tts.utils.SleepTimer.PLUS15) }) { Text(stringResource(AppR.string.sleep_plus15)) }
-        TextButton(onClick = { onSet(0) }) { Text(stringResource(AppR.string.sleep_off)) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (onMark != null) IconButton(onClick = onMark) {
+                Icon(Icons.Default.Timer, contentDescription = stringResource(AppR.string.sleep_to_mark), tint = MaterialTheme.colorScheme.tertiary)
+            }
+            TextButton(onClick = { onSet(com.brahmadeo.supertonic.tts.utils.SleepTimer.PLUS15) }) { Text(stringResource(AppR.string.sleep_plus15)) }
+            TextButton(onClick = { onSet(0) }) { Text(stringResource(AppR.string.sleep_off)) }
+        }
     }
 }
 

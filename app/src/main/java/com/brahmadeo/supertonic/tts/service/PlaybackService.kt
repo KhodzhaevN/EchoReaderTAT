@@ -49,6 +49,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.async
 import com.brahmadeo.supertonic.tts.utils.PhraseTimes
+import com.brahmadeo.supertonic.tts.utils.BookSpeech
+import com.brahmadeo.supertonic.tts.utils.NotePhrases
+import com.brahmadeo.supertonic.tts.utils.mainPhrase
 import java.io.ByteArrayOutputStream
 import java.io.File
 
@@ -149,6 +152,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
      */
     private val playGen = java.util.concurrent.atomic.AtomicInteger(0)
     @Volatile private var starting = false
+    /** 3.6: the reading has ended, but its card stays, paused: preparing the book neither covers nor removes it. */
+    @Volatile private var cardKept = false
     private val textNormalizer = TextNormalizer()
     private var resumeOnFocusGain = false
     
@@ -231,8 +236,14 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
     }
 
     companion object {
+        /** 3.18: something is being saved into files (its progress is not the reading's). */
+        @Volatile var exporting = false
+            private set
         /** startIndex meaning "continue where this text was left off". */
         const val RESUME_INDEX = -1
+        /** AudioDeviceInfo types of what is worn on the ears (BLE headset: 26, its constant is from Android 12). */
+        private val HEADPHONES = setOf(android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET, android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+            android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, 22 /* USB headset */, 23 /* hearing aid */, 26)
         /** Say a phrase in a voice (the Characters window): extras "text", "voice" (style path), "speed". */
         const val ACTION_PREVIEW = "PREVIEW_VOICE"
         /** Going back this much when reading is resumed later (a minute, as audiobook players do). */
@@ -278,6 +289,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         fun paragraphEnds(text: String, sentences: List<String>): BooleanArray {
             val ranges = com.brahmadeo.supertonic.tts.utils.DialogueAnalyzer2.locateRanges(text, sentences)
             return BooleanArray(sentences.size) { i ->
+                // Only the last phrase, including any notes, ends this paragraph.
+                if (i < sentences.lastIndex && sentences.mainPhrase(i + 1) == sentences.mainPhrase(i)) return@BooleanArray false
                 val r = ranges.getOrNull(i) ?: return@BooleanArray false
                 var j = r.last + 1
                 var ends = true
@@ -401,6 +414,9 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         QueueManager.initialize(this)
 
         audioManager = attributionContext.getSystemService(AUDIO_SERVICE) as AudioManager
+        androidx.core.content.ContextCompat.registerReceiver(this, noisyReceiver,
+            android.content.IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+        audioManager.registerAudioDeviceCallback(headphonesWatch, android.os.Handler(android.os.Looper.getMainLooper()))
         val powerManager = attributionContext.getSystemService(POWER_SERVICE) as android.os.PowerManager
         wakeLock = powerManager.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, SupertonicTextToSpeechService.WAKELOCK_TAG).apply {
             // Idempotent acquire/release. Without this, a rapid sequence of
@@ -464,6 +480,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             return START_NOT_STICKY
         }
         if (intent?.action == "STOP_PLAYBACK") {
+            // 3.18: the book was being saved by itself: not again in a quarter of an hour
+            if (autoSaving) com.brahmadeo.supertonic.tts.utils.BookPrep.holdOff(this)
             stopServicePlayback()
         } else if (intent?.action == "TERA_PLAY") {
             playOrResume()
@@ -478,6 +496,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             try { updateNotification(getString(if (isPlaying) R.string.notif_playing else R.string.notif_paused)) } catch (_: Exception) { }
         } else if (intent?.action == com.brahmadeo.supertonic.tts.utils.BookPrep.ACTION_PREPARE) {
             startPrepare(intent.getBooleanExtra("by_hand", false))
+        } else if (intent?.action == com.brahmadeo.supertonic.tts.utils.BookPrep.ACTION_SAVE) {
+            saveBook(null)
         } else if (intent?.action == com.brahmadeo.supertonic.tts.utils.RemotePrep.ACTION) {
             startRemotePrepare(intent.getBooleanExtra("resume", false))
         } else if (intent?.action == com.brahmadeo.supertonic.tts.utils.BookPrep.ACTION_REDO_CHAPTER) {
@@ -486,11 +506,19 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             intent.getStringExtra("book")?.let { b -> remoteQueueEdit { it.removeAll { q -> q.first == b } } }
         } else if (intent?.action == com.brahmadeo.supertonic.tts.utils.RemotePrep.ACTION_STOP) {
             remoteUserStop = true
+            // (at once: the phone may be switched off before the voicing has let go)
+            remoteQueueEdit { it.clear() }
+            com.brahmadeo.supertonic.tts.utils.RemotePrep.saveQueue(this, emptyList())
             remoteJob?.cancel()
         } else if (intent?.action == com.brahmadeo.supertonic.tts.utils.BookPrep.ACTION_STOP) {
             // 2.05: the phone's own preparing stopped (its switch, its button) no longer stops the server
             // voicing; the shared notification's "stop" stops the server only when nothing else is prepared
             val wasPreparing = preparing
+            // 3.18: the settings' "stop" while the book is being saved
+            if (com.brahmadeo.supertonic.tts.utils.ExportJob.runningHere) {
+                if (autoSaving) com.brahmadeo.supertonic.tts.utils.BookPrep.holdOff(this)
+                stopServicePlayback()
+            }
             if (intent.getBooleanExtra("hold", false)) com.brahmadeo.supertonic.tts.utils.BookPrep.holdOff(this)
             stopPrepare()
             if (!wasPreparing && intent.getBooleanExtra("hold", false) && remoteJob?.isActive == true) { remoteUserStop = true; remoteJob?.cancel() }
@@ -773,7 +801,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
     /** 2.09: [d] steps of the chosen time (SkipStep); on past the chapter's end — the next chapter of the book. */
     fun skipTime(d: Int) {
         val a = lastPlay ?: return
-        val sentences = textNormalizer.splitIntoSentences(a.text, autoDetectRussian(a.text, a.lang))
+        val sentences = BookSpeech.split(this@PlaybackService, textNormalizer, a.text, autoDetectRussian(a.text, a.lang))
         val ss = com.brahmadeo.supertonic.tts.utils.SkipStep
         val seconds = ss.seconds(this)
         val recorded = preparedPlayback?.takeIf { it.generation == playGen.get() }
@@ -806,7 +834,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 getSharedPreferences("SupertonicPrefs", MODE_PRIVATE).edit().putString("last_text", text)
                     .putLong("last_text_time", System.currentTimeMillis()).apply()
                 notifyListenerTextChanged()
-                val s = textNormalizer.splitIntoSentences(text, autoDetectRussian(text, a.lang))
+                val s = BookSpeech.split(this@PlaybackService, textNormalizer, text, autoDetectRussian(text, a.lang))
                 val back = target?.let { kotlin.math.ceil(-it / recorded!!.speed).toInt() } ?: seconds
                 synthesizeAndPlay(text, a.lang, a.style, liveSpeed, a.steps, ss.fromEnd(s, back, liveSpeed), target)
             }
@@ -822,6 +850,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         preparedPlayback = null
         PhraseTimes.remaining.value = null
         starting = true
+        cardKept = false
         liveSpeed = speed
         lastPlay = PlayArgs(text, lang, stylePath, steps)
         nowBook = bookTitleFor(text)
@@ -902,7 +931,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 try {
                     android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO)
                 } catch (_: Throwable) { }
-                val sentences = textNormalizer.splitIntoSentences(text, effectiveLang)
+                val sentences = BookSpeech.split(this@PlaybackService, textNormalizer, text, effectiveLang)
                 val totalSentences = sentences.size
                 val paraEnds = paragraphEnds(text, sentences)
                 // Where reading stopped in this very text is remembered, so going to the
@@ -937,8 +966,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                         com.brahmadeo.supertonic.tts.utils.BookSession.log(this@PlaybackService,
                             "place: voice → chapter $bookChapter, phrase ${idx + 1}/${sentences.size} «${sentences.getOrNull(idx)?.take(40) ?: ""}»")
                     }
-                    positions.edit().putInt(posKey, idx).putLong(posKey + "_t", now)
-                        .putString("last_pos_prefix", text.trim().take(160)).putInt("last_pos_index", idx)
+                    positions.edit().putInt(posKey, sentences.mainPhrase(idx)).putLong(posKey + "_t", now)
+                        .putString("last_pos_prefix", text.trim().take(160)).putInt("last_pos_index", sentences.mainPhrase(idx))
                         .putLong("last_pos_time", now).apply()
                     chunkRanges.getOrNull(idx)?.let { r ->
                         com.brahmadeo.supertonic.tts.utils.BookPositions.save(this@PlaybackService, bookScope, bookChapter,
@@ -975,7 +1004,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 // new start of this chapter — roles turned off (or voices changed) and "play", and the
                 // chapter went on in the old voices (tolyos, 1.26)
                 val early = ahead?.takeIf { it.text == text && it.style == stylePath &&
-                    it.fp == com.brahmadeo.supertonic.tts.utils.BookPrep.fingerprint(this@PlaybackService, stylePath) }
+                    it.notes == (sentences is NotePhrases) && it.fp == com.brahmadeo.supertonic.tts.utils.BookPrep.fingerprint(this@PlaybackService, stylePath) }
                 if (early == null) { ahead?.stop = true; ahead = null; aheadEpoch++ }
                 // who says each phrase, in which voice, at which pace and loudness (shared with BookPrep)
                 // the role model (if it is on) reads the beginning of this chapter before it is read, the rest of
@@ -1127,7 +1156,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                         lastTickMs = nowMs
                         lastHead = head
                         // a timer just set: the place being heard is marked («back to where the timer started»)
-                        if (sleep.takeMarkRequest()) sleep.mark(this@PlaybackService, markPath, bookChapter, idx,
+                        if (sleep.takeMarkRequest()) sleep.mark(this@PlaybackService, markPath, bookChapter, sentences.mainPhrase(idx),
                             chunkRanges.getOrNull(idx)?.first ?: -1, text.trim().take(160))
                         // fading out at the end
                         val vol = sleep.volume(this@PlaybackService)
@@ -1273,7 +1302,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                             Log.w(TAG, "the chapter's file is cut short at phrase ${index + 1}: read live, the file let go")
                             com.brahmadeo.supertonic.tts.utils.BookSession.log(this@PlaybackService, "file: phrase ${index + 1} cut short: live from here, the file let go")
                             prepBook?.let { b -> try { com.brahmadeo.supertonic.tts.utils.BookPrep.deleteChapter(this@PlaybackService, b, text,
-                                com.brahmadeo.supertonic.tts.utils.BookPrep.settings(this@PlaybackService, stylePath)) } catch (_: Exception) { } }
+                                com.brahmadeo.supertonic.tts.utils.BookPrep.settings(this@PlaybackService, stylePath, sentences is NotePhrases)) } catch (_: Exception) { } }
                         }
                         if (ready == null && playingFile.get()) {
                             // A damaged file falls back to live synthesis for the rest of the chapter.
@@ -1451,6 +1480,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                             // chapter, no queue (shaking soon after goes on with the next chapter)
                             val keep = sleepStopped(com.brahmadeo.supertonic.tts.utils.BookSession.matches(this@PlaybackService, text))
                             stopPlayback(removeNotification = !keep)
+                            cardKept = keep
                             if (keep) try {
                                 updatePlaybackState(PlaybackStateCompat.STATE_PAUSED)
                                 updateNotification(getString(R.string.notif_paused))
@@ -1479,7 +1509,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
 
     // ---- the next chapter's beginning, made while the end of the current one plays ----
     /** For [text] in voice [style]: its plan and the first phrases (by what is said and how), as they come. */
-    private class Ahead(val text: String, val style: String, val fp: String) {
+    private class Ahead(val text: String, val style: String, val fp: String, val notes: Boolean) {
         @Volatile var plan: VoicePlan? = null
         /** The role model had this chapter worked out when [plan] was made. */
         @Volatile var modelReady = false
@@ -1510,12 +1540,12 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         // the same text the next chapter will be read as (continueWithNextChapter)
         val text = if (lang.lowercase().startsWith("ko") || next.endsWith(" .")) next else "$next ."
         val effLang = autoDetectRussian(text, lang)
-        val sentences = textNormalizer.splitIntoSentences(text, effLang)
+        val sentences = BookSpeech.split(this, textNormalizer, text, effLang, File(path).name)
         if (sentences.isEmpty()) return
         // made beforehand into a file: it plays from there, nothing to make
         if (com.brahmadeo.supertonic.tts.utils.BookPrep.find(this, path, text, sentences.size, stylePath) != null) return
         if (aheadEpoch != epoch) return
-        val a = Ahead(text, stylePath, com.brahmadeo.supertonic.tts.utils.BookPrep.fingerprint(this, stylePath))
+        val a = Ahead(text, stylePath, com.brahmadeo.supertonic.tts.utils.BookPrep.fingerprint(this, stylePath), sentences is NotePhrases)
         // (made known as `ahead` only with its plan, below)
         // (the role model has read this chapter while the last one was read — roleModelAhead; begun here,
         // five seconds before the chapter starts, it was never in time and only held this work up, 1.50–1.53)
@@ -1731,7 +1761,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                     // the same text the next chapter will be read as (continueWithNextChapter)
                     val text = if (lang.lowercase().startsWith("ko") || next.endsWith(" .")) next else "$next ."
                     if (stop() || rm.ready(this@PlaybackService, scope, text)) return
-                    val nextSentences = textNormalizer.splitIntoSentences(text, autoDetectRussian(text, lang))
+                    val nextSentences = BookSpeech.split(this@PlaybackService, textNormalizer, text, autoDetectRussian(text, lang), scope)
                     // made beforehand into a file: its roles were worked out then
                     if (nextSentences.isEmpty() ||
                         com.brahmadeo.supertonic.tts.utils.BookPrep.find(this@PlaybackService, path, text, nextSentences.size, stylePath) != null) return
@@ -1907,7 +1937,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         }
         return VoicePlan(
             pieces = { index ->
-                if (roleResult != null) {
+                if (roleResult != null && sentences.mainPhrase(index) == index) {
                     com.brahmadeo.supertonic.tts.utils.DialogueAnalyzer2.piecesIn(text, roleRanges.getOrNull(index), roleSpans, sentences[index])
                 } else {
                     listOf(com.brahmadeo.supertonic.tts.utils.DialogueAnalyzer2.Piece(sentences[index], com.brahmadeo.supertonic.tts.utils.DialogueAnalyzer2.Role.NARRATOR, null, com.brahmadeo.supertonic.tts.utils.DialogueAnalyzer2.Manner.NORMAL))
@@ -1996,7 +2026,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
      */
     private fun startPrepare(byHand: Boolean) {
         val prep = com.brahmadeo.supertonic.tts.utils.BookPrep
-        if (preparing) return
+        // (nothing alongside a saving: both would make the same chapter's file)
+        if (preparing || exporting) return
         val busy = isPlaying || isSynthesizing || starting
         // a chapter playing from its file leaves the engine free: preparing goes on alongside it
         val alongside = busy && fromFile && !starting
@@ -2004,7 +2035,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         // started with startForegroundService: in the foreground within 5 seconds, whatever follows
         // (a reading service is in the foreground already: its card stays as it is)
         if (!busy) {
-            try { ServiceCompat.startForeground(this, NOTIFICATION_ID, prepNotification(getString(R.string.prep_starting), -1),
+            try { ServiceCompat.startForeground(this, NOTIFICATION_ID,
+                    if (cardKept) buildNotification(getString(R.string.notif_paused), true) else prepNotification(getString(R.string.prep_starting), -1),
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0)
             } catch (e: Exception) {
                 Log.w(TAG, "prepare fg: ${e.message}"); prep.now.value = null; return
@@ -2012,7 +2044,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         }
         if (!prep.conditionsOk(this)) {
             prep.wanted = false; prep.now.value = null
-            if (!busy) stopForeground(STOP_FOREGROUND_REMOVE)
+            if (!busy && !cardKept) stopForeground(STOP_FOREGROUND_REMOVE)
             return
         }
         if ((isPlaying || starting) && !alongside) { prepareAfterReading(); return }
@@ -2047,13 +2079,14 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             }
         }
         prepJob = serviceScope.launch(Dispatchers.IO) {
+            var toSave: Pair<String, String>? = null      // 3.18: the whole book is ready, to be saved into files
             try {
                 // (this pool thread may have been given the audio priority by an earlier reading)
                 try { android.os.Process.setThreadPriority(if (com.brahmadeo.supertonic.tts.utils.BookPrep.fastNow(this@PlaybackService)) 0 else 5) } catch (_: Throwable) { }
                 // the engine sees the charger itself (started by the system's job, no screen was opened)
                 SupertonicTTS.appContext = applicationContext
                 engineReady?.join()
-                prepareBook()
+                toSave = prepareBook(byHand)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 Log.i(TAG, "Prepare: stopped (by hand, or the reading started)")
                 prep.setNote(this@PlaybackService, getString(if (prepByHandStop) R.string.prep_note_hand else R.string.prep_note_reading))
@@ -2066,12 +2099,37 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 com.brahmadeo.supertonic.tts.utils.BookPrep.making = false
                 com.brahmadeo.supertonic.tts.utils.BookPrep.now.value = null
                 SupertonicTTS.onEngineWanted = null
+                com.brahmadeo.supertonic.tts.utils.EngineIdle.schedule(this@PlaybackService)
                 try { if (wakeLock?.isHeld == true && !isServiceActive()) wakeLock?.release() } catch (_: Exception) { }
                 withContext(Dispatchers.Main + kotlinx.coroutines.NonCancellable) {
-                    if (!isServiceActive()) stopForeground(STOP_FOREGROUND_REMOVE)
+                    // (still in the foreground: from the background Android would not let it back in; a chapter
+                    // playing from its file is not cut short — the saving waits for the next look, 15 minutes)
+                    // (another book opened, or the switch turned off meanwhile: not saved)
+                    val save = toSave
+                    if (save != null && !isServiceActive() && !starting && prep.saveWhenReady(this@PlaybackService) &&
+                        com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this@PlaybackService) == save.first) saveBook(save.second)
+                    else if (!isServiceActive() && !cardKept) stopForeground(STOP_FOREGROUND_REMOVE)
                 }
             }
         }
+    }
+
+    /** 3.18: the book is being saved because it is ready (not asked for by hand). */
+    @Volatile private var autoSaving = false
+
+    /** The open book into files, in the voice and at the pace it is read. [mark]: by itself, being ready (BookPrep.saveMark); null — by hand. */
+    private fun saveBook(mark: String?) {
+        val prep = com.brahmadeo.supertonic.tts.utils.BookPrep
+        if (exporting) return
+        try { startForegroundService(getString(R.string.notif_exporting), false) } catch (e: Exception) { Log.w(TAG, "save fg: ${e.message}") }
+        val book = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this)
+        val name = com.brahmadeo.supertonic.tts.utils.BookSession.folderName(this)
+        if (book == null || name == null) { prep.setNote(this, getString(R.string.prep_no_book)); stopForeground(STOP_FOREGROUND_REMOVE); return }
+        val prefs = getSharedPreferences("SupertonicPrefs", MODE_PRIVATE)
+        prep.now.value = getString(R.string.notif_exporting)
+        val dir = File(File(android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_MUSIC), "Supertonic Audio"), name)
+        exportBook(prefs.getString("last_lang", "ru") ?: "ru", prep.voicePathFor(this, book), prefs.getFloat("last_speed", 1f),
+            prefs.getInt("last_steps", 5), dir, -1, mark = mark)
     }
 
     /** Asked for while the book is being read: waits until it is paused or stopped, then prepares. */
@@ -2158,17 +2216,18 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
     private fun showPrepProgress(text: String, percent: Int) {
         com.brahmadeo.supertonic.tts.utils.BookPrep.now.value = text
         // alongside a reading: its card (book, phrase, ⏮ ⏯ ⏭) stays; the progress is in the settings
-        if (isServiceActive()) return
+        if (isServiceActive() || cardKept) return
         try {
             (attributionContext.getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
                 .notify(NOTIFICATION_ID, prepNotification(text, percent))
         } catch (_: Exception) { }
     }
 
-    private suspend fun prepareBook() {
+    /** Returns the book and the mark to save it with, if it is whole and is to be saved by itself (3.18). */
+    private suspend fun prepareBook(byHand: Boolean): Pair<String, String>? {
         val prep = com.brahmadeo.supertonic.tts.utils.BookPrep
         val book = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this) ?: run {
-            Log.i(TAG, "Prepare: no book open"); prep.setNote(this, getString(R.string.prep_no_book)); return
+            Log.i(TAG, "Prepare: no book open"); prep.setNote(this, getString(R.string.prep_no_book)); return null
         }
         val prefs = getSharedPreferences("SupertonicPrefs", MODE_PRIVATE)
         val lang = prefs.getString("last_lang", "ru") ?: "ru"
@@ -2181,47 +2240,66 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         val current = com.brahmadeo.supertonic.tts.utils.BookSession.currentIndex(this).takeIf { it >= 0 } ?: saved?.chapter ?: -1
         // what is ahead of the place the book is read at: the chapters after it; the chapter being
         // read first only if hardly begun — read further, it goes last (its read part would be voiced
-        // for nothing, its rest is read live anyway). Chapters before it are not prepared at all.
+        // for nothing, its rest is read live anyway). Chapters before it are not prepared at all —
+        // unless the book is to be saved into files (3.18): then they come last.
         val here = all.firstOrNull { it.index == current }
         val ahead = all.filter { it.index > current }
         val begun = (saved?.takeIf { it.chapter == current }?.progression ?: 0f) >= 0.3f
-        val chapters = when {
+        val save = prep.saveWhenReady(this)
+        val chapters = (when {
             here == null -> ahead
             begun -> ahead + listOfNotNull(here)
             else -> listOfNotNull(here) + ahead
-        }
+        } + if (save) all.filter { it.index < current } else emptyList()).toMutableList()
         Log.i(TAG, "Prepare: from chapter ${current + 1} (${if (begun) "read further than a third: it goes last" else "from its start"}), ${chapters.size} of ${all.size}")
         var k = 0
         val failed = ArrayList<String>()     // chapters not kept (a phrase gave no sound): «глава N — …»
+        val silent = ArrayList<String>()     // 3.18: chapters made with a phrase left silent
+        val again = HashSet<Int>()           // failed once now: tried again after the others
         while (k < chapters.size) {
             val c = chapters[k]
             currentCoroutineContext().ensureActive()
-            prep.why(this)?.let { stopWhy(it); return }
-            val (text, effectiveLang, sentences) = chapterForSpeech(c.text, lang)
-            if (sentences.isEmpty() || prep.find(this, book, text, sentences.size, stylePath) != null) { k++; continue }
+            prep.why(this)?.let { stopWhy(it); return null }
+            val (text, effectiveLang, sentences) = chapterForSpeech(c.text, lang, scope)
             // the chapter's number in the book (not in the list of the ones left: «1 of 10» read as the
             // book's first chapter — tolyos, 4PDA)
             val n = all.indexOf(c) + 1
+            val trouble = prep.trouble(this, book, text, stylePath)
+            if (sentences.isEmpty() || prep.find(this, book, text, sentences.size, stylePath) != null) {
+                if (trouble != null && trouble.first == 0) silent.add(getString(R.string.prep_failed_chapter, n, trouble.second))
+                k++; continue
+            }
+            // 3.18: failed again and again with the same voice and dictionary: not begun at every start any more
+            if (trouble != null && trouble.first >= PREP_TRIES && !byHand) {
+                failed.add(getString(R.string.prep_failed_chapter, n, trouble.second)); k++; continue
+            }
             showPrepProgress(getString(R.string.prep_progress, n, all.size, 0), 0)
             Log.i(TAG, "Prepare: chapter $n of ${all.size} (${sentences.size} phrases), ${k + 1} of ${chapters.size} to do")
-            val end = prepareChapter(book, scope, text, sentences, effectiveLang, stylePath, steps) { done ->
+            // (a chapter that failed before: the phrase the voice cannot say becomes a short pause)
+            val end = prepareChapter(book, scope, text, sentences, effectiveLang, stylePath, steps,
+                    mayBeSilent = if ((trouble?.first ?: 0) > 0) SILENT_MAX else 0) { done ->
                 val pc = done * 100 / sentences.size
                 showPrepProgress(getString(R.string.prep_progress, n, all.size, pc), pc)
             }
             currentCoroutineContext().ensureActive()
             when (end) {
-                PrepEnd.DONE -> k++
-                PrepEnd.CONDITIONS -> { stopWhy(prep.why(this) ?: getString(R.string.prep_why_off)); return }
+                PrepEnd.DONE -> {
+                    if (prepSilent.isNotEmpty()) silent.add(getString(R.string.prep_failed_chapter, n, prepSilent.joinToString("; ")))
+                    k++
+                }
+                PrepEnd.CONDITIONS -> { stopWhy(prep.why(this) ?: getString(R.string.prep_why_off)); return null }
                 PrepEnd.FAILED_PHRASE -> {
                     // the engine itself is gone (it could not be loaded again): no use going on
-                    if (!SupertonicTTS.loaded()) { stopWhy(getString(R.string.prep_why_engine)); return }
-                    // one phrase the engine cannot voice: this chapter is read live, the rest go on;
-                    // it is tried again at the next preparing
-                    failed.add(getString(R.string.prep_failed_chapter, n, prepFailure))
+                    if (!SupertonicTTS.loaded()) { stopWhy(getString(R.string.prep_why_engine)); return null }
+                    // one phrase the engine cannot voice: the rest go on, then this chapter once more, with
+                    // that phrase left silent (3.18: it used to be begun anew at every start, for ever)
+                    prep.setTrouble(this, book, text, stylePath, made = false, why = prepFailure)
+                    if (again.add(c.index)) chapters.add(c)
+                    else failed.add(getString(R.string.prep_failed_chapter, n, prepFailure))
                     k++
                 }
                 // no room, most likely: every next chapter would be made for nothing
-                PrepEnd.FAILED_WRITE -> { stopWhy(getString(R.string.prep_why_write, n)); return }
+                PrepEnd.FAILED_WRITE -> { stopWhy(getString(R.string.prep_why_write, n)); return null }
                 PrepEnd.INTERRUPTED -> {
                     // the engine was wanted elsewhere (a reader app, the system's speech) or stopped from
                     // there: wait until it has been free for a while, then this chapter again (it used
@@ -2236,21 +2314,27 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 }
             }
         }
+        val quiet = if (silent.isEmpty()) "" else " " + getString(R.string.prep_silent, silent.joinToString("; "))
         if (failed.isEmpty()) {
             Log.i(TAG, "Prepare: the book is ready from the current chapter on")
-            prep.setNote(this, getString(R.string.prep_note_done))
+            val mark = if (save && all.isNotEmpty()) prep.saveMark(this, all.map { it.text }, stylePath) else null
+            // (saved already: the note of the saving stays)
+            if (mark != null && !prep.toSave(this, book, mark)) return null
+            prep.setNote(this, getString(R.string.prep_note_done) + quiet)
+            return mark?.let { book to it }
         } else {
             Log.w(TAG, "Prepare: ready but for ${failed.size} chapter(s): ${failed.joinToString("; ")}")
-            prep.setNote(this, getString(R.string.prep_note_done_except, failed.joinToString("; ")))
+            prep.setNote(this, getString(R.string.prep_note_done_except, failed.joinToString("; ")) + quiet)
+            return null
         }
     }
 
     /** A chapter's text as the player gets it (MainActivity.prepareTextForTts), its language and phrases. */
-    private fun chapterForSpeech(raw: String, lang: String): Triple<String, String, List<String>> {
+    private fun chapterForSpeech(raw: String, lang: String, scope: String): Triple<String, String, List<String>> {
         val t = raw.trim()
         val text = if (lang.lowercase().startsWith("ko") || t.endsWith(" .")) t else "$t ."
         val effectiveLang = autoDetectRussian(text, lang)
-        return Triple(text, effectiveLang, textNormalizer.splitIntoSentences(text, effectiveLang))
+        return Triple(text, effectiveLang, BookSpeech.split(this, textNormalizer, text, effectiveLang, scope))
     }
 
     private fun stopWhy(why: String) {
@@ -2271,14 +2355,22 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
     /** What failed in the last chapter (for the note shown in the settings). */
     @Volatile private var prepFailure = ""
 
+    /** 3.18: the phrases of the last chapter made that the voice could not say (a short pause instead). */
+    @Volatile private var prepSilent: List<String> = emptyList()
+    /** A chapter that failed so many times is begun again only by hand (or with another voice, dictionary). */
+    private val PREP_TRIES = 2
+    /** More phrases without sound than this in one chapter: something else is wrong, the chapter is not kept. */
+    private val SILENT_MAX = 3
+
     /** One chapter into its file, phrase by phrase, with the index BookPrep plays it by. */
     private suspend fun prepareChapter(book: String, scope: String, text: String, sentences: List<String>,
                                        lang: String, stylePath: String, steps: Int, forExport: Boolean = false,
+                                       mayBeSilent: Int = 0,
                                        progress: suspend (Int) -> Unit): PrepEnd {
         val prep = com.brahmadeo.supertonic.tts.utils.BookPrep
         val isAdvancedEnabled = getSharedPreferences("SupertonicPrefs", MODE_PRIVATE).getBoolean("is_advanced_normalization", false)
         // the settings the chapter is made with, taken before it is begun (saved with it at the end)
-        val madeWith = prep.settings(this, stylePath)
+        val madeWith = prep.settings(this, stylePath, sentences is NotePhrases)
         // two cores: on tolyos's phone a window takes 9.85 s on two, 15 s on four (1.55); stopped with the
         // preparing (1.56: it could not be — a reading started waited for the model to finish the chapter)
         val prepCtx = currentCoroutineContext()
@@ -2290,6 +2382,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         val (writer, made) = com.brahmadeo.supertonic.tts.utils.AudioFileWriter.open(prep.chapterAudio(this, book, text, madeWith, "m4a"), rate)
         val starts = ArrayList<Long>()
         val subsAll = ArrayList<List<Pair<Int, Long>>>()
+        val silent = ArrayList<String>()
         var samples = 0L
         var ok = false
         try {
@@ -2336,6 +2429,13 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                         else if (SupertonicTTS.isCancelled() || !currentCoroutineContext().isActive) return PrepEnd.INTERRUPTED
                         else if (hasWords) {
                             prepFailure = getString(R.string.prep_failed_phrase, index + 1, sentences.size, sub.trim().take(40))
+                            if (silent.size < mayBeSilent && SupertonicTTS.loaded()) {
+                                Log.w(TAG, "Prepare: phrase ${index + 1} of ${sentences.size} left silent: ${sub.trim().take(80)}")
+                                silent.add(prepFailure)
+                                val pause = ByteArray(rate * 2 / 5 * 2)      // 0.4 s
+                                writer.write(pause); samples += pause.size / 2
+                                continue
+                            }
                             Log.e(TAG, "Prepare: phrase ${index + 1} of ${sentences.size} gave no sound twice — the chapter is not kept: ${sub.trim().take(80)}")
                             return PrepEnd.FAILED_PHRASE
                         }
@@ -2363,6 +2463,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             Log.e(TAG, "Prepare: the chapter's index could not be saved: ${made.name}")
             return PrepEnd.FAILED_WRITE
         }
+        prepSilent = silent
+        prep.setTrouble(this, book, text, stylePath, made = true, why = silent.takeIf { it.isNotEmpty() }?.joinToString("; "))
         // (2.16: the same voice's server file of this chapter goes in saveIndex; other voices' stay)
         Log.i(TAG, "Prepare: chapter ready (${samples / rate} s): ${made.name}")
         return PrepEnd.DONE
@@ -2403,38 +2505,58 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
      */
     private fun startRemotePrepare(resume: Boolean = false) {
         val rp = com.brahmadeo.supertonic.tts.utils.RemotePrep
+        // the book voiced now (one just stopped, its work still ending, does not count: it may be asked for again)
+        val nowOn = if (remoteJob?.isActive == true) rp.nowBook.value else null
         if (resume) {
             // 2.07: the books left when the app was closed, in their order
             val saved = rp.savedQueue(this)
-            remoteQueueEdit { q -> for (b in saved) if (rp.nowBook.value != b.first && q.none { it.first == b.first }) q.addLast(b) }
+            remoteQueueEdit { q -> for (b in saved) if (nowOn != b.first && q.none { it.first == b.first }) q.addLast(b) }
         } else {
             val book = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this) ?: return
             // from the chapter being read on (as it is now: the book may be left before its turn comes)
             val from = com.brahmadeo.supertonic.tts.utils.BookSession.currentIndex(this).takeIf { it >= 0 }
                 ?: com.brahmadeo.supertonic.tts.utils.BookPositions.get(this, File(book).name)?.chapter ?: -1
             var added = false
-            remoteQueueEdit { q -> if (rp.nowBook.value != book && q.none { it.first == book }) { q.addLast(book to from); added = true } }
+            // 3.23: books kept from a time without a connection go after this one
+            val kept = if (remoteJob?.isActive != true) rp.savedQueue(this) else emptyList()
+            remoteQueueEdit { q -> if (nowOn != book && q.none { it.first == book }) { q.addLast(book to from); added = true }
+                for (b in kept) if (nowOn != b.first && q.none { it.first == b.first }) q.addLast(b) }
             if (added) rp.setNote(this, book, null)
         }
         // started with startForegroundService: in the foreground within 5 seconds, also when only queued
         // (a reading service is in the foreground already: its card stays as it is)
         if (!isServiceActive()) {
-            try { ServiceCompat.startForeground(this, NOTIFICATION_ID, prepNotification(rp.now.value ?: "Озвучка на сервере…", -1),
+            try { ServiceCompat.startForeground(this, NOTIFICATION_ID,
+                    if (cardKept) buildNotification(getString(R.string.notif_paused), true) else prepNotification(rp.now.value ?: "Озвучка на сервере…", -1),
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0)
             } catch (e: Exception) {
                 Log.w(TAG, "remote fg: ${e.message}")
-                if (remoteJob?.isActive != true) { remoteQueueEdit { it.clear() }; return }
+                if (remoteJob?.isActive != true) {
+                    // 3.23: Android did not let it start now: the books stay for the next start
+                    val left = synchronized(remoteQueue) { remoteQueue.toList() }
+                    remoteQueueEdit { it.clear() }
+                    rp.saveQueue(this, left)
+                    return
+                }
             }
         }
         if (remoteJob?.isActive == true) return
         rp.now.value = "Озвучка на сервере: начинаю…"
         val lock = (getSystemService(POWER_SERVICE) as android.os.PowerManager)
             .newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "TeraTTS:remote").apply { setReferenceCounted(false) }
-        remoteUserStop = false
+        // 3.23: the one stopped a moment ago ends first (the queue is no longer its own)
+        val before = remoteJob?.takeIf { !it.isCompleted }
+        if (before == null) remoteUserStop = false
         var keep: List<Pair<String, Int>>? = null
         remoteJob = serviceScope.launch(Dispatchers.IO) {
+            val me = currentCoroutineContext()[Job]
+            if (before != null) {
+                before.join()
+                remoteUserStop = false
+            }
             try {
                 while (true) {
+                    currentCoroutineContext().ensureActive()
                     var next: Pair<String, Int>? = null
                     remoteQueueEdit { q -> next = q.removeFirstOrNull(); remoteNow = next }
                     val (b, f) = next ?: break
@@ -2444,6 +2566,19 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                     try {
                         if (!remotePrepareBook(b, f)) break
                     } catch (e: kotlinx.coroutines.CancellationException) { throw e
+                    } catch (e: java.io.IOException) {
+                        // 3.23: no connection for an hour (or the server is down): the books stay in the queue
+                        // for the app's next start (they were dropped, and the finished chapter never came)
+                        Log.w(TAG, "Remote: no connection", e)
+                        val http = e as? com.brahmadeo.supertonic.tts.utils.RemotePrep.HttpError
+                        if (http != null && http.code < 500) {
+                            rp.setNote(this@PlaybackService, b, "Озвучка на сервере прервалась: ${e.message}")
+                            continue
+                        }
+                        synchronized(remoteQueue) { keep = listOfNotNull(remoteNow) + remoteQueue }
+                        keep?.forEach { rp.setNote(this@PlaybackService, it.first,
+                            "Нет связи с сервером. Озвучка продолжится, когда приложение откроют снова.") }
+                        break
                     } catch (e: Throwable) {
                         Log.e(TAG, "Remote: failed", e)
                         rp.setNote(this@PlaybackService, b, "Озвучка на сервере прервалась: ${e.message ?: e.javaClass.simpleName}")
@@ -2457,13 +2592,14 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 synchronized(remoteQueue) { remoteQueue.forEach { rp.setNote(this@PlaybackService, it.first, stopped) } }
             } finally {
                 remoteNow = null
-                remoteQueueEdit { it.clear() }
-                keep?.let { rp.saveQueue(this@PlaybackService, it) }
+                val mine = remoteJob == null || remoteJob === me
+                remoteQueueEdit { if (mine) it.clear() }
+                if (mine && !remoteUserStop) keep?.let { rp.saveQueue(this@PlaybackService, it) }
                 try { lock.release() } catch (_: Exception) { }
                 rp.nowBook.value = null
                 rp.now.value = null
                 withContext(Dispatchers.Main + kotlinx.coroutines.NonCancellable) {
-                    if (!isServiceActive() && !preparing) stopForeground(STOP_FOREGROUND_REMOVE)
+                    if (!isServiceActive() && !preparing && !cardKept && mine) stopForeground(STOP_FOREGROUND_REMOVE)
                 }
             }
         }
@@ -2495,12 +2631,12 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
     /** A chapter sent to the server: what is needed to keep it as BookPrep keeps its own. */
     private class RemoteChapter(val n: Int, val text: String, val phrases: Int, val madeWith: List<Pair<String, String>>,
                                 val pieceOf: IntArray, val marks: IntArray, var id: String = "", var lastState: String = "",
-                                val src: com.brahmadeo.supertonic.tts.utils.BookSession.TitledChapter? = null,
+                                val src: Int,
                                 var saveFails: Int = 0)
 
     private fun remoteShow(text: String, percent: Int) {
         com.brahmadeo.supertonic.tts.utils.RemotePrep.now.value = text
-        if (isServiceActive()) return
+        if (isServiceActive() || cardKept) return
         try {
             (attributionContext.getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
                 .notify(NOTIFICATION_ID, prepNotification(text, percent))
@@ -2548,12 +2684,16 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         val stylePath = prep.voicePathFor(this, book)
         val scope = File(book).name
         val isAdvancedEnabled = prefs.getBoolean("is_advanced_normalization", false)
-        val all = com.brahmadeo.supertonic.tts.utils.BookSession.chaptersWithTitles(this, book)
-        if (all.isEmpty()) { rp.setNote(this, book, getString(R.string.prep_no_book)); return true }
-        // from the chapter being read on (it first), to the end of the book
-        // 2.36: voiced anew («заново»): the whole book — then the chapters before the one being read too
+        val session = com.brahmadeo.supertonic.tts.utils.BookSession
+        val parser = com.brahmadeo.supertonic.tts.utils.EbookParser(this)
+        session.memory(this, "remote open")
+        val publication = parser.openPublication(File(book)).getOrNull()
+        if (publication == null) { rp.setNote(this, book, getString(R.string.prep_no_book)); return true }   // the next book goes on
+        try {
+        val order = publication.readingOrder
         val redoSince = rp.redoSince(this, book)
-        val chapters = all.filter { it.index >= current } + (if (redoSince > 0) all.filter { it.index < current } else emptyList())
+        val chapters = order.indices.filter { it >= current } +
+            (if (redoSince > 0) order.indices.filter { it < current } else emptyList())
         val settings = org.json.JSONObject()
             .put("pause", pp.pauseScale.toDouble()).put("noise", pp.noiseScale.toDouble()).put("para", pp.paragraphPause.toDouble())
             .put("comma", am.commaQuotes).put("temp", pp.shtormLiveliness.toDouble()).put("bright", pp.shtormBrightness.toDouble())
@@ -2564,28 +2704,52 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         val pending = ArrayList<RemoteChapter>()
         var ready = 0; var netErrors = 0
         val notReady = sortedSetOf<Int>()   // 2.07: chapters the server gave no sound for: named at the end
-        val total = chapters.size
-        Log.i(TAG, "Remote: from chapter ${current + 1}, ${chapters.size} of ${all.size}")
+        var total = chapters.size
+        Log.i(TAG, "Remote: from chapter ${current + 1}, ${chapters.size} of ${order.size}")
         rp.setNote(this, book, null)
         while (todo.isNotEmpty() || pending.isNotEmpty()) {
             currentCoroutineContext().ensureActive()
             try {
-                // one more chapter sent (each in its turn: the first ones are voiced while the rest are prepared)
-                if (todo.isNotEmpty()) {
+                // Keep only one chapter in flight, including retries.
+                if (todo.isNotEmpty() && pending.isEmpty()) {
                     // 2.07: taken off the list only once the server has it (a lost connection while sending
                     // dropped the chapter: the book was "ready" without it)
                     val c = todo.first()
-                    val (text, effLang, sentences) = chapterForSpeech(c.text, lang)
-                    val n = all.indexOf(c) + 1
+                    val raw = parser.extractText(publication, order[c]).getOrNull()?.trim()
+                    if (raw == null || raw.length < session.MIN_CHAPTER_CHARS) {
+                        todo.removeFirst()
+                        total--
+                        continue
+                    }
+                    val (text, effLang, sentences) = chapterForSpeech(raw, lang, scope)
+                    val n = c + 1
+                    session.memory(this, "remote chapter $n")
                     if (sentences.isEmpty() || (prep.find(this, book, text, sentences.size, stylePath) != null &&
                             (redoSince == 0L || prep.madeAt(this, book, text, stylePath) >= redoSince))) { todo.removeFirst(); ready++; continue }
                     // 2.10: what is already back is shown while sending too (it looked as if nothing was voiced yet)
-                    remoteShow("Сервер: готово $ready из $total · отправляю главу $n из ${all.size}", -1)
-                    val madeWith = prep.settings(this, stylePath)
+                    remoteShow("Сервер: готово $ready из $total · отправляю главу $n из ${order.size}", -1)
+                    val madeWith = prep.settings(this, stylePath, sentences is NotePhrases)
                     val plan = voicePlan(text, sentences, stylePath, scope, 2) { false }
+                    // 3.23: sent before the app was closed: asked for by its number
+                    val what = listOf(rp.url(this), book, prep.textKey(text), sentences.size, stylePath, steps, redoSince, variant, rua, settings,
+                        com.brahmadeo.supertonic.tts.utils.StressHere.stamp(this),
+                        // the characters' voices and pace as they are now (the pace drifts a hair as the book is read)
+                        sentences.indices.joinToString { k -> plan.pieces(k).joinToString("/") {
+                            val v = plan.style(it); v + Math.round(plan.speed(it, v, 1f) * 10) } }.hashCode(),
+                        madeWith.joinToString(";") { "${it.first}=${it.second}" }).joinToString("|")
+                    val was = rp.sent(this, what)
+                    if (was != null) {
+                        pending.add(RemoteChapter(n, text, sentences.size, madeWith, was.pieceOf, was.marks, was.id, src = c))
+                        todo.removeFirst()
+                        Log.i(TAG, "Remote: chapter $n was sent before, asked for by its number")
+                        com.brahmadeo.supertonic.tts.utils.BookSession.log(this, "server: chapter $n was sent before the restart, taken up again")
+                        continue
+                    }
                     val paraEnds = paragraphEnds(text, sentences)
                     val pieces = org.json.JSONArray()
                     val pieceOf = ArrayList<Int>(); val marks = ArrayList<Int>()
+                    // 3.23: the stress of the phrases needs the engine: just started, it may still be loading
+                    engineReady?.join()
                     val voices = HashMap<String, String>()
                     // 2.10: getting a chapter ready to send (stress of every phrase) at a background priority:
                     // at full speed beside the reading it made the voice wait — pauses between phrases
@@ -2594,6 +2758,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                     try { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) } catch (_: Exception) { }
                     try {
                     for ((index, chunkText) in sentences.withIndex()) {
+                        currentCoroutineContext().ensureActive()
                         val stress = stressOf(text, index, chunkText, effLang, isAdvancedEnabled)
                         val sentStarts = com.brahmadeo.supertonic.tts.utils.SpokenProgress.sentenceStarts(chunkText)
                         val startLetters = sentStarts.map { p -> chunkText.substring(0, p).count { it.isLetterOrDigit() } }
@@ -2623,11 +2788,15 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                             }
                         }
                     }
-                    } finally { try { android.os.Process.setThreadPriority(tid, wasPriority) } catch (_: Exception) { } }
+                    } finally {
+                        try { android.os.Process.setThreadPriority(tid, wasPriority) } catch (_: Exception) { }
+                        com.brahmadeo.supertonic.tts.utils.EngineIdle.schedule(this)
+                    }
                     val body = org.json.JSONObject().put("variant", variant).put("rua", rua).put("lang", effLang)
                         .put("settings", settings).put("pieces", pieces).toString().toByteArray()
                     val r = rp.call(this, "POST", "/v1/job", body)
                     pending.add(RemoteChapter(n, text, sentences.size, madeWith, pieceOf.toIntArray(), marks.toIntArray(), r.getString("id"), src = c))
+                    rp.saveSent(this, com.brahmadeo.supertonic.tts.utils.RemotePrep.Sent(what, r.getString("id"), pieceOf.toIntArray(), marks.toIntArray()))
                     todo.removeFirst()
                     Log.i(TAG, "Remote: chapter $n sent (${pieces.length()} pieces): ${r.optString("state")}")
                 }
@@ -2639,7 +2808,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                     val st = try { rp.call(this, "GET", "/v1/job/${rc.id}") } catch (e: com.brahmadeo.supertonic.tts.utils.RemotePrep.HttpError) {
                         if (e.code != 404) throw e
                         // 2.07: the server has lost it (cleaned, restarted from nothing): sent again
-                        iter.remove(); rc.src?.let { todo.addFirst(it) } ?: notReady.add(rc.n)
+                        iter.remove(); todo.addFirst(rc.src)
                         Log.w(TAG, "Remote: chapter ${rc.n} not on the server, sent again"); continue
                     }
                     when (st.optString("state")) {
@@ -2658,7 +2827,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                                 val report = if (error.isNotEmpty()) "проверка на слух не завершилась"
                                     else "проверка на слух — подозрительных кусков ${h.optInt("flagged")}, " +
                                         "переозвучено ${h.optInt("fixed")}, осталось ${h.optJSONArray("left")?.length() ?: 0}"
-                                com.brahmadeo.supertonic.tts.utils.BookSession.log(this, "глава ${rc.n + 1}: $report")
+                                com.brahmadeo.supertonic.tts.utils.BookSession.log(this, "глава ${rc.n}: $report")
                             }
                             val dir = prep.bookDir(this, book).apply { mkdirs() }
                             // 2.08: Opus 32 kbit/s (half the size of AAC 64 — mobile data); a server
@@ -2725,14 +2894,17 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                             remoteSwitchToFile(rc.text)
                         }
                         "failed" -> { notReady.add(rc.n); iter.remove(); Log.w(TAG, "Remote: chapter ${rc.n} failed: ${st.optString("error")}") }
-                        "working" -> if (working.isEmpty()) working = "глава ${rc.n}, ${st.optInt("done") * 100 / st.optInt("total", 1).coerceAtLeast(1)} %"
+                        // 3.22: it stood at «готово 0» with nothing said while the server finished another chapter
+                        "queued" -> if (working.isEmpty()) working = "глава ${rc.n} ждёт очереди на сервере"
+                        "working" -> if (working.isEmpty()) working = "сейчас глава ${rc.n}, ${st.optInt("done") * 100 / st.optInt("total", 1).coerceAtLeast(1)} %"
                     }
                 }
                 netErrors = 0
+                if (pending.isEmpty()) rp.saveSent(this, null)
                 val sent = total - todo.size
-                remoteShow("Сервер: готово $ready из $total глав" + (if (working.isNotEmpty()) " · сейчас $working" else "") +
+                remoteShow("Сервер: готово $ready из $total глав" + (if (working.isNotEmpty()) " · $working" else "") +
                     (if (todo.isNotEmpty()) " · отправлено $sent" else ""), ready * 100 / total.coerceAtLeast(1))
-                if (todo.isEmpty() && pending.isNotEmpty()) delay(15_000)
+                if (pending.isNotEmpty()) delay(5_000)
             } catch (e: kotlinx.coroutines.CancellationException) { throw e
             } catch (e: com.brahmadeo.supertonic.tts.utils.RemotePrep.HttpError) {
                 if (e.code == 401) { rp.setNote(this, book, "Сервер не принял ключ. Проверьте ключ (7 нажатий на версию)."); return false }
@@ -2747,10 +2919,15 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 delay(30_000)
             }
         }
+        if (total == 0) { rp.setNote(this, book, getString(R.string.prep_no_book)); return true }
         if (notReady.isEmpty()) rp.setRedo(this, book, 0L)
         rp.setNote(this, book, if (notReady.isEmpty()) "Сервер озвучил книгу${if (redoSince > 0) " заново" else ""}: готово $ready глав."
             else "Сервер озвучил книгу, кроме глав: ${notReady.joinToString(", ")} (они читаются как обычно). Нажмите кнопку ещё раз — сервер попробует их снова.")
         return true
+        } finally {
+            publication.close()
+            session.memory(this, "remote closed")
+        }
     }
 
     /**
@@ -2967,6 +3144,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
     private fun saveReading() {
         com.brahmadeo.supertonic.tts.utils.ReadingTools.listen(this, 0, true)
         com.brahmadeo.supertonic.tts.utils.PlaceSync.publish(this)
+        com.brahmadeo.supertonic.tts.utils.AutoBackup.maybe(this)
     }
 
     fun pause() {
@@ -3063,6 +3241,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             // only in onDestroy().
         }
         resumeOnFocusGain = false
+        cardKept = false
         notifyListenerState(false)
         abandonAudioFocus()
         // (the book being prepared keeps the CPU awake: its chapter would stand still with the screen off)
@@ -3078,6 +3257,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
 
     /** [keepCard]: a long pause — the reading ends, but the player card stays, paused. */
     fun stopServicePlayback(keepCard: Boolean = false): Job {
+        // (3.5: here, before the flags are cleared — stopPlayback below no longer saw that something was read)
+        if (isPlaying || isSynthesizing) saveReading()
         playGen.incrementAndGet()
         roleAheadMark = null      // the role model's background work stops with the reading (1.56)
         starting = false
@@ -3096,6 +3277,9 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             synthesisJob?.cancelAndJoin()
             stopPlayback(removeNotification = !keepCard)
             if (keepCard) {
+                // the models are let go a few minutes later, as after a stop ("play" loads them again)
+                com.brahmadeo.supertonic.tts.utils.EngineIdle.schedule(this@PlaybackService)
+                cardKept = true
                 try {
                     updatePlaybackState(PlaybackStateCompat.STATE_PAUSED)
                     updateNotification(getString(R.string.notif_paused))
@@ -3126,13 +3310,16 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
 
     private fun continueWithNextChapter(lang: String, stylePath: String, steps: Int, startAtSeconds: Double? = null, completed: Boolean = false) {
         val gen = playGen.get()
+        val was = lastPlay
         serviceScope.launch {
             val next = try {
                 withContext(Dispatchers.IO) { com.brahmadeo.supertonic.tts.utils.BookSession.nextChapter(this@PlaybackService, completed) }
             } catch (e: Exception) {
                 Log.e(TAG, "Next chapter failed", e); null
             }
-            if (gen != playGen.get()) return@launch      // paused while the chapter was loading
+            // paused while the chapter was loading (3.6: also by another app's sound) and nothing else started
+            val held = gen != playGen.get()
+            if (held && (next == null || lastPlay !== was || starting || isServiceActive())) return@launch
             if (next == null) { stopPlayback(); return@launch }
             // same preparation as for a chapter opened by hand (MainActivity.prepareTextForTts)
             val prepared = if (lang.lowercase().startsWith("ko") || next.endsWith(" .")) next else "$next ."
@@ -3146,6 +3333,12 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             // at the end of chapter 4 the reading jumped to the middle of chapter 5 (tolyos, 4PDA)
             getSharedPreferences(POSITIONS_PREFS, MODE_PRIVATE).edit()
                 .remove(positionKey(prepared)).remove(positionKey(prepared) + "_t").apply()
+            if (held) {
+                // the book has moved on to this chapter: "play" begins it, not the finished one again
+                lastPlay = PlayArgs(prepared, lang, stylePath, steps)
+                currentSentenceIndex = 0
+                return@launch
+            }
             synthesizeAndPlay(prepared, lang, stylePath, liveSpeed, steps, 0, startAtSeconds)
         }
     }
@@ -3260,9 +3453,46 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         }
     }
 
+    // ---- headphones ----
+    // 3.5: the headphones pulled out (or the Bluetooth ones gone) — the reading pauses instead of going on
+    // aloud from the phone's speaker, and does not go on by itself after a call either.
+    private val noisyReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action != AudioManager.ACTION_AUDIO_BECOMING_NOISY) return
+            Log.i(TAG, "headphones gone: pause")
+            previewJob?.cancel()
+            if (isPlaying || starting) pause() else noReadingOn()
+            com.brahmadeo.supertonic.tts.utils.BackgroundMusic.follow(this@PlaybackService, false)
+        }
+    }
+
+    /** Waiting for a call or another app's sound to end: not any more — paused as by hand, the engine let go. */
+    private fun noReadingOn() {
+        if (isPlaying || !resumeOnFocusGain) return
+        Log.i(TAG, "headphones gone while waiting: no reading on by itself")
+        resumeOnFocusGain = false
+        if (isSynthesizing) stopServicePlayback(keepCard = true)
+    }
+
+    /** During a call the system does not say "noisy": the headphones gone then must not end in reading aloud after it. */
+    private val headphonesWatch = object : android.media.AudioDeviceCallback() {
+        override fun onAudioDevicesRemoved(removed: Array<out android.media.AudioDeviceInfo>?) {
+            if (removed?.any { it.isSink && it.type in HEADPHONES } != true) return
+            // (others still on the ears: the reading is heard there)
+            if (audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).none { it.type in HEADPHONES }) noReadingOn()
+        }
+    }
+
     override fun onAudioFocusChange(focusChange: Int) {
         when (focusChange) {
-            AudioManager.AUDIOFOCUS_LOSS -> stopServicePlayback()
+            // 3.6: music or a video in another app: the reading ends, but its card stays, paused — "play" on it
+            // goes on from the phrase that was heard (the card used to vanish, and the book had to be opened again)
+            AudioManager.AUDIOFOCUS_LOSS -> {
+                val reading = isPlaying || isSynthesizing || starting
+                stopServicePlayback(keepCard = reading)
+                // (the book is prepared further meanwhile, as after any end of the reading)
+                if (reading) prepareLater()
+            }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> {
                 if (isPlaying) {
                     resumeOnFocusGain = true
@@ -3309,7 +3539,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                                    tags: com.brahmadeo.supertonic.tts.utils.Mp4Tags.Tags? = null,
                                    hidden: Boolean = false,
                                    progress: suspend (Int, Int) -> Unit): String? {
-        val sentences = textNormalizer.splitIntoSentences(text, lang)
+        val sentences = BookSpeech.split(this@PlaybackService, textNormalizer, text, lang)
         if (sentences.isEmpty()) { Log.w(TAG, "Export: No sentences found"); return null }
         val tmpDir = File(cacheDir, "export").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
         val (writer, made) = com.brahmadeo.supertonic.tts.utils.AudioFileWriter.open(File(tmpDir, "chapter.m4a"), SupertonicTTS.getAudioSampleRate())
@@ -3369,12 +3599,14 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         val book = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this)
             ?: return exportText(raw, lang, stylePath, speed, steps, relDir, baseName, tags, hidden, progress)
         val scope = File(book).name
-        val (text, effectiveLang, sentences) = chapterForSpeech(raw, lang)
+        val (text, effectiveLang, sentences) = chapterForSpeech(raw, lang, scope)
         if (sentences.isEmpty()) return null
         var index = prep.find(this, book, text, sentences.size, stylePath)
         if (index == null) {
             Log.i(TAG, "Export: voicing the chapter as the reading does (${sentences.size} phrases), it stays prepared")
-            val end = prepareChapter(book, scope, text, sentences, effectiveLang, stylePath, steps, forExport = true) { done ->
+            val end = prepareChapter(book, scope, text, sentences, effectiveLang, stylePath, steps, forExport = true,
+                    // (one phrase the voice cannot say must not keep the whole book from being saved — 3.18)
+                    mayBeSilent = SILENT_MAX) { done ->
                 progress(done, sentences.size)
             }
             if (end != PrepEnd.DONE) {
@@ -3455,12 +3687,12 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         if (ownFolder()) com.brahmadeo.supertonic.tts.utils.AudioFolder.exists(this, relDir.substringAfterLast('/'), name)
         else com.brahmadeo.supertonic.tts.utils.AudioPublisher.exists(this, relDir, name)
 
-    private fun deleteSaved(relDir: String, name: String) =
-        if (ownFolder()) com.brahmadeo.supertonic.tts.utils.AudioFolder.delete(this, relDir.substringAfterLast('/'), name)
-        else com.brahmadeo.supertonic.tts.utils.AudioPublisher.delete(this, relDir, name)
-
     /** Stops whatever is going on and takes the engine for saving; [body] runs in the background. */
     private fun runExport(body: suspend kotlinx.coroutines.CoroutineScope.() -> Pair<Boolean, String>) {
+        exporting = true
+        // a reading left on pause: its timers must not «let the engine go» in the middle of the saving
+        pauseSeq++
+        SupertonicTTS.onEngineWanted = null
         serviceScope.launch {
             for (j in listOf(synthesisJob, prepJob)) if (j?.isActive == true) {
                 SupertonicTTS.setCancelled(true)
@@ -3468,6 +3700,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             }
             stopPlayback(removeNotification = false)
             SupertonicTTS.setCancelled(false)
+            fromFile = false
             isSynthesizing = true
             notifyListenerState(false)
             startForegroundService(getString(R.string.notif_exporting), false)
@@ -3481,11 +3714,17 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                     throw e
                 } catch (e: Throwable) {
                     Log.e(TAG, "Export failed", e)
+                    if (com.brahmadeo.supertonic.tts.utils.ExportJob.runningHere)
+                        com.brahmadeo.supertonic.tts.utils.BookPrep.setNote(this@PlaybackService,
+                            getString(R.string.prep_save_failed, e.message ?: e.javaClass.simpleName))
                 } finally {
                     // any ordinary end (done, stopped, replaced, failed): nothing to continue later;
                     // a killed process never gets here — that is what ExportJob continues
                     com.brahmadeo.supertonic.tts.utils.ExportJob.runningHere = false
                     com.brahmadeo.supertonic.tts.utils.ExportJob.finish(this@PlaybackService)
+                    autoSaving = false
+                    exporting = false
+                    if (!preparing) com.brahmadeo.supertonic.tts.utils.BookPrep.now.value = null
                     com.brahmadeo.supertonic.tts.utils.SilentKeepAlive.stop()
                     try { if (wakeLock?.isHeld == true) wakeLock?.release() } catch (_: Exception) { }
                     withContext(Dispatchers.Main + kotlinx.coroutines.NonCancellable) {
@@ -3527,6 +3766,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         }
         serviceScope.launch {
             engineReady?.join()
+            if (isServiceActive() || exporting) { job.arm(this@PlaybackService); return@launch }     // reading began meanwhile
             val book = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this@PlaybackService)
             if (pending.book != null && book != pending.book) {
                 // another book was opened since: its chapters are not this book's
@@ -3537,7 +3777,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 return@launch
             }
             Log.i(TAG, "resuming the book's saving into ${pending.outputDir}")
-            exportBook(pending.lang, pending.stylePath, pending.speed, pending.steps, File(pending.outputDir), -1, resumed = true)
+            exportBook(pending.lang, pending.stylePath, pending.speed, pending.steps, File(pending.outputDir), -1, resumed = true, mark = pending.mark)
         }
     }
 
@@ -3551,13 +3791,19 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
      * of it done, out of chapters x 1000).
      */
     fun exportBook(lang: String, stylePath: String, speed: Float, steps: Int, outputDir: File, onlyChapter: Int,
-                   resumed: Boolean = false) {
+                   resumed: Boolean = false, mark: String? = null) {
         runExport {
             val job = com.brahmadeo.supertonic.tts.utils.ExportJob
+            val prep = com.brahmadeo.supertonic.tts.utils.BookPrep
+            autoSaving = mark != null
+            val bookNow = com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this@PlaybackService)
+            // a try is counted before it: whatever breaks it (no space, the app killed), it does not go on for ever
+            if (mark != null && bookNow != null && !resumed) prep.saved(this@PlaybackService, bookNow, mark, false)
+            engineReady?.join()
             if (onlyChapter < 0) {
                 // written down until the saving ends; left behind only if the app is killed
                 if (!resumed) job.start(this@PlaybackService, lang, stylePath, speed, steps, outputDir.absolutePath,
-                    com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this@PlaybackService))
+                    bookNow, mark)
                 job.runningHere = true
                 job.cancelNotification(this@PlaybackService)
                 try {
@@ -3587,8 +3833,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 val k = chapters.indexOfFirst { it.index == onlyChapter }
                 if (k < 0) return@runExport false to shownDir
                 val name = fileName(k)
-                deleteSaved(relDir, "$name.m4a")
-                deleteSaved(relDir, "$name.wav")
+                // (saved before: replaced by the new file once it is whole — AudioPublisher, AudioFolder)
                 wakeLock?.acquire(3 * 60 * 60 * 1000L)
                 val shown = exportChapter(chapters[k].text, lang, stylePath, speed, steps, relDir, name, tagsFor(k)) { s, n ->
                     withContext(Dispatchers.Main) { notifyListenerProgress(s, n) }
@@ -3597,10 +3842,17 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             }
             var saved = 0
             var all = true
+            var stopped = false
+            val lost = ArrayList<String>()
             for ((k, c) in chapters.withIndex()) {
-                if (!isActive || SupertonicTTS.isCancelled()) { all = false; break }
+                prep.now.value = getString(R.string.prep_saving, k + 1, chapters.size)
+                if (!isActive || SupertonicTTS.isCancelled()) { all = false; stopped = true; break }
                 val name = fileName(k)
-                if (savedAlready(relDir, "$name.m4a") || savedAlready(relDir, "$name.wav")) {
+                prepFailure = ""
+                // (saved in another voice before: made again, the old file is replaced — 3.18)
+                val voice = File(stylePath.substringBefore(';')).name
+                if (!prep.otherVoice(this@PlaybackService, relDir, name, voice) &&
+                    (savedAlready(relDir, "$name.m4a") || savedAlready(relDir, "$name.wav"))) {
                     saved++
                     continue
                 }
@@ -3609,14 +3861,28 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                 val shown = exportChapter(c.text, lang, stylePath, speed, steps, relDir, name, tagsFor(k), hidden = true) { s, n ->
                     withContext(Dispatchers.Main) { notifyListenerProgress(k * 1000 + s * 1000 / maxOf(n, 1), chapters.size * 1000) }
                 }
-                if (shown != null) { saved++; job.chapterDone(this@PlaybackService, saved) }
-                else { all = false; if (!isActive || SupertonicTTS.isCancelled()) break }
+                if (shown != null) { saved++; prep.setFileVoice(this@PlaybackService, relDir, name, voice); job.chapterDone(this@PlaybackService, saved) }
+                else {
+                    all = false
+                    if (!isActive || SupertonicTTS.isCancelled()) { stopped = true; break }
+                    lost.add(getString(R.string.outline_chapter_n, k + 1) + if (prepFailure.isEmpty()) "" else ": $prepFailure")
+                }
             }
             // the whole book is there: its hidden folder becomes the book's own — players see it complete
             if (all && saved > 0 && ownFolder() &&
-                !com.brahmadeo.supertonic.tts.utils.AudioFolder.finish(this@PlaybackService, relDir.substringAfterLast('/')))
+                !com.brahmadeo.supertonic.tts.utils.AudioFolder.finish(this@PlaybackService, relDir.substringAfterLast('/'))) {
+                // the chapters are whole but still in the hidden folder: not "done" — saving again finishes it
                 Log.w(TAG, "Export: the book's folder could not be renamed")
-            if (resumed && all && saved > 0) job.notifyDone(this@PlaybackService, shownDir)
+                all = false
+            }
+            if ((resumed || mark != null) && all && saved > 0) job.notifyDone(this@PlaybackService, shownDir)
+            // how it ended, in the settings (3.18)
+            if (!stopped) {
+                val ok = all && saved > 0
+                prep.setNote(this@PlaybackService, if (ok) getString(R.string.export_job_done, shownDir)
+                    else getString(R.string.prep_save_failed, lost.joinToString("; ").ifEmpty { shownDir }))
+                if (mark != null && bookNow != null && ok) prep.saved(this@PlaybackService, bookNow, mark, true)
+            }
             (all && saved > 0) to shownDir
         }
     }
@@ -3656,7 +3922,7 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
             } catch (e: Exception) { }
         }
         try {
-            java.io.File(filesDir, "rtf.log").appendText(String.format(java.util.Locale.US,
+            com.brahmadeo.supertonic.tts.utils.SmallLog.append(java.io.File(filesDir, "rtf.log"), String.format(java.util.Locale.US,
                 "%tT  reader RTF %.2f (%.1f s)  screen %s  %s%n", java.util.Date(), rtf, audio, if (screenOn) "on" else "off",
                 SupertonicTTS.phoneState() ?: ""))
         } catch (e: Exception) { }
@@ -3671,6 +3937,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
         val activityIntent = Intent(this, com.brahmadeo.supertonic.tts.PlaybackActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
             putExtra("is_resume", true)
+            // 3.6: a tap on a paused card opens the book and waits for "play" (it began reading over the music)
+            putExtra("no_autoplay", !isPlaying)
         }
         val pendingIntent = PendingIntent.getActivity(this, 0, activityIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         // the phrase being heard on top, the book under it (as Moon+ Reader shows it); the
@@ -3769,6 +4037,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
     override fun onDestroy() {
         super.onDestroy()
         if (self?.get() === this) self = null
+        try { unregisterReceiver(noisyReceiver) } catch (_: Exception) { }
+        try { audioManager.unregisterAudioDeviceCallback(headphonesWatch) } catch (_: Exception) { }
         musicHandler.removeCallbacks(musicFollower)
         com.brahmadeo.supertonic.tts.utils.BackgroundMusic.release()
         mediaSession.release()

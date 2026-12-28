@@ -211,7 +211,6 @@ class MainActivity : ComponentActivity() {
         PDFBoxResourceLoader.init(this)
 
         loadPreferences()
-        checkNotificationPermission()
 
         val bindIntent = Intent(this, PlaybackService::class.java)
         bindService(bindIntent, connection, BIND_AUTO_CREATE)
@@ -227,14 +226,18 @@ class MainActivity : ComponentActivity() {
         // Wipe v1/v2 leftovers from prior versions of the app so we don't waste storage.
         AssetManager.cleanupOldVersions(this)
 
-        // TeraTTS: download on first launch, initialize otherwise.
-        if (!AssetManager.isReady(this)) {
-            startDownload()
-        } else {
+        viewModel.isDownloading.value = false
+        // The two short recordings are bundled. Wait for a choice before
+        // downloading a voice pack or opening an incoming book or shared link.
+        if (AssetManager.isReady(this)) {
+            checkNotificationPermission()
             initializeEngine()
+            // the screen made anew (turned, brought back by the system): the file sent was opened already
+            if (savedInstanceState == null || intent?.action != Intent.ACTION_VIEW) handleIntent(intent)
+        } else {
+            deferredIntent = intent
+            choosingVoice.value = true
         }
-
-        handleIntent(intent)
 
         // once a day: is a newer TeraTTS out on GitHub (offered on whatever screen is open)
         if (savedInstanceState == null) uiScope.launch { com.brahmadeo.supertonic.tts.utils.Updater.checkAtStart(applicationContext) }
@@ -246,8 +249,6 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) uiScope.launch(Dispatchers.IO) {
             try { com.brahmadeo.supertonic.tts.utils.BookPrep.cleanUp(applicationContext) } catch (e: Exception) { }
         }
-        // 2.07: the server voicing left unfinished when the app was closed goes on
-        if (savedInstanceState == null) try { com.brahmadeo.supertonic.tts.utils.RemotePrep.resume(applicationContext) } catch (e: Exception) { }
 
         // As in Moon+ Reader: launching the app opens the last book at its place (paused), with the
         // library under it — "Back" from the book leads to the books, not to this text screen
@@ -265,8 +266,20 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SupertonicTheme(voiceFile = viewModel.selectedVoiceFile.value) {
-                if (viewModel.isDownloading.value) {
+                if (choosingVoice.value) {
+                    com.brahmadeo.supertonic.tts.ui.FirstVoiceScreen(
+                        lifecycle = lifecycle,
+                        onTera = { choosePack(false) },
+                        onVanya = { choosePack(true) }
+                    )
+                } else if (viewModel.isDownloading.value) {
                     DownloadScreen(
+                        small = vanyaInstead.value,
+                        onChooseAgain = {
+                            cancelPack()
+                            viewModel.isDownloading.value = false
+                            choosingVoice.value = true
+                        },
                         status = viewModel.downloadStatus.value,
                         progress = viewModel.downloadProgress.floatValue,
                         error = viewModel.downloadError.value,
@@ -305,8 +318,7 @@ class MainActivity : ComponentActivity() {
                                         AssetManager.delete(this@MainActivity)
                                         viewModel.showModelDeleteDialog.value = false
                                         Toast.makeText(this@MainActivity, getString(R.string.model_deleted_msg), Toast.LENGTH_SHORT).show()
-                                        // Restart download flow so the app remains usable.
-                                        startDownload()
+                                        choosingVoice.value = true
                                     },
                                     colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
                                 ) { Text(getString(R.string.delete)) }
@@ -640,29 +652,59 @@ class MainActivity : ComponentActivity() {
 
     /** Which download the screen shows: a stopped one does not report its error over the next one. */
     @Volatile private var downloadSeq = 0
+    private var packJob: kotlinx.coroutines.Job? = null
+
+    private fun cancelPack() {
+        downloadSeq++
+        packJob?.cancel()
+        packJob = null
+    }
+
     /** The download screen is getting Vanya (not TeraTTS). */
     private val vanyaInstead = androidx.compose.runtime.mutableStateOf(false)
 
+    private val choosingVoice = androidx.compose.runtime.mutableStateOf(false)
+    private var deferredIntent: Intent? = null
+
+    private fun choosePack(small: Boolean) {
+        if (!choosingVoice.value) return
+        choosingVoice.value = false
+        if (small) startVanyaInstead() else startDownload()
+        checkNotificationPermission()
+    }
+
+    private fun downloadFinished() {
+        viewModel.isDownloading.value = false
+        initializeEngine()
+        val incoming = deferredIntent
+        deferredIntent = null
+        if (incoming != null) handleIntent(incoming)
+        if ((incoming ?: intent)?.action == Intent.ACTION_MAIN && !libraryIsHome) openLibraryHome()
+    }
+
     private fun startDownload() {
-        val seq = ++downloadSeq
+        cancelPack()
+        val seq = downloadSeq
         vanyaInstead.value = false
-        AssetManager.teraCancelled = false
+        viewModel.downloadProgress.floatValue = 0f
+        viewModel.downloadStatus.value = getString(R.string.engine_tera)
         viewModel.isDownloading.value = true
         viewModel.downloadError.value = null
-        CoroutineScope(Dispatchers.IO).launch {
+        packJob = uiScope.launch(Dispatchers.IO) {
             try {
                 AssetManager.download(this@MainActivity) { status, progress ->
                     runOnUiThread {
+                        if (seq != downloadSeq) return@runOnUiThread
                         viewModel.downloadStatus.value = status
                         viewModel.downloadProgress.floatValue = progress
                     }
                 }
                 withContext(Dispatchers.Main) {
-                    viewModel.isDownloading.value = false
-                    initializeEngine()
-                    // the first start: the models are here now — the library is the home screen, as on every start
-                    if (intent?.action == Intent.ACTION_MAIN && !libraryIsHome) openLibraryHome()
+                    if (seq != downloadSeq) return@withContext
+                    downloadFinished()
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     if (seq != downloadSeq) return@withContext
@@ -678,26 +720,26 @@ class MainActivity : ComponentActivity() {
      * and becomes the model — the app speaks without TeraTTS (it can be downloaded later in the settings).
      */
     private fun startVanyaInstead() {
-        val seq = ++downloadSeq
+        cancelPack()
+        val seq = downloadSeq
         vanyaInstead.value = true
-        AssetManager.teraCancelled = true
         viewModel.isDownloading.value = true
         viewModel.downloadError.value = null
         val label = getString(R.string.engine_vanya)
         viewModel.downloadStatus.value = label
         viewModel.downloadProgress.floatValue = 0f
-        CoroutineScope(Dispatchers.IO).launch {
+        packJob = uiScope.launch(Dispatchers.IO) {
             try {
                 AssetManager.downloadVanya(this@MainActivity) { p ->
                     runOnUiThread { if (seq == downloadSeq) viewModel.downloadProgress.floatValue = p }
                 }
-                AssetManager.setEngine(this@MainActivity, AssetManager.ENGINE_VANYA)
                 withContext(Dispatchers.Main) {
                     if (seq != downloadSeq) return@withContext
-                    viewModel.isDownloading.value = false
-                    initializeEngine()
-                    if (intent?.action == Intent.ACTION_MAIN && !libraryIsHome) openLibraryHome()
+                    AssetManager.setEngine(this@MainActivity, AssetManager.ENGINE_VANYA)
+                    downloadFinished()
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
                     if (seq != downloadSeq) return@withContext
@@ -885,10 +927,11 @@ class MainActivity : ComponentActivity() {
     /** On this screen from the library («Вставить текст»): "Back" goes to the books again. */
     private val libraryBehind = androidx.compose.runtime.mutableStateOf(false)
 
-    private fun openLibraryHome() {
+    private fun openLibraryHome(book: String? = null) {
         libraryIsHome = true
         libraryBehind.value = false
-        ebookOutlineLauncher.launch(Intent(this, EbookLibraryActivity::class.java).putExtra(EbookLibraryActivity.EXTRA_HOME, true))
+        ebookOutlineLauncher.launch(Intent(this, EbookLibraryActivity::class.java).putExtra(EbookLibraryActivity.EXTRA_HOME, true)
+            .putExtra(EbookLibraryActivity.EXTRA_OPEN, book))
     }
 
     /** A book file sent to the app (a file manager, a browser): imported and opened like one from the library. */
@@ -901,7 +944,10 @@ class MainActivity : ComponentActivity() {
                 Toast.makeText(this@MainActivity, getString(R.string.book_open_failed), Toast.LENGTH_LONG).show()
                 return@launch
             }
-            if (!libraryIsHome && AssetManager.isReady(this@MainActivity)) openLibraryHome()
+            // 3.15: the library opens the book itself. It used to be put under the contents, both started from here:
+            // the chapter chosen came back to this screen, lying under the library, and was never opened — the book
+            // sent from a file manager was seen in the library, its text was not
+            if (AssetManager.isReady(this@MainActivity)) { openLibraryHome(localPath); return@launch }
             ebookOutlineLauncher.launch(Intent(this@MainActivity, EbookOutlineActivity::class.java).apply {
                 putExtra(EbookOutlineActivity.EXTRA_URI, localPath)
             })
@@ -982,6 +1028,10 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (choosingVoice.value || viewModel.isDownloading.value) {
+            if (intent.action != Intent.ACTION_MAIN) deferredIntent = intent
+            return
+        }
         // 1.93: TeraTTS chosen in the settings while its files are not here: its download starts
         if (intent.getBooleanExtra(EXTRA_DOWNLOAD_TERA, false)) {
             if (!AssetManager.isReady(this) && !viewModel.isDownloading.value) startDownload()
@@ -991,6 +1041,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        cancelPack()
         super.onDestroy()
         uiScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
         if (isBound) {

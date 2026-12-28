@@ -78,6 +78,9 @@ object SupertonicTTS {
     /** "Fast cores only" (CpuCores): threads = the fast cores, pinned to them. */
     @Volatile var fastCoresOnly = false
 
+    /** 3.15: "2 threads" (CpuCores): on the fast cores where they are told apart, on any otherwise. */
+    @Volatile var twoThreads = false
+
     /** "Экономить память" (CpuCores): the models are loaded without ONNX Runtime's memory pools. */
     @Volatile var leanMemory = true
 
@@ -143,9 +146,9 @@ object SupertonicTTS {
         try {
             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO)
         } catch (e: Exception) { }
-        val fast = if (fastCoresOnly && !useXnnpack) com.brahmadeo.supertonic.tts.utils.CpuCores.fast() else emptyList()
+        val fast = if ((fastCoresOnly || twoThreads) && !useXnnpack) com.brahmadeo.supertonic.tts.utils.CpuCores.fast() else emptyList()
         try { setFastCores(fast.toIntArray()) } catch (e: Throwable) { }
-        val threads = if (fast.isNotEmpty()) fast.size else ortThreads
+        val threads = if (twoThreads && !useXnnpack) 2 else if (fast.isNotEmpty()) fast.size else ortThreads
         Log.i("SupertonicTTS", "threads: $threads" + if (fast.isNotEmpty()) " on fast cores $fast" else " (all cores)")
         // what the engine is told, and whether it took it (the native side logs what it loads with)
         val leanSet = try { nativeSetLeanMemory(leanMemory); "lean memory: $leanMemory" } catch (e: Throwable) {
@@ -249,8 +252,27 @@ object SupertonicTTS {
      */
     @Synchronized
     fun stressHomographs(text: String, lang: String): String? {
-        if (nativePtr == 0L || !lang.startsWith("ru")) return null
+        if (!lang.startsWith("ru")) return null
+        // 3.23: unloaded while idle: loaded again, as for a phrase to voice — the same text must come out
+        // with the same stress every time, not without it because nothing was read for three minutes
+        // (it would not load: not tried again on every phrase of the chapter)
+        if (nativePtr == 0L && System.currentTimeMillis() - stressLoadFailed < 60_000L) return null
+        loadAgain()
+        if (nativePtr == 0L) { stressLoadFailed = System.currentTimeMillis(); return null }
+        lastUse = System.currentTimeMillis()
         return try { nativeStress(nativePtr, text, lang) } catch (e: Throwable) { Log.w("SupertonicTTS", "stress: ${e.message}"); null }
+    }
+
+    @Volatile private var stressLoadFailed = 0L
+
+    /** Unloaded while idle (EngineIdle): load again (the first phrase waits a couple of seconds). */
+    @Synchronized
+    private fun loadAgain() {
+        if (nativePtr != 0L) return
+        val m = initModelPath ?: return
+        val l = initLibPath ?: return
+        Log.i("SupertonicTTS", "Engine was unloaded while idle: loading it again")
+        initialize(m, l)
     }
 
     private val variantsCache = java.util.concurrent.ConcurrentHashMap<String, List<String>>()
@@ -269,15 +291,7 @@ object SupertonicTTS {
     @Synchronized
     fun generateAudio(text: String, lang: String, stylePath: String, speed: Float = 1.0f, bufferDuration: Float = 0.0f, steps: Int = 5, gain: Float = 1.0f, listener: ProgressListener? = null): ByteArray? {
         lastUse = System.currentTimeMillis()
-        if (nativePtr == 0L) {
-            // unloaded while idle: load again (the first phrase waits a couple of seconds)
-            val m = initModelPath
-            val l = initLibPath
-            if (m != null && l != null) {
-                Log.i("SupertonicTTS", "Engine was unloaded while idle: loading it again")
-                initialize(m, l)
-            }
-        }
+        loadAgain()
         if (nativePtr == 0L) {
             Log.e("SupertonicTTS", "Engine not initialized")
             return null
@@ -423,11 +437,11 @@ object SupertonicTTS {
     @Volatile private var initModelPath: String? = null
     @Volatile private var initLibPath: String? = null
 
-    /** Unload the models if nothing has been synthesized for [minIdleMs]. */
-    @Synchronized
     /** How long no phrase has been made (by anyone: the reading, BookPrep, a reader app). */
     fun idleMs(): Long = System.currentTimeMillis() - lastUse
 
+    /** Unload the models if nothing has been synthesized for [minIdleMs]. */
+    @Synchronized
     fun releaseIfIdle(minIdleMs: Long): Boolean {
         if (nativePtr == 0L || System.currentTimeMillis() - lastUse < minIdleMs) return false
         release()

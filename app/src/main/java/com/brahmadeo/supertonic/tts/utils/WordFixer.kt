@@ -8,7 +8,9 @@ import java.io.File
  * by the Silero stress dictionary (millions of word forms) as the list of right words:
  *
  *  1. a word broken by a hyphen: «хлес- тнут», «хлес-тнут» → «хлестнут» — only when the joined word
- *     is in the dictionary and a part of it is not («кто-то», «северо- и юго-» stay);
+ *     is in the dictionary and a part of it is not («кто-то», «северо- и юго-» stay). 3.9: that dictionary
+ *     has no words of one syllable («из», «то», «мы») and does have «изза», «попрежнему» — real hyphens were
+ *     lost; assets/wordfix/short.txt (OpenCorpora: words of one syllable, rare compounds) knows them;
  *  2. digits for letters after scanning: «3десь» → «здесь», «0н» → «он», «6ыл» → «был» — only when
  *     the word comes out a dictionary word;
  *  3. a typo of one letter (a letter missed, one too many, two swapped, a wrong one): only a word in
@@ -49,21 +51,63 @@ object WordFixer {
         return (if (a > 0) "…" else "") + text.substring(a, b).replace(Regex("\\s+"), " ").trim() + (if (b < text.length) "…" else "")
     }
 
+    private val ORDINALS = "первых вторых третьих четвертых пятых шестых седьмых восьмых девятых десятых".split(' ').toSet()
+    private val COUNTS = "один два две три четыре пять шесть семь восемь девять десять".split(' ').toSet()
+    private val TO_AFTER = "мы вы ты я он нас вас нам вам мне так вот уж ну".split(' ').toSet()
+    private val PO_JOINED = setOf("тому", "этому", "чему", "сему")
+    private val PO_END = Regex("(ому|ему|ски|цки|ьи)$")
+
+    /** Run together with no hyphen (also by the taking apart of a PDF's lines: «из-⏎за» → «изза»); none is a word. */
+    private val GLUED = ("из-за из-под во-первых во-вторых в-третьих в-четвёртых в-пятых по-прежнему по-моему по-твоему " +
+        "по-своему по-нашему по-вашему по-другому по-разному по-настоящему по-русски по-человечески чуть-чуть вот-вот ей-богу")
+        .split(' ').associateBy { it.replace("-", "").replace('ё', 'е') }
+
+    /** «из- за», «по-⏎прежнему»: a real hyphened word broken after its hyphen (both parts in small letters, no ё). */
+    private fun hyphenedPair(a: String, b: String, known: (String) -> Boolean): Boolean = when {
+        a == b -> true
+        a == "из" -> b == "за" || b == "под"
+        a == "в" || a == "во" -> b in ORDINALS
+        a == "по" -> b !in PO_JOINED && PO_END.containsMatchIn(b) && known(b)
+        a == "кое" || a == "кой" -> true
+        a in COUNTS && b in COUNTS -> true
+        b == "то" -> a in TO_AFTER
+        b == "ка" -> a == "ну" || a == "дай"
+        else -> false
+    }
+
+    /** Rule 1. [legacy]: as it was before 3.9 (see [OldHyphens]). */
+    internal fun joinBreaks(text: String, isWord: (String) -> Boolean, keep: Set<String> = emptySet(),
+                            fixes: MutableList<Fix>? = null, short: Set<String> = emptySet(), legacy: Boolean = false): String {
+        fun known(w: String): Boolean { val l = w.lowercase(); return isWord(l) || isWord(l.replace('ё', 'е')) }
+        fun plain(w: String) = w.lowercase().replace('ё', 'е')
+        return HYPHEN_BREAK.replace(text) { m ->
+            val a = m.groupValues[1]; val gap = m.groupValues[2]; val b = m.groupValues[3]
+            val joined = a + b
+            if (a.lowercase() in keep || b.lowercase() in keep) return@replace m.value
+            val pa = plain(a); val pb = plain(b)
+            val whole = "$a-$b"
+            val to = when {
+                legacy -> if (known(joined) && (!known(a) || !known(b)) && (gap.isNotEmpty() || !known(whole))) joined else m.value
+                gap.isEmpty() -> if (pa != pb && "$pa-$pb" !in short && known(joined) && !known(whole) &&
+                    (!(pa in short || known(a)) || !(pb in short || known(b)))) joined else m.value
+                hyphenedPair(pa, pb, ::known) -> whole
+                else -> if (known(joined) && (!known(a) || !known(b))) joined else m.value
+            }
+            if (to != m.value) fixes?.add(Fix(m.value, to, around(text, m.range)))
+            to
+        }
+    }
+
     /** The text with the obvious mistakes put right; [isWord] answers for a word in small letters. */
     fun fix(text: String, isWord: (String) -> Boolean, typos: Boolean,
             keep: Set<String> = emptySet(), fixes: MutableList<Fix>? = null,
-            neVerbs: Set<String> = emptySet(), hyphened: Map<String, String> = emptyMap()): String {
+            neVerbs: Set<String> = emptySet(), hyphened: Map<String, String> = emptyMap(),
+            short: Set<String> = emptySet(), legacy: Boolean = false): String {
         if (!CYR.containsMatchIn(text)) return text
         fun known(w: String): Boolean { val l = w.lowercase(); return isWord(l) || isWord(l.replace('ё', 'е')) }
 
         // 1. hyphen breaks
-        var t = HYPHEN_BREAK.replace(text) { m ->
-            val a = m.groupValues[1]; val gap = m.groupValues[2]; val b = m.groupValues[3]
-            val joined = a + b
-            val ok = known(joined) && (!known(a) || !known(b)) && (gap.isNotEmpty() || !known("$a-$b")) &&
-                a.lowercase() !in keep && b.lowercase() !in keep
-            if (ok) { fixes?.add(Fix(m.value, joined, around(text, m.range))); joined } else m.value
-        }
+        var t = joinBreaks(text, isWord, keep, fixes, short, legacy)
 
         // 2. digits for letters
         val src = t
@@ -160,10 +204,11 @@ object WordFixer {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_TYPOS, on).apply()
     }
 
-    @Volatile private var lists: Pair<Set<String>, Map<String, String>>? = null
+    private class Lists(val ne: Set<String>, val hyphened: Map<String, String>, val short: Set<String>)
+    @Volatile private var lists: Lists? = null
 
-    /** The lists of rules 4 and 5 (assets/wordfix), read once. */
-    private fun lists(context: Context): Pair<Set<String>, Map<String, String>> = lists ?: synchronized(this) {
+    /** The lists of rules 1, 4 and 5 (assets/wordfix), read once. */
+    private fun lists(context: Context): Lists = lists ?: synchronized(this) {
         lists ?: run {
             val am = context.assets
             val ne = try { am.open("wordfix/ne_verbs.txt").bufferedReader(Charsets.UTF_8).useLines { l ->
@@ -171,7 +216,9 @@ object WordFixer {
             val hy = try { am.open("wordfix/hyphen.tsv").bufferedReader(Charsets.UTF_8).useLines { l ->
                 l.mapNotNull { val p = it.split('\t'); if (p.size == 2) p[0] to p[1] else null }.toMap(HashMap()) } }
                 catch (e: Exception) { emptyMap() }
-            (ne to hy).also { lists = it }
+            val sh = try { am.open("wordfix/short.txt").bufferedReader(Charsets.UTF_8).useLines { l ->
+                l.map { it.trim() }.filter { it.isNotEmpty() }.toHashSet() } } catch (e: Exception) { emptySet() }
+            Lists(ne, hy, sh).also { lists = it }
         }
     }
 
@@ -220,14 +267,18 @@ object WordFixer {
 
     /** A chapter's (or pages') text with the obvious mistakes put right; as it is with no Silero dictionary.
      *  [out] gets what was put right («Сохранить исправленную книгу»). */
-    fun apply(context: Context, text: String, out: MutableList<Fix>? = null): String = try {
+    fun apply(context: Context, text: String, out: MutableList<Fix>? = null, book: String? = null): String = try {
         val d = dictionary(context)
         if (d == null) text else {
             val keep = LexiconManager.load(context).filter { !it.isRegex }.map { it.term.trim().lowercase() }.toHashSet()
             val fixes = ArrayList<Fix>()
-            val (ne, hy) = lists(context)
+            val l = lists(context)
             val homo = homographs(context)
-            val fixed = fix(text, { isWord(d, it) || it in homo }, typos(context), keep, fixes, ne, hy)
+            val word = { w: String -> isWord(d, w) || w in homo }
+            // 3.9: a book with much made for its old text keeps it (a copy of the book is always put right)
+            val legacy = out == null && book != null && OldHyphens.has(context, book)
+            val fixed = fix(text, word, typos(context), keep, fixes, l.ne,
+                l.hyphened + if (legacy) mapOf("чемто" to "чём-то") else GLUED, l.short, legacy)
             out?.addAll(fixes)
             // the book's journal: what was put right, once for each text (it is taken out again and again)
             if (fixes.isNotEmpty() && synchronized(logged) { logged.add(text.hashCode()) })

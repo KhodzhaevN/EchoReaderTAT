@@ -77,6 +77,8 @@ class EbookLibraryActivity : ComponentActivity() {
 
 
     companion object {
+        /** 3.15: a book to open at once (a file sent to the app); "Back" from it leads to the library. */
+        const val EXTRA_OPEN = "open_book"
         /** Opened as the app's home screen (MainActivity): "Back" leaves the app. */
         const val EXTRA_HOME = "library_home"
         /** In the result: the user left the home library — the app closes. */
@@ -95,10 +97,13 @@ class EbookLibraryActivity : ComponentActivity() {
         super.onResume()
         resumeTick.intValue++
         val sync = com.brahmadeo.supertonic.tts.utils.PlaceSync
+        val auto = com.brahmadeo.supertonic.tts.utils.AutoBackup
+        // the automatic copy — after the places of the other devices have come
         if (sync.folder(this) != null) uiScope.launch {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { sync.exchange(this@EbookLibraryActivity) }
             resumeTick.intValue++
-        }
+            auto.maybe(this@EbookLibraryActivity)
+        } else auto.maybe(this)
     }
 
     override fun onDestroy() {
@@ -192,6 +197,7 @@ class EbookLibraryActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         com.brahmadeo.supertonic.tts.utils.ReadingTools.load(this)
         com.brahmadeo.supertonic.tts.utils.NoAutofill.apply(this)
+        if (savedInstanceState == null) intent.getStringExtra(EXTRA_OPEN)?.let { openBook(it) }
         setContent {
             SupertonicTheme {
                 com.brahmadeo.supertonic.tts.ui.UpdateDialogHost()
@@ -306,6 +312,23 @@ class EbookLibraryActivity : ComponentActivity() {
             )
         }
 
+        // 3.5: the automatic copy is offered once, when there is something to keep
+        var askCopy by remember(tick) { mutableStateOf(com.brahmadeo.supertonic.tts.utils.AutoBackup.ask(ctx)) }
+        if (askCopy && found.isEmpty() && failed.isEmpty()) {
+            fun answer(on: Boolean) {
+                com.brahmadeo.supertonic.tts.utils.AutoBackup.setOn(ctx, on)
+                askCopy = false
+                if (on) com.brahmadeo.supertonic.tts.utils.AutoBackup.maybe(ctx)
+            }
+            AlertDialog(
+                onDismissRequest = { },
+                title = { Text(getString(R.string.auto_copy_title)) },
+                text = { Text(getString(R.string.auto_copy_ask)) },
+                confirmButton = { TextButton(onClick = { answer(true) }) { Text(getString(R.string.auto_copy_yes)) } },
+                dismissButton = { TextButton(onClick = { answer(false) }) { Text(getString(R.string.auto_copy_no)) } }
+            )
+        }
+
         renaming?.let { book ->
             var name by remember(book.path) { mutableStateOf(EbookManager.displayTitle(ctx, book) ?: "") }
             AlertDialog(
@@ -389,7 +412,7 @@ class EbookLibraryActivity : ComponentActivity() {
                                     DropdownMenuItem(text = { Text(page) }, onClick = { backupMenu = false; extra = page })
                                 }
                                 androidx.compose.material3.HorizontalDivider()
-                                Text("Места в книгах, цитаты и заметки, голоса книг, ударения, словарь", style = MaterialTheme.typography.labelMedium,
+                                Text("Места в книгах, цитаты и заметки, голоса книг, ударения, словарь, статистика", style = MaterialTheme.typography.labelMedium,
                                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                                 DropdownMenuItem(text = { Text("Сохранить копию…") }, onClick = {
                                     backupMenu = false
@@ -399,6 +422,33 @@ class EbookLibraryActivity : ComponentActivity() {
                                     backupMenu = false
                                     backupOpen.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*"))
                                 })
+                                // 3.5: by itself, once a day, into Download/TeraTTS
+                                val auto = com.brahmadeo.supertonic.tts.utils.AutoBackup
+                                if (auto.available()) {
+                                    var autoOn by remember { mutableStateOf(auto.on(ctx)) }
+                                    fun toggle() {
+                                        autoOn = !autoOn
+                                        auto.setOn(ctx, autoOn)
+                                        askCopy = false
+                                        if (autoOn) auto.maybe(ctx)
+                                    }
+                                    DropdownMenuItem(
+                                        text = {
+                                            Column {
+                                                Text(getString(R.string.auto_copy_title))
+                                                val at = auto.lastAt(ctx)
+                                                Text(when {
+                                                    !autoOn -> getString(R.string.auto_copy_off)
+                                                    auto.failed(ctx) -> getString(R.string.auto_copy_failed)
+                                                    at == 0L -> getString(R.string.auto_copy_where)
+                                                    else -> getString(R.string.auto_copy_last, java.text.DateFormat.getDateTimeInstance(
+                                                        java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(at)))
+                                                }, style = MaterialTheme.typography.labelSmall)
+                                            }
+                                        },
+                                        trailingIcon = { androidx.compose.material3.Checkbox(checked = autoOn, onCheckedChange = { toggle() }) },
+                                        onClick = { toggle() })
+                                }
                             }
                         }
                         // the folder looked through for new books (Download, the card…)
@@ -417,7 +467,7 @@ class EbookLibraryActivity : ComponentActivity() {
                             }
                         }
                         // your own text (the old main screen) and the settings
-                        IconButton(onClick = { setResult(RESULT_CANCELED); finish() }) {
+                        if (!isHome) IconButton(onClick = { setResult(RESULT_CANCELED); finish() }) {
                             Icon(androidx.compose.material.icons.Icons.Default.EditNote, contentDescription = getString(R.string.library_paste_text))
                         }
                         IconButton(onClick = { startActivity(Intent(this@EbookLibraryActivity, LexiconActivity::class.java)) }) {
@@ -427,12 +477,36 @@ class EbookLibraryActivity : ComponentActivity() {
                 )
             },
             floatingActionButton = {
-                FloatingActionButton(onClick = onOpenNew) {
+                if (!isHome) FloatingActionButton(onClick = onOpenNew) {
                     Icon(Icons.Default.Add, contentDescription = "Open New Ebook")
                 }
             }
         ) { paddingValues ->
-            if (recentBooks.isEmpty()) {
+            val home: (@Composable () -> Unit)? = if (!isHome) null else ({
+                var latest by remember(recentBooks, tick) { mutableStateOf<RecentBook?>(null) }
+                LaunchedEffect(recentBooks, tick) {
+                    val snapshot = recentBooks
+                    latest = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        snapshot.mapNotNull { book ->
+                            val file = java.io.File(book.path)
+                            val pos = com.brahmadeo.supertonic.tts.utils.BookPositions.get(ctx, file.name)
+                            if (pos != null && file.isFile) book to pos.time else null
+                        }.maxByOrNull { it.second }?.first
+                    }
+                }
+                val last = latest
+                com.brahmadeo.supertonic.tts.ui.LibraryActions(
+                    empty = recentBooks.isEmpty(),
+                    title = last?.let { titleOf(it) },
+                    onResume = { if (last != null) onBookClick(last) },
+                    onOpen = onOpenNew,
+                    onPaste = { setResult(RESULT_CANCELED); finish() },
+                    onVoice = { startActivity(Intent(ctx, LexiconActivity::class.java).putExtra("page", "voice")) }
+                )
+            })
+            if (recentBooks.isEmpty() && home != null) {
+                LazyColumn(Modifier.fillMaxSize().padding(paddingValues)) { item { home() } }
+            } else if (recentBooks.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(getString(R.string.library_empty), style = MaterialTheme.typography.bodyLarge)
@@ -452,13 +526,15 @@ class EbookLibraryActivity : ComponentActivity() {
                     onDelete = { deleting = it },
                     labels = com.brahmadeo.supertonic.tts.ui.ShelfLabels(getString(R.string.player_toc),
                         getString(R.string.library_rename), getString(R.string.delete)),
-                    refresh = tick
+                    refresh = tick,
+                    header = home
                 )
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(paddingValues),
                     contentPadding = PaddingValues(bottom = 80.dp)
                 ) {
+                    if (home != null) item { home() }
                     // EchoReaderTAT: no wish to read today? Just one minute (the hardest part is to start)
                     recentBooks.firstOrNull()?.let { last ->
                         item {

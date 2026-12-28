@@ -266,6 +266,7 @@ fun LexiconScreen(
           }
           else -> {
             // "stress": the dictionaries and the user's own rules
+            item { DictsRow() }
             if (accentDictBanner != null) {
                 item {
                     Surface(
@@ -344,7 +345,8 @@ fun LexiconScreen(
             // 1.87: справка — как писать правила словаря
             item { DictHelpRow() }
             // 2.00: омографы по RUAccent (скачивается по включению)
-            item { RuAccentRow() }
+            // 3.20: рядом новая версия 2.0; включена бывает только одна из двух
+            item { RuAccentRows() }
             // (1.78) народный словарь: делиться своими ударениями и пользоваться общими
             item { CommonDictCard() }
 
@@ -601,6 +603,35 @@ private fun PrepSection() {
                         Text(stringResource(AppR.string.prep_redo_book_yes)) } },
                     dismissButton = { TextButton(onClick = { askRedo = false }) { Text(stringResource(android.R.string.cancel)) } }
                 )
+                // 3.18: the book ready — into files by itself, or now
+                var saveReady by remember { mutableStateOf(prep.saveWhenReady(context)) }
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(stringResource(AppR.string.prep_save_ready), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(AppR.string.prep_save_ready_hint), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = saveReady, onCheckedChange = { v ->
+                        if (!v || canSaveAudio(context)) {
+                            saveReady = v; prep.setSaveWhenReady(context, v)
+                            if (v) prep.kick(context)
+                        }
+                    })
+                }
+                var askSave by remember { mutableStateOf(false) }
+                if (book != null) TextButton(onClick = { askSave = true }, enabled = working == null) {
+                    Text(stringResource(AppR.string.prep_save_now)) }
+                if (askSave) androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { askSave = false },
+                    title = { Text(stringResource(AppR.string.prep_save_now)) },
+                    text = { Text(stringResource(AppR.string.prep_save_ask, status.first)) },
+                    confirmButton = { TextButton(onClick = {
+                        askSave = false
+                        if (canSaveAudio(context)) prep.saveNow(context)
+                        tick++
+                    }) { Text(stringResource(AppR.string.save_button)) } },
+                    dismissButton = { TextButton(onClick = { askSave = false }) { Text(stringResource(android.R.string.cancel)) } }
+                )
                 // the audio of books read (90 % and more, not opened for two weeks) deleted by itself
                 var clean by remember { mutableStateOf(prep.autoClean(context)) }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -618,6 +649,18 @@ private fun PrepSection() {
         }
         RemotePrepRow(book)
     }
+}
+
+/** Before Android 10 files in Music need the permission: asked for here, the action is then repeated by the user. */
+private fun canSaveAudio(context: android.content.Context): Boolean {
+    val perm = android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q ||
+        com.brahmadeo.supertonic.tts.utils.AudioFolder.tree(context) != null ||
+        androidx.core.content.ContextCompat.checkSelfPermission(context, perm) == android.content.pm.PackageManager.PERMISSION_GRANTED) return true
+    val activity = context as? android.app.Activity ?: (context as? android.content.ContextWrapper)?.baseContext as? android.app.Activity
+    if (activity != null) androidx.core.app.ActivityCompat.requestPermissions(activity, arrayOf(perm), 0)
+    android.widget.Toast.makeText(context, AppR.string.export_need_permission, android.widget.Toast.LENGTH_LONG).show()
+    return false
 }
 
 /** New versions: once a day at start (can be turned off), or checked now by hand. */
@@ -968,20 +1011,30 @@ private fun ParagraphPauseRow() {
 }
 
 /** "Keep the engine ready": permanent foreground with the models in memory (Huawei), or unload when idle. */
-/** "Fast cores only": synthesis threads on the fast cluster (compare the speed in the notification). */
+/** 3.15: how many threads make the speech — all cores, the fast ones, two (compare the speed in the notification). */
 @Composable
 private fun FastCoresRow() {
     val context = androidx.compose.ui.platform.LocalContext.current
     val cores = com.brahmadeo.supertonic.tts.utils.CpuCores
     val fast = remember { cores.fast() }
-    var on by remember(com.brahmadeo.supertonic.tts.utils.SpeedTest.version.intValue) { mutableStateOf(cores.enabled(context)) }
-    PunctuationToggleRow(
-        title = stringResource(AppR.string.fast_cores_title),
-        description = if (fast.isEmpty()) stringResource(AppR.string.fast_cores_same)
-                      else stringResource(AppR.string.fast_cores_desc, fast.size, cores.total()),
-        checked = on,
-        onToggle = { v -> on = v; cores.set(context, v) }
-    )
+    val version = com.brahmadeo.supertonic.tts.utils.SpeedTest.version.intValue
+    val two = remember(version) { cores.two(context) }
+    val xnn = remember(version) { cores.xnnpack(context) }
+    val onFast = remember(version) { !two && !xnn && fast.isNotEmpty() && cores.enabled(context) }
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Text(stringResource(AppR.string.threads_title), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(AppR.string.threads_desc), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = !two && !xnn && !onFast, onClick = { cores.set(context, fast = false, two = false) },
+                label = { Text(stringResource(AppR.string.threads_all, cores.total().coerceIn(4, 8))) })
+            if (fast.isNotEmpty()) FilterChip(selected = onFast, onClick = { cores.set(context, fast = true, two = false) },
+                label = { Text(stringResource(AppR.string.threads_fast, fast.size)) })
+            FilterChip(selected = two, onClick = { cores.set(context, fast = false, two = true) },
+                label = { Text(stringResource(AppR.string.threads_two)) })
+        }
+    }
 }
 
 /** «Исправлять опечатки» (WordFixer): one-letter typos put right by the dictionary; hyphen breaks and digits always. */
@@ -997,32 +1050,47 @@ private fun FixTyposRow() {
     )
 }
 
-/** 2.00: «Омографы по RUAccent» — точнее встроенной сети, но тяжелее; скачивается по включению (≈97 МБ). */
+/** 2.00, 3.20: «Омографы по RUAccent» 2.0; скачивается по включению. 3.22: прежняя видна, только пока скачана одна она. */
 @Composable
-private fun RuAccentRow() {
+private fun RuAccentRows() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val assets = com.brahmadeo.supertonic.tts.utils.AssetManager
+    var used by remember { mutableStateOf(assets.ruAccent(context)) }
+    var seen by remember { mutableStateOf(0) }           // a version deleted: its row goes too
+    if (seen >= 0) Column {
+        com.brahmadeo.supertonic.tts.utils.AssetManager.Rua.values().forEach { m ->
+            if (m == com.brahmadeo.supertonic.tts.utils.AssetManager.Rua.V2 || used == m || assets.ruAccentReady(context, m))
+                RuAccentRow(m, used == m) { used = assets.ruAccent(context); seen++ }
+        }
+    }
+}
+
+@Composable
+private fun RuAccentRow(m: com.brahmadeo.supertonic.tts.utils.AssetManager.Rua, on: Boolean, changed: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val assets = com.brahmadeo.supertonic.tts.utils.AssetManager
     val scope = rememberCoroutineScope()
-    var on by remember { mutableStateOf(assets.ruAccentOn(context)) }
+    val new = m == com.brahmadeo.supertonic.tts.utils.AssetManager.Rua.V2
     var progress by remember { mutableStateOf<Float?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(AppR.string.ruaccent_title), style = MaterialTheme.typography.bodyLarge)
-                Text(stringResource(if (assets.ruAccentReady(context)) AppR.string.ruaccent_desc else AppR.string.ruaccent_desc_download),
+                Text(stringResource(if (new) AppR.string.ruaccent2_title else if (m == com.brahmadeo.supertonic.tts.utils.AssetManager.Rua.S2) AppR.string.ruaccent2s_title else AppR.string.ruaccent_title), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(if (assets.ruAccentReady(context, m)) (if (new) AppR.string.ruaccent2_desc else AppR.string.ruaccent_desc)
+                    else AppR.string.ruaccent2_desc_download),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(checked = on, enabled = progress == null, onCheckedChange = { v ->
                 error = null
-                if (v && !assets.ruAccentReady(context)) progress = 0f
+                if (v && !assets.ruAccentReady(context, m)) progress = 0f
                 scope.launch {
                     try {
-                        assets.setRuAccent(context, v) { x -> scope.launch { progress = x } }
+                        assets.setRuAccent(context, m, v) { x -> scope.launch { progress = x } }
                     } catch (ex: Exception) {
                         error = context.getString(AppR.string.engine_download_failed, ex.message ?: "?")
                     }
-                    on = assets.ruAccentOn(context)
+                    changed()
                     progress = null
                 }
             })
@@ -1032,9 +1100,9 @@ private fun RuAccentRow() {
             Text(stringResource(AppR.string.ruaccent_downloading, (p * 100).toInt()), style = MaterialTheme.typography.bodySmall)
         }
         error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
-        if (!on && progress == null && assets.ruAccentReady(context)) {
-            TextButton(onClick = { assets.deleteRuAccent(context); on = false }) {
-                Text(stringResource(AppR.string.ruaccent_delete, assets.ruAccentSizeMb(context)))
+        if (!on && progress == null && assets.ruAccentReady(context, m)) {
+            TextButton(onClick = { assets.deleteRuAccent(context, m); changed() }) {
+                Text(stringResource(AppR.string.ruaccent_delete, assets.ruAccentSizeMb(context, m)))
             }
         }
     }
@@ -2861,6 +2929,11 @@ fun LexiconEditDialog(
                         onCheckedChange = { isRegex = it }
                     )
                 }
+                if (isRegex && com.brahmadeo.supertonic.tts.utils.AbbrevRule.insideWords(term)) Text(
+                    text = stringResource(AppR.string.regex_inside_words),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall
+                )
                 if (error != null) {
                     Text(
                         text = error!!,

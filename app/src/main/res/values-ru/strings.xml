@@ -38,10 +38,10 @@
     <string name="added_to_queue">Добавлено в очередь</string>
 
     <string name="model_download_title">Скачать модели TeraTTS?</string>
-    <string name="model_download_message">TeraTTS говорит по-русски и по-английски, нужна разовая загрузка (~390 МБ). Скачать сейчас?</string>
+    <string name="model_download_message">TeraTTS говорит по-русски и по-английски, нужна разовая загрузка (~206 МБ). Скачать сейчас?</string>
     <string name="model_download_button">Скачать</string>
     <string name="model_delete_title">Удалить TTS-модели?</string>
-    <string name="model_delete_message">Это удалит модели и голоса TeraTTS, чтобы освободить место (~390 МБ). Их можно будет скачать заново.</string>
+    <string name="model_delete_message">Это удалит модели и голоса TeraTTS, чтобы освободить место. Их можно будет скачать заново.</string>
     <string name="model_deleted_msg">TTS-модели удалены</string>
 
     <!-- Playback Activity -->
@@ -219,11 +219,13 @@
     <string name="open_player">Плеер</string>
     <string name="outline_continue">▶ Продолжить с места остановки</string>
     <string name="outline_chapter_n">Глава %1$d</string>
-    <string name="fast_cores_title">Только быстрые ядра</string>
+    <string name="threads_title">Сколько потоков занимает голос</string>
+    <string name="threads_all">Все ядра (%1$d)</string>
+    <string name="threads_fast">Быстрые ядра (%1$d)</string>
+    <string name="threads_two">2 потока</string>
     <string name="lean_memory_title">Экономить память</string>
     <string name="lean_memory_desc">Модели голоса и ролей работают без запасов памяти ONNX Runtime: меньше памяти при чтении, чуть медленнее. Применяется со следующей фразы.</string>
-    <string name="fast_cores_desc">Синтез на %1$d быстрых ядрах из %2$d вместо всех. На одних телефонах быстрее, на других медленнее — сравните скорость в уведомлении. Применяется со следующей фразы.</string>
-    <string name="fast_cores_same">На этом устройстве не удалось выделить быстрые ядра — переключатель ничего не изменит.</string>
+    <string name="threads_desc">Больше потоков — не всегда быстрее. Pocket рассчитан на 2: на многих телефонах скорость та же, а нагрузка и нагрев меньше. Что лучше на вашем телефоне, покажет «Тест скорости». Применяется со следующей фразы.</string>
     <string name="keep_ready_title">Держать синтезатор наготове</string>
     <string name="keep_ready_desc">Синтезатор всегда в памяти, с уведомлением «Работает…»: мгновенный старт и надёжное чтение при выключенном экране на Huawei. Выключено — через 3 минуты после чтения память освобождается, процесс может закрыть система.</string>
     <string name="roles_title">Чтение по ролям</string>
@@ -299,12 +301,13 @@
     <string name="clear_history_msg">Удалить все записи из истории?</string>
     <string name="search_history_placeholder">Поиск в истории…</string>
     <string name="action_retry_download">Повторить загрузку</string>
-    <string name="download_use_vanya">Вместо неё — «Малёк Ванёк» (около 105 МБ, меньше и быстрее)</string>
-    <string name="download_intro">Загрузка моделей TeraTTS (~390 МБ, русский и английский). Это разовая загрузка.</string>
+    <string name="download_use_vanya">Перейти на «Малёк Ванёк» (около 105 МБ)</string>
+    <string name="download_intro">Загрузка моделей TeraTTS (~206 МБ, русский и английский). Это разовая загрузка.</string>
     <string name="download_failed">Ошибка загрузки</string>
-    <string name="download_in_progress">Загрузка моделей</string>
+    <string name="download_in_progress">Загрузка голосов</string>
     <string name="edit_rule_title">Изменить правило</string>
     <string name="regex_mode_label">Режим регулярного выражения</string>
+    <string name="regex_inside_words">Замена сработает и внутри других слов. Для отдельного слова или сокращения выключите режим регулярного выражения.</string>
     <string name="regex_pattern_label">Регулярное выражение</string>
     <string name="fields_empty_msg">Поля не могут быть пустыми</string>
     <string name="connecting">Подключение…</string>
@@ -378,7 +381,7 @@
     <string name="noise_scale_stable">ровно</string>
     <string name="noise_scale_lively">живо</string>
     <string name="speed_test_title">Тест скорости</string>
-    <string name="speed_test_desc">Для движка, который выбран сейчас (у каждого движка свой режим). Сейчас: %1$s. Нажмите — программа по очереди попробует все ядра и только быстрые ядра (для TeraTTS ещё ускоритель XNNPACK), около 1–2 минут, и оставит самый быстрый вариант.</string>
+    <string name="speed_test_desc">Для движка, который выбран сейчас (у каждого движка свой режим). Сейчас: %1$s. Нажмите — программа по очереди попробует все ядра, быстрые ядра и 2 потока (для TeraTTS ещё ускоритель XNNPACK), около 2 минут, и оставит самый быстрый вариант; если 2 потока почти не уступают — их.</string>
     <string name="speed_test_last">Последний тест: %1$s</string>
     <string name="speed_test_busy">Сначала остановите чтение или сохранение</string>
     <string name="speed_test_starting">Начинаю…</string>
@@ -386,6 +389,7 @@
     <string name="speed_test_measuring">%1$s: замер…</string>
     <string name="speed_test_mode_all">все ядра</string>
     <string name="speed_test_mode_fast">только быстрые ядра</string>
+    <string name="speed_test_mode_two">2 потока</string>
     <string name="speed_test_mode_xnn">XNNPACK</string>
     <string name="speed_test_line">%1$s — ×%2$s</string>
     <string name="speed_test_failed">%1$s — не запустилось</string>
@@ -498,7 +502,7 @@
     <string name="settings_reading">Чтение вслух</string>
     <string name="settings_reading_desc">Паузы, знаки препинания, английские слова, музыка, разбивка текста</string>
     <string name="settings_stress">Ударения и словарь</string>
-    <string name="settings_stress_desc">Словарь ударений, свои правила произношения</string>
+    <string name="settings_stress_desc">Словари без интернета, ударения, свои правила произношения</string>
     <string name="settings_roles">Чтение по ролям</string>
     <string name="settings_roles_desc">Голоса рассказчика и персонажей, громкость и темп голосов</string>
     <string name="settings_perf">Производительность</string>
@@ -511,7 +515,7 @@
     <string name="library_paste_text">Вставить текст</string>
     <string name="book_open_failed">Книгу открыть не удалось</string>
     <string name="settings_prep">Аудио заранее</string>
-    <string name="settings_prep_desc">Озвучивать открытую книгу заранее, на зарядке — потом она играет как обычный плеер. Папка для аудиокниг</string>
+    <string name="settings_prep_desc">Озвучивать открытую книгу заранее, на зарядке — потом она играет без пауз. Сохранение книги в папку</string>
     <string name="prep_title">Готовить аудио открытой книги заранее</string>
     <string name="prep_desc">Озвучивается то, что впереди места чтения: следующие главы, а начатая — сначала, если прочитано меньше трети, иначе в конце. Прочитанные главы не озвучиваются. Всё — в фоне тем же голосом и с теми же ролями, что при чтении. Готовая глава играет из файла: батарея почти не тратится, пауз не бывает, а следующие главы тем временем готовятся дальше (на зарядке или при достаточном заряде — как выбрано ниже). Сменили голос, модель или роли — глава читается вживую и готовится заново. Слова, добавленные в словарь, готовое не трогают: озвучиваются с ними следующие главы, а всю книгу заново — кнопкой «Озвучить эту книгу заново».</string>
     <string name="prep_mode_charging">Только на зарядке</string>
@@ -612,7 +616,7 @@
     <string name="voice_note_noisy">Слышен фоновый шум (голос громче него всего на %1$d дБ) — голос перенесёт его в чтение. Лучше записать в тишине.</string>
     <string name="voice_note_short">Чистой речи меньше 6 секунд — лучше 6–10 секунд законченными фразами.</string>
     <string name="shtorm_quality_title">Качество звука</string>
-    <string name="shtorm_quality_desc">Сколько шагов нейросеть делает на каждый кусочек звука: больше — чище, но медленнее (2 шага — примерно +10% времени, 4 — +20%). С новой фразы.</string>
+    <string name="shtorm_quality_desc" formatted="false">Сколько шагов нейросеть делает на каждый кусочек звука: больше — чище, но медленнее (2 шага — примерно +10% времени, 4 — +20%). С новой фразы.</string>
     <string name="shtorm_quality_fast">В быстром движке (q4k) не действует: он делает один шаг. Выключите быстрый движок, чтобы выбирать качество.</string>
     <string name="shtorm_quality_1">Обычное</string>
     <string name="shtorm_quality_2">Высокое</string>
@@ -642,7 +646,7 @@
     <string name="prep_failed_chapter">глава %1$d: %2$s</string>
     <string name="prep_why_engine">движок озвучки не загрузился</string>
     <string name="prep_why_write">не удалось сохранить главу %1$d (мало места?)</string>
-    <string name="prep_note_done_except">Готово, кроме: %1$s. Эти главы прочитаются вживую и подготовятся заново в следующий раз.</string>
+    <string name="prep_note_done_except">Готово, кроме: %1$s. Эти главы прочитаются вживую. Попробовать их снова — «Начать сейчас».</string>
     <string name="prep_note_reading">Остановлено: началось чтение. Продолжится после него, если телефон на зарядке.</string>
     <string name="prep_note_hand">Остановлено вручную.</string>
     <string name="prep_note_failed">Ошибка: %1$s</string>
@@ -676,6 +680,13 @@
     <string name="folder_watching">Слежу за папкой «%1$s»</string>
     <string name="folder_other">Другая папка…</string>
     <string name="folder_stop">Не следить</string>
+    <string name="prep_save_ready">Готовую книгу сохранить в папку</string>
+    <string name="prep_save_ready_hint">Когда будут озвучены все главы, книга сама запишется файлами в папку для аудиокниг (она ниже). Для этого озвучатся и главы до места чтения. Книга займёт место дважды: здесь и в папке</string>
+    <string name="prep_save_now">Сохранить книгу в папку</string>
+    <string name="prep_save_ask">Готово глав: %1$d. Они возьмутся как есть, остальные сначала озвучатся — это может занять несколько часов. Чтение на это время остановится.</string>
+    <string name="prep_saving">Сохраняю книгу: глава %1$d из %2$d</string>
+    <string name="prep_save_failed">Книга сохранена не вся: %1$s. Нажмите «Сохранить книгу в папку» ещё раз — готовое пропустится.</string>
+    <string name="prep_silent">Голос не смог произнести (вместо фразы короткая пауза): %1$s.</string>
     <string name="prep_clean_read">Удалять озвучку прочитанных книг</string>
     <string name="prep_clean_read_hint">Книга прочитана на 90 процентов и больше и не открывалась две недели</string>
     <string name="update_beta_mark">(бета)</string>
@@ -809,9 +820,12 @@
     <string name="app_language_title">Язык программы</string>
     <string name="app_language_system">Как в системе</string>
     <!-- 2.00: RUAccent -->
-    <string name="ruaccent_title">Омографы по RUAccent</string>
-    <string name="ruaccent_desc">Большая нейросеть для ударений в словах вроде «за́мок / замо́к»: ошибается примерно вдвое реже встроенной и знает больше таких слов, но готовит текст медленнее.</string>
-    <string name="ruaccent_desc_download">Большая нейросеть для ударений в словах вроде «за́мок / замо́к»: ошибается примерно вдвое реже встроенной, но медленнее. Скачать ≈ 97 МБ.</string>
+    <string name="ruaccent_title">Омографы по RUAccent 1.6 (прежняя)</string>
+    <string name="ruaccent_desc">Прежняя нейросеть для ударений. Включите новую выше: она точнее, а эта удалится сама.</string>
+    <string name="ruaccent2s_title">Омографы по RUAccent 2.0 (малая)</string>
+    <string name="ruaccent2_title">Омографы по RUAccent 2.0</string>
+    <string name="ruaccent2_desc">Большая нейросеть для ударений в словах вроде «за́мок / замо́к»: ошибается намного реже встроенной и сама ставит «ё».</string>
+    <string name="ruaccent2_desc_download">Большая нейросеть для ударений в словах вроде «за́мок / замо́к»: ошибается намного реже встроенной и сама ставит «ё». Скачать ≈ 48 МБ.</string>
     <string name="ruaccent_downloading">Скачивается RUAccent: %1$d%%</string>
     <string name="ruaccent_delete">Удалить RUAccent (%1$d МБ)</string>
     <!-- 2.00: sleep timer -->
@@ -863,4 +877,36 @@
     <string name="loop_off">Повтор выключен</string>
     <string name="words_export">Экспорт в таблицу</string>
     <string name="words_exporting">Перевожу…</string>
+    <string name="footnotes">Сноски</string>
+    <string name="footnotes_skip">Не читать</string>
+    <string name="footnotes_read">Читать сразу после предложения</string>
+    <string name="footnotes_hint">В FB2 и EPUB примечание прозвучит после предложения со сноской.</string>
+    <string name="footnotes_inline">Эти примечания читаются в основном тексте после предложений со сносками.</string>
+    <string name="auto_copy_title">Автоматическая копия</string>
+    <string name="auto_copy_ask">Раз в день сохранять места в книгах, цитаты, заметки, голоса книг, ударения, словарь и статистику чтения в «Загрузки/TeraTTS»? Копия останется, если удалить программу. Хранятся три последние.\n\nЭто обычный файл: в нём есть отрывки из книг и ваши заметки, его могут открыть другие программы с доступом к файлам. На случай потери телефона переносите копию на компьютер или в облако.</string>
+    <string name="auto_copy_yes">Включить</string>
+    <string name="auto_copy_no">Не нужно</string>
+    <string name="auto_copy_off">Выключена</string>
+    <string name="auto_copy_where">Раз в день, в «Загрузки/TeraTTS»</string>
+    <string name="auto_copy_failed">Последняя не записалась, будет новая попытка</string>
+    <string name="auto_copy_last">Последняя: %1$s, «Загрузки/TeraTTS»</string>
+    <string name="dict_title">Словари без интернета</string>
+    <string name="dict_desc">StarDict (.ifo, .idx и .dict вместе или один .zip с ними), Lingvo DSL, MDX. Дважды нажмите на слово в книге, чтобы увидеть его значение. Слово находится и по форме: «шёл» → «идти».</string>
+    <string name="dict_add">Добавить словарь</string>
+    <string name="dict_adding">Добавляется… Большой словарь — минута-две.</string>
+    <string name="dict_added">Добавлен: %1$s</string>
+    <string name="dict_size">%1$s · слов: %2$,d · %3$.1f МБ</string>
+    <string name="dict_delete">Удалить</string>
+    <string name="dict_delete_ask">Удалить «%1$s»?</string>
+    <string name="dict_meaning">Значение</string>
+    <string name="dict_close">Закрыть</string>
+    <string name="dict_look">Найти</string>
+    <string name="dict_none">Ничего не найдено. Можно поправить слово и поискать снова.</string>
+    <string name="dict_err_parts">Словарь StarDict состоит из нескольких файлов: выберите вместе .ifo, .idx и .dict (или .dict.dz) либо один .zip с ними.</string>
+    <string name="dict_err_locked">Словарь закрыт ключом, открыть его нельзя.</string>
+    <string name="dict_err_mdx3">MDX версии 3 пока не поддерживается, подходят версии 1 и 2.</string>
+    <string name="dict_err_space">Не хватает свободного места.</string>
+    <string name="dict_err_big">Словарь слишком велик для памяти этого телефона.</string>
+    <string name="dict_err_unknown">В файле не нашлось словаря StarDict, DSL или MDX.</string>
+    <string name="dict_err_broken">Не удалось прочитать словарь: возможно, файл повреждён.</string>
 </resources>

@@ -33,6 +33,8 @@ object BookPrep {
     const val ACTION_STOP = "STOP_PREPARE"
     /** 2.07: the chapter in the player made anew (its prepared audio let go; read live from the phrase heard). */
     const val ACTION_REDO_CHAPTER = "PREP_REDO_CHAPTER"
+    /** 3.18: the open book saved into files now (the settings' button). */
+    const val ACTION_SAVE = "PREP_SAVE_BOOK"
     private const val TAG = "TeraPrep"
     private const val KEY_HOLD = "hold_until"
     private const val HOLD_MS = 3 * 60 * 60_000L
@@ -63,6 +65,58 @@ object BookPrep {
         val own = BookVoice.get(context, File(bookPath).name)?.voice ?: return voicePath(context)
         val f = File(File(context.filesDir, "${AssetManager.MODEL_VERSION}/voice_styles"), own)
         return if (f.exists()) f.absolutePath else voicePath(context)
+    }
+
+    // ---- 3.18: the prepared book saved into files by itself (4PDA: 35 chapters made overnight, and no book in the folder) ----
+    private const val KEY_SAVE = "save_ready"
+    private const val SAVE_TRIES = 3
+    fun saveWhenReady(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SAVE, false)
+    fun setSaveWhenReady(context: Context, on: Boolean) =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_SAVE, on).apply()
+
+    /** What was saved (or tried) of each book: its chapters, the voice and the folder in one mark. */
+    private fun saves(c: Context) = c.getSharedPreferences("TeraPrepSaved", Context.MODE_PRIVATE)
+    fun saveMark(context: Context, texts: List<String>, voicePath: String): String =
+        Integer.toHexString((texts.map { textKey(it) } + File(voicePath).name + "${AudioFolder.tree(context)}").hashCode())
+    /** Is there still something to save by itself: not saved so yet, and not failed several times. */
+    fun toSave(context: Context, bookPath: String, mark: String): Boolean {
+        val was = saves(context).getString(bookDir(context, bookPath).name, null) ?: return true
+        return was.substringBefore('|') != mark || (was.substringAfter('|').toIntOrNull() ?: return false) < SAVE_TRIES
+    }
+    fun saved(context: Context, bookPath: String, mark: String, ok: Boolean) {
+        val key = bookDir(context, bookPath).name
+        val was = saves(context).getString(key, null)?.takeIf { it.substringBefore('|') == mark }
+        val tries = (was?.substringAfter('|')?.toIntOrNull() ?: 0) + 1
+        saves(context).edit().putString(key, mark + "|" + if (ok) "saved" else tries).apply()
+    }
+
+    /** The voice each file of a saved book was made in (none written down — before 3.18, taken as it is). */
+    private fun fileVoices(c: Context) = c.getSharedPreferences("TeraSavedVoices", Context.MODE_PRIVATE)
+    fun otherVoice(c: Context, dir: String, name: String, voice: String) =
+        fileVoices(c).getString("$dir/$name", null)?.let { it != voice } ?: false
+    fun setFileVoice(c: Context, dir: String, name: String, voice: String) =
+        fileVoices(c).edit().putString("$dir/$name", voice).apply()
+
+    // ---- 3.18: chapters with a phrase the voice cannot say (made over and over at every start, 4PDA) ----
+    private fun fails(c: Context) = c.getSharedPreferences("TeraPrepFails", Context.MODE_PRIVATE)
+    /** By the chapter's text and today's settings: another voice or a word put in the dictionary — tried afresh. */
+    private fun failKey(c: Context, bookPath: String, text: String, voicePath: String) =
+        bookDir(c, bookPath).name + "|" + textKey(text) + "|" + fingerprint(c, voicePath)
+    /** How many times the chapter could not be made, and which phrase it was; 0 — made, with these phrases left silent. */
+    fun trouble(context: Context, bookPath: String, text: String, voicePath: String): Pair<Int, String>? =
+        fails(context).getString(failKey(context, bookPath, text, voicePath), null)
+            ?.let { (it.substringBefore('|').toIntOrNull() ?: 0) to it.substringAfter('|') }
+    /** The chapter not made ([made] false: once more), or made ([why] — its silent phrases, null — whole). */
+    fun setTrouble(context: Context, bookPath: String, text: String, voicePath: String, made: Boolean, why: String?) {
+        val key = failKey(context, bookPath, text, voicePath)
+        val n = if (made) 0 else (trouble(context, bookPath, text, voicePath)?.first ?: 0) + 1
+        if (why == null) { if (fails(context).contains(key)) fails(context).edit().remove(key).apply() }
+        else fails(context).edit().putString(key, "$n|$why").apply()
+    }
+    private fun forgetTrouble(context: Context, dirName: String?) {
+        val e = fails(context).edit()
+        for (k in fails(context).all.keys) if (dirName == null || k.startsWith("$dirName|")) e.remove(k)
+        e.apply()
     }
 
     /** Stopped from the notification: the system's job does not start it again for a few hours. */
@@ -257,6 +311,15 @@ object BookPrep {
         }
     }
 
+    /** 3.18: the open book into files now; chapters not made yet are voiced first (as «Сохранить» in the player does). */
+    fun saveNow(context: Context) {
+        now.value = context.getString(com.brahmadeo.supertonic.tts.R.string.notif_exporting)
+        try {
+            androidx.core.content.ContextCompat.startForegroundService(context,
+                Intent(context, com.brahmadeo.supertonic.tts.service.PlaybackService::class.java).setAction(ACTION_SAVE))
+        } catch (e: Exception) { Log.w(TAG, "save: ${e.message}"); now.value = null }
+    }
+
     // ---- where and what ----
     fun bookDir(context: Context, bookPath: String): File {
         val base = context.getExternalFilesDir(null) ?: context.filesDir
@@ -274,9 +337,9 @@ object BookPrep {
      */
     private val VOICE_KEYS = listOf("модель", "голос", "модель Pocket")
     fun voiceTag(made: List<Pair<String, String>>): String =
-        Integer.toHexString(VOICE_KEYS.joinToString("|") { k -> k + "=" + (made.firstOrNull { it.first == k }?.second ?: "") }.hashCode())
+        (if (made.any { it.first == "сноски" }) "n" else "") + Integer.toHexString(VOICE_KEYS.joinToString("|") { k -> k + "=" + (made.firstOrNull { it.first == k }?.second ?: "") }.hashCode())
     private fun voiceTag(made: JSONObject?): String =
-        voiceTag(VOICE_KEYS.mapNotNull { k -> made?.optString(k, "")?.takeIf { it.isNotEmpty() }?.let { k to it } })
+        voiceTag((VOICE_KEYS + "сноски").mapNotNull { k -> made?.optString(k, "")?.takeIf { it.isNotEmpty() }?.let { k to it } })
     /** Where the chapter [text]'s audio made with [made] is kept. */
     fun chapterAudio(context: Context, bookPath: String, text: String, made: List<Pair<String, String>>, ext: String): File =
         File(bookDir(context, bookPath), textKey(text) + "." + voiceTag(made) + "." + ext)
@@ -284,7 +347,9 @@ object BookPrep {
     private fun indexFiles(context: Context, bookPath: String, text: String, voicePath: String): List<File> {
         val dir = bookDir(context, bookPath)
         val key = textKey(text)
-        return listOf(File(dir, "$key.${voiceTag(settings(context, voicePath))}.json"), File(dir, "$key.json")).filter { it.isFile }
+        val notes = BookSpeech.hasNotes(context, File(bookPath).name, text)
+        val current = File(dir, "$key.${voiceTag(settings(context, voicePath, notes))}.json")
+        return listOfNotNull(current, if (notes) null else File(dir, "$key.json")).filter { it.isFile }
     }
 
     /**
@@ -296,7 +361,7 @@ object BookPrep {
         val text = if (lang.lowercase().startsWith("ko") || t.endsWith(" .")) t else "$t ."
         val dir = bookDir(context, bookPath)
         val fps = fingerprints(context, voicePath)
-        val now = settings(context, voicePath)
+        val now = settings(context, voicePath, BookSpeech.hasNotes(context, File(bookPath).name, text))
         for (json in indexFiles(context, bookPath, text, voicePath)) try {
             val o = JSONObject(json.readText())
             if (!fits(o, fps, now)) continue
@@ -360,7 +425,7 @@ object BookPrep {
 
     /** A chapter's index [o] fits today's settings [now] (dictionary changes aside). */
     private fun fits(o: JSONObject, fps: Set<String>, now: List<Pair<String, String>>): Boolean {
-        if (o.optString("fp") in fps) return true
+        if (now.none { it.first == "сноски" } && o.optString("fp") in fps) return true
         val was = o.optJSONObject("settings") ?: return false
         val wasKeys = was.keys().asSequence().filter { it !in KEEPS_MADE }.toSet()
         val cur = now.filter { it.first !in KEEPS_MADE }
@@ -397,6 +462,7 @@ object BookPrep {
     /** The prepared audio of one book only (the open one): it is made again with today's settings. */
     fun deleteBook(context: Context, bookPath: String) {
         bookDir(context, bookPath).deleteRecursively()
+        forgetTrouble(context, bookDir(context, bookPath).name)
     }
 
     /**
@@ -405,7 +471,7 @@ object BookPrep {
      * as it was before: chapters prepared before it came in stay good (1.24–1.25 made every
      * prepared chapter useless — read live again, the phone heating up).
      */
-    fun settings(context: Context, voicePath: String): List<Pair<String, String>> {
+    fun settings(context: Context, voicePath: String, notes: Boolean = false): List<Pair<String, String>> {
         val p = PunctuationPrefs
         val r = RolePrefs
         val lex = File(context.filesDir, "user_lexicon.json").let { "${it.length()}:${it.lastModified()}" }
@@ -424,6 +490,7 @@ object BookPrep {
             "словарь" to LexiconManager.isEnabled(), "свой словарь" to lex,
             "английские слова" to EnglishTranscriber.let { it.load(context); it.enabled }
         )
+        if (notes) list.add("сноски" to true)
         if (p.shtormSteps != 1) list.add("качество звука" to p.shtormSteps)
         if (AssetManager.engine(context) == AssetManager.ENGINE_VANYA) list.add("выразительность Ванька" to p.vanyaPitchRange)
         if (AssetManager.engine(context) == AssetManager.ENGINE_SHTORM && AssetManager.shtormVariant(context) != AssetManager.VARIANT_FAST)
@@ -452,11 +519,12 @@ object BookPrep {
             ?: return context.getString(com.brahmadeo.supertonic.tts.R.string.src_not_made)
         return try {
             val o = JSONObject(json.readText())
-            if (!fits(o, fingerprints(context, voicePath), settings(context, voicePath))) {
+            val now = settings(context, voicePath, BookSpeech.hasNotes(context, File(bookPath).name, text))
+            if (!fits(o, fingerprints(context, voicePath), now)) {
                 val was = o.optJSONObject("settings")
-                val changed = if (was == null) emptyList() else settings(context, voicePath)
+                val changed = if (was == null) emptyList() else now
                     .filter { (k, v) -> k !in KEEPS_MADE && was.optString(k, "") != v }.map { it.first } +
-                    was.keys().asSequence().filter { k -> k !in KEEPS_MADE && settings(context, voicePath).none { it.first == k } }.toList()
+                    was.keys().asSequence().filter { k -> k !in KEEPS_MADE && now.none { it.first == k } }.toList()
                 if (changed.isEmpty()) context.getString(com.brahmadeo.supertonic.tts.R.string.src_other_settings)
                 else context.getString(com.brahmadeo.supertonic.tts.R.string.src_other_settings_list, changed.distinct().take(3).joinToString(", "))
             } else if (o.getInt("phrases") != phrases) context.getString(com.brahmadeo.supertonic.tts.R.string.src_other_text)
@@ -479,7 +547,7 @@ object BookPrep {
     fun find(context: Context, bookPath: String, text: String, phrases: Int, voicePath: String): Index? {
         val dir = bookDir(context, bookPath)
         val fps = fingerprints(context, voicePath)
-        val now = settings(context, voicePath)
+        val now = settings(context, voicePath, BookSpeech.hasNotes(context, File(bookPath).name, text))
         // 2.16: this voice's own index, or one from before 2.16 (whichever fits)
         for (json in indexFiles(context, bookPath, text, voicePath)) {
             findIn(dir, json, fps, now, phrases)?.let { return it }
@@ -584,8 +652,13 @@ object BookPrep {
     fun status(context: Context, bookPath: String, voicePath: String): Pair<Int, Long> {
         val fp = fingerprints(context, voicePath)
         val now = settings(context, voicePath)
+        val keys = BookProgress.chapterKeys(context, bookPath)
         val ready = bookDir(context, bookPath).listFiles { f -> f.name.endsWith(".json") }?.count { f ->
-            try { fits(JSONObject(f.readText()), fp, now) } catch (e: Exception) { false }
+            val key = f.name.substringBefore('.')
+            if (keys != null && key !in keys) return@count false
+            val notes = BookSpeech.hasKey(context, File(bookPath).name, key)
+            try { fits(JSONObject(f.readText()), fp, if (notes) now + ("сноски" to "true") else now) }
+            catch (e: Exception) { false }
         } ?: 0
         val bytes = File(context.getExternalFilesDir(null) ?: context.filesDir, "prepared")
             .walkTopDown().filter { it.isFile }.sumOf { it.length() }
@@ -595,6 +668,7 @@ object BookPrep {
     /** Frees the space: every prepared chapter of every book. */
     fun deleteAll(context: Context) {
         File(context.getExternalFilesDir(null) ?: context.filesDir, "prepared").deleteRecursively()
+        forgetTrouble(context, null)
     }
 
     /**

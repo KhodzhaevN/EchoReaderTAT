@@ -615,6 +615,9 @@ impl HomoRuntime {
     /// 2.07: the stress variants of a homograph (lowercase word), none if it is not one.
     pub fn variants(&self, word_lower: &str) -> Vec<String> { self.data.variants(word_lower).cloned().unwrap_or_default() }
 
+    /// 3.7: one of the word's readings is written with «ё».
+    pub fn yo_differs(&self, word_lower: &str) -> bool { self.data.yo_differs(word_lower) }
+
     /// 2.07: only what the rules decide (a phrase, the neighbours: "у сестры́" / "мои сёстры"), the
     /// rest left as it is — for RUAccent, which goes after them.
     pub fn resolve_rules(&mut self, text: &str) -> Result<String> { self.resolve_with(text, false) }
@@ -635,7 +638,9 @@ impl HomoRuntime {
             let by_case = self.data.variants(&c.word_lower).and_then(|vars|
                 crate::homo::case_rule(text, &c, vars).or_else(|| crate::homo::vse_rule(text, &c, vars))
                     .or_else(|| crate::homo::neut_rule(text, &c, vars)));
-            let variant = match c.phrase_choice.clone().or(by_case) {
+            // 3.12: before the phrases, which have the bare «осозна́ет», «пое́шь», «узна́ешь» for any sentence
+            let by_yo = self.data.variants(&c.word_lower).and_then(|vars| crate::homo::yo_rule(text, &c, vars));
+            let variant = match by_yo.or(c.phrase_choice.clone()).or(by_case) {
                 Some(v) => v,
                 None if !net => continue,
                 None => {
@@ -700,7 +705,7 @@ pub struct TextToSpeech {
     pub kind: ModelKind,
     homo: Option<HomoRuntime>,
     /// 2.00: RUAccent for homographs when switched on in the settings (loaded on first use, see ruaccent.rs)
-    rua: Option<crate::ruaccent::RuaRuntime>,
+    rua: Option<crate::ruaccent::Rua>,
     rua_dir: String,
     tera: Option<TeraGraphs>,
     pocket: Option<crate::pocket::Pocket>,
@@ -722,7 +727,7 @@ impl TextToSpeech {
         match crate::ruaccent::wanted() {
             Some(d) if d != self.rua_dir => {
                 self.rua_dir = d.clone();
-                self.rua = match crate::ruaccent::RuaRuntime::load(Path::new(&d), 2) {
+                self.rua = match crate::ruaccent::Rua::load(Path::new(&d), 2) {
                     Ok(r) => Some(r),
                     Err(e) => { log::warn!("RUAccent unavailable: {e:?}"); None }
                 };
@@ -734,7 +739,14 @@ impl TextToSpeech {
 
     /// Context-dependent stress on the homographs of a Russian text (stress already written stays).
     fn homographs(&mut self, mut source: String) -> String {
-        if let Some(ra) = self.rua.as_mut() {
+        if let Some(crate::ruaccent::Rua::V2(ra)) = self.rua.as_mut() {
+            // 3.20: version 2.0 is right more often than the rules written for 1.6 («Берег+а рек+и»,
+            // «потер р+уки»), so it goes first; the rules and silero's network take what it does not know
+            match ra.resolve(&source) { Ok(t) => source = t, Err(e) => log::warn!("RUAccent 2.0 failed: {e:?}") }
+            if let Some(h) = self.homo.as_mut() {
+                match h.resolve(&source) { Ok(t) => source = t, Err(e) => log::warn!("homograph pass failed: {e:?}") }
+            }
+        } else if let Some(ra) = self.rua.as_mut() {
             // 2.07: RUAccent no longer takes the place of the built-in pass wholly: the clear cases
             // by the rules first (RUAccent left "сестры" undecided every time, the rules tell
             // "у сестры́" from "мои сёстры"), then RUAccent (better on "замок", "мука", "атлас"),
@@ -743,7 +755,9 @@ impl TextToSpeech {
             if let Some(h) = self.homo.as_mut() {
                 match h.resolve_rules(&source) { Ok(t) => source = t, Err(e) => log::warn!("homograph rules failed: {e:?}") }
             }
-            match ra.resolve(&source) { Ok(t) => source = t, Err(e) => log::warn!("RUAccent pass failed: {e:?}") }
+            // (3.7: words whose readings differ in «ё» are not RUAccent's — see RuaRuntime::resolve)
+            let homo = self.homo.as_ref();
+            match ra.resolve(&source, |w| homo.map_or(false, |h| h.yo_differs(w))) { Ok(t) => source = t, Err(e) => log::warn!("RUAccent pass failed: {e:?}") }
             if let Some(h) = self.homo.as_mut() {
                 match h.resolve(&source) { Ok(t) => source = t, Err(e) => log::warn!("homograph pass failed: {e:?}") }
             }
@@ -758,9 +772,15 @@ impl TextToSpeech {
     pub fn homograph_variants(&mut self, word_lower: &str) -> Vec<String> {
         self.sync_rua();
         let mut out: Vec<String> = Vec::new();
-        let mut add = |v: &String| { if !out.iter().any(|o| o.to_lowercase() == v.to_lowercase()) { out.push(v.clone()) } };
-        if let Some(h) = self.homo.as_ref() { for v in h.variants(word_lower) { add(&v) } }
-        if let Some(r) = self.rua.as_ref() { if let Some(vs) = r.data().variants(word_lower) { for v in vs { add(v) } } }
+        let known = |out: &[String], v: &String| out.iter().any(|o| o.to_lowercase() == v.to_lowercase());
+        if let Some(h) = self.homo.as_ref() { for v in h.variants(word_lower) { if !known(&out, &v) { out.push(v) } } }
+        // (3.7: RUAccent's «ст+екла» is the built-in «ст+ёкла», not a third reading)
+        let built_in = out.clone();
+        if let Some(vs) = self.rua.as_ref().and_then(|r| r.variants(word_lower)) {
+            for v in vs {
+                if !known(&out, v) && !built_in.iter().any(|o| crate::homo::same_reading(o, v)) { out.push(v.clone()) }
+            }
+        }
         out
     }
 

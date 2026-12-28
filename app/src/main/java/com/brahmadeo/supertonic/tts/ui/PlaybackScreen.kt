@@ -1,9 +1,15 @@
 package com.brahmadeo.supertonic.tts.ui
 
 import androidx.compose.animation.animateColorAsState
+import com.brahmadeo.supertonic.tts.utils.mainPhrase
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import com.brahmadeo.supertonic.tts.utils.ListeningProgress
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.luminance
@@ -34,6 +40,7 @@ import androidx.compose.material.icons.filled.Forward5
 import androidx.compose.material.icons.filled.Forward10
 import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.People
@@ -92,9 +99,6 @@ import androidx.compose.ui.text.withStyle
 import com.brahmadeo.supertonic.tts.R as AppR
 import com.brahmadeo.supertonic.tts.ui.components.IndeterminateWavyProgressIndicator
 import com.brahmadeo.supertonic.tts.ui.components.WavyCircularProgressIndicator
-
-/** Average pace of Russian speech at 1.0×, characters per second (for the time left). */
-private const val CHARS_PER_SECOND = 14f
 
 private fun formatTime(seconds: Int): String {
     val s = seconds.coerceAtLeast(0)
@@ -159,6 +163,12 @@ private fun bookPageOf(text: String, sentences: List<String>): BookPage? {
         }
     }
     if (paras.isEmpty()) return null
+    // 3.21: before Android 13 the system breaks no Russian words: the places are marked here
+    if (android.os.Build.VERSION.SDK_INT < 33 && BookFont.isCyrillic(text)) {
+        val (marked, at) = com.brahmadeo.supertonic.tts.utils.SoftHyphens.mark(text)
+        fun to(r: IntRange) = at[r.first.coerceIn(0, text.length)]..at[r.last.coerceIn(0, text.length)]
+        return BookPage(marked, paras.map { to(it) }, ranges.map { r -> r?.let { to(it) } })
+    }
     return BookPage(text, paras, ranges)
 }
 
@@ -250,6 +260,7 @@ fun PlaybackScreen(
     onVoicePick: (String) -> Unit = {},
     onEngine: (String) -> Unit = {},
     onRoles: (Boolean) -> Unit = {},
+    onFootnotes: (Boolean) -> Unit = {},
     onPocketVariant: (String) -> Unit = {},
     // ★: phrase i to the book's quotes; the list of the quotes
     onQuote: ((Int) -> Unit)? = null,
@@ -331,7 +342,9 @@ fun PlaybackScreen(
     // the place being read was lost. A place looked up (search, contents, a bookmark) is left longer.
     var awayTouch by remember { mutableIntStateOf(0) }
     var awayLong by remember { mutableStateOf(false) }
+    var awaySince by remember { mutableLongStateOf(0L) }      // 3.8: when the text was last moved by hand
     LaunchedEffect(listState.isScrollInProgress) { if (listState.isScrollInProgress) awayTouch++ }
+    LaunchedEffect(awayTouch, followVoice) { if (!followVoice) awaySince = android.os.SystemClock.elapsedRealtime() }
     // looking at another chapter: the screen does not follow the voice (it is elsewhere)
     LaunchedEffect(peeking, text) { if (peeking) followVoice = false }
     // the phrase shaded as heard: none in a chapter only looked at
@@ -353,7 +366,7 @@ fun PlaybackScreen(
     val heard: IntRange? = if (book != null && index in sentences.indices) {
         val r = book.ranges.getOrNull(index)
         if (r == null) null
-        else if (currentFraction < 0f) r
+        else if (currentFraction < 0f || sentences.mainPhrase(index) != index) r
         else com.brahmadeo.supertonic.tts.utils.SpokenProgress.sentenceAt(sentences[index], currentFraction)
             ?.let { mapSub(book.text, r, sentences[index], it) } ?: r
     } else null
@@ -362,7 +375,7 @@ fun PlaybackScreen(
     val focusOn = BookFont.focus.value && (isServiceActive || isPlaying) && !peeking
     // 2.14: the word being heard (an estimate inside the phrase): the page turns when the voice reaches the
     // next page, also in the middle of a sentence running over the page's end
-    val heardWord: Int? = if (book != null && index in sentences.indices && currentFraction >= 0f) {
+    val heardWord: Int? = if (book != null && index in sentences.indices && sentences.mainPhrase(index) == index && currentFraction >= 0f) {
         book.ranges.getOrNull(index)?.let { r ->
             com.brahmadeo.supertonic.tts.utils.SpokenProgress.wordAt(sentences[index], currentFraction)
                 ?.let { mapSub(book.text, r, sentences[index], it)?.first }
@@ -493,10 +506,15 @@ fun PlaybackScreen(
 
     // time left: remaining characters at the current pace
     var sliderSpeed by remember(speed) { mutableStateOf(speed) }
-    val screenLeftChars = remember(sentences, index) { sentences.drop(index).sumOf { it.length } }
-    val remainingChars = if (voiceLeftChars >= 0) voiceLeftChars else screenLeftChars
-    val remainingSeconds = if (voiceLeftSec >= 0) voiceLeftSec
-        else (remainingChars / (CHARS_PER_SECOND * sliderSpeed.coerceAtLeast(0.3f))).toInt()
+    val chapterClock = remember(sentences) { ListeningProgress(sentences) }
+    // A pause clears the word highlight but should not reset the time to the start of the phrase.
+    var lastPart by remember(sentences, index) { mutableFloatStateOf(0f) }
+    if (currentFraction >= 0f && !peeking) SideEffect { lastPart = currentFraction }
+    val heardPart = if (currentFraction >= 0f) currentFraction else if (!isPlaying && isServiceActive) lastPart else 0f
+    val progressNow = chapterClock.at(index, heardPart, sliderSpeed, voiceLeftSec, voiceLeftChars)
+    val timeLabel = stringResource(if (progressNow.approximate) AppR.string.listen_approx else AppR.string.listen_left,
+        formatTime(progressNow.seconds))
+    var largePlayer by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 
     // As in Moon+ Reader: the text takes the whole screen. Not reading aloud — a tap shows the bars
     // (title above; below: the place in the book and the buttons, 🔊 first); reading aloud — the
@@ -506,6 +524,9 @@ fun PlaybackScreen(
     // opening of the book comes back to it, as after listening)
     LaunchedEffect(listState, speaking, book, peeking) {
         if (speaking && !peeking) return@LaunchedEffect
+        // 3.8: the sleep timer stopped the voice long after the text was moved by hand: the place is the voice's,
+        // not the page left on the screen in the evening («Возврат к голосу» by the button only)
+        if (!peeking && !followVoice && com.brahmadeo.supertonic.tts.utils.SleepTimer.stoppedMs - awaySince > 5 * 60_000L) followVoice = true
         snapshotFlow { listState.isScrollInProgress }.collect { moving ->
             if (!moving && !followVoice && !(pageMode && book != null)) eyePlace(topVisibleChunk())
         }
@@ -564,10 +585,18 @@ fun PlaybackScreen(
     // and reading at once, the screen went dark under the eyes)
     val view = androidx.compose.ui.platform.LocalView.current
     val awake = BookFont.awake.value
-    DisposableEffect(speaking, awake) {
-        view.keepScreenOn = !speaking || awake
-        onDispose { view.keepScreenOn = false }
+    // 3.17: read by eye — while the pages are touched: after a pause or the end of the book the screen
+    // stayed on all night. EYE_MINUTES without a touch, and the phone turns it off as it is set to.
+    // (a paused chapter is still «speaking» for half an hour: what counts here is the sound)
+    LaunchedEffect(isPlaying, awake) {
+        if (isPlaying) { view.keepScreenOn = awake; return@LaunchedEffect }
+        androidx.compose.runtime.snapshotFlow { BookFont.touched.longValue }.collectLatest {
+            view.keepScreenOn = true
+            kotlinx.coroutines.delay(EYE_MINUTES * 60_000L)
+            view.keepScreenOn = false
+        }
     }
+    DisposableEffect(Unit) { onDispose { view.keepScreenOn = false } }
     // the place: share of this chapter (by characters where the text is laid out) and of the whole book
     val chapterShare = run {
         val r = book?.ranges?.getOrNull(shown)
@@ -629,6 +658,21 @@ fun PlaybackScreen(
         )
     }
 
+    if (largePlayer) {
+        val seconds = remember { com.brahmadeo.supertonic.tts.utils.SkipStep.seconds(pageCtx) }
+        ListeningPlayer(
+            title = title, chapter = chapterNumber, progress = progressNow.fraction, timeLeft = timeLabel,
+            playing = isPlaying, step = seconds, canBack = n > 0 && (index > 0 || onCrossChapter != null || heardPart > 0f),
+            canForward = n > 0 && (index < n - 1 || onCrossChapter != null),
+            speed = sliderSpeed, sleepLeft = sleepLeft,
+            onClose = { largePlayer = false },
+            onPlayPause = onPlayPauseClick, onStep = { timeGo(it) },
+            onSpeed = { sliderSpeed = it; onSpeedChange(it) }, onSleep = onSleepTimer,
+            onUndo = onUndoJump,
+            onStop = { largePlayer = false; onStopReading() }
+        )
+    }
+
     if (sheetOpen) {
         ReadingSheet(
             onDismiss = { sheetOpen = false },
@@ -641,6 +685,7 @@ fun PlaybackScreen(
             onVoicePick = onVoicePick,
             onEngine = onEngine,
             onRoles = onRoles,
+            onFootnotes = onFootnotes,
             onPocketVariant = onPocketVariant,
             onQuote = onQuote?.let { q -> { q(if (speaking || followVoice) index else topVisibleChunk()) } },
             onQuotes = onQuotes,
@@ -824,30 +869,41 @@ fun PlaybackScreen(
                     // the contents or the search moved the place — one tap takes it back
                     if (onUndoJump != null) androidx.compose.material3.FilledTonalButton(onClick = onUndoJump,
                         modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp)) {
-                        Text("↶ Вернуть на прежнее место")
+                        Text(stringResource(AppR.string.listen_undo))
                     }
                 }
 
                 if ((speaking && !hideBars) || chrome) {
                     // ---- the place and the buttons: one narrow panel ----
                     Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()
-                        .onSizeChanged { if (speaking && it.height > panelPx) panelPx = it.height }) {
+                        .onSizeChanged { if (speaking && it.height != panelPx) panelPx = it.height }) {
                         Column(modifier = Modifier.padding(horizontal = 12.dp).padding(top = 2.dp, bottom = 6.dp)) {
                             var seeking by remember { mutableStateOf<Float?>(null) }
                             val fraction = if (n > 1) shown.toFloat() / (n - 1) else 0f
                             // 2.14 (as Moon+): while reading, a thin line above — the place, the time left, «Аа»;
                             // then ‹ the slider ›; then the buttons. Everything on one line each, nothing pushed off.
                             if (speaking) {
-                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(30.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                                    val largeLabel = stringResource(AppR.string.listen_large)
+                                    FilledTonalButton(
+                                        onClick = {
+                                            if (peeking) onToVoice()
+                                            largePlayer = true
+                                        },
+                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                                        modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = largeLabel }
+                                    ) {
+                                        Text(stringResource(AppR.string.listen_open))
+                                    }
                                     // EchoReaderTAT: 🔁 the phrase being heard again and again: off → repeat → slowly → off
                                     if (onLoopCycle != null) {
-                                        IconButton(onClick = onLoopCycle, modifier = Modifier.size(30.dp)) {
+                                        IconButton(onClick = onLoopCycle, modifier = Modifier.size(40.dp)) {
                                             Icon(if (loopMode == 2) Icons.Default.SlowMotionVideo else Icons.Default.RepeatOne,
                                                 contentDescription = stringResource(AppR.string.player_loop),
                                                 modifier = Modifier.size(20.dp),
                                                 tint = if (loopMode != 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
-                                    } else Spacer(modifier = Modifier.width(30.dp))
+                                    }
                                     Text(
                                         placeLabel,
                                         style = MaterialTheme.typography.labelMedium,
@@ -857,7 +913,8 @@ fun PlaybackScreen(
                                         modifier = Modifier.weight(1f)
                                     )
                                     Text(
-                                        "-" + formatTime(remainingSeconds),
+                                        (if (progressNow.approximate) "≈" else "") + formatTime(progressNow.seconds),
+                                        modifier = Modifier.semantics { contentDescription = timeLabel },
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -910,7 +967,7 @@ fun PlaybackScreen(
                                 }
                             }
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().then(if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 364) Modifier.horizontalScroll(rememberScrollState()) else Modifier),
                                 horizontalArrangement = Arrangement.SpaceEvenly,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -951,7 +1008,7 @@ fun PlaybackScreen(
                                     ) {
                                         Icon(
                                             imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                            contentDescription = if (isPlaying) "Pause" else "Play",
+                                            contentDescription = stringResource(if (isPlaying) AppR.string.reader_pause else AppR.string.reader_play),
                                             modifier = Modifier.size(32.dp)
                                         )
                                     }
@@ -1077,7 +1134,7 @@ fun PlaybackScreen(
     } // PageTheme
 }
 
-/** One piece of a paragraph on a page: its lines [first..last], where they start in its layout, how tall. */
+/** One piece of a paragraph on a page: its lines `first..last`, where they start in its layout, how tall. */
 private class PageFrag(val p: Int, val first: Int, val last: Int, val top: Int, val height: Int)
 
 /** A page: its pieces and where it starts in the chapter's text. */
@@ -1516,7 +1573,7 @@ private fun BookParagraph(
                 if (e > s) addStyle(SpanStyle(background = color), s, e)
             }
             // while reading: just the sentence being heard, as in Moon+; paused: the whole phrase
-            val heard = if (fraction < 0f) null else
+            val heard = if (fraction < 0f || sentences.mainPhrase(current) != current) null else
                 com.brahmadeo.supertonic.tts.utils.SpokenProgress.sentenceAt(sentences[current], fraction)
                     ?.let { mapSub(book.text, r, sentences[current], it) }
             if (heard != null) shadeRange(heard.first, heard.last, strong) else shadeRange(r.first, r.last, shade)
@@ -1578,11 +1635,12 @@ private fun SleepButton(left: Int?, onSet: (Int) -> Unit, onMark: (() -> Unit)? 
             }
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            for (m in com.brahmadeo.supertonic.tts.utils.SleepTimer.MINUTES) {
-                DropdownMenuItem(text = { Text(stringResource(AppR.string.sleep_minutes_fmt, m)) },
+            val times = com.brahmadeo.supertonic.tts.utils.SleepTimer.choices(androidx.compose.ui.platform.LocalContext.current)
+            for (m in times) {
+                DropdownMenuItem(text = { Text(if (m == chapterEnd) stringResource(AppR.string.sleep_chapter) else stringResource(AppR.string.sleep_minutes_fmt, m)) },
                     onClick = { open = false; onSet(m) })
             }
-            DropdownMenuItem(text = { Text(stringResource(AppR.string.sleep_chapter)) },
+            if (chapterEnd !in times) DropdownMenuItem(text = { Text(stringResource(AppR.string.sleep_chapter)) },
                 onClick = { open = false; onSet(chapterEnd) })
             if (left != null) {
                 DropdownMenuItem(text = { Text(stringResource(AppR.string.sleep_off)) },

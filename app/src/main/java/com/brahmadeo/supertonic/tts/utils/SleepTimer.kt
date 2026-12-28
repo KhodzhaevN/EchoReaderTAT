@@ -52,6 +52,9 @@ object SleepTimer {
     @Volatile private var lastHeard = 0L        // when the voice was last heard (elapsed ms)
     /** A timer was just set: the reading service marks the place being heard (see [takeMarkRequest]). */
     @Volatile private var markWanted = false
+    /** 3.8: when the timer last stopped the reading (elapsed ms; 0 — not since the app was started). */
+    @Volatile var stoppedMs = 0L
+        private set
     /** Changes whenever the timer changes: the player and the notification refresh. */
     @Volatile var version = 0
         private set
@@ -76,12 +79,13 @@ object SleepTimer {
     }
 
     /** [minutes] > 0: so many minutes of listening; [CHAPTER_END]: to the end of the chapter; [PLUS15]: 15 more; 0: off. */
-    fun set(context: Context, minutes: Int) {
+    /** EchoReaderTAT: [remember] false — not the listener's own choice («one minute»): the last one chosen stays. */
+    fun set(context: Context, minutes: Int, remember: Boolean = true) {
         ensure(context)
         if (minutes == PLUS15) { extend(context, 15); return }
         val e = p(context).edit().remove(KEY_CHAPTER).remove(KEY_STOPPED)
         remain = -1L
-        if (minutes > 0) { remain = minutes * 60_000L; e.putInt(KEY_LAST, minutes) }
+        if (minutes > 0) { remain = minutes * 60_000L; if (remember) e.putInt(KEY_LAST, minutes) }
         if (minutes == CHAPTER_END) { e.putBoolean(KEY_CHAPTER, true); e.putInt(KEY_LAST, CHAPTER_END) }
         e.apply()
         persist(context)
@@ -167,6 +171,7 @@ object SleepTimer {
     /** The timer stopped the reading now: shaking may go on with it for a while. */
     fun stoppedReading(context: Context) {
         ensure(context)
+        stoppedMs = SystemClock.elapsedRealtime()
         remain = -1L
         p(context).edit().remove(KEY_CHAPTER).putLong(KEY_STOPPED, System.currentTimeMillis()).apply()
         persist(context)
@@ -206,6 +211,11 @@ object SleepTimer {
     }
 
     // ---- settings ----
+    /** 3.17: the times to choose from: the last one chosen comes first, the rest in order. */
+    fun choices(context: Context): List<Int> = ordered(p(context).getInt(KEY_LAST, 0))
+    internal fun ordered(last: Int): List<Int> =
+        if (last == CHAPTER_END || last > 0) listOf(last) + (MINUTES - last) else MINUTES
+
     fun last(context: Context) = p(context).getInt(KEY_LAST, 30)
     fun auto(context: Context) = p(context).getBoolean(KEY_AUTO, false)
     fun setAuto(context: Context, on: Boolean) { p(context).edit().putBoolean(KEY_AUTO, on).apply(); version++ }

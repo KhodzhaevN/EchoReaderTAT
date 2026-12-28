@@ -228,6 +228,15 @@ object AccentDictionaryManager {
      * («сёстры», «всё») is not in this list and keeps the dictionary's stress.
      */
     @Volatile private var homographs: Set<String> = emptySet()
+
+    /**
+     * 3.10: homographs that homodict.json does not have; the engine knows them (rust homo::ASK_AS). «Послушал
+     * учителя» was read «учителя́»: the dictionary has one of the two readings.
+     */
+    private val MORE_HOMOGRAPHS = listOf("учителя")
+
+    /** 3.10: wrong in the built-in dictionary: «договора́», «об учи́телях». */
+    private val DICT_FIXES = mapOf("договора" to "догово\u0301ра", "учителях" to "учителя\u0301х")
     @Volatile private var homographsAsked = false
 
     private fun loadHomographs(context: Context) {
@@ -237,7 +246,7 @@ object AccentDictionaryManager {
         Thread({
             try {
                 val json = app.assets.open("homosolver/homodict.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
-                val keys = HashSet<String>()
+                val keys = HashSet<String>(MORE_HOMOGRAPHS)
                 for (k in org.json.JSONObject(json).keys()) keys.add(k)
                 homographs = keys
                 Log.i(TAG, "homographs left to the resolver: ${keys.size}")
@@ -428,12 +437,19 @@ object AccentDictionaryManager {
             // already stressed by the user (lexicon, a stress-marked book): keep as is
             if (original.indexOf('+') >= 0 || original.indexOf('\u0301') >= 0 || original.indexOf('\u0300') >= 0) continue
             val lower = original.lowercase()
+            // 3.7: «со Смитом», «у Тома»: foreign names keep their stress in every case
+            val name = if (ru && CommonDictionary.lookup(lower) == null) ForeignNames.lookup(text, matcher.start(), original) else null
+            if (name != null) {
+                matcher.appendReplacement(sb, java.util.regex.Matcher.quoteReplacement(applyCasing(original, name)))
+                continue
+            }
             // a homograph: its stress is chosen by the resolver from the sentence
             if ((lang.isEmpty() || lang.startsWith("ru")) && lower in homo) continue
             // Look up in whichever backend is live. The .sacc reader takes
             // UTF-8 bytes; the JSON HashMap is keyed by the lowercased String.
             // (1.78) народный словарь — после личного (тот уже поставил свои «+»), перед встроенным
             val dictHit = (if (ru) CommonDictionary.lookup(lower) else null)
+                ?: (if (ru) DICT_FIXES[lower] else null)
                 ?: (if (bin != null) bin.lookup(lower.toByteArray(Charsets.UTF_8)) else map[lower])
                 // one-syllable words are not in the dictionary — and with them the ё («рев» → «рёв»)
                 ?: (if (lang.isEmpty() || lang.startsWith("ru")) YoMono.lookup(lower) else null)

@@ -93,11 +93,22 @@ object BookSession {
         } catch (e: Exception) { }
     }
 
+    fun memory(context: Context, event: String) {
+        val rt = Runtime.getRuntime()
+        val info = android.app.ActivityManager.MemoryInfo()
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+        am.getMemoryInfo(info)
+        val mb = 1024L * 1024
+        log(context, "memory $event: heap=${(rt.totalMemory()-rt.freeMemory())/mb}MB native=${android.os.Debug.getNativeHeapAllocatedSize()/mb}MB available=${info.availMem/mb}MB low=${info.lowMemory}")
+    }
+
     /** The user opened chapter [index] of [path] from the table of contents. */
     fun start(context: Context, path: String, index: Int, chapterText: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString(KEY_PATH, path).putInt(KEY_INDEX, index).putString(KEY_PREFIX, prefixOf(chapterText))
             .apply()
+        peeked = null
+        memory(context, "chapter opened")
         // a different book: forget the old one's chapters
         if (context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("chapters_of", null) != path) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
@@ -377,6 +388,15 @@ object BookSession {
      * Every chapter of the current book with real text and its title from the table of contents
      * (the first entry pointing to that file), for saving the book to audio files. The session is not moved.
      */
+    /** The open book's name fit for a folder name (its saved audio); null if no book is being read. */
+    fun folderName(context: Context): String? {
+        val path = currentPath(context) ?: return null
+        val name = context.getString(com.brahmadeo.supertonic.tts.R.string.export_book_default_name)
+        val title = EbookManager.getRecentBooks(context).firstOrNull { it.path == path }?.let { EbookManager.displayTitle(context, it) }
+            ?: EbookManager.readableTitle(EbookManager.originalName(context, path)) ?: name
+        return AudioPublisher.safeName(title).ifEmpty { name }
+    }
+
     suspend fun chaptersWithTitles(context: Context, bookPath: String? = null): List<TitledChapter> {
         val path = bookPath ?: currentPath(context) ?: return emptyList()
         // EchoReaderTAT: a PDF is not gone through whole here (its one «file» is the whole book, read page by page)
@@ -413,7 +433,7 @@ object BookSession {
 
     /** Text of the next chapter with real text (the session moves on to it), or null at the end. */
     /** The next chapter found ahead of time (the book, the chapter it follows, its index and text). */
-    private class Peeked(val path: String, val after: Int, val index: Int, val text: String, val last: Int = -1)
+    private class Peeked(val path: String, val after: Int, val index: Int, val text: String, val notes: Boolean, val last: Int = -1)
     @Volatile private var peeked: Peeked? = null
 
     /**
@@ -425,24 +445,27 @@ object BookSession {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val path = p.getString(KEY_PATH, null) ?: return null
         val index = p.getInt(KEY_INDEX, -1)
-        peeked?.let { if (it.path == path && it.after == index) return it.text }
+        val notes = ReadingTools.footnotes(context)
+        peeked?.let { if (it.path == path && it.after == index && it.notes == ReadingTools.footnotes(context)) return it.text }
         val file = File(path)
         if (!file.exists()) return null
         if (isPdf(path)) {
             val r = pdfRun(context, file, pdfEnd(context, index) + 1, 1) ?: return null
-            peeked = Peeked(path, index, r.first, r.third, r.second)
+            peeked = Peeked(path, index, r.first, r.third, notes, r.second)
             return r.third
         }
         val parser = EbookParser(context)
         val publication = parser.openPublication(file).getOrNull() ?: return null
-        val order = publication.readingOrder
-        for (i in index + 1 until order.size) {
-            val text = parser.extractText(publication, order[i]).getOrNull()?.trim()
-            if (text == null || text.length < MIN_CHAPTER_CHARS) continue
-            peeked = Peeked(path, index, i, text)
-            return text
-        }
-        return null
+        try {
+            val order = publication.readingOrder
+            for (i in index + 1 until order.size) {
+                val text = parser.extractText(publication, order[i]).getOrNull()?.trim()
+                if (text == null || text.length < MIN_CHAPTER_CHARS) continue
+                if (currentPath(context) == path && currentIndex(context) == index) peeked = Peeked(path, index, i, text, notes)
+                return text
+            }
+            return null
+        } finally { publication.close() }
     }
 
     suspend fun nextChapter(context: Context, completed: Boolean = false): String? {
@@ -450,7 +473,7 @@ object BookSession {
         val path = p.getString(KEY_PATH, null) ?: return null
         val index = p.getInt(KEY_INDEX, -1)
         // found ahead of time while the end of the chapter played
-        peeked?.takeIf { it.path == path && it.after == index }?.let { k ->
+        peeked?.takeIf { it.path == path && it.after == index && it.notes == ReadingTools.footnotes(context) }?.let { k ->
             peeked = null
             p.edit().putInt(KEY_INDEX, k.index).putString(KEY_PREFIX, prefixOf(k.text)).apply()
             if (k.last >= 0) pdfSetEnd(context, k.index, k.last)

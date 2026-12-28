@@ -3,6 +3,8 @@ package com.brahmadeo.supertonic.tts.utils
 import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -54,6 +56,17 @@ object AssetManager {
         "unicode_indexer.json" to "onnx/unicode_indexer.json"
     )
 
+    // Pinned graphs plus the index. The small voice styles account for the rest.
+    private val graphBytes = mapOf(
+        "onnx/text_encoder.onnx" to 27_910_305L,
+        "onnx/duration_predictor.onnx" to 1_572_411L,
+        "onnx/sampler_distilled_int8.onnx" to 71_835_413L,
+        "onnx/vocoder.onnx" to 101_416_199L,
+        "onnx/unicode_indexer.json" to 262_171L
+    )
+    const val TERA_DOWNLOAD_MB = 206
+    const val VANYA_DOWNLOAD_MB = 105
+
     private fun localTargets(): List<String> =
         MODEL_FILES.map { it.second } + VOICES.map { "voice_styles/$it.json" } +
             SUPERTONIC_VOICES.map { supertonicLocal(it) }
@@ -83,23 +96,30 @@ object AssetManager {
     }
 
     suspend fun download(context: Context, onProgress: (String, Float) -> Unit) {
-        withContext(Dispatchers.IO) {
+        PackDownloads.run(teraDir(context), vanyaDir(context)) {
             val baseDir = File(context.filesDir, MODEL_VERSION)
             baseDir.mkdirs()
-            val total = (MODEL_FILES.size + VOICES.size + SUPERTONIC_VOICES.size).toFloat()
-            var step = 0
-
+            val total = graphBytes.values.sum().toFloat()
+            var done = 0L
             for ((remote, local) in MODEL_FILES) {
                 val target = File(baseDir, local)
-                onProgress("Downloading ${target.name}...", step++ / total)
-                if (!target.exists()) fetch(if (remote.startsWith("https://")) remote else "$BASE_URL/$remote", target)
+                val size = graphBytes.getValue(local)
+                fun report(bytes: Long) = onProgress("TeraTTS", 0.98f * (done + bytes.coerceAtMost(size)) / total)
+                report(0L)
+                if (!target.exists()) {
+                    val url = if (remote.startsWith("https://")) remote else "$BASE_URL/$remote"
+                    fetch(url, target, size, ::report)
+                }
+                done += size
             }
+            val styles = (VOICES.size + SUPERTONIC_VOICES.size).toFloat()
+            var step = 0
             removeOldSampler(context)
 
             // Voice styles: two small .npy files per voice → one Supertonic-style JSON.
             for (voice in VOICES) {
                 val target = File(baseDir, "voice_styles/$voice.json")
-                onProgress("Voice $voice...", step++ / total)
+                onProgress("Voice $voice...", 0.98f + 0.02f * step++ / styles)
                 if (target.exists()) continue
                 val tmpDir = File(context.cacheDir, "styles/$voice").apply { mkdirs() }
                 val ttl = File(tmpDir, "style_ttl.npy")
@@ -112,36 +132,36 @@ object AssetManager {
             // Supertonic 3 styles are already in the JSON layout the engine reads.
             for (name in SUPERTONIC_VOICES) {
                 val target = File(baseDir, supertonicLocal(name))
-                onProgress("Voice st3_$name...", step++ / total)
+                onProgress("Voice st3_$name...", 0.98f + 0.02f * step++ / styles)
                 if (!target.exists()) fetch("$SUPERTONIC_URL/$name.json", target)
             }
             onProgress("Ready", 1.0f)
         }
     }
 
-    /** Set to stop TeraTTS's download (another model is taken instead); cleared when it starts again. */
-    @Volatile var teraCancelled = false
-
     /** Download to a .part file first, so an interrupted download never looks complete. */
-    private fun fetch(url: String, target: File) {
+    private suspend fun fetch(url: String, target: File, expected: Long? = null, report: (Long) -> Unit = {}) {
+        currentCoroutineContext().ensureActive()
         target.parentFile?.mkdirs()
-        val part = File(target.path + ".part")
+        val part = File(target.path + ".part" + android.os.Process.myTid())
         try {
             Log.d(TAG, "Downloading $url")
-            URL(url).openStream().use { input ->
+            val connection = URL(url).openConnection().apply {
+                connectTimeout = 20_000
+                readTimeout = 45_000
+            }
+            connection.getInputStream().use { input ->
                 FileOutputStream(part).use { output ->
-                    val buf = ByteArray(64 * 1024)
-                    while (true) {
-                        if (teraCancelled) throw java.util.concurrent.CancellationException("TeraTTS download stopped")
-                        val n = input.read(buf)
-                        if (n < 0) break
-                        output.write(buf, 0, n)
+                    val received = PackDownloads.copy(input, output, report)
+                    if (expected != null && received != expected) {
+                        throw java.io.IOException("Incomplete download of " + target.name)
                     }
                 }
             }
+            currentCoroutineContext().ensureActive()
             if (!part.renameTo(target)) throw java.io.IOException("rename failed: $part")
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to download $url", e)
+            if (e !is kotlinx.coroutines.CancellationException) Log.e(TAG, "Failed to download $url", e)
             part.delete()
             throw e
         }
@@ -256,7 +276,7 @@ object AssetManager {
     const val ENGINE_SHTORM = "shtorm"
     /** The model files (the same export MyTTS uses), hosted with the app's releases. */
     private const val SHTORM_URL = "https://github.com/9208499-ship-it/teratts-android/releases/download/models-shtorm-v1"
-    private class Remote(val name: String, val size: Long, val sha: String)
+    class Remote(val name: String, val size: Long, val sha: String)
     private val SHTORM_FILES = listOf(
         Remote("flow_lm_flow.onnx", 39081890L, "5b47a1593b8bc43941f539497b729bb995335b3077e863f315275287d2a2edba"),
         // the main graph in 8 bits (1.10): 76 MB instead of 302, faster; not told apart by ear
@@ -401,32 +421,53 @@ object AssetManager {
     // ---- 2.00: омографы по RUAccent (ruaccent/accentuator turbo3.1, MIT; сжата до 8 бит) — точнее silero-stress
     // (на 1741 фразе: 90% против 66% на одних и тех же омографах), но тяжелее: ≈30 мс на фразу на сервере против 2.
     // Скачивается по включению (≈97 МБ, с проверкой), в памяти — только когда включена. ----
-    private const val KEY_RUA = "homo_ruaccent"
-    private const val RUA_URL = "https://github.com/9208499-ship-it/teratts-android/releases/download/models-ruaccent-v1"
-    private val RUA_FILES = listOf(
-        Remote("model.onnx", 90207095L, "ddfb7f292cab650f43698cd101c89ddd27debf1dd3423a7e2f42fc4eee342e0a"),
-        Remote("tokenizer.json", 5532343L, "eb84a77af38a91f6f327486c7827d8541f8d446250f8d408909999b6be817afa"),
-        Remote("omographs.json", 1256612L, "d4989ae1a04e16454186cfd562da658b5c7be8e26e48760a1c50a8b8e51c8a44")
-    )
-    fun ruaDir(context: Context) = File(context.filesDir, "$MODEL_VERSION/rua")
-    fun ruAccentReady(context: Context) = RUA_FILES.all { File(ruaDir(context), it.name).length() == it.size }
-    fun ruAccentOn(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_RUA, false) &&
-        ruAccentReady(context)
+    // 3.20: рядом версия 2.0 («small», сжата до 8 бит, ≈40 МБ): на той же 1741 фразе на пятую часть меньше ошибок,
+    // пишет «ё», в 8 раз быстрее (rust/src/rua2.rs). Включена бывает только одна.
+    // 3.22: вместо «small» — «medium» (12 слоёв, тоже 8 бит, ≈48 МБ): на той же фразе ошибок 107 против 131, время
+    // вдвое больше, но всё ещё втрое меньше, чем у 1.6. Прежние (S2, V1) больше не предлагаются: работают у тех,
+    // у кого скачаны, пока не скачают новую, — и удаляются.
+    enum class Rua(val key: String, val folder: String, val url: String, val files: List<Remote>) {
+        V2("homo_ruaccent2m", "rua2m", "https://github.com/9208499-ship-it/teratts-android/releases/download/models-ruaccent-v2m", listOf(
+            Remote("model.onnx", 35149452L, "5b46e529f2f208c0fef40d09d6b4d8d1f2ab3684e27ab1275a08e5ff6d868804"),
+            Remote("tokenizer.json", 2531615L, "72460665ab83ea8ec205484a7b8b423ca8cee92457c36fa9b6b50637a150e2a1"),
+            Remote("var.bin", 7606308L, "564c3c61d0aedc431a54ef9c82374a9df546c23ab3f084a54d08f232bbb1306a"),
+            Remote("words.json", 2524558L, "b70f033dcaf5fa9b9e97f40b8f446743205a887a318d713c68aa1f86073cc4fa")
+        )),
+        S2("homo_ruaccent2", "rua2", "https://github.com/9208499-ship-it/teratts-android/releases/download/models-ruaccent-v2", listOf(
+            Remote("model.onnx", 27374455L, "9ca1026bcbc70bd0dbbad2d62006032e9b99324b88da6e9a6ebf1c741136547f"),
+            Remote("tokenizer.json", 2531615L, "72460665ab83ea8ec205484a7b8b423ca8cee92457c36fa9b6b50637a150e2a1"),
+            Remote("var.bin", 7606308L, "564c3c61d0aedc431a54ef9c82374a9df546c23ab3f084a54d08f232bbb1306a"),
+            Remote("words.json", 2524557L, "6b569680a2f709ea1f22c6e26cb514e979568eb976656a6c7a3adf6a10431f01")
+        )),
+        V1("homo_ruaccent", "rua", "https://github.com/9208499-ship-it/teratts-android/releases/download/models-ruaccent-v1", listOf(
+            Remote("model.onnx", 90207095L, "ddfb7f292cab650f43698cd101c89ddd27debf1dd3423a7e2f42fc4eee342e0a"),
+            Remote("tokenizer.json", 5532343L, "eb84a77af38a91f6f327486c7827d8541f8d446250f8d408909999b6be817afa"),
+            Remote("omographs.json", 1256612L, "d4989ae1a04e16454186cfd562da658b5c7be8e26e48760a1c50a8b8e51c8a44")
+        ))
+    }
+    fun ruaDir(context: Context, m: Rua) = File(context.filesDir, "$MODEL_VERSION/${m.folder}")
+    fun ruAccentReady(context: Context, m: Rua) = m.files.all { File(ruaDir(context, m), it.name).length() == it.size }
+    fun ruAccentOn(context: Context, m: Rua) =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(m.key, false) && ruAccentReady(context, m)
+    /** Какая версия включена (null — решает встроенная сеть). */
+    fun ruAccent(context: Context): Rua? = Rua.values().firstOrNull { ruAccentOn(context, it) }
+    fun ruAccentOn(context: Context) = ruAccent(context) != null
+    fun ruAccentPath(context: Context) = ruAccent(context)?.let { ruaDir(context, it).absolutePath } ?: ""
 
-    /** Включить (сначала скачать ≈97 МБ, с проверкой) или выключить; движок берёт со следующей фразы. */
+    /** Включить (сначала скачать, с проверкой; другая версия выключается) или выключить; движок берёт со следующей фразы. */
     // 2.03: one download at a time (a double tap started two, and one took the other's file away:
     // «rename failed: …tokenizer.json.part»)
     private val ruaLock = kotlinx.coroutines.sync.Mutex()
 
-    suspend fun setRuAccent(context: Context, on: Boolean, onProgress: (Float) -> Unit) = ruaLock.withLock {
+    suspend fun setRuAccent(context: Context, m: Rua, on: Boolean, onProgress: (Float) -> Unit) = ruaLock.withLock {
         if (on) withContext(Dispatchers.IO) {
-            val dir = ruaDir(context).apply { mkdirs() }
-            val missing = RUA_FILES.filter { File(dir, it.name).length() != it.size }
+            val dir = ruaDir(context, m).apply { mkdirs() }
+            val missing = m.files.filter { File(dir, it.name).length() != it.size }
             val total = missing.sumOf { it.size }.coerceAtLeast(1L)
             var done = 0L
             for (f in missing) {
                 val target = File(dir, f.name)
-                fetchCounting("$RUA_URL/${f.name}", target) { n -> onProgress(((done + n).toFloat() / total).coerceIn(0f, 0.99f)) }
+                fetchCounting("${m.url}/${f.name}", target) { n -> onProgress(((done + n).toFloat() / total).coerceIn(0f, 0.99f)) }
                 if (target.length() != f.size || sha256(target) != f.sha) {
                     target.delete()
                     throw java.io.IOException("файл ${f.name} повреждён, попробуйте ещё раз")
@@ -435,18 +476,31 @@ object AssetManager {
             }
             onProgress(1f)
         }
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_RUA, on).apply()
-        com.brahmadeo.supertonic.tts.SupertonicTTS.setRuAccent(if (ruAccentOn(context)) ruaDir(context).absolutePath else "")
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().apply {
+            if (on) Rua.values().forEach { putBoolean(it.key, it == m) } else putBoolean(m.key, false)
+        }.apply()
+        com.brahmadeo.supertonic.tts.SupertonicTTS.setRuAccent(ruAccentPath(context))
+        retireOldRua(context)
+    }
+
+    /** 3.22: новая модель скачана — прежние уже не нужны: удалить; кто пользовался ими, переходит на неё. */
+    fun retireOldRua(context: Context) {
+        if (!ruAccentReady(context, Rua.V2)) return
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        for (m in listOf(Rua.S2, Rua.V1)) {
+            if (prefs.getBoolean(m.key, false)) prefs.edit().putBoolean(m.key, false).putBoolean(Rua.V2.key, true).apply()
+            ruaDir(context, m).let { if (it.exists()) it.deleteRecursively() }
+        }
     }
 
     /** Освободить место RUAccent (омографы снова решает встроенная сеть). */
-    fun deleteRuAccent(context: Context) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_RUA, false).apply()
-        com.brahmadeo.supertonic.tts.SupertonicTTS.setRuAccent("")
-        ruaDir(context).deleteRecursively()
+    fun deleteRuAccent(context: Context, m: Rua) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(m.key, false).apply()
+        com.brahmadeo.supertonic.tts.SupertonicTTS.setRuAccent(ruAccentPath(context))
+        ruaDir(context, m).deleteRecursively()
     }
 
-    fun ruAccentSizeMb(context: Context): Long = (ruaDir(context).listFiles()?.sumOf { it.length() } ?: 0L) / (1024 * 1024)
+    fun ruAccentSizeMb(context: Context, m: Rua): Long = (ruaDir(context, m).listFiles()?.sumOf { it.length() } ?: 0L) / (1024 * 1024)
 
     /** Frees the slow model's space; the fast one speaks again. */
     fun deleteShtormSlow(context: Context) {
@@ -483,15 +537,15 @@ object AssetManager {
         (vanyaDir(context).walkTopDown().filter { it.isFile }.sumOf { it.length() }) / (1024 * 1024)
 
     /** Downloads Vanya (≈105 MB, checked): only what is missing; eSpeak's data is unpacked and its archive deleted. */
-    suspend fun downloadVanya(context: Context, onProgress: (Float) -> Unit) = withContext(Dispatchers.IO) {
+    suspend fun downloadVanya(context: Context, onProgress: (Float) -> Unit) = PackDownloads.run(teraDir(context), vanyaDir(context)) {
         val dir = vanyaDir(context).apply { mkdirs() }
-        val needData = !File(dir, "espeak-ng-data/ru_dict").isFile
+        val needData = !File(dir, "espeak-ng-data/ru_dict").isFile || !File(dir, "espeak-ng-data/phontab").isFile
         val missing = VANYA_FILES.filter { if (it.name.endsWith(".zip")) needData else File(dir, it.name).length() != it.size }
         val total = missing.sumOf { it.size }.coerceAtLeast(1L)
         var done = 0L
         for (f in missing) {
             val target = File(dir, f.name)
-            fetchCounting("$VANYA_URL/${f.name}", target) { n -> onProgress(((done + n).toFloat() / total).coerceIn(0f, 0.97f)) }
+            fetch("$VANYA_URL/${f.name}", target, f.size) { n -> onProgress(((done + n).toFloat() / total).coerceIn(0f, 0.97f)) }
             if (target.length() != f.size || sha256(target) != f.sha) {
                 target.delete()
                 throw java.io.IOException("файл ${f.name} повреждён, попробуйте ещё раз")
@@ -504,6 +558,7 @@ object AssetManager {
             unzipInto(zip, dir)
             zip.delete()
         }
+        if (!vanyaReady(context)) throw java.io.IOException("Incomplete Vanya voice pack")
         val voices = voiceDir(context).apply { mkdirs() }
         for (v in VANYA_VOICES) File(voices, "$v$VANYA_EXT").takeIf { !it.exists() }?.writeText("Малёк Ванёк\n")
         onProgress(1f)
@@ -630,7 +685,8 @@ object AssetManager {
         val slow = shtorm && shtormVariant(context) == VARIANT_SLOW
         engineKey = if (slow) "shtorm2:" else if (shtorm) "shtorm:" else if (teacherOn(context)) "tt:" else ""
         com.brahmadeo.supertonic.tts.SupertonicTTS.pocketFast = shtorm && shtormFastOn(context)
-        com.brahmadeo.supertonic.tts.SupertonicTTS.ruAccentDir = if (ruAccentOn(context)) ruaDir(context).absolutePath else ""
+        retireOldRua(context)
+        com.brahmadeo.supertonic.tts.SupertonicTTS.ruAccentDir = ruAccentPath(context)
         if (slow) { denoiserInto(context, slowDir(context)); return slowDir(context) }
         return if (shtorm) shtormDir(context) else File(context.filesDir, "$MODEL_VERSION/onnx")
     }
@@ -732,7 +788,10 @@ object AssetManager {
         // a name of its own: two downloads of one file at once no longer take each other's file away
         val part = File(target.path + ".part" + android.os.Process.myTid())
         try {
-            URL(url).openStream().use { input ->
+            URL(url).openConnection().apply {
+                connectTimeout = 20_000
+                readTimeout = 45_000
+            }.getInputStream().use { input ->
                 FileOutputStream(part).use { output ->
                     val buf = ByteArray(1 shl 16)
                     var n = 0L
@@ -778,10 +837,10 @@ object AssetManager {
     fun teacherOn(context: Context) = teacherDownloaded(context) && File(teraDir(context), TEACHER_MARK).exists()
 
     /** Switches the teacher on (downloading it once, 256 MB, checked) or off; the engine restarts after. */
-    suspend fun setTeacher(context: Context, on: Boolean, onProgress: (Float) -> Unit) = withContext(Dispatchers.IO) {
+    suspend fun setTeacher(context: Context, on: Boolean, onProgress: (Float) -> Unit) = PackDownloads.run(teraDir(context)) {
         val dir = teraDir(context)
         val mark = File(dir, TEACHER_MARK)
-        if (!on) { mark.delete(); return@withContext }
+        if (!on) { mark.delete(); return@run }
         val file = File(dir, TEACHER_FILE)
         if (file.length() != TEACHER_SIZE) {
             fetchCounting(TEACHER_URL, file) { n -> onProgress((n.toFloat() / TEACHER_SIZE).coerceIn(0f, 0.99f)) }
