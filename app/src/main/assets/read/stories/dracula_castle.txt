@@ -1,0 +1,187 @@
+title: Guest of the Count
+ru: Гость графа
+level: B1
+kind: Ужасы
+by: По первым главам «Дракулы» Брэма Стокера
+icon: castle
+color: 5B1A24
+about: Дневник Джонатана Харкера. Граф гостеприимен, говорит на отличном английском и ни разу не обедал при госте.
+relic: heart-stake | Jonathan's Shaving Mirror | Зеркальце Джонатана | Показывает всех, кто есть в комнате. Почти всех.
+
+# The Road to the Castle
+3 May. I am in the north of Transylvania, in one of the wildest and least known parts of Europe. My name is Jonathan Harker, and I am a young lawyer from London. A certain Count Dracula is buying a house in England, and I am bringing him the papers. It is my first important job.
+
+At the inn an old woman met me with a letter. "My friend," it said, "welcome to the Carpathians. I am waiting for you. Sleep well tonight. Tomorrow my carriage will meet you at the Borgo Pass and bring you to me. Your friend, Dracula."
+
+I asked the innkeeper what he knew about the Count. He and his wife crossed themselves and said that they knew nothing at all.
+
+4 May. Just before I left, the old lady came up to my room.
+
+"Must you go?" she cried. "Oh, young Herr, must you go? Do you know what day it is? Tonight, when the clock strikes twelve, all the evil things in the world will have full power. Do you know where you are going, and what you are going to?"
+
+She went down on her knees and asked me to wait a day or two. It was silly, but it did not make me feel comfortable. I told her that I had work to do. Then she dried her eyes, took a cross from her neck and gave it to me. I did not know what to do. It seemed rude to refuse. "For your mother's sake," she said, and she put it around my neck.
+
+When I got into the coach, a crowd had gathered at the door. I heard the same words again and again, and I found them quietly in my dictionary. They were not cheerful words. "Ordog" is Satan. "Pokol" is hell. "Vrolok" and "vlkoslak" both mean something that is either a werewolf or a vampire.
+
+As we drove away, everybody made the sign of the cross and pointed two fingers towards me. I asked another passenger what it meant. He did not want to answer at first.
+
+"It is against the evil eye," he said.
+? What did the old woman give Jonathan? | A cross | A letter | A knife
+> "Do you know where you are going?" she cried. "And what you are going to?"
+~ count: граф; lawyer: юрист; inn: постоялый двор; innkeeper: хозяин постоялого двора; crossed themselves: перекрестились; carriage: экипаж; pass: перевал; strikes: пробьют; evil: злой; cross: крест; rude: невежливо; for your mother's sake: ради вашей матери; coach: дилижанс; crowd: толпа; Satan: сатана; hell: ад; werewolf: оборотень; vampire: вампир; cheerful: весёлый; passenger: пассажир; refuse: отказаться; dictionary: словарь
+
+# The Driver
+We drove fast through the mountains. The sun went down, and the passengers became nervous. They told the driver to go faster. At last we came to the Borgo Pass. It was dark. I looked for the lights of the Count's carriage, but there was nothing.
+
+"There is no carriage here," said our driver, and it seemed to me that he was glad. "Nobody is waiting for the Herr. He will come with us, and return tomorrow, or the next day. Better the next day."
+
+As he was speaking, the horses began to scream. The women cried out and crossed themselves. A carriage with four coal-black horses stopped beside us. The driver was a tall man with a long brown beard and a big black hat, which hid his face. I could only see his eyes. They seemed red in the lamplight.
+
+"You are early tonight, my friend," he said to our driver.
+
+"The English Herr was in a hurry."
+
+"That is why, I suppose, you wanted him to go on with you. You cannot deceive me, my friend. I know too much, and my horses are quick." He smiled, and the lamp fell on a hard mouth, very red lips and sharp white teeth.
+
+One of the passengers whispered to another: "For the dead travel fast."
+
+His hand helped me up, and it was as strong as steel. We went off into the darkness. It seemed to me that we were driving over the same ground again and again. I lit a match and looked at my watch. It was a few minutes before midnight.
+
+Then a dog began to cry somewhere, long and sad. Another answered it, and another. Then from the mountains on each side came a louder, sharper sound. It was the wolves.
+
+A great ring of them stood around us in the moonlight, with white teeth and hanging red tongues. The horses jumped and screamed. I shouted and hit the side of the carriage. And then I heard the driver's voice. He was standing on the road. He moved his long arms, as if he were pushing something away, and the wolves fell back, and back again.
+
+Just then a heavy cloud covered the moon. When we could see once more, the driver was in his seat, and the wolves had disappeared.
+
+We went on, always up and up. Suddenly I saw that we were in the yard of a great ruined castle. No light came from its tall black windows.
+? How did the driver stop the wolves? | He only moved his arms | He shot at them | He gave them meat
+> The carriage was gone. I stood alone in front of a great old door. There was no bell and no light.
+~ in a hurry: спешил; deceive: обмануть; steel: сталь; wolves: волки; tongues: языки; moonlight: лунный свет; pushing: отталкивал; ruined: разрушенный; coal-black: чёрные как уголь; beard: борода; disappeared: исчезли; sharp: острый; the dead: мёртвые; castle: замок; midnight: полночь; yard: двор; sharper: резче; lamplight: свет лампы
+
+# Welcome to My House
+I stood in the dark and did not know what to do. Then I heard a heavy step behind the door. Chains moved, a key turned, and the great door opened.
+
+Inside stood a tall old man with a long white moustache. He was dressed in black from head to foot. There was not a spot of colour about him anywhere.
+
+"Welcome to my house!" he said in excellent English. "Enter freely, and of your own will!"
+
+He did not step forward to meet me. But the moment that I came over the doorstep, he took my hand, and his hand was as cold as ice. It was more like the hand of a dead man.
+
+"Count Dracula?" I said.
+
+"I am Dracula. Come in, the night air is cold, and you must need to eat and rest."
+
+He carried my bags himself. "It is late, and my people are not here," he said. In a bright room a great fire was burning and supper stood on the table. "I pray you, sit down and eat as you please. You will, I hope, excuse me that I do not join you. I have dined already, and I do not sup."
+
+While I ate, I looked at him. His face was strong, with a thin nose and heavy eyebrows that almost met. The mouth under the moustache was hard and rather cruel, with strange sharp teeth. His ears were pointed at the tops. In the middle of his palms there was hair. As he leaned over me and his hand touched me, a horrible feeling came over me. I could not hide it. The Count saw it and moved back with a grim smile.
+
+We were both silent. The first light of morning was at the window. Then from the valley below came the crying of many wolves. The Count's eyes shone.
+
+"Listen to them, the children of the night," he said. "What music they make!"
+
+He saw something in my face, and he added, "Ah, sir, you people of the city cannot enter into the feelings of the hunter."
+
+7 May. I slept late. There are strange things here. The table service is of gold, but there are no servants. And in none of the rooms is there a mirror.
+? What was missing in all the rooms? | A mirror | A bed | A fire
+> There is gold on the table and nobody in the kitchen. And there is no mirror anywhere in the house.
+~ chains: цепи; moustache: усы; spot: пятнышко; of your own will: по своей воле; doorstep: порог; supper, sup: ужин, ужинать; dined: отобедал; cruel: жестокий; pointed: заострённые; palms: ладони; leaned: наклонился; grim: мрачный; valley: долина; servants: слуги; mirror: зеркало; excuse: извините; hunter: охотник; pray: прошу; shone: сияли; eyebrows: брови
+
+# The Mirror
+8 May. We talk every night until the morning. The Count asks about everything: English houses, English ships, English law. "You will stay here with me a month," he said yesterday. "I will take no refusal." I thought about my employer, and I said yes. There was something in his eyes that told me I had no choice.
+
+He also gave me a warning. "You may go anywhere you wish in the castle, except where the doors are locked. There is reason for all things. And let me advise you, my dear young friend, no, let me warn you: if you leave these rooms, do not fall asleep in any other part of the castle. It is old, and there are bad dreams for those who sleep unwisely."
+
+This morning I hung my small shaving mirror at the window and began to shave. Suddenly I felt a hand on my shoulder and heard the Count's voice: "Good morning."
+
+I jumped. I had not seen him, though the mirror showed me the whole room behind me. I looked again. He was standing close to me. I could see him over my shoulder. But there was no man in the mirror! The whole room was there, and there was nobody in it except myself.
+
+I had cut myself, and a little blood was running down my face. I put down the razor and turned to look for something to stop it. When the Count saw my face, his eyes burned like the eyes of a demon. His hand flew to my throat. I moved back, and he touched the cross that hung around my neck. In a moment he changed. The anger passed so quickly that I could hardly believe it had been there.
+
+"Take care how you cut yourself," he said. "It is more dangerous than you think in this country." Then he took the mirror. "And this is the bad thing that has done it. Away with it!"
+
+He opened the heavy window with one pull of his terrible hand and threw the mirror out. It broke into a thousand pieces far below. Then he left without a word.
+
+After breakfast I looked around the castle. The view was wonderful. The castle stands on the edge of a terrible cliff; a stone from the window would fall a thousand feet without touching anything. I saw doors, doors, doors everywhere, and all of them were locked.
+
+The castle is a real prison, and I am a prisoner.
+? What did Jonathan see in the mirror? | The room, but not the Count | The Count's teeth | An old woman
+> The Count was standing right behind me. But there was no man in the mirror.
+~ law: закон; refusal: отказ; employer: начальник; warning: предупреждение; warn: предупредить; advise: советовать; unwisely: неразумно; shaving: для бритья; shave: бриться; razor: бритва; demon: демон; throat: горло; anger: гнев; hardly: едва; edge: край; cliff: утёс; prison: тюрьма; prisoner: пленник; reason: причина; except: кроме; burned: горели
+
+# On the Wall
+12 May. When I understood that I was a prisoner, I felt like a rat in a trap. I tried every door. Then I sat down and thought quietly. One thing is certain: I must not tell the Count what I know. He did it himself, and he has his reasons.
+
+There are no servants here. I saw the Count making my bed. So it was he who drove the carriage. What does it mean that he could control the wolves, just by holding up his hand?
+
+Tonight he told me to write to my employer and say that I would stay another month. "Do you wish me to stay so long?" I asked, and my heart grew cold. "I desire it much," he answered. He read my letter and smiled.
+
+When he left me, I went up the stone stairs to a window that looks to the south. I needed to feel free, even if it was only air. The moonlight was as soft as snow over the mountains.
+
+Then something moved below me. The Count's window was one floor lower, to the left. His head came out. I did not see his face, but I knew him by the neck and the movement of his back and arms. At first I was interested, and even a little amused. It is wonderful how small a thing will amuse a prisoner.
+
+But then I saw the whole man come slowly out of the window and begin to crawl down the castle wall, over that terrible depth, FACE DOWN, with his cloak spread around him like great wings.
+
+I could not believe my eyes. I thought it was some trick of the moonlight. But I looked again, and it was no mistake. His fingers and toes held the corners of the stones, and he moved down quickly, just as a lizard moves along a wall.
+
+What kind of man is this? Or what kind of creature that looks like a man? I am afraid, and there is no escape for me.
+
+15 May. Once more I have seen the Count go out like a lizard. When he was gone, I decided to look around the castle more than I had dared before. At the top of the stairs I found one door that seemed locked, but it moved a little under my hand.
+? How did the Count leave the castle? | He crawled down the wall | Through a secret door | In his carriage
+> At the top of the stairs one door was not locked. The Count had warned me about such rooms.
+~ trap: ловушка; certain: точно, несомненно; control: управлять; desire: желаю; amused: позабавлен; crawl: ползти; depth: глубина; cloak: плащ; spread: раскинутый; wings: крылья; toes: пальцы ног; lizard: ящерица; creature: существо; escape: спасение, побег; dared: осмеливался; stones: камни; movement: движение; amuse: позабавить; moonlight: лунный свет
+
+# Three Women
+I pushed with all my strength, and the door opened. These must have been the rooms of ladies in old times. The moonlight came through the windows, and the dust lay thick on everything. It was quiet, and for the first time I did not feel afraid. The Count's warning came into my mind, but I took pleasure in disobeying it. I lay down on a sofa by the window.
+
+I suppose I must have fallen asleep. I hope so, but I am afraid that what followed was real, terribly real.
+
+I was not alone. In the moonlight opposite me were three young women. There was light behind them, but they threw no shadow on the floor. Two were dark, and one was fair, with golden hair. All three had very white teeth, which shone like pearls against their red lips. Something about them made me uneasy: I wanted them, and at the same time I was deadly afraid.
+
+They whispered together and laughed, such a silver, musical laugh, but as hard as glass.
+
+"Go on!" said one. "You are first, and we shall follow."
+
+The fair girl came and bent over me. I looked out from under my eyelashes. I could feel her breath on my skin. It was sweet, but under the sweetness there was something bitter, like the smell of blood. She licked her lips like an animal. Lower and lower went her head. I felt two sharp teeth just touching my throat. I closed my eyes and waited with a beating heart.
+
+But at that moment, as quick as lightning, the Count was there! I had never imagined such anger, even in the demons of hell. His eyes were red, as if the fire of hell burned behind them. He took the fair woman by the neck and threw her back.
+
+"How dare you touch him, any of you?" he said in a low, terrible voice. "How dare you look at him when I had forbidden it? Back, I tell you all! This man belongs to me!"
+
+"Are we to have nothing tonight?" said one of them with a low laugh, and she pointed to a bag that he had thrown on the floor. The bag moved, as if there was some living thing inside.
+
+He nodded. One of the women jumped forward and opened it. If my ears did not deceive me, I heard the cry of a small child. The women closed round, and while I looked, they disappeared, with the terrible bag. There was no door near them.
+
+Then the horror overcame me, and I fell into darkness.
+? Who stopped the three women? | The Count | Jonathan himself | The wolves
+> "This man belongs to me!" said the Count. The bag on the floor moved.
+~ strength: сила; dust: пыль; disobeying: непослушание; opposite: напротив; shadow: тень; fair: светловолосая; pearls: жемчуг; uneasy: не по себе; eyelashes: ресницы; breath: дыхание; bitter: горький; licked: облизала; lightning: молния; imagined: представлял; forbidden: запретил; belongs: принадлежит; nodded: кивнул; horror: ужас; overcame: одолел; beating: бьющийся; deceive: обманывать; sweetness: сладость; moonlight: лунный свет; shone: блестели
+
+# The Fifty Boxes
+19 May. The Count has asked me, in the smoothest tones, to write three letters. The first says that my work is almost done. The second, that I leave the next morning. The third, that I have left the castle and arrived safely. I asked what dates I should put. He counted for a minute. "The first should be June 12, the second June 19, and the third June 29."
+
+I know now how long I have to live. God help me!
+
+25 June. By day the Count is never seen. If I could only get into his room! The door is always locked. But where his body has gone, why may not another body go? I have seen him crawl from his window. I took off my boots and climbed out. I did not look down.
+
+The room was empty. In one corner lay a great heap of gold, old gold, covered with dust. A dark stair led down to a ruined chapel. The ground had been dug up, and the earth had been put into large wooden boxes. There were fifty of them.
+
+In one of the boxes, on a pile of fresh earth, lay the Count! He was either dead or asleep, I could not say which. His eyes were open and stony, but his cheeks had the warmth of life, and his lips were as red as ever. There was no pulse, no breath, no beating of the heart. I thought he might have the keys on him. But when I bent down, I saw such a look of hate in those dead eyes that I ran.
+
+29 June. Tonight the Count said, "Tomorrow, my friend, we must part. You return to your beautiful England."
+
+"Why may I not go tonight?" I asked.
+
+"Because, dear sir, my carriage is away. But you shall not wait an hour in my house against your will. Come!" He led me to the great door and opened it. Outside was an angry crying of wolves. Their red mouths and their teeth came in through the opening.
+
+"Shut the door!" I cried. "I shall wait till morning!"
+
+30 June. I hear hammers below. Men are closing the boxes. They will take them to the sea, and from the sea to England. This is the creature that I was helping to move to London, where he will find his food among millions of people!
+
+The voices are gone now. The heavy door is shut, and the chains are back. I am alone in the castle with those terrible women.
+
+I shall not stay with them. I shall try to climb down the castle wall, farther than I have yet tried. At least God's mercy is better than that of these monsters, and the cliff is steep and high. At its foot a man may sleep as a man.
+
+Goodbye, all! Goodbye, Mina!
+? Where was the Count going? | To England | To India | To America
+> The end of the diary. But not of the story: Dracula is on his way to London.
+~ smoothest: самый вкрадчивый; heap: куча; chapel: часовня; earth: земля; wooden: деревянный; pile: куча; pulse: пульс; hate: ненависть; part: расстаться; hammers: молотки; mercy: милосердие; steep: крутой; creature: существо; boots: сапоги; safely: благополучно; cheeks: щёки; stony: каменные; dug up: вскопана; stair: лестница; carriage: экипаж; crawl: ползти; cliff: утёс; warmth: тепло

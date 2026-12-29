@@ -1,0 +1,42 @@
+# сколько слов примерно нужно | название | автор и издание | жанр | почему
+900|The Phantom of the Opera|Oxford Bookworms, Stage 1|Мистика|Под сценой живёт кто-то ещё. Час чтения, короткие главы.
+950|One-Way Ticket|Oxford Bookworms, Stage 1|Рассказы|Три истории в поездах. У каждой конец, которого не ждёшь.
+1000|The Elephant Man|Tim Vicary, Oxford Bookworms, Stage 1|Настоящая история|Простые слова и очень сильная история. С неё часто начинают.
+1300|Dead Man's Island|John Escott, Oxford Bookworms, Stage 2|Триллер|Остров, запертая комната и хозяин, который никого не пускает.
+1400|Dracula|Oxford Bookworms, Stage 2|Ужасы|Вся история целиком, но словами уровня A2. Хорошо после «Гостя графа».
+1450|Sherlock Holmes Short Stories|Oxford Bookworms, Stage 2|Детектив|Три дела Холмса. Если понравилась «Пёстрая лента».
+1500|Robinson Crusoe|Oxford Bookworms, Stage 2|Приключения|Один человек, один остров, двадцать восемь лет.
+1800|Frankenstein|Oxford Bookworms, Stage 3|Ужасы|Короткий и быстрый пересказ. Чудовище жалко больше, чем учёного.
+1850|Skyjack!|Tim Vicary, Oxford Bookworms, Stage 3|Триллер|Захваченный самолёт и два часа на решение.
+1900|The Call of the Wild|Jack London, Oxford Bookworms, Stage 3|Приключения|Собака, снег и свобода.
+2300|The Hound of the Baskervilles|Oxford Bookworms, Stage 4|Детектив|Болота, легенда и следы огромной собаки.
+2300|Dr Jekyll and Mr Hyde|Oxford Bookworms, Stage 4|Ужасы|Кто этот человек и почему у него ключ от дома доктора?
+2400|Treasure Island|Oxford Bookworms, Stage 4|Приключения|Карта, пираты и одноногий повар.
+2700|Holes|Louis Sachar|Роман|Подростки копают ямы в пустыне и не знают зачем. Лучшая первая книга в оригинале.
+2800|Charlotte's Web|E. B. White|Сказка|Прозрачный, красивый английский. Написано для детей, плачут взрослые.
+3000|I, Robot|Isaac Asimov, Oxford Bookworms, Stage 5|Фантастика|Роботы, логика и три закона, которые всё портят.
+3000|Hatchet|Gary Paulsen|Выживание|Мальчик, лес и топор. Короткие рубленые фразы, читается быстро.
+3100|The Giver|Lois Lowry|Антиутопия|Мир без боли и без цвета. Простой язык, непростой вопрос.
+3200|Charlie and the Chocolate Factory|Roald Dahl|Сказка|Много выдуманных слов, но они и там выдуманные.
+3300|Coraline|Neil Gaiman|Страшная сказка|Дверь, за которой другая мама. С пуговицами вместо глаз.
+3300|The Curious Incident of the Dog in the Night-Time|Mark Haddon|Детектив|Рассказчик говорит только правду и простыми словами.
+3600|The Old Man and the Sea|Ernest Hemingway|Классика|Сто страниц без лишних слов. Рыбацкие термины можно пропускать.
+3700|The Lightning Thief|Rick Riordan, Percy Jackson 1|Фэнтези|Школьник узнаёт, что его отец — бог. Смешно и без остановок.
+4000|And Then There Were None|Agatha Christie|Детектив|Десять гостей на острове, и их становится меньше. Диалоги простые.
+4200|The Ocean at the End of the Lane|Neil Gaiman|Фэнтези|Короткий роман, похожий на страшный сон из детства.
+4300|The Hunger Games|Suzanne Collins|Боевик|Настоящее время, короткие фразы, каждая глава обрывается.
+4300|Harry Potter and the Philosopher's Stone|J. K. Rowling|Фэнтези|Сюжет вы, скорее всего, знаете. Это половина успеха.
+4400|Animal Farm|George Orwell|Притча|Сто страниц, ясный язык. Знакомая история.
+4800|All Systems Red|Martha Wells, Murderbot 1|Фантастика|Охранный робот хочет, чтобы его оставили в покое смотреть сериалы.
+5000|The Martian|Andy Weir|Фантастика|Дневник человека, забытого на Марсе. Технические слова понятны из дела.
+5000|Project Hail Mary|Andy Weir|Фантастика|Он просыпается в космосе и не помнит, зачем. Оторваться трудно.
+5000|Unsouled|Will Wight, Cradle 1|Прогрессия|Герой растёт с нуля, как в игре. Главы короткие.
+5200|Dungeon Crawler Carl|Matt Dinniman|ЛитРПГ|Много сленга и шуток, зато диалоги и уровни. Читайте сериями.
+5200|Wool|Hugh Howey|Фантастика|Подземный город и запрет спрашивать, что наверху.
+5300|Ready Player One|Ernest Cline|Фантастика|Охота за сокровищем внутри игры.
+5500|He Who Fights with Monsters|Shirtaloon|ЛитРПГ|Обычный парень с плохим характером попадает в мир с характеристиками.
+5500|The Hobbit|J. R. R. Tolkien|Фэнтези|Старинный, но добрый язык. Вслух звучит лучше.
+5600|The Hitchhiker's Guide to the Galaxy|Douglas Adams|Юмор|Шутки построены на языке. Поймёте — значит, B2 позади.
+6500|The Adventures of Sherlock Holmes|Arthur Conan Doyle|Классика|Оригинал. Язык 1892 года, но рассказы короткие.
+6800|The Time Machine|H. G. Wells|Классика|Оригинал того, что вы читали в пересказе. Сто страниц.
+7500|Dracula|Bram Stoker|Классика|Оригинал: письма, дневники, корабельный журнал.

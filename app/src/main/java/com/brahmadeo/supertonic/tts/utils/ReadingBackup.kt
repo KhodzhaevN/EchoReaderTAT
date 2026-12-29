@@ -23,7 +23,9 @@ object ReadingBackup {
     /** Kept whole (added where the phone has no such entry). */
     private val FIXED = listOf("TeraBookPositions", "TeraReadingPositions", "BookVoice", "StressHere", TOOLS,
         // EchoReaderTAT: the medals and the cards' memory (what was learnt)
-        "AchGlobal", "BookAch", "LearnCards")
+        "AchGlobal", "BookAch", "LearnCards",
+        // and «Читать»: the game, the places in the stories, the reader's folders
+        "ReadQuest", "BookFolders")
     /** The characters' voices, names, paces: one store per book («…@<hash of the book>») and a common one. */
     private val PER_BOOK = listOf("TeraCharacterVoices", "TeraCharacterAliases", "TeraCharacterSpeeds", "TeraCharacterManual")
 

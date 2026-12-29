@@ -110,9 +110,9 @@ object BookAch {
     @Volatile private var looking = ""
 
     /** [ms] of the current book heard (called when ReadingTools writes the minutes down). */
-    fun onListened(c: Context, ms: Long) {
+    fun onListened(c: Context, ms: Long, of: String? = null) {
         try {
-            val path = BookSession.currentPath(c) ?: return
+            val path = of ?: BookSession.currentPath(c) ?: return
             val book = File(path).name
             val p = p(c)
             val today = LocalDate.now()

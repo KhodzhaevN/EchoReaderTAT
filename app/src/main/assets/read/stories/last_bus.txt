@@ -1,0 +1,147 @@
+title: The Last Bus
+ru: Последний автобус
+level: A1
+kind: Мистика
+by: Оригинальная история
+icon: ghost
+color: 2F5D8A
+about: Поздний вечер, дождь, и подъезжает автобус номер 13. В этом городе такого маршрута нет.
+relic: hourglass | The Eleven O'Clock Ticket | Билет на одиннадцать часов | Действителен всегда. В этом и проблема.
+
+# Number 13
+It is eleven o'clock at night. It is cold, and it is raining. Anna is at the bus stop. She works late, and she wants to go home.
+
+The last bus is at eleven. But there is no bus.
+
+"Where is it?" Anna says. She looks at her phone. Her phone is dead.
+
+Then she sees two lights. A bus! It is old and green. There is a number on it: 13.
+
+"Thirteen?" Anna thinks. "There is no number 13 in this town."
+
+The door opens. It is warm and light inside. The driver is an old man in a black hat. He does not look at her.
+
+"Do you go to River Street?" Anna asks.
+
+"I go everywhere," says the driver. "Sit down, please."
+
+Anna is cold and tired. She gets on the bus. The door closes behind her.
+
+There are four people on the bus. They sit very still. They do not talk. They do not move.
+
+And they all look at Anna.
+? What is strange about this bus? | The town has no bus number 13 | It has no driver | It is empty
+> Four people look at Anna. Then one of them opens his mouth.
+~ driver: водитель; still: неподвижно; strange: странный; dead: здесь — разряжен
+
+# What Time Is It?
+The first person is a little boy. He has a red ball. He opens his mouth.
+
+"What time is it?" he asks.
+
+Anna looks at the clock on the bus. "It is eleven o'clock," she says.
+
+"Thank you," says the boy. He looks very sad.
+
+The next person is a young woman in a white dress. It is a wedding dress. She has flowers in her hand, but the flowers are old and brown.
+
+"What time is it?" she asks.
+
+"It is eleven," Anna says again.
+
+A man with a big bag asks the same question. A very old woman asks it too. Anna gives them the same answer. Eleven. Eleven.
+
+The bus goes on. Anna looks out of the window. She sees streets and houses, but she does not know them. There are no cars. There are no people.
+
+She looks at the clock again. Five minutes, ten minutes, twenty minutes... The bus goes on and on.
+
+But the clock does not move. It is still eleven o'clock.
+? What is wrong with the clock? | It does not move | It is too small | It has no numbers
+> The clock says eleven. It always says eleven. How long are these people on the bus?
+~ wedding: свадебный; flowers: цветы; still: всё ещё; the same: тот же самый
+
+# The Boy with the Ball
+Anna sits down next to the boy.
+
+"What is your name?" she asks.
+
+"Tom," says the boy. "I am nine."
+
+"And where do you go, Tom?"
+
+"Home," he says. "I want to go home. My brother is there. We have a fight about this ball. I say, 'I don't love you! You are not my brother!' Then I run out of the house, and I get on this bus."
+
+"When is that?" asks Anna. "Is it today?"
+
+Tom thinks. "It is a Monday," he says. "It is a Monday in 1953."
+
+Anna's hands are cold now. She looks at his shoes. They are very old shoes. She looks at his face. It is a child's face, but the eyes are old.
+
+"Tom," she says slowly, "why don't you get off the bus?"
+
+"I can't," says Tom. "The door does not open for me. You must say one true thing to the driver. Then the door opens. But nobody knows the right thing."
+
+He looks at Anna.
+
+"And you?" he asks. "Who are you angry with?"
+? Why is Tom sad? | He says bad things to his brother | He has no ball | He does not like the driver
+> "Who are you angry with?" asks the boy. Anna knows the answer. She does not want to say it.
+~ fight: ссора; true: правдивый; angry with: сердиться на; get off: выйти (из автобуса)
+
+# One True Thing
+Anna does not answer. But she thinks about her mother.
+
+Her mother lives in a small house near the sea. She calls every Sunday. But for three months Anna does not answer. They have a fight, a stupid fight about money. Now Anna is too angry to talk. Or maybe she is too afraid.
+
+Anna stands up. She walks to the driver.
+
+"Please stop the bus," she says.
+
+"Why?" asks the old man.
+
+"Because I am tired."
+
+The door does not open.
+
+"Because it is late!"
+
+The door does not open.
+
+Anna closes her eyes. It is very quiet. She hears the rain.
+
+"Because I am wrong," she says. "I am not angry with my mother. I am sorry. I want to see her, and I am afraid to call."
+
+The driver looks at her for the first time. His eyes are kind.
+
+"That is a true thing," he says.
+
+The bus stops. Slowly, very slowly, the door opens. Anna sees a small house. She hears the sea.
+
+Then she looks back at Tom.
+? What opens the door? | Anna says a true thing | Anna gives money | The driver is tired
+> The door is open. Anna can go. But the boy with the ball is still on the bus.
+~ stupid: глупый; afraid: бояться; wrong: неправ; kind: добрый
+
+# Eleven O'Clock
+"Tom," says Anna, "come here. Say it to the driver. Say the true thing about your brother."
+
+The boy stands up. The red ball is in his hands.
+
+"I am not angry," he says very quietly. "I love my brother. I want to say it to him."
+
+For the first time that night, the clock moves. It is one minute after eleven.
+
+Tom smiles. He gives Anna the ball. Then he runs out of the door, into the light, and he is gone. The woman in the white dress stands up too. Then the man. Then the old woman.
+
+"Thank you," says the driver. "It is a long night. It is a very long night." He takes off his black hat.
+
+Anna gets off the bus. She is in front of her mother's house. There is a light in the window. She knocks on the door.
+
+"Anna!" says her mother. "It is late! How do you come here? There are no buses at night."
+
+Anna turns around. The street is empty. There is no bus, and there is no light. There is only the rain.
+
+But in her hands there is an old red ball. And on the ball there are two names: Tom and Peter, 1953.
+? What does Anna have at the end? | The red ball | The black hat | The flowers
+> The end. But look at the clock before you get on a bus.
+~ knocks: стучит; empty: пустой; gone: исчез; turns around: оборачивается

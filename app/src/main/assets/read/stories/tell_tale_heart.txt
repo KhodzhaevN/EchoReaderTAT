@@ -1,0 +1,71 @@
+title: The Tell-Tale Heart
+ru: Сердце-обличитель
+level: B1
+kind: Ужасы
+by: По рассказу Эдгара По
+icon: broken-heart
+color: 2B2E57
+about: Рассказчик уверяет, что он не сумасшедший. Просто очень хорошо слышит.
+relic: uncertainty | The Quiet Floorboards | Тихие половицы | Не скрипят. Стучат.
+
+# The Eye
+True! I am nervous. I have been very, very nervous, and I still am. But why do you say that I am mad? The illness made my senses sharper. It did not destroy them. Above all, my hearing became sharp. I heard all things in heaven and on earth. I heard many things in hell. How, then, am I mad? Listen, and see how calmly I can tell you the whole story.
+
+I cannot say how the idea first came to me. But when it came, it followed me day and night. There was no reason for it. I loved the old man. He had never hurt me. He had never insulted me. I did not want his gold. I think it was his eye. Yes, it was that! One of his eyes looked like the eye of a vulture. It was pale blue, with a film over it. When it fell upon me, my blood ran cold. And so, very slowly, I decided to take the life of the old man, and be free of the eye for ever.
+
+Now this is the point. You think that I am mad. Madmen know nothing. But you should have seen me! You should have seen how wisely I worked, and with what care.
+
+I was never kinder to the old man than during the week before I killed him. Every night, about midnight, I turned the handle of his door and opened it, oh, so gently! First I put in a dark lantern, closed, all closed, so that no light came out. Then I put in my head. Oh, you would have laughed to see how cleverly I did it! I moved it slowly, very, very slowly, so as not to disturb the old man's sleep. It took me an hour to put my whole head into the room. Ha! Would a madman be so wise?
+
+And then I opened the lantern, just so much that a single thin ray fell upon the vulture eye.
+
+I did this for seven long nights. But I always found the eye closed. And so it was impossible to do the work, because it was not the old man who made me angry, but his Evil Eye.
+
+And every morning I went into his room and called him by name in a friendly voice, and asked him how he had slept.
+? Why did he want to kill the old man? | Because of his pale blue eye | For his gold | The old man insulted him
+> For seven nights the eye was closed. On the eighth night my finger slipped, and the old man sat up in bed.
+~ mad: сумасшедший; senses: чувства; sharper: острее; destroy: разрушить; hearing: слух; heaven: небеса; hell: ад; insulted: оскорбил; vulture: гриф; pale: бледный; film: плёнка; handle: ручка; gently: осторожно; lantern: фонарь; disturb: потревожить; ray: луч; madman: безумец; slipped: соскользнул; evil: дурной; calmly: спокойно; care: осторожность; cleverly: ловко; madmen: безумцы
+
+# The Eighth Night
+On the eighth night I was more careful than ever. The hand of a watch moves faster than my hand did. I could hardly hold back my feeling of victory. There I was, opening the door little by little, and he did not even dream of it! I laughed quietly at the idea, and perhaps he heard me, because he moved suddenly in his bed. You may think that I went back. No. His room was as black as pitch, and I kept pushing the door, steadily, steadily.
+
+I had my head in and was going to open the lantern, when my thumb slipped on the metal, and the old man sat up and cried out, "Who's there?"
+
+I stood quite still and said nothing. For a whole hour I did not move a muscle, and during that time I did not hear him lie down. He was sitting up in the bed and listening, just as I have done, night after night.
+
+Then I heard a low cry, and I knew it was the cry of deadly terror. It was not a cry of pain. It was the low sound that comes from the bottom of the soul. I knew it well. Many a night, when all the world slept, it has come up from my own heart. I knew what the old man felt, and I pitied him, although I laughed inside.
+
+I opened the lantern a little. You cannot imagine how carefully. At last a single thin ray, like the thread of a spider, shot out and fell upon the vulture eye.
+
+It was open. Wide, wide open. And I grew furious as I looked at it.
+
+And now there came to my ears a low, dull, quick sound, such as a watch makes when it is wrapped in cotton. I knew that sound too. It was the beating of the old man's heart.
+
+Still I did not move. But the beating grew quicker and quicker, and louder and louder every moment! I thought the heart would burst. And now a new fear took me: a neighbour would hear the sound!
+
+The old man's hour had come. With a loud shout I threw open the lantern and jumped into the room. He screamed once, only once. In a moment I pulled him to the floor and pulled the heavy bed over him. Then I smiled. For many minutes the heart beat on with a dull sound. At last it stopped. The old man was dead.
+
+His eye would trouble me no more.
+? What sound did he hear in the dark? | The beating of the old man's heart | The steps of a neighbour | A clock
+> The work was done. It was four o'clock. And as the bell sounded, there came a knock at the street door.
+~ hardly: едва; victory: победа; black as pitch: чёрная как смоль; steadily: неуклонно; thumb: большой палец; muscle: мышца; terror: ужас; soul: душа; pitied: жалел; thread: нить; spider: паук; furious: взбешённый; dull: глухой; wrapped: завёрнуты; cotton: вата; burst: лопнуть; neighbour: сосед; imagine: представить; beating: биение; screamed: закричал; vulture: гриф; lantern: фонарь
+
+# The Sound Under the Floor
+If you still think me mad, you will think so no longer when I tell you how wisely I hid the body. I took up three boards from the floor of the room and put everything under them. Then I put the boards back so cleverly that no human eye, not even his, could find anything wrong. There was nothing to wash out. No spot of any kind. Ha! ha!
+
+When I had finished, it was four o'clock, and still dark as midnight. There came a knock at the street door. I went down to open it with a light heart, for what had I now to fear?
+
+Three men came in, and said that they were officers of the police. A neighbour had heard a scream in the night. They had come to search the house.
+
+I smiled, for what had I to fear? I said that the scream was my own, in a dream. The old man, I told them, was in the country. I took my visitors all over the house. I asked them to search, and to search well. At last I led them to his room. I was so sure of myself that I brought chairs, and asked them to rest here. And I put my own chair on the very place under which lay the body.
+
+The officers were satisfied. They sat and talked of everyday things, and I answered cheerfully. But before long I felt that I was growing pale, and I wished them gone. My head ached, and there was a ringing in my ears. They still sat and still talked. The ringing became clearer. I talked more, to get rid of the feeling. But it went on, until at last I found that the noise was not in my ears.
+
+It was a low, dull, quick sound, such as a watch makes when it is wrapped in cotton. I could not breathe, and yet the officers did not hear it. I talked faster and louder, but the noise grew. I stood up and argued about nothing, with a high voice and wild movements. The noise grew. Why would they not go? I walked up and down with heavy steps. I swore. I scraped my chair on the boards, but the noise rose over everything. It grew louder, louder, LOUDER!
+
+And still the men talked pleasantly, and smiled. Was it possible that they did not hear? No, no! They heard! They suspected! They KNEW! They were laughing at my horror! Anything was better than this! I could not bear those smiles any longer! I felt that I must scream or die! And now, again! Listen! Louder! Louder!
+
+"Villains!" I screamed. "Stop it! I admit it! Tear up the boards! Here, here! It is the beating of his terrible heart!"
+? Who heard the heart under the floor? | Only the storyteller | All the officers | The neighbours
+> The end. How calmly he told you the whole story! Didn't he?
+~ boards: доски; spot: пятно; search: обыскать; satisfied: удовлетворены; ached: болела; ringing: звон; get rid of: избавиться; argued: спорил; swore: ругался; scraped: скрёб; suspected: подозревали; bear: вынести; villains: негодяи; admit: признаю; tear up: оторвите; pleasantly: приятно; hid: спрятал; fear: бояться; cheerfully: весело; horror: ужас; dull: глухой; cleverly: ловко

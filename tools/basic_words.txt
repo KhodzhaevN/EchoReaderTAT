@@ -1,0 +1,29 @@
+# Слова, которые учат в самом начале, хотя в новостях и статьях они редки. Число — место в списке, не ниже которого ставится слово.
+700 one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand zero first second third
+700 red blue green yellow black white brown grey gray pink orange colour color
+700 mother father brother sister son daughter husband wife mum dad mom baby boy girl child man woman friend family aunt uncle grandmother grandfather grandma grandpa parent
+700 head hair face eye ear nose mouth hand arm leg foot finger tooth body heart back
+700 cat dog bird fish horse cow mouse animal sheep pig chicken
+700 house home room door window table chair bed kitchen bathroom bedroom garden wall floor street road town city shop school hospital hotel station bus car train bike bicycle taxi plane boat ship
+700 bread milk tea coffee water sugar egg meat apple cake cheese juice food dinner lunch breakfast soup salt butter fruit
+700 hat coat dress shoe shirt bag box ball book pen paper letter phone telephone clock watch computer picture photo map key cup glass plate bottle money gift present flower tree
+700 hot cold warm big small old new young good bad happy sad tired hungry thirsty angry afraid ill sick beautiful nice clean dirty fast slow quick loud quiet dark light long short tall thin fat heavy easy hard strong weak rich poor cheap expensive empty full wet dry strange terrible horrible dangerous funny friendly kind sorry dear
+700 go come run walk stand sit sleep eat drink read write speak talk say tell listen hear look see open close give take buy sell sing dance play work live love like hate want need know think cry laugh smile swim jump fly drive ride wash cook draw stop start begin finish wait ask answer call wake close wear clean
+700 morning afternoon evening night today tomorrow yesterday monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december spring summer autumn winter week month year hour minute o'clock
+700 sun moon star sky rain snow wind weather sea river hill mountain forest beach island
+700 hello goodbye bye please thanks yes no ok okay sir madam mr mrs miss
+700 nobody somebody anybody everybody anyone everyone someone nothing something anything everything everywhere here there quickly slowly quietly suddenly loudly
+700 doctor teacher driver police policeman king queen
+1500 stairs lamp candle noise corridor carpet curtain pillow blanket mirror cupboard shelf lift button lock knife fork spoon pan match lighter fire smoke ice stone wood grass leaf cloud storm fog
+1500 neck knee shoulder stomach chest throat lip skin blood bone
+1500 trousers jacket glove boot sock scarf jeans tie pocket clothes skirt
+1500 wolf snake monkey rat lion tiger bear fox rabbit spider duck elephant
+1500 sofa printer screen toy sandwich potato tomato rice salad pie sweet chocolate cigarette
+1500 upstairs downstairs somewhere anywhere nowhere beside asleep alone awake alive dead
+1500 suddenly softly badly sadly happily angrily carefully silently terribly
+1500 knock shout whisper scream breathe climb hide throw catch kick push pull fall break cut burn fix repair count hurry disappear appear hug kiss blow shake touch
+1500 soldier king thief hunter sailor worker neighbour neighbor guest visitor stranger boss
+1500 rude polite clever stupid lazy brave wise lonely silent bright soft sharp wide narrow deep thick round flat straight pale lovely pretty handsome ugly pleasant exciting boring
+1500 ghost monster magic wish wedding bell bridge castle church museum supermarket cinema theatre park farm factory office
+1500 silence darkness daylight midnight noon grave
+1500 eleventh tenth ninth eighth seventh sixth fifth fourth dozen

@@ -1,0 +1,187 @@
+title: The Time Machine
+ru: Машина времени
+level: B1
+kind: Фантастика
+by: По роману Герберта Уэллса
+icon: clockwork
+color: 2D6A5E
+about: Он уехал после обеда, вернулся к ужину и привёз из восемьсот тысячного года два увядших цветка.
+relic: sprout | Two White Flowers | Два белых цветка | Учёные не знают такого вида. Он ещё не появился.
+
+# A Small Experiment
+There were six of us at dinner that Thursday: a doctor, a newspaper man, a psychologist, two others and myself. Our host, whom I will call the Time Traveller, sat by the fire with a glass in his hand and explained something very strange to us.
+
+"There are really four dimensions," he said. "Three we call Space, and the fourth is Time. There is no difference between them, except that our mind moves along the fourth. People always say that we cannot move about in Time. But are you sure? With a balloon we can move up and down. Why should we not hope that one day we will be able to stop in Time, or go faster, or even turn round and travel the other way?"
+
+"It is against reason," said one of the guests.
+
+"What reason?" said the Time Traveller.
+
+He went out of the room and came back with a small, shining thing in his hands. It was made of metal, and it was no bigger than a clock. He put it on a little table near the fire.
+
+"This is only a model," he said. "It took me two years to make. This little handle sends the machine into the future, and this one sends it back. Look carefully. I don't want to waste this model and then hear that I am a fraud."
+
+He took the psychologist's hand and told him to push the handle himself.
+
+We all saw it. I am quite certain that there was no trick. There was a breath of wind, and the lamp jumped. The little machine suddenly turned round, became unclear, was seen like a ghost for a second, and was gone. The table was empty.
+
+For a minute nobody spoke.
+
+"Look here," said the doctor at last. "Are you serious? Do you really believe that that machine has travelled into time?"
+
+"Certainly," said the Time Traveller. "And I have a big machine almost finished in there." He pointed to his workshop. "When it is ready, I mean to go on a journey myself."
+? What happened to the small machine? | It disappeared | It exploded | It fell off the table
+> "I mean to go on a journey myself," he said. We looked at each other. A week later we came to dinner again.
+~ psychologist: психолог; host: хозяин; dimensions: измерения; space: пространство; except: кроме; balloon: воздушный шар; reason: разум; shining: блестящий; handle: рычажок; waste: потратить зря; fraud: обманщик; trick: фокус; unclear: размытый; workshop: мастерская; journey: путешествие; certain: уверен; explained: объяснял; exploded: взорвалась
+
+# Late for Dinner
+The next Thursday I arrived late and found four or five men already in the living room. The doctor was standing by the fire with a piece of paper in his hand.
+
+"It's half past seven now," he said. "He asks me in this note to begin dinner at seven if he's not back. He says he'll explain when he comes."
+
+So we sat down at the table. We were joking about time travel when the door opened slowly, without a sound. I sat opposite and saw it first.
+
+"Hello!" I said. "At last!"
+
+Then I cried out in surprise.
+
+He was in a terrible state. His coat was dusty and dirty, and green down the arms. His hair was untidy, and it seemed to me greyer. His face was very pale, and there was a half-healed cut on his chin. For a moment he stood in the door, as if the light hurt his eyes. Then he came into the room. He walked like a man who has walked too far.
+
+He said not a word, but pointed to the wine. The newspaper man filled a glass for him. He drank it, and it seemed to do him good, for he looked round the table and the ghost of his old smile appeared on his face.
+
+"I'm going to wash and dress," he said, "and then I'll come down and explain things. Save me some of that meat. I'm starving."
+
+As he went out, I looked at his feet. He had nothing on them but a pair of torn socks with blood on them.
+
+When he came back, he ate like a wild animal. We watched him in silence. At last he pushed his plate away and looked at us.
+
+"I suppose I must apologise," he said. "I was simply starving. I've had a most amazing time." He took a cigar. "I will tell you the story, but I can't argue. Don't interrupt me. Most of it will sound like lying. It's true, every word of it, all the same. I was in my workshop at four o'clock, and since then... I've lived eight days. Such days as no human being ever lived before!"
+? How long was the journey for the Time Traveller? | Eight days | Four hours | One year
+> "At four o'clock I was in my workshop," he said. "Since then I have lived eight days."
+~ note: записка; opposite: напротив; state: состояние; dusty: пыльный; untidy: растрёпанный; half-healed: полузаживший; chin: подбородок; starving: умираю с голоду; torn: рваные; socks: носки; apologise: извиниться; amazing: удивительный; argue: спорить; interrupt: перебивать; lying: ложь; silence: молчание; pale: бледный; human being: человек; cigar: сигара; workshop: мастерская
+
+# Eight Hundred Thousand Years
+"It was at ten o'clock this morning that I sat down in the machine. I took the starting handle in one hand and the stopping one in the other, and I pressed the first.
+
+"I seemed to fall, as in a nightmare. I looked at the clock. A moment before it had shown a minute past ten. Now it was nearly half past three! I pushed the handle harder. Night came like the turning out of a lamp, and in another moment came tomorrow. Then night followed day like the beating of a black wing. The sun jumped across the sky every minute. Soon it was a line of fire. I saw trees grow and change like puffs of smoke. I saw great buildings rise, faint and beautiful, and pass like dreams.
+
+"And then I thought about stopping. What if something else was standing in the place where I stopped? I would be blown out of all dimensions, into the Unknown. Like an impatient fool, I pulled the handle. The machine turned over, and I was thrown through the air.
+
+"There was a crash of thunder. I was sitting on soft grass in front of the machine, and hail was falling around me. In front of me, through the mist, I could see an enormous white statue. It was something like a sphinx, with open wings, and it seemed to smile at me.
+
+"What might appear when that curtain of mist was drawn back? What might have happened to people? What if they had become cruel, or enormously strong? I might seem to them some old-world animal, to be killed at once.
+
+"Then I heard voices. Through the bushes ran the heads and shoulders of men. One of them came straight up to me. He was a very small creature, perhaps four feet high, dressed in purple, with sandals on his feet. He was very beautiful, but unbelievably weak. He laughed into my eyes. He was not afraid of me at all.
+
+"There were others. They put soft little hands on my back and shoulders. They wanted to make sure that I was real. Then one of them asked me a question, and I understood it from his hands. He wanted to know if I had come from the sun in a thunderstorm!
+
+"On the little clocks of my machine I read the date. It was the year eight hundred and two thousand, seven hundred and one."
+? What were the people of the future like? | Small, beautiful and weak | Huge and cruel | Clever and strong
+> The year was 802,701. The people laughed and gave me flowers. I thought that I was in paradise. I was wrong.
+~ nightmare: кошмар; wing: крыло; puffs: клубы; faint: едва видимые; impatient: нетерпеливый; fool: дурак; thunder: гром; hail: град; mist: туман; enormous: огромный; statue: статуя; sphinx: сфинкс; cruel: жестокий; creature: существо; purple: пурпурный; sandals: сандалии; thunderstorm: гроза; paradise: рай; shoulders: плечи; bushes: кусты; drawn back: отодвинут; blown: вышвырнут; make sure: убедиться; dimensions: измерения; unbelievably: невероятно; enormously: невероятно
+
+# The Beautiful People
+"They laughed and put flowers around my neck, and then they led me to a big building of grey stone. It was beautiful, but it was falling to pieces. The windows were broken and the curtains were thick with dust. We sat on pillows and ate fruit. They ate nothing else. Horses, cows, sheep and dogs had all disappeared from the earth.
+
+"I tried to learn their language. They were friendly, but they became tired very quickly. They would come to me with cries of surprise, like children, but like children they soon stopped looking at me and went away after some other toy.
+
+"I walked up a hill and looked at the wide green world. There were no small houses, no shops, no fields, no smoke. The whole earth had become a garden. And I thought that I understood it all. 'Mankind has won,' I told myself. 'There is no danger any more, no hunger and no work. So there is no need to be strong, and there is no need to be clever. This is what becomes of us when we are safe.'
+
+"It was a very simple explanation, and it was quite wrong.
+
+"The sun was going down. I looked for the white sphinx, and I saw it, and the grass in front of it. A cold hand took hold of my heart.
+
+"The Time Machine was gone!
+
+"I ran down the hill. I fell and cut my face, and I ran on, with warm blood on my cheek. When I reached the grass, not a trace of the thing was to be seen. I ran around it like a madman. Above me stood the sphinx, white and shining in the light of the moon. It seemed to laugh at me.
+
+"I had the little handles in my pocket, so nobody could have moved the machine in time. But it had been moved in space. By whom? Those little people were too weak and too lazy.
+
+"In the morning I found marks on the grass, as if something heavy had been pulled along it. They led to the sphinx. In its base there were metal doors, without handles. I hit them with my hands. I thought I heard something move inside. I thought I heard a sound like a laugh."
+? Where was the Time Machine? | Inside the base of the statue | In the river | On the hill
+> The marks on the grass led to a closed metal door. Behind the door somebody laughed.
+~ curtains: занавески; dust: пыль; pillows: подушки; mankind: человечество; hunger: голод; explanation: объяснение; took hold: схватила; trace: след; madman: безумец; lazy: ленивый; base: основание; cheek: щека; fields: поля; shining: сияющий; space: пространство; marks: следы; sphinx: сфинкс
+
+# Weena
+"On the third day I was watching some of the little people swimming in the river, when one of them was caught by the current and began to be carried away. She cried weakly, but nobody made any attempt to save her. I took off my clothes, went into the water, and brought her safe to land.
+
+"In the afternoon she met me with a big bunch of flowers. Her name was Weena. She was exactly like a child. She wanted to be with me always. When I went on a long walk, she tried to follow me, and she became so tired that I had to leave her behind, calling after me sadly. She used to put flowers in my pockets. That was how I learned that they thought pockets were a strange kind of vase.
+
+"It was from her that I learned one important thing. Fear had not yet left the world. She was not afraid of anything in the daylight. But she was terribly afraid of the dark, and of shadows, and of black things. After sunset the little people gathered in the great houses and slept in crowds. Nobody ever went out alone. I was such a fool that I did not understand the lesson. I slept outside, in spite of Weena.
+
+"One hot morning I was hiding from the sun in a ruined building. Suddenly I stood still. A pair of eyes, shining in the dark, was watching me.
+
+"I put out my hand and touched something soft. At once the eyes moved, and something white ran past me. I turned with my heart in my mouth, and saw a strange little ape-like thing, with its head held down, running across the sunny space behind me. It was dull white, and it had large strange red-grey eyes.
+
+"I followed it. In the middle of the ruins was a round opening, like a well. I lit a match and looked down. There was a small white creature climbing down the wall, like a human spider! There were metal hands and feet in the wall, making a kind of ladder.
+
+"I do not know how long I sat there. It was some time before I could persuade myself that the thing I had seen was human. But slowly the truth came to me. Man had not remained one species. He had become two different animals."
+? What were the beautiful people afraid of? | The dark | The river | Flowers
+> There were beautiful people in the sun. And there was somebody else, down in the dark.
+~ current: течение; attempt: попытка; bunch: букет; vase: ваза; shadows: тени; sunset: закат; gathered: собирались; crowds: толпы; in spite of: несмотря на; hiding: прятался; ruined: разрушенный; ape-like: обезьяноподобный; dull: тусклый; well: колодец; ladder: лестница; persuade: убедить; species: вид; spider: паук; climbing: спускавшийся; opening: отверстие
+
+# The Underground World
+"There were many of those wells, and at night you could feel air going down into them. I heard a sound from below, thud, thud, thud, like the beating of some big engine. So there was a second people under my feet, the Morlocks, and it was they who worked. It was they who made the clothes and the shoes for the pretty ones above, the Eloi.
+
+"At first I thought I knew how it had happened. In our own time, the rich live above, and the poor work in factories, in kitchens and in underground trains. And so, in the end, above ground you must have the Haves, who look for pleasure and comfort and beauty, and below ground the Have-nots, the workers. After thousands of years they were not even the same animal.
+
+"But if the Eloi were the masters, why were they afraid? And why had the Morlocks taken my Time Machine?
+
+"I had to go down. Poor Weena danced beside me to the well, but when she saw me lean over and look down, she cried and tried to pull me back with her little hands. I pushed her off, rather roughly, perhaps, and in another moment I was in the throat of the well.
+
+"I climbed down for two hundred yards. My arms hurt terribly. At last I lay in a dark tunnel, and the air was full of the beat of machines. A soft hand touched my face. I lit one of my last matches and saw three white creatures, running back from the light. They had no eyelids, and their eyes shone like the eyes of deep-sea fish.
+
+"I came into a great dark hall. There was a smell of fresh blood in the air. In the middle of the hall stood a little white metal table with a meal on it. The Morlocks, then, ate meat! Even at the time, I remember, I wondered what large animal could have been left to give the red meat that I saw.
+
+"The match burned my fingers and went out. I had only four left. In the dark I felt their hands on my clothes, on my arms, pulling at me gently. I shouted. They moved away, and then they came back, more boldly, whispering to each other.
+
+"I ran for the well. They caught me from behind. I kicked with all my strength and climbed, while one little beast followed me for some way and almost took my boot as a prize."
+? What surprised the Traveller about the meal? | It was meat, but there were no large animals | It was cold | It was fruit
+> There were no cows, no sheep and no horses in that world. So whose meat was on the table?
+~ thud: глухой стук; engine: двигатель; factories: фабрики; masters: хозяева; comfort: удобство; roughly: грубо; throat: горло; eyelids: веки; wondered: задумался; boldly: смело; kicked: пинался; beast: тварь; prize: добыча; the Haves: имущие; the Have-nots: неимущие; smell: запах; hall: зал; tunnel: туннель; yards: ярды; lean over: наклониться; underground: подземный; shone: блестели
+
+# Fire in the Forest
+"Now I understood, and the understanding was horrible. The Eloi had perhaps once been the masters. But that was long ago. The Morlocks still made their clothes, from an old habit. But their food had run short, and what they had not eaten before, they ate now. These Eloi were only fat cattle, which the ant-like Morlocks kept and hunted. And there was Weena, dancing at my side!
+
+"I needed a weapon and a safe place for the nights. Far away I had seen a great green building. I took Weena with me. It proved to be an ancient museum, a palace of green porcelain. In one of the long, dusty halls I found a box of matches. I actually danced on the thick dust, before Weena's serious eyes. I found camphor too, which burns with a bright flame. And I broke an iron bar off an old machine. I wanted very much to kill a Morlock or so. You may think it very inhuman, to want to go killing one's own descendants. But it was impossible to feel any humanity in those things.
+
+"It was evening when we started back, and before us lay a dark forest. I was tired, I had not slept for two nights, and that was why I made my mistake. I lit a fire at the edge of the wood to hide our way, and I did not think that a fire can travel.
+
+"It was very black under the trees. I carried Weena on my shoulder. Soon I heard steps around me, and strange soft voices. I felt a pull at my coat. I lit a match, and saw the white backs of the Morlocks running away among the trees. I put Weena down. She lay on the ground, face down, and did not move. She had fainted.
+
+"I made a second fire and sat down beside it. I must have closed my eyes. When I opened them, all was dark, and their hands were on me. The fire was out. The matches were gone! I took the iron bar and hit out in the darkness, and I felt the bones break under my blows.
+
+"Then a strange thing happened. The Morlocks began to run, and I saw a red light behind the black trees. It was my first fire, coming after me. The whole forest was burning.
+
+"I looked for Weena, but she was gone. All night I walked up and down, among blind, crying Morlocks, and called her name. In the morning I limped on over the smoking ash. I felt terribly alone. I thought of this house, of this fireside, of some of you. It was more like the sorrow of a dream than a real loss. But that morning it left me absolutely alone."
+? Why was the forest on fire? | The Traveller's own fire had spread | The Morlocks lit it | There was a storm
+> Weena was gone. The matches were gone. And in front of the sphinx the metal doors stood open.
+~ habit: привычка; cattle: скот; ant-like: похожие на муравьёв; weapon: оружие; proved: оказалось; ancient: древний; palace: дворец; porcelain: фарфор; camphor: камфора; flame: пламя; iron bar: железный прут; inhuman: бесчеловечно; descendants: потомки; humanity: человечность; fainted: потеряла сознание; bones: кости; blows: удары; limped: хромал; ash: пепел; sorrow: печаль; loss: потеря; sphinx: сфинкс; edge: край; spread: распространился; run short: закончилась
+
+# The Trap
+"I came back to the white sphinx in the afternoon. And now came a most unexpected thing. The metal doors were open. Inside, in a small room, on a raised place, was the Time Machine. It had even been cleaned and oiled.
+
+"So here, after all my preparations, was an easy surrender. I threw my iron bar away, almost sorry not to use it.
+
+"It was a trap, of course. As I stood and touched the machine, the doors suddenly closed behind me with a crash. I was in the dark. I could hear their laughing whispers as they came towards me. I still had some loose matches in my pocket. Very calmly I tried to light one. I had only to put on the handles and leave like a ghost.
+
+"But I had forgotten one small thing. The matches were of that terrible kind that light only on the box.
+
+"You may imagine how all my calm disappeared. The little beasts were close upon me. One touched me. I hit out at them in the dark with the handles, and climbed into the seat. Then came one hand upon me, and another. I had to fight for my handles. One I almost lost. As it slipped from my hand, I had to hit out with my head to get it back. At last the handle was fixed. The hands fell from me. The darkness passed from my eyes, and I was travelling once more.
+
+"I went on, thousands and thousands of years, and I stopped on a cold beach under a huge red sun that no longer moved. There was no wind and no sound. All the noises of people, sheep, birds and insects, all that makes the background of our lives, was over. Snow fell. Something round and black jumped about on the sand. And a great horror of that darkness came upon me.
+
+"So I came back. The hands of the clock turned the other way. At last I saw again this old workshop, and I stopped. I am sorry. I know that all this will seem unbelievable to you. To me the one unbelievable thing is that I am here tonight, in this old room, looking into your friendly faces."
+
+He put his hand into his pocket and silently placed two white flowers upon the little table.
+
+"Weena put them there," he said.
+
+The doctor studied them by the lamp. "I don't know this kind," he said slowly. "Where did you really get them?"
+
+The next day I went to see him again. He had a camera in one hand and a bag in the other. "Give me half an hour," he said, "and I will prove it to you." I heard a cry from the workshop, and a crash of glass, and a wind blew round me as I opened the door. The Time Traveller was not there. The machine was gone.
+
+I waited for him. But I am beginning to fear that I must wait a lifetime. He disappeared three years ago. And, as everybody knows now, he has never returned.
+? What did the Traveller bring back from the future? | Two white flowers | A Morlock's boot | A book
+> The end. If you see him, tell him that dinner is getting cold.
+~ unexpected: неожиданный; raised: приподнятый; surrender: капитуляция; trap: ловушка; whispers: шёпот; loose: отдельные, без коробка; slipped: выскользнула; huge: огромный; insects: насекомые; background: фон; sand: песок; unbelievable: невероятный; lifetime: целая жизнь; prove: доказать; preparations: приготовления; fixed: закреплён; calm: спокойствие; horror: ужас; camera: фотоаппарат; placed: положил; sphinx: сфинкс; workshop: мастерская; oiled: смазана

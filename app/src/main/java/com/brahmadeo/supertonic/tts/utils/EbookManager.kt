@@ -94,6 +94,7 @@ object EbookManager {
             if (file.canonicalPath.startsWith(dir + File.separator)) file.delete()
         } catch (e: Exception) { }
         context.getSharedPreferences(NAMES, Context.MODE_PRIVATE).edit { remove(path); remove("title:$path") }
+        BookFolders.put(context, path, null)
         context.getSharedPreferences("TeraBookPositions", Context.MODE_PRIVATE).edit { remove(file.name) }
         BookSpeech.clear(context, file.name)
         try { BookRoster.clear(context, file.name) } catch (e: Exception) { }

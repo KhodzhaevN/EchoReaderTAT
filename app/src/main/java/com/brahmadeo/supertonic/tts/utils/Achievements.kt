@@ -75,6 +75,9 @@ object Achievements {
         f["genres"] = done.mapNotNull { b.getString("genre:$it", null) }.toSet().size.toFloat()
         val sets = b.all.filterKeys { it.startsWith("got:") }.values.map { (it as? Set<*>) ?: emptySet<Any>() }
         f["plat"] = sets.count { "plat" in it }.toFloat()
+        val q = com.brahmadeo.supertonic.tts.read.ReadStore.quest(c)
+        f["rooms"] = q.rooms.toFloat(); f["torch"] = q.best.toFloat(); f["stories"] = q.relics.size.toFloat(); f["guards"] = q.guards.toFloat()
+        f["finds"] = q.bag.size.toFloat(); f["legend"] = q.bag.keys.count { com.brahmadeo.supertonic.tts.read.LootCatalog.byId[it]?.tier == Tier.LEGEND }.toFloat()
         val got = got(c)
         f["medals"] = (got.size + sets.sumOf { it.size }).toFloat()
         // what happens by itself

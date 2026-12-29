@@ -1,0 +1,237 @@
+title: The Most Dangerous Game
+ru: Самая опасная дичь
+level: B1
+kind: Триллер
+by: По рассказу Ричарда Коннелла
+icon: archery-target
+color: 8A3B22
+about: Охотник падает за борт и доплывает до острова. Хозяин острова рад гостю: ему давно не на кого было охотиться.
+relic: compass | The Third Day at Midnight | Полночь третьего дня | Ставка в игре, где правила придумал один, а выиграл другой.
+
+# The Island With a Bad Name
+"There is a big island somewhere out there," said Whitney. "It's rather a mystery."
+
+"I can't see it," said Rainsford, and he looked into the warm black night. The yacht moved quietly through the Caribbean Sea.
+
+"The old maps call it Ship-Trap Island. Sailors are afraid of it. I don't know why. Even the captain was a bit nervous today."
+
+"Sailors are afraid of everything," said Rainsford. "I hope the jaguars in the Amazon are worth the trip. It should be good hunting. It is the best sport in the world."
+
+"For the hunter," said Whitney. "Not for the jaguar."
+
+"Don't talk nonsense. You are a big-game hunter, not a philosopher. Who cares how a jaguar feels?"
+
+"Perhaps the jaguar does."
+
+"They have no understanding."
+
+"Even so, I think they understand one thing: fear. The fear of pain and the fear of death."
+
+"The hot weather is making you soft," Rainsford laughed. "The world is made up of two classes, the hunters and the hunted. Luckily, you and I are hunters."
+
+Whitney went to bed. Rainsford stayed on deck and smoked his pipe. It was so dark that he could sleep without closing his eyes.
+
+Then he heard it. Three shots, somewhere far away on the right.
+
+He jumped up onto the rail to see better. A rope knocked the pipe out of his mouth. He reached for it, reached too far, and lost his balance.
+
+The warm black water closed over his head.
+
+He came up and shouted, but the lights of the yacht were already going away, smaller and smaller, until they were gone.
+
+Rainsford was a man who knew how to keep calm. He remembered the shots. He began to swim towards them.
+? What did Rainsford think about hunted animals? | Their feelings do not matter | They are clever | We must protect them
+> He was alone in the black sea. The only way was towards the shots.
+~ mystery: загадка; yacht: яхта; trap: ловушка; sailors: моряки; jaguars: ягуары; hunting: охота; hunter: охотник; philosopher: философ; the hunted: те, на кого охотятся; deck: палуба; pipe: трубка; shots: выстрелы; rail: перила; balance: равновесие; big-game: крупный зверь; worth: стоить; nonsense: чепуха; rope: канат
+
+# The Light on the Hill
+For a long time Rainsford swam slowly and carefully. He counted his strokes. Then he heard a scream. It was the high, terrified scream of an animal in pain. He did not recognise the animal.
+
+There was another shot, and the screaming stopped.
+
+"It was a pistol," thought Rainsford, and he swam on.
+
+Ten minutes later he heard the sea breaking on rocks. With the last of his strength he pulled himself out of the water. In front of him was thick jungle. He lay down at the edge of the trees and fell into the deepest sleep of his life.
+
+It was late in the afternoon when he woke up. He was hungry, but he felt strong. "Where there are pistol shots, there are men," he thought. "Where there are men, there is food."
+
+Not far from the water he found a place where something large had crashed through the bushes. There was blood on the leaves. A small bright thing lay on the ground. It was an empty cartridge.
+
+"A twenty-two," he said aloud. "That's odd. It must have been a fairly large animal, and the hunter used a very light gun. The first three shots were when he found it and wounded it. The last one was when he finished it."
+
+Then he saw what he wanted to see: the marks of hunting boots. He followed them quickly, because night was falling.
+
+It was almost dark when he saw the lights. As he came nearer, he found to his great surprise that all of them were in one enormous building. It stood high on a cliff above the hungry sea.
+
+The gate was real. The stone steps were real. The heavy door with a knocker in the shape of an evil face was real too. He lifted it and let it fall.
+
+The door opened suddenly, and gold light poured out. The first thing Rainsford saw was the largest man he had ever seen. He had a black beard down to his belt.
+
+In his hand was a long gun, and he was pointing it straight at Rainsford's heart.
+? What surprised Rainsford about the hunt? | The gun was very light for a large animal | There was no blood | The hunter had no boots
+> The giant did not say a word. His finger was on the trigger.
+~ strokes: гребки; recognise: узнать; pistol: пистолет; strength: сила; jungle: джунгли; edge: край; crashed: продрался; bushes: кусты; cartridge: гильза; aloud: вслух; odd: странно; wounded: ранил; boots: сапоги; enormous: огромный; cliff: утёс; gate: ворота; knocker: дверной молоток; evil: злой; poured: полился; beard: борода; belt: ремень; pointing: целился; trigger: курок; terrified: перепуганный
+
+# General Zaroff
+"Don't be afraid," said Rainsford with a smile. "I am no robber. I fell off a yacht. My name is Sanger Rainsford, of New York City."
+
+The giant did not seem to understand. Then he saw something, brought his boots together and stood like a soldier. A slim man in evening clothes was coming down the wide stairs.
+
+"It is a great pleasure to welcome Mr Sanger Rainsford, the famous hunter, to my home," he said in a pleasant voice. "I have read your book about hunting snow leopards in Tibet. I am General Zaroff."
+
+He was unusually handsome. His hair was white, but his eyebrows and moustache were as black as the night outside. His eyes, too, were black and very bright.
+
+"Ivan is a very strong fellow," said the general, "but he cannot hear or speak. A simple man, and, I am afraid, a bit of a savage. Come, you will want dry clothes and food."
+
+The dining room was as big as a church. From its walls looked down the heads of lions, tigers, elephants and bears. They ate at a long table for forty people. The food was excellent, and the general was a perfect host. Only one thing made Rainsford uncomfortable. Each time he looked up from his plate, he found the general studying him.
+
+"I have only one passion in my life, Mr Rainsford," said the general, "and it is the hunt."
+
+"You have some wonderful heads here. I have always thought that the buffalo is the most dangerous of all big game."
+
+For a moment the general did not reply. He smiled his curious smile.
+
+"No," he said slowly. "You are wrong, sir. The buffalo is not the most dangerous. Here, on this island, I hunt more dangerous game."
+
+"Tigers?" asked Rainsford in surprise.
+
+"No. Tigers have only their claws and their instinct. Hunting tigers stopped interesting me years ago. I knew all they could do." He filled Rainsford's glass. "I live for danger, Mr Rainsford. So I had to invent a new animal."
+? Why did the general stop hunting tigers? | It was too easy for him | There were none left | He was afraid of them
+> "I had to invent a new animal to hunt," said the general. "You will find it amusing."
+~ robber: грабитель; giant: великан; slim: стройный; evening clothes: вечерний костюм; leopards: леопарды; handsome: красивый; eyebrows: брови; moustache: усы; fellow: парень; savage: дикарь; host: хозяин; passion: страсть; buffalo: буйвол; curious: странный; claws: когти; instinct: инстинкт; invent: придумать; amusing: забавно; game: дичь; reply: ответить; yacht: яхта; uncomfortable: неловко
+
+# A New Animal
+"A new animal? You are joking," said Rainsford.
+
+"I never joke about hunting," said the general. "Let me explain. I have hunted every kind of animal in every land. I became too good at it. No animal had a chance any more. An animal has nothing but its legs and its instinct, and instinct is no match for reason. When I understood this, it was a tragic moment for me. Hunting began to bore me, and boredom is death for a man like me.
+
+"So I asked myself: what must the ideal animal be? The answer, of course, was: it must have courage, it must be cunning, and, above all, it must be able to think."
+
+"But no animal can think," said Rainsford.
+
+"My dear fellow," said the general, "there is one that can."
+
+"But you can't mean..."
+
+"And why not?"
+
+"I can't believe that you are serious, General Zaroff. This is a horrible joke."
+
+"Why should I not be serious? I am speaking of hunting."
+
+"Hunting? Good God, what you speak of is murder!"
+
+The general laughed kindly. He looked at Rainsford as if at a child.
+
+"Life is for the strong, Mr Rainsford. The weak were put here to please the strong. I am strong. Why should I not use my gift? I hunt sailors from lost ships."
+
+"But where do you get them?"
+
+"This island is called Ship-Trap," said the general, and he pressed a button. Far out at sea lights shone, where there should be no lights. "They show a safe way where there is none. There are only rocks with edges like knives."
+
+He turned the lights off, as if it were a small trick for guests.
+
+"I give each man good food, a hunting knife and three hours. Then I follow, with only a small pistol. If he can hide from me for three whole days, he wins the game. If I find him, he loses."
+
+"And if he refuses to be hunted?"
+
+"Oh, I give him a choice, of course. If he does not wish to hunt, I give him to Ivan. They always choose the hunt."
+
+"And if they win?"
+
+The smile on the general's face became wider. "Up to now I have not lost," he said.
+? What does the general call his "new animal"? | Man | A jaguar | A big dog
+> "Up to now I have not lost," said the general. And he looked at Rainsford with great interest.
+~ no match for: не соперник; reason: разум; tragic: трагический; boredom: скука; ideal: идеальный; courage: храбрость; cunning: хитрый; murder: убийство; as if: как будто; edges: края; hide: прятаться; refuses: отказывается; shone: сияли; explain: объяснить; pistol: пистолет; instinct: инстинкт
+
+# Three Hours
+Rainsford did not sleep that night. In the morning he saw a man in the yard with a pack of huge black dogs. When they looked up at his window, their eyes were green.
+
+At lunch the general was worried, but not about Rainsford's health. "As for me," he said, "I do not feel so well. The hunting was not good last night. The fellow lost his head. That is the trouble with sailors, they do foolish things in the woods."
+
+"General," said Rainsford firmly, "I want to leave this island at once."
+
+The general looked hurt. "But you have just come. You have had no hunting. Tonight we will hunt, you and I."
+
+"No. I will not hunt."
+
+The general took a grape from a silver plate. "As you wish," he said. "The choice is yours. But may I suggest that you will find my idea of sport more amusing than Ivan's?"
+
+He looked to the corner, where the giant stood with his arms across his wide chest.
+
+"You don't mean..." cried Rainsford.
+
+"I always mean what I say about hunting. Think of it, Rainsford! You will be an enemy worth fighting at last. Your brain against mine. Your woodcraft against mine. Outdoor chess! And the prize is not without value."
+
+"And if I win?"
+
+"I will be happy to say that I am beaten if I do not find you by midnight of the third day. My boat will take you to the mainland." He stood up. "I suggest that you avoid the big swamp in the south-east. There is quicksand there. One foolish fellow tried it. The sad thing is that my best dog followed him. Well, I must sleep now. You will want to start, no doubt. I will not follow until dusk. Goodbye, Mr Rainsford, goodbye!"
+
+Ivan brought him hunting clothes, a bag of food and a long knife.
+
+For two hours Rainsford fought his way through the bushes. "I must keep calm," he said between his teeth. First he only wanted to put as much space as possible between himself and the general. Then he stopped. Running straight was useless. It would only bring him to the sea.
+
+"I'll give him a track to follow," he thought.
+? How long must Rainsford stay alive to win? | Until midnight of the third day | One hour | A week
+> "Outdoor chess," said the general. Rainsford had three hours, a knife, and his own head.
+~ pack: стая; firmly: твёрдо; grape: виноградина; suggest: предположить, предложить; chest: грудь; woodcraft: умение жить в лесу; prize: приз; value: ценность; beaten: побеждён; mainland: материк; avoid: избегать; swamp: болото; quicksand: зыбучие пески; dusk: сумерки; useless: бесполезно; track: след; midnight: полночь; woods: лес; amusing: забавный; foolish: глупый; chess: шахматы
+
+# Outdoor Chess
+He made a track full of loops. He went over it again and again. He remembered everything he knew about foxes. At night, with his hands and face torn by branches, he climbed a big tree and lay down on a thick limb. "Only the devil himself could follow that track in the dark," he thought.
+
+But perhaps the general was a devil.
+
+Towards morning something came slowly through the bushes. It was General Zaroff, looking at the ground. He stopped under the tree. His eyes moved up, inch by inch. Rainsford stopped breathing. But the eyes stopped before they reached him, and a smile spread over the brown face. The general blew a ring of smoke into the air. Then he turned his back and walked calmly away.
+
+The first thought made Rainsford feel sick. The general could follow a track through the night. The second thought was even worse. Why had he smiled? Why had he turned back?
+
+Now he understood. The general was playing with him! He was saving him for another day of sport. The Cossack was the cat, and he was the mouse. It was then that Rainsford learned the full meaning of terror.
+
+He slid down from the tree. Not far away a large dead tree leaned on a smaller living one. He took his knife and began to work.
+
+An hour later the general came along the track with his eyes on the ground. His foot touched a branch, and at once he felt the danger and jumped back like a monkey. The dead tree crashed down. It hit his shoulder, but he stayed on his feet.
+
+"Rainsford," he called, "if you can hear me, let me congratulate you. Not many men know how to make a Malay man-catcher. Luckily for me, I too have hunted in Malacca. I am going to have my wound dressed. But I shall be back."
+
+Rainsford ran. The ground became softer under his feet. It was the swamp. He stopped at the edge of the quicksand, and an idea came to him. He dug a pit, deeper than his own shoulders, put sharp sticks at the bottom, and covered it with grass. Then he hid.
+
+In the darkness he heard soft steps. Then there was a crash and a sharp scream of pain.
+
+He jumped up. Beside the pit stood a man with an electric torch.
+
+"You have done well, Rainsford," the general called. "Your Burmese tiger pit has taken one of my best dogs. Again you win a point. I'm going home for a rest. Thank you for a most amusing evening."
+? Why did the general not shoot Rainsford under the tree? | He wanted to play longer | He did not see him | He had no pistol
+> At dawn Rainsford heard a new sound, and it froze his blood. It was the barking of a pack of dogs.
+~ loops: петли; foxes: лисы; torn: изодранный; branches: ветки; limb: толстый сук; devil: дьявол; inch by inch: дюйм за дюймом; spread: расплылась; Cossack: казак; terror: ужас; slid: соскользнул; leaned: прислонилось; congratulate: поздравить; wound: рана; dug: вырыл; pit: яма; sharp: острый; torch: фонарь; barking: лай; froze: заморозил; dawn: рассвет; shoulder: плечо
+
+# The Hunter and the Hunted
+The sound came nearer. In front of the dogs went Ivan, holding them on long leads, and behind him walked the general.
+
+They would be on him in a few minutes. Rainsford tied his knife to a young tree, with the blade across the track, and bent the tree back with a wild vine. Then he ran for his life. The dogs raised their voices: they had found his smell. Now he knew how a hunted animal feels.
+
+Suddenly the barking stopped, and Rainsford's heart stopped too. They must be at the knife. He climbed a tree and looked back. The general was still on his feet, but Ivan was not.
+
+Then the pack began to cry again.
+
+"Nerve, nerve, nerve!" he said to himself as he ran. A blue space showed between the trees ahead. He reached it. It was the edge of the sea. Twenty feet below him the water rose and hissed. Across the bay he could see the grey stones of the castle. Behind him he heard the dogs. He jumped, far out into the sea.
+
+When the general reached the place, he stood for some minutes and looked at the blue-green water. Then he sat down, took a drink from a silver flask, and lit a cigarette.
+
+That evening General Zaroff had an excellent dinner. Two small things spoiled it. One was that it would be hard to replace Ivan. The other was that his animal had escaped, because, of course, the American had not played the game to the end. In his library he read a little to calm himself. At ten he went up to his bedroom. He was pleasantly tired. He locked the door and turned on the light.
+
+A man who had been hiding behind the curtains of the bed was standing there.
+
+"Rainsford!" cried the general. "How in God's name did you get here?"
+
+"I swam," said Rainsford. "It was quicker than walking through the jungle."
+
+The general breathed in and smiled. "I congratulate you," he said. "You have won the game."
+
+Rainsford did not smile. "I am still a hunted animal," he said in a low, hard voice. "Get ready, General Zaroff."
+
+The general made one of his deepest bows. "I see," he said. "Splendid! One of us will be food for the dogs. The other will sleep in this very excellent bed. On guard, Rainsford."
+
+He had never slept in a better bed, Rainsford decided.
+? How did the story end? | Rainsford killed the general | The general let him go | The dogs found him
+> The end. Now read the first episode again: "Who cares how a jaguar feels?"
+~ leads: поводки; blade: лезвие; vine: лиана; nerve: выдержка; hissed: шипела; bay: залив; flask: фляжка; spoiled: испортили; replace: заменить; escaped: сбежал; curtains: занавески; bows: поклоны; splendid: великолепно; on guard: защищайтесь; raised: повысили; excellent: превосходный; castle: замок; congratulate: поздравляю; jungle: джунгли

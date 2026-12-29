@@ -80,6 +80,7 @@ internal fun BookShelf(
     onDelete: (RecentBook) -> Unit,
     labels: ShelfLabels,
     refresh: Int = 0,
+    onFolder: ((RecentBook) -> Unit)? = null,
     header: (@Composable () -> Unit)? = null
 ) {
     val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
@@ -118,7 +119,7 @@ internal fun BookShelf(
                 ) {
                     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
                         for (book in rows[r]) {
-                            ShelfBook(book, titleOf(book), Modifier.weight(1f), onOpen, onToc, onRename, onDelete, labels, refresh)
+                            ShelfBook(book, titleOf(book), Modifier.weight(1f), onOpen, onToc, onRename, onDelete, labels, refresh, onFolder)
                         }
                         repeat(3 - rows[r].size) { Spacer(modifier = Modifier.weight(1f)) }
                     }
@@ -129,7 +130,7 @@ internal fun BookShelf(
                     verticalAlignment = Alignment.Bottom
                 ) {
                     for (book in rows[r]) {
-                        ShelfBook(book, titleOf(book), Modifier.weight(1f), onOpen, onToc, onRename, onDelete, labels, refresh)
+                        ShelfBook(book, titleOf(book), Modifier.weight(1f), onOpen, onToc, onRename, onDelete, labels, refresh, onFolder)
                     }
                     repeat(3 - rows[r].size) { Spacer(modifier = Modifier.weight(1f)) }
                 }
@@ -269,7 +270,7 @@ internal class ShelfLabels(val toc: String, val rename: String, val delete: Stri
 private fun ShelfBook(
     book: RecentBook, title: String, modifier: Modifier,
     onOpen: (RecentBook) -> Unit, onToc: (RecentBook) -> Unit,
-    onRename: (RecentBook) -> Unit, onDelete: (RecentBook) -> Unit, labels: ShelfLabels, refresh: Int = 0
+    onRename: (RecentBook) -> Unit, onDelete: (RecentBook) -> Unit, labels: ShelfLabels, refresh: Int = 0, onFolder: ((RecentBook) -> Unit)? = null
 ) {
     val ctx = LocalContext.current
     var cover by remember(book.path) { mutableStateOf<android.graphics.Bitmap?>(null) }
@@ -314,6 +315,7 @@ private fun ShelfBook(
             Text(title, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
             DropdownMenuItem(text = { Text(labels.toc) }, onClick = { menu = false; onToc(book) })
+            if (onFolder != null) DropdownMenuItem(text = { Text("В папку…") }, onClick = { menu = false; onFolder(book) })
             DropdownMenuItem(text = { Text(labels.rename) }, onClick = { menu = false; onRename(book) })
             DropdownMenuItem(text = { Text(labels.delete) }, onClick = { menu = false; onDelete(book) })
         }

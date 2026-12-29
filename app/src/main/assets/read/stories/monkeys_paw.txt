@@ -1,0 +1,211 @@
+title: The Monkey's Paw
+ru: Обезьянья лапка
+level: A2
+kind: Ужасы
+by: По рассказу У. У. Джейкобса
+icon: candle-light
+color: 7A3B2E
+about: Маленькая сухая лапка исполняет три желания. Прежний хозяин просил бросить её в огонь.
+relic: uncertainty | The Third Wish | Третье желание | Никто не знает, каким оно было у первого хозяина. Последним он пожелал смерти.
+
+# The Visitor
+It was a cold, wet night, but in the small living room of the White family the fire was warm and bright. Father and son were playing chess. Mrs White sat near the fire.
+
+"Listen to the wind," said Mr White. He had just made a bad mistake in the game, and he did not want his son to see it.
+
+"I am listening," said Herbert. He looked at the board. "Check."
+
+"I don't think he will come tonight," said the father.
+
+"Mate," said the son.
+
+"That is the worst thing about living so far from town!" cried Mr White. "The road is a river!"
+
+Then they heard heavy steps. Somebody knocked. The old man stood up quickly and opened the door.
+
+The visitor was a tall, strong man with a red face. His name was Sergeant-Major Morris, and he had been a soldier in India for twenty-one years. He sat down close to the fire. He drank one glass of whisky, then a second one. After the third glass his eyes became bright, and he began to talk about wars and strange people and far places.
+
+"I would like to go to India," said Mr White. "I want to see the old temples. What did you tell me the other day, Morris? Something about a monkey's paw?"
+
+"Nothing," said the soldier quickly. "Nothing important."
+
+He put down his empty glass.
+
+"A monkey's paw?" asked Mrs White.
+
+"Well," said Morris slowly, "it is just a bit of what you might call magic."
+? Where was the visitor a soldier? | In India | In Africa | In England
+> The soldier put his hand in his pocket. He took out something small and dry.
+~ paw: лапа; chess: шахматы; check, mate: шах, мат; worst: худшее; heavy: тяжёлый; soldier: солдат; temples: храмы; magic: магия; pocket: карман; whisky: виски
+
+# Three Wishes
+"It is just an ordinary little paw," said the soldier. "It is old and dry."
+
+He held it out. Mrs White moved back, but her son took it and looked at it with interest.
+
+"And what is special about it?" asked Mr White.
+
+"An old holy man put a spell on it," said Morris. "He wanted to show that fate rules our lives, and that people who try to change it will be sorry. Three different people can each have three wishes from it."
+
+He was so serious that nobody laughed.
+
+"Well, why don't you have three, sir?" asked Herbert.
+
+The soldier looked at him in the way that older men look at young ones. "I have," he said quietly, and his red face became white.
+
+"And did you really get your three wishes?" asked Mrs White.
+
+"I did," said the soldier. His glass knocked against his teeth.
+
+"And has anybody else wished?"
+
+"The first man had his three wishes. Yes. I don't know what the first two were, but the third was for death. That is how I got the paw."
+
+The room became very quiet.
+
+Morris took the paw. Suddenly he threw it on the fire. With a cry Mr White went down and pulled it out.
+
+"Let it burn!" said the soldier.
+
+"If you don't want it, give it to me."
+
+"I won't," said his friend. "I threw it on the fire. If you keep it, don't blame me for what happens."
+
+But the old man looked at his new thing with love. "How do you do it?" he asked.
+
+"Hold it up in your right hand and wish aloud," said Morris. "But I warn you."
+? What was the first man's third wish? | For death | For money | For a long life
+> "I warn you," said the soldier. Then he went home. And the family sat down to choose a wish.
+~ ordinary: обычный; holy: святой; spell: заклятие; fate: судьба; wishes: желания; threw: бросил; burn: гореть; blame: винить; aloud: вслух; warn: предупреждать; teeth: зубы
+
+# Two Hundred Pounds
+"If the story about the paw is as true as his other stories," said Herbert when the door closed, "then we won't get much out of it."
+
+"Did you give him anything for it, Father?" asked Mrs White.
+
+"A little," said her husband. "He didn't want to take it. And he told me again to throw it away."
+
+"Why?" said Herbert. "We are going to be rich, and famous, and happy! Wish to be a king, Father, and then Mother can't tell you what to do."
+
+Mr White took the paw out of his pocket and looked at it. "I don't know what to wish for," he said slowly. "It seems to me I have everything I want."
+
+"If you paid for the house, you would be quite happy, wouldn't you?" said Herbert. "Well, wish for two hundred pounds. That is just enough."
+
+The father smiled. He felt a little ashamed. He held up the paw.
+
+"I wish for two hundred pounds," he said clearly.
+
+Then he cried out. His wife and son ran to him.
+
+"It moved!" he said. "As I wished, it moved in my hand like a snake!"
+
+"Well, I don't see the money," said his son, and he picked the thing up from the floor. "And I don't think I ever will."
+
+They sat by the fire again. Outside, the wind was higher than ever. When the old people went up to bed, Herbert said to them, "I think you will find the money in a big bag in the middle of your bed, and something horrible will sit on top of the wardrobe and watch you."
+? What did Mr White wish for? | Two hundred pounds | A new house | To be a king
+> He wished for two hundred pounds. And in his hand the paw moved.
+~ pounds: фунты; famous: знаменитый; paid: заплатил; ashamed: стыдно; clearly: ясно; wardrobe: шкаф; horrible: ужасный; picked: поднял
+
+# The Man from the Factory
+In the morning the winter sun was bright, and Herbert laughed at his fears. The dirty little paw lay on the shelf, and nobody looked at it.
+
+"How could two hundred pounds hurt you, Father?" he said. "They could fall on your head from the sky." He got up from the table. "Well, don't spend the money before I come back." He went off to his work at the factory, and his mother watched him go down the road.
+
+In the afternoon she saw a stranger outside. He was well dressed, and he wore a new silk hat. Three times he stopped at the gate, and three times he walked on. The fourth time he opened it.
+
+Mrs White brought him into the room. He did not look at her. He looked at the floor.
+
+"I... was asked to come," he said at last. "I come from Maw and Meggins."
+
+"Is anything wrong?" she asked. "Has anything happened to Herbert? What is it? What is it?"
+
+"I am sorry," began the visitor.
+
+"Is he hurt?" cried the mother.
+
+"Badly hurt," he said quietly. "But he is not in any pain."
+
+"Oh, thank God!" said the old woman. "Thank God for that..."
+
+She stopped. She understood what he meant. She saw it in his face.
+
+"He was caught in the machine," said the visitor in a low voice.
+
+"Caught in the machine," said Mr White. "Yes." He sat and looked out of the window, and he held his wife's hand.
+
+"The company is very sorry," said the man. "The company takes no blame. But for your son's work they want to give you some money."
+
+Mr White stood up. His dry lips made two words. "How much?"
+? Who came to the house? | A man from Herbert's factory | The soldier Morris | A doctor
+> "How much?" asked the father. And he already knew the answer.
+~ factory: фабрика; shelf: полка; stranger: незнакомец; silk: шёлковый; gate: калитка; hurt: ранен; pain: боль; caught in the machine: попал в механизм; blame: вина; lips: губы
+
+# The Second Wish
+"Two hundred pounds," was the answer.
+
+They buried their son two miles away and came back to a house that was full of silence. The days passed. They almost never talked now, and the days were long.
+
+One night, a week later, the old man woke up and put out his hand. He was alone. The room was dark, and he heard that somebody was crying at the window.
+
+"Come back," he said softly. "You will be cold."
+
+"It is colder for my son," said the old woman, and cried again.
+
+He was almost asleep when a wild cry woke him.
+
+"THE PAW!" she cried. "The monkey's paw!"
+
+"Where? What is the matter?"
+
+"I want it," she said. "You didn't throw it away? Why didn't I think of it before? The other two wishes! We have had only one!"
+
+"Was that not enough?" he said angrily.
+
+"No! We will have one more. Go down and get it quickly, and wish our boy alive again!"
+
+"You are mad!" cried the man. He was shaking. "He has been dead ten days. And... I will tell you something. I could only know him by his clothes. If he was too terrible for you to see then, how now?"
+
+"Bring him back!" cried the old woman, and she pulled him to the door. "Do you think I am afraid of my own child?"
+
+He went down in the dark. The paw was in its place. When he came back, even his wife's face seemed changed.
+
+"Wish!" she said in a strong voice.
+
+He raised his hand.
+
+"I wish my son alive again."
+? Why was Mr White afraid of the second wish? | He knew how terrible his son looked | He wanted more money | He did not love his son
+> "I wish my son alive again." The paw fell to the floor. They waited in the dark and listened.
+~ buried: похоронили; silence: тишина; softly: мягко; mad: сошла с ума; alive: живой; raised: поднял; matter: дело; asleep: спящий
+
+# The Knock
+The paw fell to the floor. The old man sat down in a chair. His wife went to the window and looked out.
+
+He sat until he was cold. The candle burned lower and lower, and then it died. Nothing happened. With great relief the old man went back to bed, and a minute later his wife came silently and lay down by his side.
+
+They did not speak. They heard the clock. A stair made a small noise. A mouse ran inside the wall. The darkness was heavy. At last the man took a box of matches and went down for a new candle.
+
+At the foot of the stairs the match went out. And at the same moment there came a knock on the front door. It was so quiet that he almost did not hear it.
+
+The matches fell from his hand. He stood and did not breathe. The knock came again. He ran back to the bedroom and closed the door. A third knock sounded through the house.
+
+"WHAT IS THAT?" cried the old woman.
+
+"A rat," he said. "It passed me on the stairs."
+
+A loud knock.
+
+"It is Herbert!" she screamed. "It is Herbert! I forgot that it was two miles away. Let me go! I must open the door!"
+
+"For God's sake, don't let it in!" cried the old man.
+
+She ran down. He heard that she pulled the chair to the door. "The lock!" she cried. "I can't reach it!"
+
+But her husband was on his hands and knees. He was looking for the paw. If he could only find it before the thing outside got in! Knock after knock shook the house. He heard the lock open. And at that moment he found the monkey's paw, and he made his third and last wish.
+
+The knocking stopped suddenly. He heard the door open. A cold wind came up the stairs, and then a long, loud cry from his wife. He ran down to her side, and then to the gate.
+
+The street lamp shone on a quiet and empty road.
+? What did Mr White probably wish for at the end? | That his son would go back to his grave | To be rich | To live in India
+> The end. Nobody ever tells you what the third wish was. But you know it.
+~ knock: стук; candle: свеча; relief: облегчение; stair: ступенька; matches: спички; breathe: дышать; screamed: закричала; for God's sake: ради бога; reach: дотянуться; shook: сотрясал; shone: светил; grave: могила

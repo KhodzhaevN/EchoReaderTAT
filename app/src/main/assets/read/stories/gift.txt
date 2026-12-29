@@ -1,0 +1,109 @@
+title: The Gift
+ru: Дар волхвов
+level: A1
+kind: О любви
+by: По рассказу О. Генри
+icon: diamond-ring
+color: 9C2F4F
+about: Канун Рождества, один доллар восемьдесят семь центов и двое, которые слишком любят друг друга.
+relic: crowned-heart | One Dollar and Eighty-Seven Cents | Один доллар восемьдесят семь центов | Пересчитано три раза. Больше не стало.
+
+# One Dollar and Eighty-Seven Cents
+One dollar and eighty-seven cents. That is all.
+
+Della counts the money three times. One dollar and eighty-seven cents. And tomorrow is Christmas Day.
+
+Della sits down on the old bed and cries. She lives with her husband Jim in two small rooms. The rooms are cheap. The chairs are old. Jim works all day, but they never have money. He is only twenty-two. He needs a new coat, and he has no gloves.
+
+But when Jim comes home, Della puts her arms around him, and they are happy.
+
+She stops crying and looks out of the window. A grey cat walks on a grey wall in a grey yard.
+
+"I want to buy Jim something good," she thinks. "Something as good as he is. But what can I buy with one dollar and eighty-seven cents?"
+
+Then she turns around and looks at herself in the mirror. Her eyes are bright, but her face is white.
+
+She has an idea. It is a terrible idea. Quickly she lets down her hair.
+? How much money does Della have? | $1.87 | $18.70 | $87
+> Della looks at her hair in the mirror. She knows what to do. It is a terrible idea.
+~ counts: считает; cheap: дешёвый; coat: пальто; gloves: перчатки; yard: двор; mirror: зеркало; bright: яркий; hair: волосы; Christmas: Рождество; cents: центы; dollar: доллар
+
+# Twenty Dollars
+Jim and Della are poor, but they have two beautiful things.
+
+One is Jim's gold watch. It was his father's watch, and his grandfather's before that. The other is Della's hair. It is long and brown, and it falls down to her knees like a river.
+
+Now it falls around her, and she looks at it one last time. One or two tears fall on the old red carpet.
+
+She puts on her brown coat and her brown hat. She runs down to the street. She stops at a door with a sign: MADAME SOFRONIE. HAIR.
+
+"Do you buy hair?" asks Della.
+
+"I buy hair," says Madame. She is a big woman with cold eyes. "Take off your hat."
+
+Down falls the brown river.
+
+"Twenty dollars," says Madame.
+
+"Give it to me quickly," says Della.
+
+For two hours she goes from shop to shop. She looks for Jim's present. And at last she finds it: a chain for his watch. It is simple and beautiful. It is like Jim.
+
+It costs twenty-one dollars. She runs home with eighty-seven cents.
+
+In the mirror she sees a girl with short hair. She looks like a boy from school.
+
+"Please, God," she says, "make him think that I am still pretty."
+
+Then she hears his feet on the stairs.
+? What does Della buy? | A chain for Jim's watch | A new coat | A gold watch
+> Jim is on the stairs. The door opens. He looks at Della, and he does not say a word.
+~ watch: часы (наручные или карманные); knees: колени; tears: слёзы; carpet: ковёр; sign: вывеска; chain: цепочка; pretty: симпатичная; stairs: лестница
+
+# Jim Comes Home
+The door opens, and Jim comes in. He is thin and serious. He stops at the door. He looks at Della.
+
+He is not angry. He is not sad. He just looks and looks, and his face is very strange. Della is afraid.
+
+"Jim, dear," she cries, "don't look at me like that! My hair is gone. I sold it. I wanted to give you a present for Christmas. My hair will grow again. It grows very fast! Say 'Merry Christmas,' Jim, and let's be happy."
+
+"Your hair is gone?" says Jim slowly.
+
+"I sold it," says Della. "But I am the same Della. Do you like me without it?"
+
+Jim looks around the room.
+
+"You say that your hair is gone?" he asks again.
+
+"Yes, Jim. It is gone. I sold it for you."
+
+Then Jim wakes up. He puts his arms around his Della. He takes a small box from his coat, and he puts it on the table.
+
+"Don't be afraid," he says. "I love you with long hair, and I love you with short hair. But open the box, and you will understand."
+
+Della opens it with quick white fingers. She cries out with joy.
+
+And then she begins to cry.
+? Why does Jim look so strange? | He has a present for her hair | He does not love her now | He is ill
+> Della opens the box, and she cries with joy. Then she just cries. What is in the box?
+~ thin: худой; serious: серьёзный; joy: радость; grow: расти; sold: продала; fingers: пальцы; merry: весёлый (Merry Christmas — с Рождеством)
+
+# The Two Presents
+In the box there are combs. Beautiful combs for long hair! Della saw them in a shop window on Broadway a year ago. They were very expensive. She looked at them every week, and she never hoped to have them.
+
+And now they are hers. But the long brown hair is gone.
+
+She holds them to her heart. She looks up with wet eyes and smiles. "My hair grows so fast, Jim!"
+
+Then she jumps up like a little cat. "Oh, oh! You don't see your present!" She holds out her hand. The chain is bright, like her eyes. "Isn't it beautiful, Jim? Give me your watch. I want to see it on your watch."
+
+But Jim does not give it to her. He sits down on the old bed, puts his hands behind his head, and smiles.
+
+"Della," he says, "let's put our Christmas presents away. They are too nice to use now. I sold the watch. I needed the money for your combs. And now, what about dinner?"
+
+So here is a story about two foolish children. They give away the best things in their home, and each does it for the other.
+
+But listen to the last word. Of all the people who give presents, these two are the wisest.
+? What does Jim sell? | His gold watch | His coat | The combs
+> The end. Some presents you cannot use. And they are the best ones.
+~ combs: гребни; expensive: дорогой; foolish: глупый; wisest: самые мудрые; hoped: надеялась; holds out: протягивает; chain: цепочка

@@ -1,0 +1,79 @@
+title: The Lady, or the Tiger?
+ru: Невеста или тигр?
+level: B2
+kind: Притча
+by: По рассказу Фрэнка Стоктона
+icon: crossroad
+color: 8A6A1E
+about: Две одинаковые двери. За одной — красавица, за другой — тигр. Принцесса знает, где кто, и показывает рукой направо.
+relic: perspective-dice-six-faces-random | The Princess's Hand | Рука принцессы | Качнулась вправо. С 1882 года никто не знает почему.
+
+# The King's Arena
+In the very olden time there lived a semi-barbaric king. His ideas had been somewhat polished by his distant Latin neighbours, but they were still large, florid and free, as became the half of him which was barbaric. He was a man of rich fancy and of an authority so irresistible that, at his will, he turned his varied fancies into facts. When everything moved smoothly, his nature was bland and genial. But whenever there was a little hitch, he was blander and more genial still, for nothing pleased him so much as to make the crooked straight.
+
+Among his borrowed notions was that of the public arena, in which, by exhibitions of manly and beastly courage, the minds of his subjects were refined and cultured.
+
+But even here the barbaric fancy asserted itself. The arena of the king was built not to let people hear the last words of dying gladiators, nor to show them the hungry jaws of lions. It was an agent of poetic justice, in which crime was punished, or virtue rewarded, by the decrees of an impartial and incorruptible chance.
+
+When a subject was accused of a crime of sufficient importance to interest the king, public notice was given that on an appointed day the fate of the accused person would be decided in the king's arena.
+
+When all the people had gathered, and the king, surrounded by his court, sat high up on his throne on one side of the arena, he gave a signal. A door beneath him opened, and the accused subject stepped out into the amphitheatre. Directly opposite him, on the other side, were two doors, exactly alike and side by side. It was the duty and the privilege of the person on trial to walk directly to these doors and open one of them. He could open either door he pleased. He was subject to no guidance or influence but that of chance.
+
+If he opened the one, there came out of it a hungry tiger, the fiercest and most cruel that could be found, which immediately sprang upon him and tore him to pieces, as a punishment for his guilt. Then sorrowful iron bells were rung, and the vast audience, with bowed heads and downcast hearts, went slowly homeward.
+
+But if the accused person opened the other door, there came forth a lady, the most suitable to his years and station that his majesty could select among his fair subjects; and to this lady he was immediately married, as a reward for his innocence. It mattered not that he might already have a wife and family. The king allowed no such arrangements to interfere with his great scheme. A priest came in, followed by singers and dancing maidens, the merry bells rang, and the innocent man led his bride to his home, while children scattered flowers on his path.
+? What decided if a person was guilty? | Pure chance | The king's judges | The people's vote
+> It was perfectly fair. The accused person chose the door himself. The whole matter was in his own hands.
+~ semi-barbaric: полуварварский; polished: отшлифованы; florid: пышные; fancy: фантазия; fancies: фантазии; authority: власть; bland: мягкий; blander: ещё мягче; genial: радушный; hitch: заминка; crooked: кривое; notions: представления; arena: арена; exhibitions: показы; beastly: звериный; courage: храбрость; subjects: подданные; refined: облагораживались; asserted itself: брала своё; gladiators: гладиаторы; jaws: пасти; justice: правосудие; virtue: добродетель; decrees: приговоры; impartial: беспристрастный; incorruptible: неподкупный; accused: обвинён, обвиняемый; sufficient: достаточный; fate: судьба; throne: трон; amphitheatre: амфитеатр; duty: обязанность; privilege: привилегия; guidance: подсказка; fiercest: самый свирепый; sprang: прыгал; tore: разрывал; guilt: вина; guilty: виновен; sorrowful: скорбный; vast: огромный; bowed: склонёнными; downcast: удручёнными; suitable: подходящая; majesty: величество; innocence: невиновность; innocent: невиновный; interfere: мешать; scheme: замысел; priest: священник; maidens: девушки; merry: весёлый; bride: невеста; scattered: разбрасывали; appointed: назначенный; trial: суд; alike: одинаковые; rewarded: вознаграждена; reward: награда; punishment: наказание; punished: наказано; gathered: собирались; surrounded: окружённый; audience: публика; select: выбрать; smoothly: гладко; varied: разнообразные; station: положение; irresistible: неодолимый; homeward: домой; rung: звонили; olden: стародавние; manly: мужской; poetic: поэтическая
+
+# The Princess
+This semi-barbaric king had a daughter as blooming as his most florid fancies, and with a soul as fervent and imperious as his own. As is usual in such cases, she was the apple of his eye, and was loved by him above all humanity.
+
+Among his courtiers was a young man of that fineness of blood and lowness of station common to the heroes of romance who love royal maidens. This royal maiden was well satisfied with her lover, for he was handsome and brave to a degree unsurpassed in all this kingdom, and she loved him with an ardour that had enough of barbarism in it to make it exceedingly warm and strong.
+
+This love affair moved on happily for many months, until one day the king happened to discover its existence. He did not hesitate nor waver in regard to his duty. The youth was immediately cast into prison, and a day was appointed for his trial in the king's arena.
+
+This, of course, was an especially important occasion. Never before had such a case occurred; never before had a subject dared to love the daughter of a king.
+
+The tiger cages of the kingdom were searched for the most savage beasts, and the ranks of maiden youth and beauty throughout the land were carefully surveyed by competent judges, in order that the young man might have a fitting bride in case fate did not determine for him a different destiny. Of course, everybody knew that the deed with which the accused was charged had been done. He had loved the princess, and neither he, she, nor anyone else thought of denying it. But the king would not think of allowing any fact of this kind to interfere with the workings of the tribunal, in which he took such great delight. No matter how the affair turned out, the youth would be disposed of.
+
+The appointed day arrived. The people gathered from far and near. All was ready. The signal was given. A door beneath the royal party opened, and the lover of the princess walked into the arena. Tall, beautiful, fair, his appearance was greeted with a low hum of admiration and anxiety. Half the audience had not known so grand a youth had lived among them. No wonder the princess loved him! What a terrible thing for him to be there!
+
+As the youth advanced into the arena, he turned, as the custom was, to bow to the king. But he did not think at all of that royal personage. His eyes were fixed upon the princess, who sat to the right of her father.
+
+From the moment that the decree had gone forth that her lover should decide his fate in the king's arena, she had thought of nothing, night or day, but this great event. Possessed of more power, influence and force of character than anyone who had ever before been interested in such a case, she had done what no other person had done. She had possessed herself of the secret of the doors.
+
+She knew in which of the two rooms stood the cage of the tiger, with its open front, and in which waited the lady. Through these thick doors, heavily curtained with skins on the inside, it was impossible that any noise should come to the person who should approach to raise the latch of one of them. But gold, and the power of a woman's will, had brought the secret to the princess.
+? What did the princess find out before the trial? | Which door hid the tiger | Where to buy a tiger | How to open the prison
+> The princess knew the secret of the doors. And she knew something else. She knew who the lady was.
+~ blooming: цветущая; fervent: пылкий; imperious: властный; the apple of his eye: зеница ока; courtiers: придворные; fineness: благородство; unsurpassed: непревзойдённый; ardour: пыл; barbarism: варварство; exceedingly: чрезвычайно; hesitate: колебаться; waver: дрогнуть; in regard to: относительно; cast: брошен; dared: осмеливался; savage: свирепый; beasts: звери; surveyed: осмотрены; competent: сведущие; fitting: подходящая; destiny: участь; deed: деяние; charged: обвинялся; denying: отрицать; tribunal: суд; delight: удовольствие; disposed of: устранён; hum: гул; admiration: восхищение; anxiety: тревога; advanced: вышел вперёд; custom: обычай; bow: поклониться; personage: особа; possessed: обладая, завладела; curtained: завешаны; latch: засов; existence: существование; cages: клетки; handsome: красивый; throughout: по всей; occurred: случался; satisfied: довольна; judges: судьи; royal: королевский; event: событие; soul: душа; kingdom: королевство; humanity: люди; determine: определить; approach: приблизиться; maiden: девушка; maidens: девушки; decree: указ; florid: пышные; lowness: низость; fancies: фантазии
+
+# The Right-Hand Door
+And not only did she know in which room stood the lady, all blushing and radiant, ready to emerge, should her door be opened, but she knew who the lady was. It was one of the fairest and loveliest of the maidens of the court; and the princess hated her. Often had she seen, or imagined that she had seen, this fair creature throwing glances of admiration upon the person of her lover, and sometimes she thought these glances were perceived, and even returned. Now and then she had seen them talking together. It was but for a moment or two, but much can be said in a brief space. It may have been on most unimportant topics, but how could she know that?
+
+When her lover turned and looked at her, and his eye met hers as she sat there, paler and whiter than anyone in the vast ocean of anxious faces about her, he saw, by that power of quick perception which is given to those whose souls are one, that she knew behind which door crouched the tiger, and behind which stood the lady. He had expected her to know it. He understood her nature, and his soul was assured that she would never rest until she had made plain to herself this thing.
+
+Then it was that his quick and anxious glance asked the question: "Which?" It was as plain to her as if he shouted it from where he stood. There was not an instant to be lost. The question was asked in a flash; it must be answered in another.
+
+Her right arm lay on the cushioned parapet before her. She raised her hand, and made a slight, quick movement towards the right. No one but her lover saw her. Every eye but his was fixed on the man in the arena.
+
+He turned, and with a firm and rapid step he walked across the empty space. Every heart stopped beating, every breath was held, every eye was fixed immovably upon that man. Without the slightest hesitation, he went to the door on the right, and opened it.
+
+Now, the point of the story is this: did the tiger come out of that door, or did the lady?
+
+The more we reflect upon this question, the harder it is to answer. Think of it, fair reader, not as if the decision depended upon yourself, but upon that hot-blooded, semi-barbaric princess, her soul at a white heat beneath the combined fires of despair and jealousy. She had lost him, but who should have him?
+
+How often, in her waking hours and in her dreams, had she started in wild horror and covered her face with her hands, as she thought of her lover opening the door on the other side of which waited the cruel fangs of the tiger!
+
+But how much oftener had she seen him at the other door! How had she torn her hair when she saw his start of rapturous delight as he opened the door of the lady; when she had seen him rush to meet that woman, with her flushing cheek and sparkling eye of triumph; when she had heard the glad shouts of the multitude, in which her one despairing shriek was lost and drowned!
+
+Would it not be better for him to die at once, and go to wait for her in the blessed regions of semi-barbaric futurity?
+
+And yet, that awful tiger, those shrieks, that blood!
+
+Her decision had been indicated in an instant, but it had been made after days and nights of anguished deliberation. She had known she would be asked, she had decided what she would answer, and, without the slightest hesitation, she had moved her hand to the right.
+
+The question of her decision is one not to be lightly considered, and it is not for me to presume to set myself up as the one person able to answer it. And so I leave it with all of you: which came out of the opened door, the lady, or the tiger?
+? Which came out of the door? | The author does not tell us | The lady | The tiger
+> The end. And you? What would you have shown him?
+~ blushing: краснеющая; radiant: сияющая; emerge: выйти; glances: взгляды; glance: взгляд; perceived: замечены; brief: короткий; anxious: встревоженный; perception: чутьё; crouched: притаился; assured: уверена; instant: миг; cushioned: обитый; parapet: перила ложи; slight: лёгкий; slightest: малейший; firm: твёрдый; rapid: быстрый; immovably: неподвижно; hesitation: колебание; reflect: размышляем; white heat: белое каление; combined: соединённых; despair: отчаяние; despairing: отчаянный; jealousy: ревность; started: вздрагивала; fangs: клыки; rapturous: восторженный; flushing: вспыхнувший; sparkling: сверкающий; triumph: торжество; multitude: толпа; shriek: вопль; shrieks: вопли; drowned: утонул; blessed: благословенные; futurity: загробная жизнь; anguished: мучительный; deliberation: раздумья; considered: рассматривать; presume: осмелиться; indicated: показано; maidens: девушки; creature: создание; torn: рвала; rush: броситься; topics: темы; imagined: воображала; plain: ясно; loveliest: прелестнейшая; depended: зависело; paler: бледнее; admiration: восхищение; fairest: самая прекрасная; oftener: чаще; unimportant: неважные

@@ -1,0 +1,153 @@
+title: The Canterville Ghost
+ru: Кентервильское привидение
+level: A2
+kind: Комедия с привидением
+by: По повести Оскара Уайльда
+icon: mummy-head
+color: 3F6B4A
+about: Триста лет он пугал англичан до смерти. А потом в замок въехали американцы и предложили ему масло для цепей.
+relic: anchor | The Oiled Chains | Смазанные цепи | Больше не гремят. Привидение обиделось.
+
+# The Americans
+When Mr Otis bought Canterville Castle, everybody told him that he was doing a very foolish thing.
+
+"I must tell you the truth," said Lord Canterville. "My family does not want to live there. There is a ghost in the house. My old aunt was dressing for dinner when two cold hands touched her from behind. She was never well again."
+
+"My lord," answered Mr Otis, "I will take the furniture and the ghost for the same price. I come from a modern country. We can buy everything with money. If there was a real ghost in Europe, we would already have it in a museum."
+
+"The ghost is real," said Lord Canterville with a smile. "People have known about it since 1584. And it always comes before somebody in our family dies."
+
+"So does the family doctor," said Mr Otis. "But there are no ghosts, sir."
+
+A few weeks later the family came to the castle. There were Mr and Mrs Otis, their eldest son Washington, their daughter Virginia, who was fifteen, and the twins. The twins were ten years old, and they were terrible.
+
+It was a warm evening in July, but when they drove up to the house, the sky suddenly became dark. A great storm began. On the steps stood an old woman in black, Mrs Umney, the housekeeper.
+
+They had tea in the old library. Then Mrs Otis saw a dark red spot on the floor.
+
+"I am afraid something fell there," she said.
+
+"Yes, madam," said the old housekeeper in a low voice. "Blood fell there."
+? What did Mr Otis think about ghosts? | There are no ghosts | They are dangerous | They live in America
+> "Blood fell there," said the housekeeper. "And nobody can ever clean it."
+~ castle: замок; foolish: глупый; truth: правда; lord: лорд; furniture: мебель; museum: музей; eldest: старший; twins: близнецы; storm: гроза; housekeeper: экономка; spot: пятно; blood: кровь; ghost: привидение
+
+# The Spot and the Chains
+"How horrible!" said Mrs Otis. "I don't want blood in my living room. Please clean it at once."
+
+The old woman smiled. "It is the blood of Lady Eleanore. Her own husband, Sir Simon, killed her here in 1575. He lived nine more years, and then he disappeared. Nobody ever found his body. But his ghost still walks in this house, and nobody can clean the spot."
+
+"Nonsense!" cried Washington Otis. "I have some Pinkerton's Stain Remover." He went down on his knees and rubbed the floor. In a few seconds the spot was gone.
+
+"I knew it would work!" he said. At that moment there was a terrible flash of lightning, and Mrs Umney fell down.
+
+"What a climate!" said Mr Otis calmly, and he lit a cigar.
+
+But the next morning the spot was there again. Washington cleaned it. The next morning it came back. Now the whole family was interested.
+
+That night, at one o'clock, Mr Otis woke up. He heard a strange noise in the corridor. It sounded like metal. He put on his slippers, took a small bottle from the table and opened the door.
+
+In front of him, in the moonlight, stood a terrible old man. His eyes were as red as fire. His grey hair was long, his clothes were old and dirty, and from his hands and feet hung heavy chains.
+
+"My dear sir," said Mr Otis, "you must really oil those chains. Here is a bottle of Rising Sun Oil. It is very good. I will leave it here for you by the candles."
+
+And he put the bottle on a little table, closed his door and went back to bed.
+? What did Mr Otis give to the ghost? | Oil for his chains | A cigar | New clothes
+> For a moment the ghost did not move. In three hundred years nobody had ever been so rude to him.
+~ disappeared: исчез; nonsense: чепуха; stain remover: пятновыводитель; rubbed: тёр; lightning: молния; climate: климат; cigar: сигара; corridor: коридор; slippers: тапочки; chains: цепи; oil: смазать, масло; rude: грубый; hung: висели; moonlight: лунный свет; calmly: спокойно; flash: вспышка
+
+# The Worst Week in Three Hundred Years
+The ghost threw the bottle on the floor and ran down the corridor with a terrible cry. At the top of the stairs a door opened, two small white figures appeared, and a big pillow flew past his head. It was the twins. The ghost went quickly through the wall.
+
+In his small secret room he sat down to think. He remembered his great days. He remembered the old lady who saw a skeleton in her chair and was ill for six weeks. He remembered Lord Canterville, who almost died with a playing card in his throat. And now some terrible modern Americans came and gave him oil! And threw pillows at his head!
+
+He decided to have his revenge.
+
+On Sunday night he went down to put on a suit of armour. It was his own, and he had worn it with success before a queen. But it was too heavy now. He fell down on the stone floor and hurt his knees and his hand.
+
+The noise woke everybody. The twins had brought their toy guns, and they shot at him. Mr Otis held up a real gun and told him to put his hands up.
+
+The ghost stood up and gave his famous laugh. That laugh once turned Lord Raker's hair grey in one night.
+
+A door opened, and Mrs Otis came out in a blue dressing gown.
+
+"I am afraid that you are not well," she said. "Here is a bottle of Doctor Dobell's medicine. If it is your stomach, it will help you."
+
+The ghost looked at her with hate. Then he heard the steps of the twins, and he disappeared.
+? How did Mrs Otis answer the ghost's laugh? | She offered him medicine | She fell down | She called the police
+> The ghost was tired and angry. But he had one more plan. It was the most terrible plan of his life.
+~ figures: фигуры; pillow: подушка; skeleton: скелет; throat: горло; revenge: месть; suit of armour: доспехи; success: успех; medicine: лекарство; stomach: желудок; dressing gown: халат; hate: ненависть; stone: каменный
+
+# The Other Ghost
+For days he prepared his plan. He would go to Washington's room and talk nonsense at the foot of the bed. He would put a cold hand on Mrs Otis's face. And the twins! He would sit on them, so that they could not breathe. Then he would stand between their beds as a green, ice-cold body.
+
+At midnight he came out of the wall with an evil smile. The wind blew around the house. Somewhere a dog cried. He went along the corridor like a shadow, and he laughed quietly.
+
+He turned the corner. And with a cry of fear he fell back and hid his white face in his long hands.
+
+Right in front of him stood another ghost, a horrible one! Its head was round and white. A red light came out of its eyes. Its mouth was a wide hole of fire. On its chest was a sign with strange old letters.
+
+He had never seen a ghost before, so of course he was terribly afraid. He ran back to his room and hid under the blanket.
+
+But in the morning he became braver. "Two ghosts are better than one," he thought. "Maybe my new friend can help me with the twins."
+
+He went back. Something was wrong. The light was gone from the empty eyes. The ghost was leaning against the wall in a strange way. He took it by the arms, and the head fell off and rolled on the floor.
+
+It was a pumpkin. In his hands there was a white curtain, a broom and a kitchen knife. And on the sign he read:
+
+THE OTIS GHOST. THE ONLY TRUE AND ORIGINAL GHOST. ALL OTHERS ARE FALSE.
+? What was the "other ghost"? | A trick of the twins | A real ghost | Washington Otis
+> He was tricked. The ghost of Canterville was tricked by two boys and a pumpkin.
+~ prepared: готовил; midnight: полночь; evil: злой; shadow: тень; fear: страх; chest: грудь; blanket: одеяло; braver: смелее; leaning: прислонившись; rolled: покатилась; pumpkin: тыква; broom: метла; false: поддельные; hid: спрятал
+
+# Virginia
+After that the ghost was very tired. His nerves were broken. For five days he stayed in his room. He did not renew the spot of blood any more. If the family did not want it, they did not deserve it. He even oiled his chains. It was hard for him at first, but he had to agree that the oil was really good.
+
+And still the twins had no pity. They put strings across the corridor. They put butter on the stairs. They put a jug of cold water on top of a door. The next day the poor ghost was in bed with a cold.
+
+At last he gave up. Weeks passed, and the family decided that he was gone.
+
+One day Virginia came home by the back stairs. The door of the old Tapestry Room was open, and somebody was inside. It was the ghost! He was sitting at the window and watching the yellow leaves fall from the trees. His head was in his hand. He looked so sad that little Virginia did not run away. She felt sorry for him.
+
+"I am so sorry for you," she said. "But my brothers are going back to school tomorrow. If you behave well, nobody will hurt you."
+
+"Behave well!" he said. "I must rattle my chains and walk about at night. It is my only reason for living."
+
+"It is no reason at all, and you were very bad. Mrs Umney told us that you killed your wife."
+
+"Well, yes," said the ghost. "But it was a family matter. And it was not very nice of her brothers to let me die of hunger."
+
+"Hunger? Oh, Mr Ghost! Are you hungry now? I have a sandwich in my bag."
+
+"No, thank you," he said. "I never eat now. But you are much nicer than the rest of your horrible family." Then he said very quietly, "I have not slept for three hundred years. And I am so tired."
+? What did the ghost want most? | To sleep | To eat a sandwich | To go to America
+> "I have not slept for three hundred years," said the ghost. "And you can help me, Virginia."
+~ nerves: нервы; renew: обновлять; deserve: заслуживать; pity: жалость; strings: верёвки; butter: масло; jug: кувшин; gave up: сдался; leaves: листья; behave: вести себя; rattle: греметь; reason: причина; hunger: голод
+
+# The Garden of Death
+"Far away, behind the woods," he said in a low voice, "there is a little garden. The grass is long and deep there. A bird sings all night. The cold moon looks down, and an old tree holds its arms over the sleepers."
+
+Virginia's eyes were full of tears. "You mean the Garden of Death," she whispered.
+
+"Yes. Death must be so beautiful! To lie in the soft brown earth and listen to silence. To have no yesterday and no tomorrow. You can open the door for me, because love is with you, and love is stronger than death. You must cry for me, because I have no tears. You must pray for me, because I have no faith. You will see terrible shapes in the dark, but they will not hurt you. They have no power against a child."
+
+Virginia stood up. She was very white, but there was a strange light in her eyes.
+
+"I am not afraid," she said.
+
+He took her hand. His fingers were as cold as ice. The wall opened in front of them like a mist, and then the room was empty.
+
+The family looked for Virginia all that night. They looked in the lake and on the roads. At midnight, when they were ready to go to bed, there was a sound of thunder and strange music. A door in the wall opened, and Virginia came out with a small box in her hands.
+
+"Papa," she said quietly, "I have been with the ghost. He is dead. He was a bad man, but he was really sorry for all that he had done. He gave me these jewels before he died."
+
+Four nights later they buried Sir Simon under the old tree. As they stood there, the moon came out from behind a cloud, and somewhere in the woods a bird began to sing.
+
+"God has forgiven him," said Virginia.
+
+Years later her husband asked her, "What happened when you were locked up with the ghost? You never told me."
+
+"Please don't ask me," said Virginia. "I cannot tell you. Poor Sir Simon! He showed me what life is, and what death means, and why love is stronger than both."
+? How did Virginia help the ghost? | She cried and prayed for him | She gave him oil | She took him to America
+> The end. Good night, Sir Simon. Sleep well at last.
+~ woods: лес; tears: слёзы; earth: земля; pray: молиться; faith: вера; shapes: очертания; power: сила; mist: туман; thunder: гром; jewels: драгоценности; buried: похоронили; forgiven: простил; death: смерть; locked up: заперта

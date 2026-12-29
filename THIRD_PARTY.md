@@ -26,4 +26,8 @@
   дополнениями — rust-pocketq/vendor.
 - Рисунки на медалях (app/src/main/assets/ach/icons.txt) — game-icons.net, CC BY 3.0 (creativecommons.org/licenses/by/3.0).
   Авторы: Lorc, Delapouite, Skoll, John Colburn, Caro Asercion и другие. Взяты только контуры, координаты округлены.
+- Частоты и формы слов (app/src/main/assets/read/ranks.txt) — по wordfreq (CC BY-SA 4.0) и таблицам форм spaCy (MIT); сам список — CC BY-SA 4.0.
+- Истории (app/src/main/assets/read/stories) — «Лифт едет вниз» и «Последний автобус» написаны для приложения, остальные пересказаны по
+  произведениям, перешедшим в общественное достояние: Саки, О. Генри, У. У. Джейкобс, О. Уайльд, А. Конан Дойл, Р. Коннелл, Б. Стокер, Э. По,
+  Г. Уэллс, Ч. Диккенс, Ф. Стоктон.
 - Список частых английских слов (app/src/main/assets/ach/common_en.txt) — отобран из wordfreq (CC BY-SA 4.0); сам список — CC BY-SA 4.0.

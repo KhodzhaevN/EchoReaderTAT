@@ -139,6 +139,12 @@
         <activity android:name=".LearnActivity"
             android:exported="false" />
 
+        <!-- EchoReaderTAT: «Читать» — stories and own books in episodes, the game around them -->
+        <activity android:name=".read.ReadActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:launchMode="singleTop"
+            android:exported="false" />
+
         <activity android:name=".CharactersActivity"
             android:parentActivityName=".PlaybackActivity"
             android:exported="false" />
@@ -194,6 +200,13 @@
                 android:name="android.speech.tts"
                 android:resource="@xml/tts_engine" />
         </service>
+        <!-- EchoReaderTAT: the widget with the line the reading stopped at -->
+        <receiver android:name=".read.HookWidget" android:exported="false" android:label="Что дальше?">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_hook" />
+        </receiver>
         <!-- continues a book's saving after the app was killed (ExportJob) -->
         <receiver android:name=".utils.ExportReviver" android:exported="false" />
         <!-- EchoReaderTAT: the evening reminder of the day's reading goal (set again after a restart) -->

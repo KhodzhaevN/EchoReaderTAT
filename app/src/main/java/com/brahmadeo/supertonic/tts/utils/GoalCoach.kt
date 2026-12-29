@@ -237,18 +237,30 @@ object GoalCoach {
         if (!remindOn(c)) return
         val st = stats(c)
         if (st.today >= st.goal) return
+        // «Читать»: today's room is passed — the habit is kept, nothing to call for; not yet — the story itself calls
+        val read = com.brahmadeo.supertonic.tts.read.ReadStore
+        if (read.started(c)) {
+            if (read.roomsToday(c) > 0) { if (st.streakAtStake == 0) return } else {
+                val torch = read.quest(c).torchOn(read.today())
+                read.hook(c)?.let { (book, line) ->
+                    notify(c, ID_REMIND, line, book + ". Три минуты — и узнаете, что дальше." + if (torch > 1) " Факел горит $torch ${days(torch)}." else "",
+                        com.brahmadeo.supertonic.tts.read.ReadActivity.intent(c, go = true))
+                    return
+                }
+            }
+        }
         val (title, text) = nudge(st)
         notify(c, ID_REMIND, title, text)
     }
 
-    private fun notify(c: Context, id: Int, title: String, text: String) {
+    private fun notify(c: Context, id: Int, title: String, text: String, to: Intent? = null) {
         val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && nm.getNotificationChannel(CHANNEL) == null)
             nm.createNotificationChannel(NotificationChannel(CHANNEL, "Цель и серия", NotificationManager.IMPORTANCE_DEFAULT).apply {
                 description = "Вечернее напоминание о цели дня и поздравления"
             })
         // a tap: into the app where it was left; the button: to «Учёба»
-        val open = c.packageManager.getLaunchIntentForPackage(c.packageName)
+        val open = to?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: c.packageManager.getLaunchIntentForPackage(c.packageName)
             ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         val openPi = open?.let { PendingIntent.getActivity(c, id, it, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE) }
         val learnPi = PendingIntent.getActivity(c, id + 100,

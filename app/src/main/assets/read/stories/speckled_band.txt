@@ -1,0 +1,207 @@
+title: The Speckled Band
+ru: Пёстрая лента
+level: A2
+kind: Детектив
+by: По рассказу Артура Конан Дойла
+icon: magnifying-glass
+color: 1F6F78
+about: Сестра умерла в запертой комнате. Через два года в той же кровати просят спать вторую. И снова кто-то свистит по ночам.
+relic: anvil-impact | The Bent Poker | Погнутая кочерга | Доктор согнул. Холмс разогнул. Кочерга в разговоре не участвовала.
+
+# The Lady in Black
+Early one morning in April I woke up and saw Sherlock Holmes by my bed. He was fully dressed.
+
+"Very sorry to wake you, Watson," he said. "There is a young lady downstairs. When a young lady wakes people at seven in the morning, she has something important to say. I thought you would like to hear it from the beginning."
+
+A few minutes later we went down together. A lady in black was sitting at the window. She was shaking.
+
+"Good morning, madam," said Holmes. "Come nearer to the fire. You are cold."
+
+"It is not the cold," said the woman in a low voice. "It is fear, Mr Holmes. It is terror."
+
+She lifted her veil, and we saw her face. It was grey and tired, like the face of a hunted animal. She was about thirty, but there was already white in her hair.
+
+"You must not be afraid," said Holmes softly. "You came by train this morning, I see. And before that you had a long drive to the station on a bad road, in a small open carriage."
+
+"Did somebody tell you about me?"
+
+"No. But you are holding half of a return ticket. And there is fresh mud on your left arm, in seven places. Only a small open carriage throws mud like that."
+
+"You are right," she said. "Sir, I cannot live like this any longer. I will go mad. My name is Helen Stoner, and I live with my stepfather. Two years ago my sister died. And last night, in the same room, I heard the same sound that she heard before her death."
+? How did Holmes know about the carriage? | From the mud on her arm | From a letter | From Watson
+> "Last night I heard the same sound," said the lady. "The sound that my sister heard before she died."
+~ madam: мадам; terror: ужас; veil: вуаль; hunted: загнанный; carriage: повозка; return ticket: обратный билет; mud: грязь; stepfather: отчим; sound: звук; mad: сойти с ума
+
+# The Whistle
+"My stepfather is Dr Roylott," began Helen Stoner. "His family was once one of the richest in England. Now there is only an old house and very little money. He was a doctor in India, and there he met our mother. My sister Julia and I were twins. We were only two years old when our mother married him."
+
+"She had money?" asked Holmes.
+
+"Yes, a lot. A thousand pounds a year. She left it all to Dr Roylott while we lived with him. But when we marry, each of us must get a part of it. Our mother died eight years ago in a train accident.
+
+"After that he changed. He quarrels with everybody. He is terribly strong. Last week he threw a man into the river. His only friends are the gypsies who live on his land. And he loves Indian animals. He has a big wild cat and a baboon, and they walk freely around the house."
+
+"Please tell me about your sister's death."
+
+"She was going to be married. Two weeks before the wedding she came into my room at night. 'Helen,' she said, 'do you ever whistle in your sleep?' 'No,' I said. 'Why?' 'Because at three o'clock every night I hear a low whistle.' She went back to her room, and I heard that she locked her door. We always locked our doors because of the animals.
+
+"That night I could not sleep. There was a storm. Suddenly I heard a wild scream. It was my sister's voice! I ran into the corridor. I heard a low whistle, and then a sound like falling metal.
+
+"Her door opened slowly. She stood there, white with terror. She fell into my arms and cried, 'Oh my God, Helen! It was the band! The speckled band!' She pointed at the doctor's room. Then she died."
+? What did Julia hear at three o'clock every night? | A low whistle | A baby | A train
+> "It was the band! The speckled band!" These were her last words. But what did they mean?
+~ whistle: свист, свистеть; married: вышла замуж; quarrels: ссорится; gypsies: цыгане; baboon: павиан; wedding: свадьба; scream: крик; band: лента, полоса, а ещё шайка; speckled: пёстрая, в крапинку; pointed: показала; pounds: фунты
+
+# The Visitor Who Bent the Poker
+"Was she alone in the room?" asked Holmes.
+
+"Yes. The door was locked. The window was closed. The walls and the floor were strong. The police looked at everything and found nothing."
+
+"What do you think?"
+
+"I think she died of fear. But what was she afraid of? I don't know. Maybe she meant a band of people, the gypsies."
+
+Holmes shook his head. "Please go on."
+
+"Two years passed," said Helen. "I was very lonely. But a month ago a dear friend asked me to marry him. And two days ago some workers came to our house, and they made a hole in the wall of my bedroom. So I had to move into my sister's room and sleep in her bed. Last night, as I lay there, I heard it in the dark. The low whistle! I jumped up and lit the lamp. There was nothing. I dressed and came to you."
+
+"You did a wise thing," said Holmes. "If we come to your house today, can we see the rooms? Your stepfather must not know."
+
+"He is in London today," she said. She thanked us and went away.
+
+"What do you think of it, Watson?" asked Holmes.
+
+Before I could answer, our door flew open. A huge man stood there. His face was yellow from the sun, and his eyes were full of hate.
+
+"Which of you is Holmes?" he shouted. "I am Dr Roylott. My stepdaughter was here. What did she tell you?"
+
+"It is a little cold for this time of the year," said Holmes.
+
+"I know you! You put your nose into other people's business! Don't try it with me. I am a dangerous man. Look!" He took the iron poker from the fire and bent it with his brown hands.
+
+Then he threw it down and left.
+
+"A very friendly person," said Holmes, laughing. "I am not so big, but my hands are not much weaker." He picked up the poker, and with one quick movement he made it straight again.
+? What did Dr Roylott do with the poker? | He bent it | He broke the window with it | He took it home
+> The doctor knows about Holmes now. And tonight Helen must sleep in her sister's room again.
+~ poker: кочерга; bent: согнул; huge: огромный; stepdaughter: падчерица; business: дела; iron: железный; straight: прямой; movement: движение; weaker: слабее; workers: рабочие; whistle: свист; gypsies: цыгане
+
+# A Strange Room
+At noon Holmes came back with a paper in his hand.
+
+"I have seen the mother's will," he said. "If both girls marry, the doctor will have almost nothing. Even one marriage would hurt him very much. Watson, we must hurry. Take your gun with you, please."
+
+We went by train, and at four o'clock we stood in front of the old grey house. Helen met us at the door. "The doctor will not be back before evening," she said.
+
+First Holmes looked at the windows from outside. "Nobody can come in this way," he said. Then we went in. There were three bedrooms in a row: the doctor's, the sister's and Helen's.
+
+Holmes sat down in the corner of the sister's room and looked at everything. He looked at the bed, at the chair, at the carpet. His eyes stopped at a thick bell rope. It hung beside the bed, and its end lay on the pillow.
+
+"Where does this bell ring?" he asked.
+
+"In the housekeeper's room."
+
+"It looks newer than the other things. Did your sister ask for it?"
+
+"No. We never used it."
+
+Holmes pulled it. "It is false," he said. "It does not ring. How strange! It is tied to a hook, just above that small hole in the wall. And that is strange too. The hole does not go outside. It goes into the next room."
+
+"The next room is the doctor's," said Helen.
+
+"And both things were made at the same time?"
+
+"Yes. About two years ago."
+
+"A bell that does not ring," said Holmes slowly. "A hole that does not bring fresh air. Now let us look at the doctor's room."
+? What was strange about the bell rope? | It did not ring | It was very old | It was outside
+> A bell that does not ring. A hole that goes into the doctor's room. And a bed below them.
+~ will: завещание; marriage: брак; in a row: в ряд; bell rope: шнур от звонка; pillow: подушка; hook: крючок; thick: толстый; fresh: свежий; tied: привязан; carpet: ковёр; noon: полдень; hung: висел
+
+# The Saucer of Milk
+The doctor's room was larger, but it was very simple. There was a bed, a shelf with books, a chair, a round table and a big iron safe.
+
+"What is in here?" asked Holmes, and he knocked on the safe.
+
+"My stepfather's business papers."
+
+"There isn't a cat in it, for example?"
+
+"No. What a strange idea!"
+
+"Well, look at this." He took a small saucer of milk from the top of the safe.
+
+"We don't have a cat," said Helen. "But there is the wild cat and the baboon."
+
+"Ah, yes. A wild cat is just a big cat. But I don't think that one saucer of milk would be enough for it." He looked carefully at the wooden chair. "Thank you. That is quite clear. And what is this?"
+
+On the corner of the bed hung a small dog lead. It was tied so that it made a little loop.
+
+"What do you make of that, Watson?"
+
+"It is an ordinary lead," I said. "But I don't know why it is tied like that."
+
+"It is a wicked world," said Holmes, "and when a clever man turns to crime, it is the worst of all."
+
+I had never seen his face so dark. He walked up and down in the garden for a long time, and we did not disturb him.
+
+"Miss Stoner," he said at last, "you must do exactly what I say. Your life depends on it. Tonight, when your stepfather goes to bed, open your window and put a lamp there. Then go quietly to your old room. We will spend the night in your sister's room."
+
+"I believe that you already know, Mr Holmes," said Helen, and she put her hand on his arm. "Then tell me, please, what killed my sister?"
+
+"I would like to have better proof before I speak."
+? What did Holmes find on top of the safe? | A saucer of milk | A letter | A gun
+> No cat lives in the house. So who drinks the milk?
+~ saucer: блюдце; safe: сейф; wooden: деревянный; lead: поводок; loop: петля; wicked: злой, порочный; crime: преступление; depends: зависит; proof: доказательство; disturb: мешать; shelf: полка
+
+# In the Dark
+Holmes and I took a room at a small hotel. From our window we could see the old house. At nine o'clock all its lights went out. Two hours passed. Then, exactly at eleven, a single bright light appeared.
+
+"That is our signal," said Holmes.
+
+A minute later we were on the dark road, with a cold wind in our faces. We climbed in through the bedroom window. Holmes closed it without a sound and put the lamp on the table.
+
+"The smallest noise would be fatal," he whispered. "We must sit without a light. He would see it through the hole. Do not fall asleep. Your life may depend on it. Have your gun ready. I will sit on the bed, and you on that chair."
+
+He had brought a long thin stick, and he put it on the bed beside him. Next to it he put a box of matches and a candle. Then he turned off the lamp.
+
+How can I ever forget that terrible night? I could not hear a sound, not even his breath. But I knew that he sat there with open eyes, just as I did. We waited in complete darkness. From outside came the cry of a night bird. Once we heard a long low cry at our window, and we knew that the wild cat was free. Far away the church clock struck twelve, one, two, three, and still we sat and waited.
+
+Suddenly there was a light up in the hole. It disappeared at once, but then came a strong smell of hot metal. Somebody in the next room had lit a dark lantern. I heard a soft movement. Then all was silent again, but the smell grew stronger.
+
+For half an hour I sat and listened. Then I heard another sound, very gentle, like steam from a kettle.
+
+At that moment Holmes jumped up, lit a match, and hit the bell rope with his stick, again and again.
+
+"You see it, Watson?" he shouted. "You see it?"
+? What did Holmes hit with his stick? | The bell rope | The door | The wild cat
+> "You see it, Watson?" shouted Holmes. I saw nothing. I heard a low, clear whistle.
+~ signal: сигнал; climbed: влезли; fatal: смертельный; stick: палка; matches: спички; breath: дыхание; complete: полный; struck: пробили; lantern: фонарь; smell: запах; steam: пар; kettle: чайник; gentle: тихий; appeared: появился; rope: верёвка, шнур
+
+# The Band
+I saw nothing. But at the moment when Holmes lit the match, I heard a low, clear whistle. His face was white and full of horror.
+
+He stopped hitting and looked up at the hole. And then, in the silence of the night, came the most terrible cry I have ever heard. It grew louder and louder, a cry of pain and fear and anger all in one. They say that people in the village, and even farther away, got up from their beds. Then it died away.
+
+"What can it mean?" I asked.
+
+"It means that it is all over," said Holmes. "Take your gun. We will go into Dr Roylott's room."
+
+He knocked twice. There was no answer. We went in.
+
+The lantern stood on the table, and the door of the iron safe was open. Beside the table, on the wooden chair, sat Dr Roylott in a long grey dressing gown. The dog lead lay on his knees. His eyes were open, and they stared at the ceiling. Around his head he had a strange yellow band with brown spots.
+
+"The band! The speckled band!" whispered Holmes.
+
+I took a step forward. The band began to move. Out of the man's hair rose the flat head of a snake.
+
+"It is a swamp adder," cried Holmes, "the deadliest snake in India! He died ten seconds after it bit him. Violence comes back to the violent, and the man who digs a pit for another falls into it."
+
+Quickly he took the lead, put the loop around the snake's neck, and threw it into the iron safe.
+
+"I first thought of the gypsies, because the poor girl used the word 'band'," he told me on the train next day. "I was quite wrong. But then I saw the rope that was no rope, and the hole, and the bed that was fixed to the floor. I thought at once of a snake. The doctor taught it to come back when he whistled. He gave it milk. Every night he put it through the hole, and it went down the rope to the bed. It might not bite for a week, but one night it would.
+
+"When I heard it, I hit it with my stick. It became angry, and it went back through the hole and bit the first person it saw. So in a way I am responsible for Dr Roylott's death. I cannot say that it will keep me awake at night."
+? What was the "speckled band"? | A snake | A group of gypsies | A rope
+> The end. Check your bell rope before you go to sleep.
+~ stared: смотрели неподвижно; ceiling: потолок; rose: поднялась; flat: плоский; swamp adder: болотная гадюка; deadliest: самая смертоносная; bit: укусила; violence: жестокость; pit: яма; responsible: ответственен; awake: не спящим; fixed: прикреплена; neck: шея; anger: злость; rope: верёвка, шнур; horror: ужас; violent: жестокие; wooden: деревянный; digs: роет; whistled: свистел; gown: халат

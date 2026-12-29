@@ -125,6 +125,14 @@ class EbookLibraryActivity : ComponentActivity() {
         }
     }
 
+    /** EchoReaderTAT, «Читать»: comes back with a story to be heard in the player, or with a wish to add a book. */
+    private val readLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val d = r.data ?: return@registerForActivityResult
+        val read = com.brahmadeo.supertonic.tts.read.ReadActivity
+        val book = d.getStringExtra(read.RESULT_BOOK)
+        if (book != null) openBook(book) else if (d.getBooleanExtra(read.RESULT_PICK, false)) ebookPickerLauncher.launch(arrayOf("*/*"))
+    }
+
     private val ebookPickerLauncher = registerForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -251,6 +259,31 @@ class EbookLibraryActivity : ComponentActivity() {
         }
         // a list or a shelf of covers (the button above switches, the choice is kept)
         var view by remember { mutableStateOf(com.brahmadeo.supertonic.tts.ui.LibraryView.get(ctx)) }
+        // EchoReaderTAT: the reader's folders: the one open (null — all the books), the book being put into one
+        val folders = com.brahmadeo.supertonic.tts.utils.BookFolders
+        var folderNames by remember(tick) { mutableStateOf(folders.all(ctx)) }
+        var folder by remember { mutableStateOf<String?>(null) }
+        var moving by remember { mutableStateOf<RecentBook?>(null) }
+        val inFolder = remember(recentBooks, folder, folderNames, moving) { val f = folder?.takeIf { it in folderNames }; if (f == null) recentBooks else recentBooks.filter { folders.of(ctx, it.path) == f } }
+        moving?.let { book ->
+            com.brahmadeo.supertonic.tts.ui.FolderDialog(titleOf(book), folderNames, folders.of(ctx, book.path),
+                onPick = { folders.put(ctx, book.path, it); moving = null },
+                onNew = { n -> folders.add(ctx, n)?.let { folders.put(ctx, book.path, it); folderNames = folders.all(ctx) }; moving = null },
+                onDismiss = { moving = null })
+        }
+        val readTop: @Composable () -> Unit = {
+            Column {
+                com.brahmadeo.supertonic.tts.ui.ReadCard(tick, onHall = { readLauncher.launch(com.brahmadeo.supertonic.tts.read.ReadActivity.intent(ctx)) },
+                    onGo = { readLauncher.launch(com.brahmadeo.supertonic.tts.read.ReadActivity.intent(ctx, go = true)) })
+            }
+        }
+        val folderRow: @Composable () -> Unit = {
+            com.brahmadeo.supertonic.tts.ui.FolderRow(folderNames, folder?.takeIf { it in folderNames },
+                onPick = { folder = it },
+                onNew = { n -> folder = folders.add(ctx, n); folderNames = folders.all(ctx) },
+                onRename = { old, new -> folders.rename(ctx, old, new); folderNames = folders.all(ctx); folder = new.trim().take(40).takeIf { it in folderNames } ?: folder },
+                onRemove = { folders.remove(ctx, it); folderNames = folders.all(ctx); folder = null })
+        }
         // books in the user's folder not in the library yet: offered once
         val bf = com.brahmadeo.supertonic.tts.utils.BookFolder
         var found by remember { mutableStateOf<List<com.brahmadeo.supertonic.tts.utils.BookFolder.Found>>(emptyList()) }
@@ -484,6 +517,7 @@ class EbookLibraryActivity : ComponentActivity() {
             }
         ) { paddingValues ->
             val home: (@Composable () -> Unit)? = if (!isHome) null else ({
+                readTop()
                 var latest by remember(recentBooks, tick) { mutableStateOf<RecentBook?>(null) }
                 LaunchedEffect(recentBooks, tick) {
                     val snapshot = recentBooks
@@ -518,7 +552,7 @@ class EbookLibraryActivity : ComponentActivity() {
                 }
             } else if (view == com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF) {
                 com.brahmadeo.supertonic.tts.ui.BookShelf(
-                    books = recentBooks,
+                    books = inFolder,
                     titleOf = { titleOf(it) },
                     modifier = Modifier.fillMaxSize().padding(paddingValues),
                     onOpen = onBookClick,
@@ -528,21 +562,23 @@ class EbookLibraryActivity : ComponentActivity() {
                     labels = com.brahmadeo.supertonic.tts.ui.ShelfLabels(getString(R.string.player_toc),
                         getString(R.string.library_rename), getString(R.string.delete)),
                     refresh = tick,
-                    header = home
+                    onFolder = { moving = it },
+                    header = { androidx.compose.material3.Surface { Column { home?.invoke() ?: readTop(); folderRow() } } }
                 )
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize().padding(paddingValues),
                     contentPadding = PaddingValues(bottom = 80.dp)
                 ) {
-                    if (home != null) item { home() }
+                    if (home != null) item { home() } else item { readTop() }
                     // EchoReaderTAT: no wish to read today? Just one minute (the hardest part is to start)
                     recentBooks.firstOrNull()?.let { last ->
                         item {
                             // (only two numbers from the settings: nothing slow on the screen's thread)
                             val today = remember(tick) { com.brahmadeo.supertonic.tts.utils.GoalCoach.minutesOn(ctx, java.time.LocalDate.now()) }
                             val goal = remember(tick) { com.brahmadeo.supertonic.tts.Cards.goal(ctx) }
-                            if (today < goal) com.brahmadeo.supertonic.tts.ui.OneMinuteCard(
+                            // (one who reads in episodes has a small step of his own: the next room)
+                            if (today < goal && !com.brahmadeo.supertonic.tts.read.ReadStore.started(ctx)) com.brahmadeo.supertonic.tts.ui.OneMinuteCard(
                                 title = titleOf(last),
                                 line = if (today == 0) "Цель на сегодня — $goal мин. Начните с одной." else "Сегодня $today из $goal мин — ещё чуть-чуть.",
                                 onGo = {
@@ -551,7 +587,10 @@ class EbookLibraryActivity : ComponentActivity() {
                                 })
                         }
                     }
-                    items(recentBooks) { book ->
+                    item { folderRow() }
+                    if (inFolder.isEmpty()) item { Text("Папка пока пуста. Откройте меню книги и выберите «В папку…».", style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) }
+                    items(inFolder) { book ->
                         ListItem(
                             headlineContent = {
                                 Text(titleOf(book), maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -626,6 +665,7 @@ class EbookLibraryActivity : ComponentActivity() {
                                                 menuFor = null
                                                 startActivity(android.content.Intent(ctx, com.brahmadeo.supertonic.tts.LearnActivity::class.java).putExtra("tab", 2))
                                             })
+                                            DropdownMenuItem(text = { Text("В папку…") }, onClick = { menuFor = null; moving = book })
                                             DropdownMenuItem(text = { Text(getString(R.string.library_rename)) },
                                                 onClick = { menuFor = null; renaming = book })
                                             DropdownMenuItem(text = { Text(getString(R.string.delete)) },

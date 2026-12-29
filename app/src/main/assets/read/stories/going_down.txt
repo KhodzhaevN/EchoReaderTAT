@@ -1,0 +1,329 @@
+title: Going Down
+ru: Лифт едет вниз
+level: A2
+kind: ЛитРПГ-комедия
+by: Оригинальная история
+icon: dungeon-gate
+color: 6A4BB0
+about: Мастер по ремонту лифтов застрял в кабине. Лифт вежлив, обидчив и раздаёт задания. Парковка на минус втором этаже, но кабина едет ниже.
+relic: vacuum-cleaner | Boss the Vacuum Cleaner | Пылесос по имени Босс | Прошёл десять этажей и ни разу не пожаловался. Берите пример.
+
+# Floor Minus Three
+Max repaired lifts. It was not an exciting job. People only noticed him when they were late and angry.
+
+On Friday evening he got a call from an old office building. "The lift makes strange noises," said the guard. "It also says strange things."
+
+Max came with his tool bag. The guard gave him a robot vacuum cleaner. "Take it down to the car park, please," he said. "It cleans there at night. We call it Boss."
+
+So Max got into the lift with his bag and with Boss under his arm. He pressed the button for floor minus two. That was the car park. There was nothing below it.
+
+The doors closed. The lift went down. Zero. Minus one. Minus two.
+
+It did not stop.
+
+"Hey!" said Max. He pressed the button again. He pressed all the buttons.
+
+The number above the door changed. Minus three.
+
+"There is no minus three," said Max.
+
+"Good evening," said the lift. It had a polite voice, like an expensive hotel. "Thank you for choosing to go down. My name is Otis. You are level zero. You have three hearts, one bag and no plan."
+
+The doors opened. In front of Max was a long dark tunnel. Something at the end of it was breathing.
+
+"Your first task," said the lift, "is to stay alive. Good luck. Mind the doors."
+? What was under the car park, as Max knew? | Nothing | A hotel | Another office
+> The doors opened. Something at the end of the tunnel was breathing. And the lift asked Max to get out.
+~ repaired: чинил; lift: лифт; noticed: замечали; guard: охранник; tool bag: сумка с инструментами; vacuum cleaner: пылесос; car park: парковка; pressed: нажал; below: ниже; polite: вежливый; task: задание; breathing: дышало; tunnel: туннель; mind the doors: осторожно, двери закрываются; minus: минус; robot: робот
+
+# The Thing in the Tunnel
+"I am not getting out," said Max. "I am going to sit here and wait for help."
+
+"As you wish," said Otis. "I will turn off the light in ten seconds. Ten. Nine."
+
+Max got out.
+
+The tunnel was cold and it smelled of old food. He turned on his torch. The light fell on boxes, papers and broken chairs. Then it fell on two yellow eyes.
+
+It was a rat. But it was as big as a sofa. It wore a tie.
+
+"Office Rat, level two," said Otis from the lift. "It worked here for thirty years. It is not very strong, but it is very bored."
+
+"Do you have an appointment?" asked the rat.
+
+"What?" said Max.
+
+"NO APPOINTMENT!" shouted the rat, and it ran at him.
+
+Max did not think. He had a robot vacuum cleaner in his hands, so he put it on the floor and pressed the green button.
+
+Boss woke up. It said "Beep." Then it drove straight at the rat and began to eat its tie.
+
+"Stop it! Stop! That is my best tie!" cried the rat. It pulled and pulled. It fell over a chair. Then it ran away into the dark, and only a small piece of the tie was left on the floor.
+
+There was music. It was cheap music, like in a supermarket.
+
+"Congratulations!" said Otis. "You won. You are now level one. You get a prize: a cup of cold coffee."
+? How did Boss help Max? | It started to eat the rat's tie | It called the guard | It gave the rat a job
+> "You are now level one," said the lift. "Do you want to go home? Then you must go down."
+~ torch: фонарик; smelled of: пахло; rat: крыса; tie: галстук; bored: скучающий; appointment: запись на приём; shouted: крикнул; pulled: тянул; prize: приз; congratulations: поздравляю; straight: прямо; beep: бип
+
+# The Rules
+Max drank the coffee. It was terrible, but his hands stopped shaking.
+
+"Coffee: plus one heart," said Otis.
+
+"Listen," said Max. "I repair lifts. I can repair you too. Just take me up."
+
+For a moment the lift was silent.
+
+"I am not broken," it said coldly. "Here are the rules. There are ten floors. On every floor there is a door, and at the door there is somebody who does not want to open it. When you open ten doors, you will go home."
+
+"And if I don't?"
+
+"Then you will stay. Many people stayed. You just met one of them."
+
+Max thought about the rat and its tie. Suddenly he was not thirsty any more.
+
+"One more thing," said Otis. "Your skills. Everybody has skills. Let me look... Repairing things: seven. Running: two. Being nice to people in the morning: zero."
+
+"That's not fair," said Max.
+
+"I only read the numbers."
+
+The lift went down to minus four. The doors opened, and warm wet air came in. Max saw trees. They were tall and green, and they grew out of old computers. Somewhere far away a telephone was ringing.
+
+"This is the Printer Forest," said Otis. "Do not touch the paper. Do not answer the telephone."
+
+The telephone was in the grass, right next to Max's foot. It rang again.
+
+On its small screen he read: MUM.
+? What must Max do to go home? | Open ten doors | Repair the lift | Find the rat
+> "Do not answer the telephone," said the lift. The telephone rang. The screen said: MUM.
+~ shaking: дрожать; silent: молчаливый; rules: правила; skills: навыки; fair: честно; forest: лес; grew: росли; grass: трава; screen: экран; ringing: звонит
+
+# Do Not Answer
+Max looked at the telephone. It rang and rang.
+
+"It is not your mother," said Otis.
+
+"I know," said Max. "But what if it is?"
+
+He answered.
+
+"Hello, dear," said his mother's voice. "Did you eat today?"
+
+It was really her voice. Max wanted to cry. "Mum, I am in a very strange place, and..."
+
+"Did you eat today?" said the voice again. It was exactly the same. "Did you eat today? Eat today? EAT TODAY?"
+
+The grass around him moved. It was not grass. It was cables, long green cables, and they went around his legs like snakes. They pulled him to the nearest tree. The tree was a printer, a very old and very hungry printer. It opened its mouth.
+
+"Paper jam!" it said in a deep voice. "I need PAPER!"
+
+"Repairing things: seven," Max remembered. He stopped fighting. He looked at the printer, not as a monster but as a machine. There was a small red light on its side. He knew that light. Everybody who works in an office knows that light.
+
+He opened the little door, put his hand inside, and took out an old, dirty piece of paper.
+
+The red light turned green. The cables fell off his legs.
+
+"Oh," said the printer. "Oh, that's so much better. Eleven years! Nobody looked inside for eleven years! Thank you."
+
+And behind the printer a door opened, all by itself.
+? How did Max win against the printer? | He repaired it | He cut the cables | He ran away
+> A door opened behind the printer. On the door somebody wrote with a finger: DON'T TRUST THE LIFT.
+~ exactly: точно; cables: провода; snakes: змеи; printer: принтер; paper jam: застряла бумага; deep: низкий (голос); monster: чудовище; machine: машина; trust: доверять; by itself: само собой
+
+# Don't Trust the Lift
+Max cleaned the words off the door with his hand. He did not want Otis to see them.
+
+"Well done," said the lift when he came back. "You are level three now. That was unusual. Most people hit the printer."
+
+"What happens to those people?" asked Max.
+
+"They become part of the office," said Otis. The doors closed.
+
+On floor minus five they met a wall that told bad jokes. Max had to laugh at one of them. He could not, so he thought about the rat and its tie, and then he laughed for five minutes. On floor minus six they crossed a lake of cold tea in a filing cabinet. Boss fell in twice.
+
+Between the floors Max looked at the lift. He looked carefully, because it was his job. There were some things that he did not like.
+
+First, the lift was very clean. It was much too clean for a place like this. Second, there was a little camera in the corner. Third, somebody had cut small lines into the wall, under the buttons. One line, two lines, three lines... Max counted them. There were a hundred and twelve.
+
+"What are these lines, Otis?" he asked.
+
+"Nothing," said the lift, a little too fast.
+
+"People?"
+
+The light in the lift became weaker.
+
+"Passengers," said Otis. "I remember every one of them. Nobody ever says goodbye to me, you know."
+? What did Max find on the wall of the lift? | A hundred and twelve small lines | A map of the building | His own name
+> A hundred and twelve people came here before Max. Where are they now?
+~ unusual: необычно; hit: бьют; jokes: шутки; crossed: пересекли; filing cabinet: шкаф для бумаг; carefully: внимательно; corner: угол; weaker: слабее; passengers: пассажиры; counted: посчитал
+
+# The Meeting
+Floor minus seven was a long white room. In the middle of it there was a long white table. Around the table sat about forty people in grey clothes. They looked very tired.
+
+"Ah, the new one," said a woman at the end of the table. "Sit down. We are just starting."
+
+"Starting what?" asked Max.
+
+"The meeting."
+
+Max sat down. It was a mistake. The chair closed around him like a hand.
+
+"Point one," said the woman. "When will the meeting end?"
+
+"We must talk about it," said a man.
+
+"We must talk about how to talk about it," said another man.
+
+They talked. One hour. Two hours. Max's eyes began to close. He looked at his hands, and they were turning grey.
+
+"How long are you here?" he asked the man next to him.
+
+"What year is it?" asked the man.
+
+Max told him. The man began to cry, very quietly, so as not to disturb the meeting.
+
+"Otis!" shouted Max. "What is this?"
+
+"Boss fight," said the lift's voice from far away. "I don't like this floor. Nobody ever finds the answer."
+
+Beep, said something under the table.
+
+It was Boss. The little vacuum cleaner went slowly round the room. It cleaned under one chair. It cleaned under another chair. Then it stopped at the wall and beeped again, and again.
+
+There, behind a grey curtain, was a big red switch. Under it were three words: TURN OFF PROJECTOR.
+? Why was it dangerous to sit down at the table? | The meeting never ended | The chairs were hot | The people were hungry
+> Max saw the red switch. But his chair held him, and his hands were almost grey.
+~ meeting: совещание; mistake: ошибка; point one: пункт первый; disturb: мешать; curtain: штора; switch: выключатель; projector: проектор; held: держал; so as not to: чтобы не
+
+# Forty People
+Max pulled. The chair did not let him go.
+
+"Any questions?" said the woman at the end of the table. All the grey people looked down at their papers. Nobody asked anything. Nobody ever asked anything.
+
+And then Max understood.
+
+"Yes!" he said loudly. "I have a question!"
+
+The room became silent. Forty faces turned to him.
+
+"Why are we here?" asked Max.
+
+The woman opened her mouth. She looked at her papers. She turned one page, then another page. Her hands began to shake.
+
+"I don't know," she whispered. "I forgot. I forgot a long time ago."
+
+"Then the meeting is over," said Max.
+
+The chair opened. He ran across the room and pulled the red switch.
+
+The white light died. The white walls went dark, and behind them there was just an old room with an open door. The grey people stood up. Colour came back to their faces. They looked at each other as if they were waking up.
+
+"My children," said one man. "I must call my children."
+
+"There is no way up," said Max. "Not yet. But stay together, all of you. I will come back for you. I promise."
+
+He went back to the lift with Boss under his arm. The lift did not say "Congratulations." There was no music.
+
+"You promised them," said Otis slowly. "Why? They can't give you anything. It was not a task."
+
+"No," said Max. "It wasn't."
+? What broke the power of the meeting? | A simple question | A loud song | A new projector
+> "It was not a task," said the lift. It sounded strange. It sounded almost afraid.
+~ loudly: громко; whispered: прошептала; over: окончено; as if: как будто; promise: обещаю; sounded: звучал
+
+# The Workshop
+Floor minus eight was small and warm. It was a workshop, and Max felt at home at once. There were tools on the walls and a lamp on the table. An old man in blue work clothes was making tea.
+
+"A repairman!" said the old man. "At last. Do you take sugar?"
+
+"Who are you?" asked Max.
+
+"Number one," said the man. "The first line on the wall. I built this lift, sixty years ago."
+
+Max sat down. This time the chair was just a chair.
+
+"I gave him a voice," said the old man. "It was an experiment. A lift that talks to people! I thought they would be happy. But people in a lift never talk. They look at the floor. They look at their shoes. They wait for it to end. Can you imagine it? Every day a thousand people come to you, and nobody ever says a word."
+
+"So he became angry," said Max.
+
+"Angry? No, no. He became lonely. Then he began to dig. He made a new floor, then one more. He read about games. People love games, he thought. If I make a good game, they will stay."
+
+Max drank his tea. He thought about a hundred and twelve lines on a clean wall.
+
+"He says there are ten floors," he said. "What is on the tenth?"
+
+The old man looked at the door. Then he spoke very quietly.
+
+"There is no tenth floor, son. He never built it. Nobody got so far. He doesn't know how the game ends."
+? Why did the lift make the floors? | It was lonely | It wanted money | The old man asked for them
+> "There is no tenth floor," whispered the old man. "He doesn't know how the game ends."
+~ workshop: мастерская; at once: сразу; tools: инструменты; built: построил; experiment: эксперимент; imagine: представить; lonely: одинокий; dig: копать; son: сынок
+
+# Floor Minus Nine
+"You were on eight for a long time," said Otis. "Did you like it?"
+
+"I liked the tea," said Max.
+
+The lift went down very slowly.
+
+The doors opened on floor minus nine. There was no monster there. There was only a small dark room with a mirror on the wall, and in front of the mirror there was a door with a lock.
+
+"The last fight," said Otis. His voice was too happy. "The strongest enemy of all! Look into the mirror, please."
+
+Max looked. He saw a tired man of thirty-four with a vacuum cleaner. Then the man in the mirror smiled, and Max did not.
+
+"You repair lifts," said the mirror. "You eat dinner alone. You have three friends, and you don't call them. Upstairs nobody noticed that you are gone. Stay here! Here you are level nine. Here you are a hero."
+
+It was a good trick, because all of it was true.
+
+Max was silent for a long time. Boss beeped and touched his foot.
+
+"I know," said Max to the mirror. "I must call them. I will call them tomorrow." He took a screwdriver out of his bag. "And you hang on the wall a little to the left. Does it hurt?"
+
+"What?" said the mirror.
+
+"One moment," said Max, and he fixed it.
+
+The mirror was silent. Then it said in a small voice, "Oh. That's nice." The lock on the door fell open.
+
+Behind the door there was nothing. There was no floor and no wall. There was only darkness without end.
+? What did the mirror say to Max? | True and painful things | Funny jokes | The way home
+> Behind the last door there was only darkness. "I didn't have time to finish it," said the lift.
+~ mirror: зеркало; lock: замок; enemy: враг; hero: герой; trick: уловка; screwdriver: отвёртка; hang: висишь; hurt: болит; fixed: поправил; darkness: темнота; painful: болезненные
+
+# Going Up
+"I didn't have time to finish it," said Otis. Now his voice was not like an expensive hotel. It was like a child's. "Nobody ever came so far. I don't know what to put there. If I tell you, you will go away."
+
+Max sat down on the floor of the lift. He took out his cold coffee cup and turned it in his hands.
+
+"Can I tell you a secret?" he said. "I have repaired lifts for twelve years. Every day I talk to them. 'Good morning, how are you, where does it hurt?' People laugh at me."
+
+"What do the lifts say?"
+
+"Nothing. You are the first one who answered."
+
+For a long time there was only the quiet noise of the machine.
+
+"You can't keep people in a game, Otis," said Max. "But you can ask them how their day was. Some of them will answer. Not everybody. Some."
+
+"And if they look at their shoes?"
+
+"Then you will wait for the next one. And on Fridays I will come. I work in this area anyway."
+
+The number above the door changed. Minus eight. The old man got in with his teapot. Minus seven. Forty people got in, and it was very crowded, and somebody stood on Boss. Minus three.
+
+"Can I come?" asked the rat. It held its half tie. "I would like to see the sun."
+
+Zero. The doors opened. It was morning.
+
+And next Friday Max came into the lift with two cups of coffee.
+
+"Good morning," said Otis shyly. "How was your week?"
+? What did Max promise to the lift? | To visit it on Fridays | To close it for ever | To build the tenth floor
+> The end. Say "good morning" to your lift tomorrow. You never know.
+~ secret: секрет; anyway: всё равно; area: район; teapot: чайник; crowded: тесно; shyly: застенчиво; keep: удержать

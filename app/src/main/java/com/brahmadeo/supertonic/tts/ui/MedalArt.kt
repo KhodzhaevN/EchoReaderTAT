@@ -35,7 +35,7 @@ object MedalArt {
     }
     val loaded get() = icons.isNotEmpty()
 
-    @Synchronized private fun icon(name: String): Path = paths.getOrPut(name) { parse(icons[name] ?: icons["uncertainty"] ?: "") }
+    @Synchronized internal fun icon(name: String): Path = paths.getOrPut(name) { parse(icons[name] ?: icons["uncertainty"] ?: "") }
 
     /** The asset's own simple form: M, L, Q, C with absolute whole numbers, Z. */
     fun parse(d: String): Path {

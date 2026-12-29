@@ -1,0 +1,105 @@
+title: The Open Window
+ru: Открытое окно
+level: A1
+kind: Чёрный юмор
+by: По рассказу Саки
+icon: evil-moon
+color: 6A5A2E
+about: Нервный гость, милая девочка и окно, которое не закрывают уже три года. Верить тут нельзя никому.
+relic: owl | The Girl's Straight Face | Невозмутимое лицо девочки | Ни одна мышца не дрогнула. Опасный предмет.
+
+# A Quiet Place
+Mr Frank Nuttel is not a well man. He is always tired. He is afraid of noise. He is afraid of dogs. He is afraid of new people.
+
+"You must go to the country," says his doctor. "You need a quiet place. No noise. No surprises."
+
+So Frank goes to a small village. He does not know anyone there. But his sister gives him some letters. "Go and see these people," she says. "They are nice."
+
+Today he is at the house of Mrs Sappleton. He sits in a big room and waits. There is a girl in the room too. Her name is Vera. She is fifteen, and she is very calm.
+
+"My aunt is upstairs," she says. "Please wait. You can talk to me."
+
+Frank does not know what to say. He looks at his hands.
+
+"Do you know many people here?" asks Vera.
+
+"No," says Frank. "I don't know anyone."
+
+"So you don't know anything about my aunt?"
+
+"Only her name," says Frank.
+
+Vera looks at him for a long time. Then she smiles a small smile.
+
+"Then you don't know about the window," she says.
+? Why does Frank go to the country? | He needs a quiet place | He wants a new house | He looks for work
+> "You don't know about the window," says the girl. And she begins to talk.
+~ noise: шум; village: деревня; calm: спокойный; aunt: тётя; upstairs: наверху
+
+# Three Years Ago
+There is a big window in the room. It is like a door. It is open, and you can see the garden.
+
+"It is October," says Vera. "It is cold. Why is this window open? Do you ask yourself that?"
+
+"Yes," says Frank. "Is it... is it about your aunt?"
+
+"Three years ago," Vera says, "my aunt's husband and her two young brothers walk out of that window. They have their guns. They have a small brown dog. They go to look for birds. It is a wet year, and the ground is very soft."
+
+She stops. Her voice is not calm now.
+
+"They never come back. The ground opens under them. Nobody finds them. Nobody finds the dog."
+
+"That is terrible," says Frank.
+
+"My poor aunt thinks that they are alive," says Vera. "She thinks that they will come home one day, through that window, with the little brown dog. So the window is open every evening."
+
+She looks at the garden. It is almost dark.
+
+"Do you know, Mr Nuttel? On quiet evenings like this I am afraid. I think that they really will come in through that window..."
+? Why is the window open? | The aunt waits for the men | It is very hot | It is broken
+> It is a quiet evening. The window is open. And something is in the garden.
+~ garden: сад; husband: муж; guns: ружья; ground: земля; soft: мягкий; terrible: ужасный; alive: живой
+
+# Mrs Sappleton
+The door opens. Frank jumps. But it is only the aunt.
+
+"I am so sorry, Mr Nuttel!" says Mrs Sappleton. She is happy and loud. "Do you like the open window? My husband and my brothers will be home soon. They always come in this way. They are out with their guns today. Oh, my poor floors! Men are all the same."
+
+She talks and talks. She talks about birds, and about the winter, and about guns. She laughs. And all the time she looks at the open window.
+
+Frank feels sick. "Poor woman!" he thinks. "She really waits for them."
+
+He wants to talk about something different.
+
+"My doctors say that I must rest," he says. "I must not run. I must not hear bad news. They do not agree about my food."
+
+"Oh?" says Mrs Sappleton. She does not listen. Then suddenly her face changes. She is very happy.
+
+"Here they are!" she cries. "They are just in time for tea! And look at them, they are dirty up to the eyes!"
+
+Frank looks at Vera. He wants to say with his eyes, "I am so sorry."
+
+But the girl does not look at him. She looks out of the open window. And there is horror in her eyes.
+? What does Mrs Sappleton say about the men? | They will be home soon | They are dead | They live in the city
+> "Here they are!" cries the aunt. Frank turns his head and looks at the window.
+~ loud: громкий; floors: полы; dirty: грязный; horror: ужас; rest: отдыхать
+
+# Through the Window
+Frank turns in his chair. He looks at the window too.
+
+It is almost dark. Three men walk across the garden. They do not make a sound. They have guns under their arms. A tired little brown dog walks behind them. Nearer and nearer they come.
+
+Frank jumps up. He takes his hat. He runs out of the room, out of the house, down the road. A man on a bicycle sees him just in time and falls off.
+
+"Here we are, my dear," says the man at the window. "We are dirty, but we are dry. Who was that? Who ran out of the house?"
+
+"A very strange man," says Mrs Sappleton. "A Mr Nuttel. He only talks about his doctors. And then he runs away, and does not say goodbye! You would think that he saw a ghost."
+
+"I think it was the dog," says Vera. She is very calm. "He is afraid of dogs. One night in India a hundred wild dogs run after him. He falls into an open grave, and he stays there all night. The dogs stand over him, and they look down at him with their red eyes. Nobody can be calm after that."
+
+She says it, and she does not smile.
+
+Vera is a very good girl. She tells a new story every day.
+? What is the truth? | Vera makes up stories | The men are ghosts | Frank is afraid of birds
+> The end. By the way, who told you that this story is true?
+~ ghost: привидение; grave: могила; wild: дикий; sound: звук; dry: сухой; makes up: выдумывает

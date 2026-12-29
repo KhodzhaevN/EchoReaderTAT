@@ -1,0 +1,199 @@
+title: The Signalman
+ru: Сигнальщик
+level: B2
+kind: Мистика
+by: По рассказу Чарльза Диккенса
+icon: light-bulb
+color: 7A1F1F
+about: Красный фонарь у входа в туннель и фигура, которая машет рукой. После каждого её появления что-то случается.
+relic: alarm-clock | The Bell Nobody Heard | Звонок, которого никто не слышал | Звонил дважды. Осталось узнать, о чём третий.
+
+# Below There!
+"Halloa! Below there!"
+
+When he heard a voice calling to him, he was standing at the door of his box, with a flag in his hand. There could have been no doubt where the voice came from. But instead of looking up to the top of the steep cutting, where I stood almost over his head, he turned himself about and looked down the railway line. There was something remarkable in the way he did it, though I could not have said what.
+
+"Halloa! Below!"
+
+From looking down the line, he turned himself round again, raised his eyes, and saw my figure high above him.
+
+"Is there any path by which I can come down and speak to you?"
+
+He looked up at me without replying. Just then there came a vague trembling in the earth and air, and a train rushed past. When its smoke had gone, he pointed with his rolled flag to a rough path in the rock.
+
+The cutting was extremely deep. The path was made through cold stone that became wetter as I went down. The place was as lonely as any I ever saw. On either side was a dripping wall of jagged stone; at one end stood a gloomy red light, and next to it the gloomier entrance to a black tunnel. So little sunlight ever found its way here that it had an earthy, deadly smell, and so much cold wind rushed through it that it struck chill to me, as if I had left the natural world.
+
+He was a dark, sallow man, with a dark beard and heavy eyebrows. When I came near, he stepped back and lifted his hand.
+
+"You look at me," I said, forcing a smile, "as if you were afraid of me."
+
+"I was wondering," he answered, "whether I had seen you before."
+
+"Where?"
+
+He pointed to the red light he had looked at.
+
+"There?" I said. "My good fellow, what should I do there? I never was there, you may swear."
+
+"I think I may," he answered. "Yes, I am sure I may." His face cleared, and he became friendly at once.
+
+He took me into his box, where there was a fire, a desk with a book, a telegraph and a little bell. He was an educated man, perhaps educated above that station. He had studied once, and wasted his chances, and gone down, and never risen again. He had no complaint to offer about that.
+
+While he was speaking, he twice broke off, turned pale, looked towards the little bell when it did NOT ring, opened the door, and looked out towards the red light near the mouth of the tunnel.
+? What was odd about the signalman's behaviour? | He looked at the bell when it was silent | He could not read | He never opened the door
+> "Tomorrow night," he said, "don't call out. And let me ask you: what made you cry 'Halloa! Below there!' tonight?"
+~ halloa: эй!; flag: флажок; steep: крутой; cutting: выемка (для железной дороги); remarkable: примечательное; vague: смутный; trembling: дрожь; dripping: сочащийся водой; jagged: зазубренный; gloomy: мрачный; gloomier: ещё более мрачный; tunnel: туннель; chill: холодом; sallow: с желтоватым лицом; forcing: выдавливая; swear: поклясться; telegraph: телеграф; complaint: жалоба; rough: неровный; path: тропа; earthy: землистый; rushed: промчался; doubt: сомнение; replying: отвечая; behaviour: поведение; station: здесь — положение; wasted: растратил
+
+# The Figure at the Tunnel
+The next night, as the distant clocks were striking eleven, I went down the path again. He was waiting for me at the bottom, with his white light on.
+
+"I have made up my mind, sir," he began, as soon as we were seated, bending forward and speaking in a tone just above a whisper, "that you shall not have to ask me twice what troubles me. I took you for someone else yesterday evening. That troubles me."
+
+"That mistake?"
+
+"No. That someone else."
+
+"Who is it?"
+
+"I don't know. I never saw the face. The left arm is across the face, and the right arm is waved. Violently waved. This way."
+
+I followed his action with my eyes. It was the action of an arm which was saying, with the utmost passion: "For God's sake, clear the way!"
+
+"One moonlight night," said the man, "I was sitting here, when I heard a voice cry, 'Halloa! Below there!' I jumped up, looked from that door, and saw this someone else standing by the red light near the tunnel, waving as I just now showed you. The voice seemed hoarse with shouting. It cried, 'Look out! Look out!' I caught up my lamp and ran towards the figure, calling, 'What's wrong? What has happened? Where?' It stood just outside the blackness of the tunnel. I came so close to it that I wondered at its keeping the sleeve across its eyes. I ran right up to it, and had my hand stretched out to pull the sleeve away, when it was gone."
+
+"Into the tunnel?" said I.
+
+"No. I ran on into the tunnel, five hundred yards. I stopped, and held my lamp above my head, and saw nothing but the wet stains on the walls. I ran out again faster than I had run in. I telegraphed both ways: 'An alarm has been given. Is anything wrong?' The answer came back, both ways: 'All well.'"
+
+Resisting the slow touch of a frozen finger down my spine, I told him that this figure must be a deception of his sense of sight. As for the cry, he had only to listen for a moment to the wind in this unnatural valley.
+
+He agreed that he ought to know something of the wind here, he who had passed so many long winter nights in it, alone and watching. But he begged to say that he had not finished.
+
+I asked his pardon, and he slowly added these words, touching my arm:
+
+"Within six hours after the appearance, the memorable accident on this line happened. And within ten hours the dead and wounded were brought along through the tunnel, over the spot where the figure had stood."
+? What happened a few hours after the figure appeared? | A terrible railway accident | A fire in the box | Nothing at all
+> "That was a year ago," he said. "Six or seven months passed. And then, one morning, I saw it again."
+~ bending: наклоняясь; waved: взмахнута, машет; violently: яростно; utmost: крайний; passion: страсть; hoarse: хриплый; sleeve: рукав; stretched out: протянута; stains: пятна; alarm: тревога; resisting: сопротивляясь; frozen: ледяной; spine: спина; deception: обман; sense of sight: зрение; unnatural: неестественный; valley: долина; begged: просил; pardon: прощение; memorable: памятный; wounded: раненые; spot: место; whisper: шёпот; distant: далёкий; appearance: появление; blackness: чернота; telegraphed: телеграфировал; moonlight: лунный
+
+# Three Times
+A disagreeable shudder crept over me, but I did my best against it. It was a remarkable coincidence, I said, but remarkable coincidences do happen.
+
+He again begged to say that he had not finished.
+
+"This," he said, laying his hand upon my arm and looking over his shoulder with hollow eyes, "was just a year ago. Six or seven months passed, and I had recovered from the surprise and shock, when one morning, as the day was breaking, I, standing at that door, looked towards the red light and saw the spectre again."
+
+"Did it cry out?"
+
+"No. It was silent."
+
+"Did it wave its arm?"
+
+"No. It leaned against the post of the light, with both hands before the face. Like this." It was an action of mourning. I have seen such an attitude in stone figures on tombs.
+
+"Did you go up to it?"
+
+"I came in and sat down, partly to collect my thoughts, partly because it had turned me faint. When I went to the door again, daylight was above me, and the ghost was gone."
+
+"But nothing came of this?"
+
+He touched me on the arm twice or three times, giving a ghastly nod each time.
+
+"That very day, as a train came out of the tunnel, I noticed, at a carriage window on my side, what looked like a confusion of hands and heads, and something waved. I saw it just in time to signal to the driver, Stop! He put his brake on, but the train went on a hundred and fifty yards or more. I ran after it, and as I went along, heard terrible screams and cries. A beautiful young lady had died suddenly in one of the compartments. She was brought in here, and laid down on this floor between us."
+
+Involuntarily I pushed my chair back.
+
+"True, sir. Precisely as it happened, so I tell it you."
+
+I could think of nothing to say, and my mouth was very dry. The wind and the wires took up the story with a long, sad wail.
+
+"Now, sir," he went on, "mark this, and judge how my mind is troubled. The spectre came back a week ago. Ever since, it has been there, now and again."
+
+"At the light?"
+
+"At the danger-light. It calls to me, for many minutes together, in an agonised manner, 'Below there! Look out! Look out!' It stands waving to me. It rings my little bell..."
+
+"Did it ring your bell yesterday evening when I was here, and you went to the door?"
+
+"Twice."
+
+"Why, see," I said, "how your imagination misleads you. My eyes were on the bell, and my ears were open to it, and if I am a living man, it did NOT ring at those times."
+
+He shook his head. "I have never confused the spectre's ring with the man's. The ghost's ring is a strange vibration in the bell that comes from nothing else. I don't wonder that you failed to hear it. But I heard it."
+? What did the figure do the second time? | It covered its face with both hands | It rang the bell | It ran into the tunnel
+> It has come a third time. It waves and it calls. But the accident has not happened yet.
+~ disagreeable: неприятный; shudder: дрожь; crept: пробежала; coincidence: совпадение; hollow: запавшие; recovered: оправился; spectre: призрак; leaned: прислонился; mourning: скорбь; attitude: поза; tombs: гробницы; faint: слабость, дурнота; ghastly: жуткий; confusion: мешанина; brake: тормоз; compartments: купе; involuntarily: невольно; precisely: в точности; wires: провода; wail: вой; judge: судите; agonised: мучительный; misleads: вводит в заблуждение; vibration: дрожание; confused: путал; imagination: воображение; nod: кивок; post: столб; shock: потрясение
+
+# What Can I Do?
+"Will you come to the door with me now," I said, "and look for it?"
+
+He bit his lip as though he were somewhat unwilling, but rose. I opened the door and stood on the step, while he stood in the doorway. There was the danger-light. There was the dismal mouth of the tunnel. There were the high, wet stone walls of the cutting. There were the stars above them.
+
+"Do you see it?" I asked him, watching his face carefully.
+
+"No," he answered. "It is not there."
+
+"Agreed," said I.
+
+We went in again, shut the door, and took our seats. I was thinking how best to use this advantage, when he took up the conversation in such a natural way, so certain that there could be no serious question of fact between us, that I felt myself placed in the weakest of positions.
+
+"By this time you will fully understand, sir," he said, "that what troubles me so dreadfully is the question: what does the spectre mean?"
+
+I was not sure, I told him, that I did fully understand.
+
+"What is it warning against?" he said thoughtfully, with his eyes on the fire, and only sometimes turning them on me. "What is the danger? Where is the danger? There is danger hanging over the line somewhere. Some dreadful calamity will happen. It is not to be doubted this third time, after what has gone before. But surely this is a cruel haunting of me. What can I do?"
+
+He pulled out his handkerchief and wiped the drops from his heated forehead.
+
+"If I telegraph Danger, on either side of me, or on both, I can give no reason for it. I should get into trouble and do no good. They would think I was mad. This is the way it would work. Message: 'Danger! Take care!' Answer: 'What danger? Where?' Message: 'Don't know. But, for God's sake, take care!' They would dismiss me. What else could they do?"
+
+His pain of mind was most pitiable to see. It was the mental torture of a conscientious man, oppressed beyond endurance by an unintelligible responsibility involving life.
+
+"When it first stood under the danger-light," he went on, putting his dark hair back from his head, "why not tell me where that accident was to happen, if it must happen? Why not tell me how it could be averted, if it could have been averted? When on its second coming it hid its face, why not tell me instead: 'She is going to die. Let them keep her at home'? If it came, on those two occasions, only to show me that its warnings were true, and so to prepare me for the third, why not warn me plainly now? And I, Lord help me! A mere poor signalman on this lonely station! Why not go to somebody with credit to be believed, and power to act?"
+
+When I saw him in this state, I saw that for the poor man's sake, as well as for the public safety, what I had to do for the time was to calm his mind. I stayed with him until two in the morning, and I promised to come again. I had resolved to visit the wisest doctor I could hear of, and to take his opinion.
+? Why didn't the signalman telegraph a warning? | He could not explain what the danger was | The telegraph was broken | He was lazy
+> I promised to come back the next evening. I walked along the edge of the cutting, and I looked down at the mouth of the tunnel.
+~ unwilling: неохотно; dismal: унылый; advantage: преимущество; dreadfully: ужасно; dreadful: ужасный; calamity: бедствие; haunting: преследование (призраком); handkerchief: платок; wiped: вытер; forehead: лоб; dismiss: уволить; pitiable: жалкий; torture: пытка; conscientious: добросовестный; oppressed: подавленный; endurance: сил, терпение; unintelligible: непостижимый; involving: связанный с; averted: предотвращён; occasions: случаи; plainly: прямо; mere: всего лишь; credit: доверие; resolved: решил; doorway: дверной проём; doubted: сомневаться; warning: предупреждение; certain: уверенный; wisest: самый мудрый; signalman: сигнальщик; thoughtfully: задумчиво; telegraph: телеграфировать
+
+# The Danger-Light
+Next evening was a lovely evening, and I walked out early to enjoy it. The sun was not yet quite down when I crossed the field path near the top of the deep cutting. I would extend my walk for an hour, I said to myself, half an hour on and half an hour back, and it would then be time to go to my signalman's box.
+
+Before pursuing my stroll, I stepped to the edge, and mechanically looked down, from the point from which I had first seen him. I cannot describe the thrill that seized upon me when, close at the mouth of the tunnel, I saw the appearance of a man, with his left sleeve across his eyes, passionately waving his right arm.
+
+The nameless horror that oppressed me passed in a moment, for in a moment I saw that this appearance of a man was a man indeed, and that there was a little group of other men, standing at a short distance, to whom he seemed to be rehearsing the gesture he made. The danger-light was not yet lighted. Against its post a little low hut, entirely new to me, had been made of some wooden supports and canvas. It looked no bigger than a bed.
+
+With an irresistible sense that something was wrong, I went down the path with all the speed I could make.
+
+"What is the matter?" I asked the men.
+
+"Signalman killed this morning, sir."
+
+"Not the man belonging to that box?"
+
+"Yes, sir."
+
+"Not the man I know?"
+
+"You will recognise him, sir, if you knew him," said the man who spoke for the others, solemnly uncovering his own head, and raising an end of the canvas, "for his face is quite composed."
+
+"Oh, how did this happen, how did this happen?" I asked, turning from one to another as the hut closed in again.
+
+"He was cut down by an engine, sir. No man in England knew his work better. But somehow he was not clear of the outer rail. It was just at broad day. He had struck the light, and had the lamp in his hand. As the engine came out of the tunnel, his back was towards her, and she cut him down. That man drove her, and was showing how it happened. Show the gentleman, Tom."
+
+The man, who wore a rough dark dress, stepped back to his former place at the mouth of the tunnel.
+
+"Coming round the curve in the tunnel, sir," he said, "I saw him at the end, like as if I saw him down a perspective-glass. There was no time to check speed, and I knew him to be very careful. As he didn't seem to take heed of the whistle, I shut it off when we were running down upon him, and called to him as loud as I could call."
+
+"What did you say?"
+
+"I said, 'Below there! Look out! Look out! For God's sake, clear the way!'"
+
+I started.
+
+"Ah! it was a dreadful time, sir. I never left off calling to him. I put this arm before my eyes not to see, and I waved this arm to the last. But it was no use."
+
+Without prolonging the story to dwell on any one of its curious circumstances more than on any other, I may, in closing it, point out the coincidence that the warning of the engine-driver included not only the words which the unfortunate signalman had repeated to me as haunting him, but also the words which I myself, and only in my own mind, had attached to the gesture he had imitated.
+? Whose gesture had the signalman seen all that time? | The engine-driver's, on the day of his own death | His father's | The young lady's
+> The end. "For God's sake, clear the way!" Those words he had never told me. I had only thought them.
+~ extend: продлить; pursuing: продолжив; stroll: прогулка; mechanically: машинально; thrill: трепет; seized: охватил; passionately: страстно; nameless: безымянный; rehearsing: репетировал; gesture: жест; hut: навес, хижина; canvas: брезент; supports: подпорки; irresistible: непреодолимый; solemnly: торжественно; uncovering: обнажая; composed: спокойный; engine: паровоз; rail: рельс; curve: поворот; perspective-glass: подзорная труба; take heed: обращать внимание; prolonging: затягивая; dwell: останавливаться подробно; circumstances: обстоятельства; unfortunate: несчастный; haunting: преследующие; attached: связал; imitated: повторил; former: прежний; coincidence: совпадение; recognise: узнать; whistle: свисток; oppressed: угнетал; lighted: зажжён

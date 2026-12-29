@@ -59,7 +59,7 @@ internal fun ReaderExtras(page: String, titles: Map<String, String>, refreshed: 
                     LazyColumn(Modifier.heightIn(max = 360.dp)) {
                         items(results) { q ->
                             Column(Modifier.padding(vertical = 10.dp)) {
-                                Text(titles[q.book] ?: if (q.book.isBlank()) "Отдельный текст" else "Книга вне библиотеки",
+                                Text(titles[q.book] ?: if (q.book.isBlank()) "Отдельный текст" else if ('.' !in q.book) q.book else "Книга вне библиотеки",
                                     style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                                 if (q.chapter.isNotBlank()) Text(q.chapter, style = MaterialTheme.typography.labelMedium)
                                 androidx.compose.foundation.text.selection.SelectionContainer { Text("«${q.text}»") }

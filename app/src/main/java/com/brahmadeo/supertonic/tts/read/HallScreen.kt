@@ -1,0 +1,240 @@
+package com.brahmadeo.supertonic.tts.read
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.brahmadeo.supertonic.tts.utils.EbookManager
+import com.brahmadeo.supertonic.tts.utils.GoalCoach
+import java.io.File
+
+/** Where the screens lead. */
+internal class Nav(val go: (String) -> Unit, val back: () -> Unit, val listen: ((Story) -> Unit)?, val pickFile: (() -> Unit)?)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun Page(title: String, nav: Nav, content: @Composable (PaddingValues) -> Unit) = Scaffold(topBar = {
+    TopAppBar(title = { Text(title) }, navigationIcon = { IconButton(onClick = nav.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад") } })
+}) { content(it) }
+
+/** The hall: how things stand in the dungeon, the next room, what to read by the reader's level, the folders. */
+@Composable
+internal fun HallScreen(nav: Nav, tick: Int) {
+    val c = LocalContext.current
+    class Data(val q: Quest, val piece: Piece?, val known: Int, val tested: Boolean, val you: List<Pair<Story, Float>>, val all: List<Story>, val own: Int)
+    var d by remember { mutableStateOf<Data?>(null) }
+    LaunchedEffect(tick) {
+        val st = ReadStore
+        d = Data(st.quest(c), st.current(c)?.let { st.piece(c, it) }, st.known(c), st.tested(c), st.forYou(c), st.stories(c), EbookManager.getRecentBooks(c).count { !it.path.endsWith(".pdf", true) && File(it.path).isFile })
+    }
+    Page("Читать", nav) { pad ->
+        val x = d ?: return@Page
+        LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 32.dp)) {
+            item { Dungeon(x.q, x.piece, x.you.firstOrNull()?.first, nav) }
+            item { Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(if (x.tested) "Словарь: около ${thousands(x.known)} слов" else "Какой у вас уровень?", style = MaterialTheme.typography.titleMedium)
+                    Text(if (x.tested) "Уровень ${Stock.level(x.known)}. Растёт, пока вы читаете." else "Минута на проверку, и книги подберутся под вас.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (x.tested) TextButton({ nav.go("test") }) { Text("Проверить") } else FilledTonalButton({ nav.go("test") }) { Text("Проверить") }
+            } }
+            if (x.you.isNotEmpty()) { item { Heading("Подходит вам") }
+                item { LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { items(x.you.take(8), key = { it.first.id }) { (s, share) ->
+                    Column(Modifier.width(118.dp).clickable { nav.go("story:${s.id}") }) {
+                        StoryCover(s, Modifier.fillMaxWidth(), ReadStore.read(c, s.id) / s.episodes.size.toFloat())
+                        Text("${s.level}, ${Fit.of(share).label}", style = MaterialTheme.typography.labelLarge, color = fitColor(Fit.of(share)), modifier = Modifier.padding(top = 8.dp), maxLines = 1)
+                        Text(form(s.episodes.size, "серия", "серии", "серий"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    } } } } }
+            item { Heading("Папки") }
+            item { val read = x.all.count { it.id in x.q.relics }
+                Way("bookshelf", "Адаптированная литература", form(x.all.size, "история", "истории", "историй") + " от A1 до B2" + if (read > 0) ", прочитано $read" else "", { nav.go("shelf") }) }
+            item { Way("open-book", "Мои книги сериями", if (x.own == 0) "Добавьте книгу, и она разделится на части по три минуты" else form(x.own, "книга", "книги", "книг") + " из библиотеки, частями по три минуты", { nav.go("own") }) }
+            item { Way("compass", "Что читать дальше", "Настоящие книги под ваш словарь", { nav.go("advice") }) }
+            item { Way("locked-chest", "Находки", "${x.q.bag.size} из ${LootCatalog.ALL.size}" + if (x.q.relics.isNotEmpty()) ", реликвий ${x.q.relics.size}" else "", { nav.go("bag") }) }
+        }
+    }
+}
+
+/** The dark panel at the top: the torch, the floor, the line that calls on, one button. */
+@Composable
+private fun Dungeon(q: Quest, x: Piece?, first: Story?, nav: Nav) {
+    val now = ReadStore.today(); val t = q.torchOn(now); val today = q.todayOn(now); val floor = LootCatalog.floor(if (q.guardWaits) q.floor - 1 else q.floor)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).clip(RoundedCornerShape(28.dp)).background(Night.stone).padding(20.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Torch(58.dp, t > 0)
+            Column(Modifier.padding(start = 10.dp).weight(1f)) {
+                Text(when { t > 0 -> "Факел горит $t ${GoalCoach.days(t)}"; q.rooms > 0 -> "Факел погас"; else -> "Подземелье библиотеки" }, style = MaterialTheme.typography.titleLarge, color = Night.text)
+                Text(when {
+                    q.rooms == 0 -> "Прочитали серию, прошли комнату"
+                    t == 0 -> "Одна серия, и он снова загорится"
+                    today > 0 -> "Сегодня уже ${form(today, "комната", "комнаты", "комнат")}"
+                    q.day < now - 1 -> "Держится на масле, загляните сегодня"
+                    else -> "Сегодня вы ещё не спускались"
+                }, style = MaterialTheme.typography.bodyMedium, color = Night.muted)
+            }
+        }
+        FloorMap(q, Modifier.padding(top = 16.dp))
+        Row(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            Text("Этаж ${(if (q.guardWaits) q.floor - 1 else q.floor) + 1}. ${floor.name}", style = MaterialTheme.typography.bodyMedium, color = Night.muted, modifier = Modifier.weight(1f).padding(end = 12.dp))
+            Text(if (q.guardWaits) "у стража" else if (q.toChest == 1) "здесь сундук" else "до сундука ${q.toChest}", style = MaterialTheme.typography.bodyMedium, color = Night.flame)
+        }
+        if (q.guardWaits) OutlinedButton({ nav.go("guard") }, Modifier.fillMaxWidth().padding(top = 14.dp).height(50.dp), shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Night.flame)) {
+            Glyph(floor.icon, 22.dp, Night.flame); Text("Выйти к стражу", color = Night.flame, modifier = Modifier.padding(start = 10.dp)) }
+        if (x != null) {
+            // the line itself is the invitation; at the very start of a book — what it is about
+            val line = ReadStore.hook(LocalContext.current)?.takeIf { it.first == x.book }?.second?.ifEmpty { null } ?: x.story?.about ?: x.paragraphs.firstOrNull()?.let { Episodes.opening(it, 0) }.orEmpty()
+            Text(x.book, style = MaterialTheme.typography.labelLarge, color = Night.muted, modifier = Modifier.padding(top = 20.dp))
+            Text(line, style = serif(21, 29, Night.text), maxLines = 5, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
+            FireButton({ nav.go("read:${x.key}") }, Modifier.fillMaxWidth().padding(top = 16.dp)) { Text("Читать, ${form(x.minutes, "минута", "минуты", "минут")}", style = MaterialTheme.typography.titleMedium) }
+        } else if (first != null) {
+            Text(first.about, style = serif(21, 29, Night.text), modifier = Modifier.padding(top = 20.dp))
+            FireButton({ nav.go("story:${first.id}") }, Modifier.fillMaxWidth().padding(top = 16.dp)) { Text(if (q.rooms == 0) "Начать с этой истории" else "Взять эту историю", style = MaterialTheme.typography.titleMedium) }
+        }
+    }
+}
+
+/** «Адаптированная литература»: the stories by levels, with how each suits the reader. */
+@Composable
+internal fun ShelfScreen(nav: Nav, tick: Int) {
+    val c = LocalContext.current; var d by remember { mutableStateOf<List<Pair<Story, Float>>?>(null) }
+    LaunchedEffect(tick) { val k = ReadStore.known(c); d = ReadStore.stories(c).map { it to ReadStore.mix(c, it).share(k) } }
+    val mine = Stock.level(ReadStore.known(c))
+    Page("Адаптированная литература", nav) { pad -> LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 32.dp)) {
+        for ((level, list) in d.orEmpty().groupBy { it.first.level }) {
+            item(key = level) { Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(level, style = MaterialTheme.typography.headlineSmall); Text(LEVELS[level].orEmpty() + if (level == mine) ". Ваш уровень" else "", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp)) } }
+            items(list, key = { it.first.id }) { (s, share) -> StoryRow(s, share, ReadStore.read(c, s.id)) { nav.go("story:${s.id}") } }
+        }
+    } }
+}
+private val LEVELS = mapOf("A1" to "самые простые слова", "A2" to "простые фразы, много диалогов", "B1" to "почти настоящий язык", "B2" to "близко к оригиналу")
+
+@Composable
+private fun StoryRow(s: Story, share: Float, read: Int, onClick: () -> Unit) = Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+    StoryCover(s, Modifier.width(62.dp), read / s.episodes.size.toFloat())
+    Column(Modifier.padding(start = 16.dp).weight(1f)) {
+        Text(s.ru, style = MaterialTheme.typography.titleMedium)
+        Text("${s.kind}, ${form(s.episodes.size, "серия", "серии", "серий")}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(if (read >= s.episodes.size) "прочитана" else if (read > 0) "вы на серии ${read + 1}" else fitLine(share), style = MaterialTheme.typography.bodyMedium, color = if (read > 0) MaterialTheme.colorScheme.primary else fitColor(Fit.of(share)))
+    }
+}
+
+/** A story's page: what it is, its episodes; the ones read can be opened again. */
+@Composable
+internal fun StoryScreen(id: String, nav: Nav, tick: Int) {
+    val c = LocalContext.current; var s by remember { mutableStateOf<Story?>(null) }; var share by remember { mutableStateOf(0f) }
+    LaunchedEffect(id) { s = ReadStore.stories(c).firstOrNull { it.id == id }?.also { share = ReadStore.mix(c, it).share(ReadStore.known(c)) } }
+    val x = s; val read = remember(tick, x) { x?.let { ReadStore.read(c, it.id) } ?: 0 }
+    Page("", nav) { pad -> if (x != null) LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 32.dp)) {
+        item { Row(Modifier.padding(horizontal = 20.dp)) {
+            StoryCover(x, Modifier.width(132.dp), big = false)
+            Column(Modifier.padding(start = 18.dp).weight(1f)) {
+                Text(x.ru, style = MaterialTheme.typography.headlineSmall)
+                Text("${x.level}, ${x.kind}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                Text(x.by, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(fitLine(share), style = MaterialTheme.typography.titleSmall, color = fitColor(Fit.of(share)), modifier = Modifier.padding(top = 10.dp))
+                Text("${form(x.episodes.size, "серия", "серии", "серий")}, всего ${x.minutes} мин", style = MaterialTheme.typography.bodyMedium)
+            }
+        } }
+        item { Text(x.about, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) }
+        item { Column(Modifier.padding(horizontal = 20.dp)) {
+            FireButton({ ReadStore.choose(c, "s:${x.id}", x.title, x.episodes.getOrNull(read - 1)?.hook?.takeIf { read < x.episodes.size } ?: x.about); nav.go("read:s:${x.id}") }, Modifier.fillMaxWidth()) { Text(when { read == 0 -> "Начать"; read >= x.episodes.size -> "Читать заново"; else -> "Читать серию ${read + 1}" }, style = MaterialTheme.typography.titleMedium) }
+            nav.listen?.let { l -> OutlinedButton({ l(x) }, Modifier.fillMaxWidth().padding(top = 10.dp).height(50.dp), shape = RoundedCornerShape(16.dp)) { Text("Слушать в плеере по ролям") } }
+        } }
+        item { Heading("Серии") }
+        items(x.episodes.size) { i -> val done = i < read; val here = i == read
+            Row(Modifier.fillMaxWidth().clickable(enabled = done || here) { nav.go(if (done) "again:${x.id}:$i" else "read:s:${x.id}") }.padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("${i + 1}", style = MaterialTheme.typography.titleMedium, color = if (here) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(36.dp))
+                Text(if (done || here) x.episodes[i].title else "Закрыто", style = serif(17, 23, if (done || here) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline), modifier = Modifier.weight(1f))
+                Text(if (done) "прочитана" else "${x.episodes[i].minutes} мин", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    } }
+}
+
+/** «Мои книги сериями»: the library's own books, with how they suit the reader. */
+@Composable
+internal fun OwnScreen(nav: Nav, tick: Int) {
+    val c = LocalContext.current; var list by remember { mutableStateOf<List<ReadStore.Own>?>(null) }
+    LaunchedEffect(tick) {
+        val b = EbookManager.getRecentBooks(c).filter { !it.path.endsWith(".pdf", true) && File(it.path).isFile }.map { ReadStore.Own(it.path, EbookManager.displayTitle(c, it) ?: "Без названия", ReadStore.ownMix(c, it.path)) }
+        list = b
+        for (x in b) if (x.mix == null) { val m = ReadStore.countOwn(c, x.path) ?: Words.Mix(IntArray(141), 0); list = list?.map { if (it.path == x.path) ReadStore.Own(it.path, it.title, m) else it } }
+    }
+    val known = ReadStore.known(c)
+    Page("Мои книги сериями", nav) { pad -> LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 32.dp)) {
+        item { Text("Глава делится на части минуты по три, и каждая обрывается там, где интереснее. Место общее с плеером: можно читать глазами, а продолжить на слух.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) }
+        val l = list
+        if (l != null && l.isEmpty()) item { Column(Modifier.padding(20.dp)) { Text("В библиотеке пока нет книг. Подойдут EPUB, FB2 и TXT.", style = MaterialTheme.typography.bodyLarge)
+            nav.pickFile?.let { p -> FilledTonalButton(p, Modifier.padding(top = 14.dp)) { Text("Добавить книгу") } } } }
+        items(l.orEmpty(), key = { it.path }) { x -> val m = x.mix; val foreign = m != null && m.total == 0
+            Row(Modifier.fillMaxWidth().clickable(enabled = !foreign) { ReadStore.choose(c, "b:${x.path}", x.title, ""); nav.go("read:b:${x.path}") }.padding(horizontal = 20.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(x.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    val f = m?.takeIf { !foreign }?.share(known)
+                    Text(if (m == null) "Считаю знакомые слова…" else if (foreign) "Не на английском" else fitLine(f!!), style = MaterialTheme.typography.bodyMedium, color = if (f != null) fitColor(Fit.of(f)) else MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (!foreign) TextButton({ ReadStore.choose(c, "b:${x.path}", x.title, ""); nav.go("read:b:${x.path}") }) { Text("Читать") }
+            }
+        }
+    } }
+}
+
+/** «Что читать дальше»: real books, the ones within reach first. */
+@Composable
+internal fun AdviceScreen(nav: Nav) {
+    val c = LocalContext.current; val known = ReadStore.known(c); var d by remember { mutableStateOf<List<ReadStore.Advice>>(emptyList()) }
+    LaunchedEffect(Unit) { d = ReadStore.advice(c) }
+    Page("Что читать дальше", nav) { pad -> LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 32.dp)) {
+        item { Text("Это обычные издания: купите или возьмите в библиотеке, потом добавьте файл сюда. Сколько слов нужно, оценено примерно.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) }
+        val parts = listOf("По силам сейчас" to d.filter { it.need <= known * 1.15f }.sortedByDescending { it.need }.take(8), "Следующий шаг" to d.filter { it.need > known * 1.15f && it.need <= known * 1.8f }, "На вырост" to d.filter { it.need > known * 1.8f })
+        for ((name, list) in parts) if (list.isNotEmpty()) {
+            item(key = name) { Heading(name) }
+            items(list, key = { it.title + it.by }) { b -> Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp)) {
+                Text(b.title, style = serif(19, 25, MaterialTheme.colorScheme.onSurface))
+                Text("${b.by}. ${b.kind}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(b.why, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 4.dp))
+                Text("около ${thousands(b.need)} слов", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp))
+            }; HorizontalDivider(Modifier.padding(horizontal = 20.dp)) }
+        }
+        nav.pickFile?.let { p -> item { FilledTonalButton(p, Modifier.padding(20.dp)) { Text("Добавить книгу из файла") } } }
+    } }
+}

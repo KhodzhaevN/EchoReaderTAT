@@ -88,6 +88,17 @@ object ReadingTools {
         }
         pending += ms
     }
+    /**
+     * EchoReaderTAT: read by eye («Читать»), not by the voice — the same minutes of the day, the goal, the medals.
+     * [path] — the reader's own book, if it was one: its own minutes too.
+     */
+    @Synchronized fun eyes(c: Context, ms: Long, path: String? = null) {
+        if (ms <= 0) return
+        val p = prefs(c); val now = LocalDate.now().toString(); val hk = "hr:" + now.take(7) + ":" + java.time.LocalTime.now().hour
+        p.edit().putLong("ms:$now", p.getLong("ms:$now", 0) + ms).putLong(hk, p.getLong(hk, 0) + ms).apply()
+        if (path != null) BookAch.onListened(c, ms, path) else Achievements.onListened(c)
+        GoalCoach.onListened(c)
+    }
     @Synchronized fun finish(c: Context, book: String) {
         val key = "done:" + LocalDate.now()
         val p = prefs(c)
