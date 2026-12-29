@@ -56,7 +56,7 @@ In the mirror she sees a girl with short hair. She looks like a boy from school.
 "Please, God," she says, "make him think that I am still pretty."
 
 Then she hears his feet on the stairs.
-? What does Della buy? | A chain for Jim's watch | A new coat | A gold watch
+? What does Della buy? | A chain for Jim's watch | A warm coat for Jim | A gold watch with a chain
 > Jim is on the stairs. The door opens. He looks at Della, and he does not say a word.
 ~ watch: часы (наручные или карманные); knees: колени; tears: слёзы; carpet: ковёр; sign: вывеска; chain: цепочка; pretty: симпатичная; stairs: лестница
 
@@ -84,7 +84,7 @@ Then Jim wakes up. He puts his arms around his Della. He takes a small box from 
 Della opens it with quick white fingers. She cries out with joy.
 
 And then she begins to cry.
-? Why does Jim look so strange? | He has a present for her hair | He does not love her now | He is ill
+? Why does Jim look so strange? | He has a present for her hair | He does not love her any more | He has no money for food
 > Della opens the box, and she cries with joy. Then she just cries. What is in the box?
 ~ thin: худой; serious: серьёзный; joy: радость; grow: расти; sold: продала; fingers: пальцы; merry: весёлый (Merry Christmas — с Рождеством)
 
@@ -95,7 +95,7 @@ And now they are hers. But the long brown hair is gone.
 
 She holds them to her heart. She looks up with wet eyes and smiles. "My hair grows so fast, Jim!"
 
-Then she jumps up like a little cat. "Oh, oh! You don't see your present!" She holds out her hand. The chain is bright, like her eyes. "Isn't it beautiful, Jim? Give me your watch. I want to see it on your watch."
+Then she jumps up like a little cat. "Oh! But you haven't seen your present!" She holds out her hand. The chain is bright, like her eyes. "Isn't it beautiful, Jim? Give me your watch. I want to see it on your watch."
 
 But Jim does not give it to her. He sits down on the old bed, puts his hands behind his head, and smiles.
 
@@ -104,6 +104,6 @@ But Jim does not give it to her. He sits down on the old bed, puts his hands beh
 So here is a story about two foolish children. They give away the best things in their home, and each does it for the other.
 
 But listen to the last word. Of all the people who give presents, these two are the wisest.
-? What does Jim sell? | His gold watch | His coat | The combs
+? What did Jim sell? | His watch | His old coat | The new combs
 > The end. Some presents you cannot use. And they are the best ones.
 ~ combs: гребни; expensive: дорогой; foolish: глупый; wisest: самые мудрые; hoped: надеялась; holds out: протягивает; chain: цепочка

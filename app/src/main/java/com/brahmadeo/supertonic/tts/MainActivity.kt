@@ -17,6 +17,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.remember
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -267,26 +268,32 @@ class MainActivity : ComponentActivity() {
         setContent {
             SupertonicTheme(voiceFile = viewModel.selectedVoiceFile.value) {
                 com.brahmadeo.supertonic.tts.ui.AchPopHost()
-                if (choosingVoice.value) {
-                    com.brahmadeo.supertonic.tts.ui.FirstVoiceScreen(
-                        lifecycle = lifecycle,
-                        onTera = { choosePack(false) },
-                        onVanya = { choosePack(true) }
-                    )
-                } else if (viewModel.isDownloading.value) {
-                    DownloadScreen(
-                        small = vanyaInstead.value,
-                        onChooseAgain = {
-                            cancelPack()
-                            viewModel.isDownloading.value = false
-                            choosingVoice.value = true
-                        },
-                        status = viewModel.downloadStatus.value,
-                        progress = viewModel.downloadProgress.floatValue,
-                        error = viewModel.downloadError.value,
-                        onRetry = { if (vanyaInstead.value) startVanyaInstead() else startDownload() },
-                        onVanya = if (vanyaInstead.value) null else ({ startVanyaInstead() })
-                    )
+                // the voices are a long way to come: the stories need none of them and can be read at once
+                if (choosingVoice.value || viewModel.isDownloading.value) androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.fillMaxSize()) {
+                    androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.weight(1f)) {
+                    if (choosingVoice.value) {
+                            com.brahmadeo.supertonic.tts.ui.FirstVoiceScreen(
+                                lifecycle = lifecycle,
+                                onTera = { choosePack(false) },
+                                onVanya = { choosePack(true) }
+                            )
+                    } else {
+                            DownloadScreen(
+                                small = vanyaInstead.value,
+                                onChooseAgain = {
+                                    cancelPack()
+                                    viewModel.isDownloading.value = false
+                                    choosingVoice.value = true
+                                },
+                                status = viewModel.downloadStatus.value,
+                                progress = viewModel.downloadProgress.floatValue,
+                                error = viewModel.downloadError.value,
+                                onRetry = { if (vanyaInstead.value) startVanyaInstead() else startDownload() },
+                                onVanya = if (vanyaInstead.value) null else ({ startVanyaInstead() })
+                            )
+                        }
+                    }
+                    com.brahmadeo.supertonic.tts.read.ReadMeanwhile { startActivity(com.brahmadeo.supertonic.tts.read.ReadActivity.intent(this@MainActivity)) }
                 } else {
                     if (viewModel.showQueueDialog.value) {
                         androidx.compose.material3.AlertDialog(

@@ -1,0 +1,202 @@
+title: The Invisible Man
+ru: Человек-невидимка
+level: B1
+kind: Фантастический триллер
+by: По роману Герберта Уэллса
+icon: bandaged
+color: 4A4F5A
+about: Зимой в деревенской гостинице появляется постоялец, забинтованный с головы до ног. Он никогда не снимает перчаток. Потом выясняется, что снимать их не с чего.
+relic: spectacles | The Blue Glasses | Синие очки | За ними никого нет. В самом прямом смысле.
+
+# The Man in Bandages
+The stranger came on foot, through the snow, on the coldest day of February. He was carrying a small black bag. He was covered from head to foot, and his soft hat hid every part of his face except the shining end of his nose. He walked into the Coach and Horses more dead than alive.
+"A fire!" he cried. "A room and a fire!" And he threw two gold coins on the table.
+Mrs Hall, who owned the inn, had never had a guest in the winter before. She lit the fire herself and went to cook him some lunch. When she came back, he was still wearing his hat and his coat. He was standing at the window with his back to her, and the snow on his shoulders was melting and running down on her carpet.
+"Can I take your hat and coat, sir," she said, "and dry them in the kitchen?"
+"No," he said, without turning round.
+She saw that he had big blue glasses with sides on them, and a thick beard over his collar. "As you like, sir," she said. "The room will soon be warm."
+When she brought him the mustard, she knocked and went straight in. The stranger moved so quickly that she saw only something white disappear behind the table. He had taken off his hat and coat at last. He was holding a napkin over the lower part of his face, but that was not what frightened Mrs Hall. All his forehead above the blue glasses was covered by a white bandage. Another one covered his ears. There was not a piece of his face to be seen except his pink, sharp nose.
+"Leave the hat," he said through the napkin.
+"The poor man," she said in the kitchen. "He has had an accident, or an operation, or something. What a shock those bandages gave me!"
+Later she came to take the plates away. The stranger was sitting by the fire in the half-dark, smoking a pipe. For one second, before he pulled up his scarf, she thought that she saw an enormous open mouth, a mouth that went right across the lower half of his face.
+"It was the shadows," Mrs Hall told herself on the stairs. "It must have been the shadows."
+But that night she dreamed of huge white heads like turnips, on very long necks, and with great black eyes. She was a sensible woman. She turned over and went to sleep again.
+? What could Mrs Hall see of the stranger's face? | Only his pink nose | Only his black eyes | Nothing but his beard
+> The next day his luggage came. There were books in it, and there were hundreds and hundreds of bottles. And there was a dog in the street that did not like him.
+~ luggage: багаж; inn: постоялый двор, гостиница; bandages, bandage: бинты, бинт; melting: таяли; carpet: ковёр; collar: воротник; mustard: горчица; napkin: салфетка; forehead: лоб; accident: несчастный случай; scarf: шарф; pipe: трубка; shadows: тени; turnips: репы; sensible: разумная; frightened: испугало; owned: держала; huge: огромные; lower: нижняя; beard: борода
+
+# Bottles
+The driver's dog saw him first. It had been lying quietly under the cart. When the stranger came down the steps in his hat and his gloves, the hair on its back stood up. It jumped and bit his hand, and then it got him by the leg.
+They heard the cloth tear. The driver shouted and took his whip. The stranger looked down at his torn glove and his torn trousers, turned round, and ran up the stairs to his room.
+"He's been bitten," said Mr Hall, and he went after him, because he was a kind man. The door was not quite closed. He pushed it open. The curtains were shut, and it was very dark. He saw a strange thing, something like an arm without a hand, waving at him. Then he was hit hard in the chest and pushed out, and the door was locked in his face. It all happened so fast that he had no time to understand it.
+"He doesn't want any help," he told the others in the street. He did not say what he had seen. He was not sure that he had seen it.
+"I'll tell you something," said the driver. "I saw his leg through the hole in his trousers. You'd expect to see something pink, wouldn't you? Well, there was nothing pink there. It was just dark, like the inside of a box. And his nose is as pink as paint! That man has been put together out of pieces, I tell you!"
+The stranger unpacked his bottles that same afternoon. There were small fat bottles and tall thin bottles, blue ones and green ones, and bottles with *Poison* on them. He put them on the table, on the shelves, on the floor and by the window, and at once he began to work. When Mrs Hall brought his dinner, he had taken off his glasses. He put them on again very quickly, but it had seemed to her that his eyes were quite empty.
+"I wish that you would knock," he said. "My work is extremely important. I can't be disturbed."
+"Certainly, sir. You can lock the door, if you like."
+"That's a good idea," said the stranger.
+All that afternoon he worked behind the locked door. Only once Mrs Hall heard the sound of a table being hit, and glass breaking on the floor, and then quick steps, up and down, up and down.
+"I can't go on!" he was shouting. "I can't! Three hundred thousand, four hundred thousand! It will take me all my life! Patience! Patience, you fool!"
+? What did the driver see through the hole in the trousers? | Darkness instead of a leg | A deep red bite of a dog | A strong leg, pink as paint
+> Mr Cuss, the village doctor, could not live without knowing. One day in April he knocked at the stranger's door. Ten minutes later he ran out into the street with no hat, and his face was as white as paper.
+~ cart: повозка; gloves, glove: перчатки, перчатка; bit: укусила; bitten: укушен; tear: рвётся; torn: порванная, порванные; whip: кнут; curtains: занавески; waving: машущая; chest: грудь; locked: запертой; unpacked: распаковал; poison: яд; shelves: полки; disturbed: отвлекать; patience: терпение; fool: дурак; seemed: показалось; extremely: чрезвычайно
+
+# The Empty Sleeve
+The doctor did not stop until he reached the house of his friend Mr Bunting, the vicar.
+"Am I mad?" he said, when he had fallen into a chair. "Do I look like a madman?"
+"What has happened?" asked the vicar.
+"Give me something to drink, and I'll tell you."
+When he had drunk it, he felt a little better.
+"I went to see that man at the inn," he said. "I asked him to give some money for our hospital. He was sitting there with his hands in his pockets, and he had a cold. He was sniffing all the time. And I was looking at his bottles, of course, and I asked him if he was doing some kind of research. He said yes. A long research? 'A terribly long one,' he said, and then he became angry, and it all came out. He had had a recipe, five important lines on a piece of paper. He put it down on the table for a moment, and the wind from the window took it and blew it into the fire. He saw it go up the chimney. And when he was telling me that, he lifted his arm. Like this."
+"Yes?"
+"There was no hand. It was just an empty sleeve! I thought that he had lost his arm, poor man. But then I thought, there's something odd in that. What keeps the sleeve up, if there's nothing in it? And there *was* nothing in it, I tell you! I could see right down it to the elbow. 'Good God!' I said. He stopped. He looked at me with those blue glasses, and then he looked at his sleeve."
+"Well?"
+"That's all. He didn't say a word. He put the sleeve back into his pocket, very quickly. 'How can you move an empty sleeve like that?' I asked. 'You saw that it was empty?' he said. He stood up, and he came to me with three slow steps, and he took the sleeve out of his pocket again. He held it up to my face, as if he wanted to show it to me. Nearer and nearer it came. It was the strangest thing in the world, to see an empty sleeve coming at you like that. And then..."
+"And then?"
+"Something," said the doctor, "and it felt exactly like a finger and a thumb, took me by the nose."
+Mr Bunting began to laugh.
+"There wasn't anything there!" cried the doctor, and his voice became very high. "You can laugh! But I hit his arm, and it felt like an arm. And there was no arm there!"
+? How had the stranger lost his recipe? | The wind blew it into the fire | A dog tore it to pieces | The doctor stole it from him
+> The vicar stopped laughing. That same week, at four o'clock in the morning, he heard somebody in his study. Somebody was counting his money. And somebody sneezed.
+~ sleeve: рукав; vicar: священник; sniffing: шмыгал носом; research: исследование; recipe: рецепт, формула; chimney: дымоход; lifted: поднял; elbow: локоть; thumb: большой палец; exactly: точь-в-точь; odd: странное; madman: сумасшедший; study: кабинет; sneezed: чихнул; blew: сдул; nearer: ближе; pockets, pocket: карманы, карман
+
+# Nobody in the Room
+Mr Bunting took the poker from the fireplace, and his wife took the candle. They went down the stairs very quietly, without shoes. There was a light in the study. They could hear a drawer opening, and then the sound of gold coins.
+"Stop!" shouted the vicar, and he ran in.
+The room was quite empty.
+There was a candle burning on the desk. The drawer was open, and the housekeeping money was gone. They looked behind the curtains. They looked up the chimney, and under the table. "I could swear..." said Mr Bunting. "The candle," said his wife. "Who lit the candle?"
+There was a loud sneeze in the passage. They ran out, and they were just in time to see the back door open by itself, and then close again with a bang. Outside, it was beginning to get light. There was nobody in the garden.
+Now, at the inn, the stranger had not paid his bill for three weeks. That morning he shouted for his breakfast, but Mrs Hall did not bring it. At eleven o'clock he came down to the bar himself, very angry.
+"Why haven't I had my breakfast?" he asked. "Do you think that I can live without eating?"
+"Why hasn't my bill been paid?" said Mrs Hall. "That's what I want to know."
+"I told you three days ago that I was waiting for some money. But I have found some, as it happens..."
+"I wonder where you *found* it," said Mrs Hall. Half of the village was in the bar, and everybody had heard about the vicar's drawer. She felt very brave. "And before I take any money or get any breakfasts, there are one or two things that you will tell me. I want to know what you've been doing to my chair upstairs. I want to know how you come into a room when nobody has seen you go out of it. People in this house come in by the doors, and you don't, and I want to know how you do it. And I want to know..."
+The stranger lifted his hands in their gloves, and he hit the floor with his foot so hard that she stopped.
+"You don't understand," he said, "who I am, or what I am. I'll show you! By heaven, I'll show you!"
+He put his open hand over his face, and then he took it away. In the middle of his face there was a black hole.
+"Here," he said, and he put something into Mrs Hall's hand. She took it, because she was looking at his face. Then she looked down, and she screamed, and she dropped it. It rolled across the floor.
+It was his nose, pink and shining. It was made of paper.
+? What did Mrs Hall find in her hand? | A nose made of paper | A piece of real gold | A letter from the vicar
+> Then he took off his glasses. He took off his hat, and he began to pull at the bandages. Everybody was ready for something horrible. They were not ready for nothing.
+~ poker: кочерга; fireplace: камин; drawer: ящик стола; coins: монеты; housekeeping: хозяйственные; swear: поклясться; sneeze: чих; passage: коридор; bang: грохот; bill: счёт; brave: храбрая; horrible: ужасный; dropped: уронила; rolled: покатился; by heaven: клянусь небом; wonder: интересно, хотела бы знать; screamed: закричала; candle: свеча
+
+# The Arrest of a Coat
+They had expected scars, or some terrible illness. But under the bandages there was nothing at all. The man who stood there, shouting something at them, was a solid figure as far as the collar of his coat. And above that there was only air.
+Everybody ran. They fell over each other on the steps, and Mrs Hall fell over all of them. In a minute the street was full of people, and everybody was talking about the man without a head.
+Then the policeman came. His name was Jaffers, and he had a paper with him that had been signed by the judge. It was about the vicar's money.
+"Head or no head," said Jaffers, "I've got to arrest him, and arrest him I will."
+They went in, one behind the other. In the half-dark room a figure was sitting at the table. It had a piece of bread in one glove and some cheese in the other.
+"What's this?" said an angry voice from above the collar.
+"You're a strange one, mister," said Jaffers. "But the paper says 'body'. It doesn't say anything about a head."
+The figure pulled off its glove and hit him in the face with it. In the next moment Jaffers had him by the arm, the arm that could not be seen. The table went over, and the plates broke, and they rolled on the floor together, and three other men threw themselves on top.
+"I give up!" cried the voice. The figure stood up, breathing hard. It was the strangest thing to hear, because the breath came out of nowhere. "The fact is that I'm all here, head, hands, legs and all the rest of it. But I'm invisible. It's not very pleasant, but it's true. That isn't a crime, is it?"
+"No," said Jaffers. "But the vicar's money is. I'm not here about what I can't see. I'm here about what's missing."
+"Nonsense! I'll come with you. But no handcuffs."
+"It's the usual thing," said Jaffers, and he took them out.
+Suddenly the figure sat down. Before anybody understood what he was doing, he had kicked off his shoes, and his socks, and his trousers. Then he jumped up and threw off his coat.
+"Stop him!" shouted Jaffers. "Hold him! Once he gets his things off..."
+A white shirt was dancing in the middle of the room with nobody inside it. Everybody jumped at it. It turned itself over, like a shirt that somebody is pulling over his head. Jaffers caught it, and he only helped to take it off.
+"I've got him!" shouted somebody. "No, he's here!" shouted somebody else. Men were hitting each other in the doorway. Then there was a scream in the street, and an old woman was pushed over by the air.
+? Why did the man take off his clothes so fast? | Without them nobody could see him | They had begun to burn in the fight | The policeman had asked him to do it
+> A mile from the village, on the side of the road, a tramp called Marvel was looking at a pair of boots. "They're ugly," he said aloud. "Yes," said a voice, "but they're boots." Mr Marvel turned round. There was nobody there.
+~ arrest: арест, арестовать; scars: шрамы; solid: плотная; figure: фигура; collar: воротник; judge: судья; signed: подписана; invisible: невидимый; crime: преступление; missing: пропало; nonsense: вздор; handcuffs: наручники; usual: обычное; kicked off: сбросил; doorway: дверной проём; tramp: бродяга; boots: ботинки; breath: дыхание; give up: сдаюсь; pleasant: приятно; ugly: безобразные; aloud: вслух
+
+# A Voice on the Road
+"Am I drunk?" said Mr Marvel. "Have I been seeing things? Was I talking to myself?"
+"Don't be afraid," said the Voice.
+"Where are you?" said Mr Marvel, and he stood up. He looked at the empty road, and at the empty hills. "Are you under the ground?"
+"You think that I'm just imagination?" asked the Voice.
+"What else can you be?" said Mr Marvel, and he rubbed his neck.
+"Very well," said the Voice. "Then I'm going to throw stones at you until you think differently."
+A stone jumped up from the road all by itself. It hung in the air for a moment, and then it flew at Mr Marvel's foot. Another one hit him on the elbow. He began to run, fell over something that he could not see, and sat down in the grass.
+"Now," said the Voice, "am I imagination?"
+"I don't understand it," said Mr Marvel. "Stones that throw themselves! Stones that talk! Put yourself down. I give up."
+"It's very simple. I'm an invisible man. That's all. I'm a real man, solid, and I need food and drink and clothes. But I'm invisible. Do you see? Give me your hand."
+Mr Marvel felt fingers around his arm. He touched a chest, and then a face with a beard.
+"Well, I never!" he said. "This is better than a circus! And I can see a rabbit right through you, a mile away! There's not a bit of you... You haven't been eating bread and cheese, have you?"
+"You're quite right," said the Voice. "It takes some time to become a part of me."
+"It's horrible, in a way," said Mr Marvel.
+"I have chosen you," said the Voice. "I need you. You will be my helper. You'll get me clothes, and a place to sleep, and other things. Help me, and I'll do great things for you. An invisible man is a man of power." He stopped for a moment to sneeze, very loudly. "But if you betray me, if you don't do what I tell you..."
+He did not finish. But Mr Marvel felt the fingers on his shoulder, and he gave a small cry of terror.
+"I don't want to betray you," he said. "Just tell me what I have to do."
+So that evening Mr Marvel went back to the village. He took three thick books out of the stranger's room, while windows broke and people ran away from nothing. And the next day, in a town by the sea, he was seen again. He was sitting on a bench, a very unhappy man, with three books tied up in a tablecloth. And his pockets were full of money, which had come to him, handful after handful, along the walls and round the corners, by itself.
+? How did the Voice prove that it was real? | It threw stones at the tramp | It read aloud from three books | It gave the tramp some money
+> Mr Marvel thought for a long time about the money, and about the books, and about those fingers on his shoulder. And then he began to run. Behind him, on the hill road, something was running too.
+~ drunk: пьян; imagination: воображение; rubbed: потёр; elbow: локоть; solid: плотный; chest: грудь; beard: борода; circus: цирк; betray: предашь, предать; terror: ужас; tablecloth: скатерть; handful: пригоршня; bench: скамейка; power: власть, сила; hung: повисел; shoulder: плечо; prove: доказать; horrible: жутко; helper: помощник
+
+# The Bandage in the Air
+Doctor Kemp was working late in his study at the top of the hill. He was a tall young man with light hair, and he believed in science and in nothing else. He had read about the invisible man in the newspaper, and he had laughed.
+At about eleven he heard a shot from the inn at the bottom of the hill. Then the doorbell rang, but there was nobody at the door.
+It was two o'clock in the morning when he finished his work. On the way to his bedroom he noticed a dark spot on the floor. He touched it. It was blood. He looked at the handle of his bedroom door, and there was blood on it too.
+He opened the door. The bed was in disorder, as if somebody had been sitting on it, and the sheet had been torn.
+"Good heavens!" said a low voice. "Kemp!"
+Doctor Kemp did not believe in voices. He looked around the room. And then he saw it. Between him and the washstand, a bandage was hanging in the air. It was tied, and there was blood on it, and there was nothing inside it.
+"Kemp," said the bandage, "don't be afraid. I'm an invisible man."
+Kemp put out his hand, and he touched fingers. He jumped back. Something caught his arm, and pushed him down on the bed. A corner of the sheet was put into his mouth.
+"Lie still, you fool!" said the Voice in his ear. "Do you want to wake the house? Listen to me. I'm Griffin, from University College. You knew me, Kemp! I was younger than you, with white hair and red eyes. I won the prize for chemistry. I've made myself invisible, but I'm just an ordinary man."
+"Griffin?" said Kemp slowly, when he could speak. "What terrible thing has happened to you?"
+"Nothing terrible. It was science. But I'm hurt, Kemp, and I'm tired, and I'm hungry. Have you got any whisky?"
+The glass left Kemp's hand and stopped in the air, about half a metre from the chair. Then it turned over, and the whisky disappeared.
+Kemp gave him some clothes. He gave him some cold meat, and he watched the meat being eaten by nothing. He was a brave man, but his forehead was wet.
+"My helper has stolen my money," said the empty shirt. "He has stolen my books too, all my notes. When I find him, I'll kill him. Somebody shot at me tonight. I haven't slept for three days."
+"Sleep here, then," said Kemp.
+"I can't. How can I sleep? They all want to catch me. Kemp, give me your word that nobody will come in."
+"I give you my word," said Kemp.
+The door was locked in his face. He stood in the passage with his candle. "Am I dreaming?" he said. Then he went down to his study, took all the newspapers, and began to read again. This time he did not laugh.
+? Who was the invisible man? | A student that Kemp had known | A patient from Kemp's hospital | An old teacher of chemistry
+> *Man hit with iron bar. Woman hurt. Village in terror.* When the sun came up, Kemp was still reading. Then he wrote a short letter, and on it he put the name of the chief of police.
+~ science: наука; shot: выстрел, стрелял; spot: пятно; handle: ручка; disorder: беспорядок; sheet: простыня; torn: разорвана; washstand: умывальник; bandage: бинт; prize: премия; chemistry: химия; ordinary: обычный; whisky: виски; forehead: лоб; study: кабинет; iron bar: железный прут; terror: страх; chief: начальник; notes: записи; patient: пациент; passage: коридор; brave: храбрый; metre: метр
+
+# How It Was Done
+"Tell me everything," said Kemp at breakfast. He spoke slowly, because he wanted time. He kept looking at the window.
+"It's quite simple," said Griffin. An empty jacket was sitting opposite him, and a fork was going up and down. "Why can you see a glass? Because it breaks the light. Put the glass into water, and you can hardly see it. And what are we, Kemp? Blood, bones, hair. Everything in us can be made as clear as water, except the red of the blood and the black of the hair. I found out how. It took me three years. I was poor, and I had a professor who was always asking what I was doing. I needed money. So I took it from my father."
+He stopped for a moment.
+"The money wasn't his," he said. "When they asked for it, it broke his heart, and he died. I went to the funeral, and I thought about my work."
+Kemp said nothing.
+"First I tried it with a cat. It was a white cat that belonged to the old woman downstairs. After four hours there was nothing left of it but two little green eyes. They went away later. Then I did it to myself. I shall never forget that night, Kemp. It felt as if my whole body was on fire. In the morning I looked into the mirror, and I saw my hands become like cloudy glass. I saw the bones, and then they went too. At last there was nobody there. I set fire to the house, so that nobody could find my papers. And I walked out into the street, as free as the wind."
+"You set fire to the house!" said Kemp.
+"It was the only way. And then I found out what I had done. Listen, this is funny. It was January, and an invisible man can't wear clothes! I was cold. People walked into me, and cars almost killed me. It began to snow, and the snow lay on my shoulders. If I ate, everybody could see the food in me. My feet were wet, and I left footprints. Two small boys saw them. *Look, there are the feet of a ghost!* Half the street was running after me. And the dogs, Kemp! They don't need to see you. A dog always knew."
+"And then you went to the village," said Kemp, and he looked at the window again.
+"To find a way back. But I've changed my mind now. I was alone, and that was my mistake. A man can do nothing alone. But with you, Kemp, with a friend, with a house..." The fork stopped in the air. "We must begin to kill, Kemp. Not for fun. We'll take a town like this one, and we'll frighten it. We'll give orders. A Reign of Terror!"
+"I don't agree with you," said Kemp loudly. He had heard steps on the path.
+"What was that noise?" asked Griffin.
+? What did an invisible man have to live without? | Any clothes at all | Food of any kind | A friend and a dog
+> "Nothing," said Kemp. "I heard nothing." There was a silence. Then the empty jacket stood up. "Traitor!" screamed the voice, and it began to take off its clothes.
+~ opposite: напротив; hardly: едва; bones: кости; professor: профессор; funeral: похороны; mirror: зеркало; cloudy: мутное; set fire to: поджёг; footprints: следы; ghost: привидение; orders: приказы; reign of terror: царство террора; agree: согласен; steps: шаги; path: дорожка; traitor: предатель; jacket: пиджак; frighten: запугаем; fork: вилка; changed my mind: передумал
+
+# The Year One
+Kemp jumped back and pulled the door shut, but there was somebody very strong on the other side. The door was torn open. Cold fingers closed around his neck, and something threw him down the stairs, on top of the chief of police.
+"He's mad!" said Kemp, when they had got up. The front door had already closed with a bang. "He isn't human any more. He thinks only about himself. He has hurt people, and now he will kill them. We must stop him, Adye, this very day. He must eat, and he must sleep. He mustn't have a chance to do either. Every house must be locked. Every man must be on the roads. And we need dogs."
+By two o'clock in the afternoon the whole country was looking for one man whom nobody could see. The schools were closed, and the children had been sent home. Men went about in fours, with guns and sticks and dogs. All the trains travelled with locked doors.
+Nobody knows where Griffin was that day. But in the evening a quiet old man, Mr Wicksteed, was found dead by a gate, two hundred metres from his own house. He had been hit with an iron bar. He had never hurt anybody in his life. Perhaps he had only seen an iron bar moving by itself in the air, and had followed it.
+The next morning Kemp got a letter. It was written in pencil, on a dirty piece of paper.
+*You have been very clever,* it said. *You have hunted me for a whole day, and you tried to take away my night's sleep. But I have eaten, and I have slept, and the game is only beginning. This town does not belong to the Queen any more. It belongs to me, the Terror! This is day one of the year one of the new age, the Age of the Invisible Man. I am Invisible Man the First. To begin with, the rule will be easy. On the first day one man will be killed, as an example. His name is Kemp. He may lock himself in, he may hide, he may put guards around him. Death is coming. Do not help him, my people, or you will die too.*
+Kemp read the letter twice. "He means it," he said.
+He went from room to room and shut all the windows. He put a small gun into his pocket. Then he sat down in his study and looked out at the hot, empty hill.
+"He may be watching me now," he said.
+Something hit the wall just above the window. He jumped back.
+"I'm getting nervous," said Kemp. But it was a long time before he went near the window again.
+? What did the letter tell Kemp? | He would be the first to die | He had to leave the town at once | He could still be a friend
+> In the evening there was a crash of glass upstairs, and then another. Somebody was breaking the windows, one by one, all around the house. Nobody was there.
+~ torn: распахнута рывком; neck: шея; human: человек; chance: возможность; whom: которого; gate: калитка; iron bar: железный прут; hunted: охотились; queen: королева; age: эра; rule: правление; example: пример; guards: охрана; nervous: нервный; crash: звон, грохот; in fours: по четверо; terror: ужас; sticks: палки; followed: пошёл за
+
+# The Hunted
+Adye was running up the hill with a letter in his hand. "He took it from my girl," he shouted. "He knows everything! He's very near, Kemp. Give me your gun, and I'll go down for help."
+From the window Kemp saw him walk across the grass. He saw him stop, as if somebody had spoken to him. He saw the gun jump out of Adye's pocket and hang in the air. There was a little blue smoke, and Adye fell on his face and did not move.
+Then something began to break down the kitchen door. An axe was going up and down, up and down, all by itself.
+Kemp was not a coward, but he knew when a thing was finished. He climbed out of the back window, and he ran.
+He had once watched another man run down this hill. Now he ran himself, with a white face and wet hair, and the road had never been so long. All the doors were locked. He himself had given that order. He knocked at his neighbour's house, and the neighbour looked at him through the window and shook his head. Behind him he could hear the feet, quick and light, and the breathing.
+At the bottom of the hill the first houses began. There were people there, and a tram, and some men who were working on the road.
+"The Invisible Man!" cried Kemp.
+Something hit him behind the ear. He turned round and struck out at the air, and he felt that he had hit a face. Then two hands had him by the neck, and he fell. But one of the workmen, a huge man with a spade in his hand, had seen Kemp fighting with nothing, and he understood. He lifted the spade, and he brought it down.
+There was a cry of pain. The hands became weak.
+"I've got him!" screamed Kemp. "Help me! Hold his feet!"
+In a moment there were ten men on the road, and they were all hitting and kicking and holding something. It was terrible to see, because there was nothing there. Then somebody cried, "Mercy! Mercy!" and the voice became a whisper.
+"Get back!" shouted Kemp. "He's hurt! Stand back, I tell you!"
+He knelt down and put his hand on the air. "He's not breathing," he said. "I can't feel his heart."
+An old woman pushed her head between the men. "Look there!" she cried, and she pointed.
+And they saw it. It came slowly, like something that comes up from deep water. First there were the thin white lines of a hand, as if it was made of glass. Then there were the bones, and then the skin, first like mist, and then thick and white. On the road, in the middle of the crowd, lay a young man of about thirty. His hair and beard were as white as snow. His hands were closed, and his eyes were wide open, and in his face there was anger and fear.
+"Cover his face!" cried somebody. "For God's sake, cover that face!"
+? When did people see Griffin at last? | When he was dead | When it began to snow | When he put on a coat
+> The end. By the sea there is a little inn, and its owner is a fat man called Marvel. On Sundays he closes the doors, takes out three old books and tries to read them. "Full of secrets," he says. "Wonderful secrets!" He doesn't understand a word.
+~ axe: топор; coward: трус; neighbour, neighbour's: сосед, соседа; tram: трамвай; struck out: ударил; workmen: рабочие; spade: лопата; mercy: пощадите; whisper: шёпот; knelt: опустился на колени; skin: кожа; mist: туман; crowd: толпа; for God's sake: ради бога; secrets: тайны; owner: хозяин; pain: боль; breathing: дышит, дыхание; hang: повис; beard: борода; fear: страх; smoke: дымок; huge: огромный

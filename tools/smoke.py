@@ -1,0 +1,376 @@
+#!/usr/bin/env python3
+"""Пройти по приложению в эмуляторе, как это сделал бы читатель: открыть экраны, прочитать серию, снять картинки.
+
+    python3 tools/smoke.py <apk> <папка для картинок> [apk прошлого выпуска]
+
+Нужен запущенный эмулятор с правами root (образ google_apis). В папке остаются картинки, report.txt и logcat.txt.
+Если приложение хоть раз упало, код возврата 3, и сборка не попадёт на телефон. Не нашедшаяся кнопка — только пометка.
+"""
+import pathlib
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+PKG, NS = "ru.tolyos.teratts", "com.brahmadeo.supertonic.tts"
+APK, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
+OLD = sys.argv[3] if len(sys.argv) > 3 and pathlib.Path(sys.argv[3]).is_file() else None
+OUT.mkdir(parents=True, exist_ok=True)
+notes, falls, missed = [], [], []
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
+
+def say(t):
+    print(t, flush=True)
+    notes.append(t)
+
+
+def adb(*a, timeout=90, raw=False):
+    try:
+        r = subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return b"" if raw else "timeout"
+    return r.stdout if raw else (r.stdout + r.stderr).decode("utf8", "replace")
+
+
+def sh(cmd, timeout=90):
+    return adb("shell", cmd, timeout=timeout)
+
+
+def shot(name):
+    d = adb("exec-out", "screencap", "-p", raw=True)
+    if not d.startswith(b"\x89PNG"):
+        return say(f"   картинка {name} не снялась")
+    p = OUT / f"{name}.png"
+    p.write_bytes(d)
+    if Image:
+        im = Image.open(p).convert("RGB")
+        im.resize((540, im.height * 540 // im.width)).save(OUT / f"{name}.jpg", quality=82)
+        p.unlink()
+
+
+def nodes():
+    """Всё, что сейчас написано на экране: текст, подпись, место."""
+    for _ in range(4):
+        if "dumped" in sh("uiautomator dump /sdcard/u.xml", timeout=45).lower():
+            try:
+                root = ET.fromstring(adb("exec-out", "cat", "/sdcard/u.xml", raw=True).decode("utf8", "replace"))
+            except ET.ParseError:
+                continue
+            out = []
+            for n in root.iter("node"):
+                b = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", ""))]
+                if len(b) == 4 and b[3] > b[1]:
+                    out.append((n.get("text") or "", n.get("content-desc") or "", b))
+            return out
+        time.sleep(1.5)
+    return []
+
+
+def texts():
+    return [t or d for t, d, _ in nodes() if t or d]
+
+
+def spot(label, whole=False):
+    for t, d, b in nodes():
+        if (label in (t, d) if whole else label in t or label in d) and 0 < (b[1] + b[3]) // 2 < H * 0.96:
+            return b
+    return None
+
+
+def touch(x, y, wait=1.0):
+    sh(f"input tap {int(x)} {int(y)}")
+    time.sleep(wait)
+
+
+def tap(label, scrolls=0, wait=1.4, whole=False, quiet=False):
+    for k in range(scrolls + 1):
+        b = spot(label, whole)
+        if b:
+            touch((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, wait)
+            return True
+        if k < scrolls:
+            swipe()
+    if not quiet:
+        missed.append(label)
+        say(f"   не нашлось на экране: «{label}»")
+    return False
+
+
+def swipe(up=True, ms=260):
+    a, b = (0.76, 0.30) if up else (0.32, 0.78)
+    sh(f"input swipe {W // 2} {int(H * a)} {W // 2} {int(H * b)} {ms}")
+    time.sleep(0.7)
+
+
+def back():
+    sh("input keyevent 4")
+    time.sleep(0.9)
+
+
+def screen(cls, *more, wait=4.0):
+    """Открыть экран приложения напрямую (закрытые для других — с правами root)."""
+    r = sh(f"am start -W -n {PKG}/{NS}.{cls} " + " ".join(more))
+    time.sleep(wait)
+    if spot("isn't responding"):                                           # медленный эмулятор, а не приложение
+        tap("Wait", quiet=True, wait=3)
+    m = re.search(r"TotalTime: (\d+)", r)
+    return int(m.group(1)) if m else -1
+
+
+def check(where):
+    """Не упало ли приложение с прошлой проверки."""
+    log = adb("logcat", "-d", "-v", "time", "AndroidRuntime:E", "ActivityManager:E", "DEBUG:F", "libc:F", "*:S")
+    for part in re.split(r"(?=^.*FATAL EXCEPTION)", log, flags=re.M)[1:]:
+        if f"Process: {PKG}" in part:
+            falls.append(where + "\n" + "\n".join(part.splitlines()[:28]))
+            say(f"!! УПАЛО: {where}\n" + "\n".join(part.splitlines()[:28]))
+    if f"ANR in {PKG}" in log:
+        say(f"!! надолго замерло: {where}")
+    with open(OUT / "logcat.txt", "a", encoding="utf8") as f:
+        pid = sh(f"pidof {PKG}").strip().split(" ")[0]
+        f.write(f"\n===== {where}\n" + (adb("logcat", "-d", "-v", "time", f"--pid={pid}", "*:W")[-20000:] if pid.isdigit() else "") + (log if "FATAL" in log else ""))
+    adb("logcat", "-c")
+
+
+def stage(name, f):
+    say(f"\n== {name}")
+    try:
+        f()
+    except Exception as e:                                                  # один сбойный шаг не мешает остальным
+        say(f"   шаг сломался: {type(e).__name__}: {e}")
+    check(name)
+
+
+def install(apk, *more):
+    """Сначала тот самый файл для телефона (эмулятор умеет arm64), и только если он не встал — сборка для x86."""
+    for f in (apk, apk.replace("arm64-v8a", "x86_64")):
+        if pathlib.Path(f).is_file():
+            r = adb("install", "-g", *more, f, timeout=300)
+            say(f"   {pathlib.Path(f).name}: {'установлено' if 'Success' in r else r.strip()[-300:]}")
+            if "Success" in r:
+                return True
+    return False
+
+
+def read_episode(name, old=False):
+    """Серия от начала до комнаты: слово, вопрос, дверь, находка."""
+    time.sleep(1.5)
+    shot(name + "-1-text")
+    body = [b for t, _, b in nodes() if len(t) > 40]
+    if body:
+        b = body[0]
+        for dx in (0.12, 0.45, 0.75):                                       # слово в первой строке абзаца: одно да найдётся
+            touch(b[0] + (b[2] - b[0]) * dx, b[1] + 28, 2.2)
+            if spot("Послушать слово"):
+                break
+        shot(name + "-2-word")
+        tap("Убрать", quiet=True)
+    for _ in range(14):
+        if spot("Открыть дверь") or spot("Дверь ещё закрыта"):
+            break
+        swipe()
+    shot(name + "-3-question")
+    q = nodes()
+    asks = next((i for i, n in enumerate(q) if "Смотритель спрашивает" in n[0]), None)
+    if asks is not None:
+        opts = [b for t, _, b in q[asks + 2:] if t and "вер" not in t][:3]
+        if opts:
+            touch((opts[0][0] + opts[0][2]) / 2, (opts[0][1] + opts[0][3]) / 2)
+    swipe()
+    if spot("Дверь ещё закрыта"):
+        shot(name + "-4-shut")
+        t0 = time.time()
+        while time.time() - t0 < 100 and spot("Дверь ещё закрыта"):
+            time.sleep(3)
+        say(f"   дверь открылась через {time.time() - t0:.0f} с ожидания")
+    if tap("Открыть дверь", scrolls=2, wait=3.0):
+        shot(name + "-5-room")
+        swipe()
+        shot(name + "-6-room-below")
+
+
+# ------------------------------------------------------------------ что проверяется
+
+def update():
+    """Новый выпуск встаёт поверх прошлого и сохраняет игру."""
+    if not install(OLD):
+        return
+    screen("MainActivity", wait=6)
+    screen("read.ReadActivity")
+    tap("Начать с этой истории")
+    tap("Начать", whole=True)
+    for _ in range(12):
+        if spot("Открыть дверь"):
+            break
+        swipe()
+    tap("Открыть дверь", wait=3)
+    tap("На сегодня хватит", scrolls=4)
+    shot("00-before-update")
+    before = [t for t in texts() if "Факел" in t or "Комнат" in t]
+    adb("logcat", "-c")
+    ok = install(APK, "-r")
+    ms = screen("read.ReadActivity", wait=5)
+    shot("01-after-update")
+    after = [t for t in texts() if "Факел" in t or "Комнат" in t]
+    say(f"   было: {before[:2]}, стало: {after[:2]}; открылось за {ms} мс")
+    if ok and before and not after:
+        say("!! после обновления игра не видна")
+
+
+def first_start():
+    sh(f"pm clear {PKG}")
+    for p in ("POST_NOTIFICATIONS",):
+        sh(f"pm grant {PKG} android.permission.{p}")
+    say(f"   первый запуск: {screen('MainActivity', wait=7)} мс")
+    shot("10-first-start")
+    tap("Читать истории прямо сейчас", wait=3)
+    shot("11-hall-new")
+    swipe()
+    shot("12-hall-new-below")
+
+
+def level():
+    screen("read.ReadActivity")
+    tap("Проверить", scrolls=2)
+    shot("20-test")
+    for k in range(32):
+        n = nodes()
+        if any("Ваш уровень" in t for t, _, _ in n):
+            break
+        opts = [b for t, _, b in n if t and b[1] > H * 0.24 and "угадывайте" not in t and t != "Не знаю" and b[3] - b[1] < H * 0.09][:4]
+        if k % 3 == 2 or not opts:
+            tap("Не знаю", quiet=True, wait=0.6)
+        else:
+            touch((opts[k % len(opts)][0] + opts[k % len(opts)][2]) / 2, (opts[k % len(opts)][1] + opts[k % len(opts)][3]) / 2, 0.6)
+    say("   " + " ".join(t for t in texts() if "слов" in t or "уровень" in t)[:260])
+    shot("21-test-result")
+    tap("Готово", scrolls=2)
+    shot("22-hall-tested")
+
+
+def story():
+    screen("read.ReadActivity")
+    tap("Адаптированная литература", scrolls=4)
+    shot("30-shelf")
+    tap("Последний автобус", scrolls=1)
+    shot("31-story")
+    tap("Начать", whole=True, wait=2)
+    read_episode("32-episode")
+    tap("Дальше", scrolls=4, whole=True, wait=2.5)
+    shot("33-next-episode")
+    tap("Закрыть")
+    shot("34-hall-after")
+    swipe()
+    shot("35-hall-after-below")
+
+
+def when():
+    if tap("За завтраком", scrolls=2):
+        shot("36-reminder")
+
+
+def whole():
+    screen("read.ReadActivity")
+    tap("Книги целиком", scrolls=4)
+    shot("40-whole")
+    tap("Оз", scrolls=2, wait=2.5)
+    shot("41-whole-book")
+    tap("Начать", whole=True, wait=2.5)
+    shot("42-whole-episode")
+    tap("Размер букв и голос")
+    shot("43-text-menu")
+    back()
+
+
+def rest():
+    for label, name in (("Находки", "50-finds"), ("Что читать дальше", "51-advice"), ("Мои книги сериями", "52-own-empty")):
+        screen("read.ReadActivity", "-f 0x10008000")
+        if tap(label, scrolls=5, whole=True):
+            shot(name)
+    screen("LearnActivity")
+    shot("53-learn")
+    for t, n in (("Прогресс", "54-progress"), ("Коллекция", "55-collection")):
+        tap(t)
+        time.sleep(1.5)
+        shot(n)
+
+
+def library():
+    """Из библиотеки: история уходит в плеер, потом она же — в «Мои книги сериями»."""
+    screen("EbookLibraryActivity", "-f 0x10008000")
+    shot("60-library")
+    if tap("Ещё", whole=True):
+        shot("61-library-menu")
+        back()
+    if not tap("Факел", quiet=True, wait=3):                                # карточка чтения ведёт в зал
+        tap("Читать сериями", wait=3)
+    shot("62-from-library")
+    if tap("Адаптированная литература", scrolls=5) and tap("Дар волхвов", scrolls=2) and tap("Слушать в плеере", scrolls=2, wait=8):
+        shot("63-player")
+    screen("read.ReadActivity", "-f 0x10008000")
+    if tap("Мои книги сериями", scrolls=5, wait=5):
+        shot("64-own")
+        if tap("Читать", whole=True, wait=4):
+            shot("65-own-episode")
+
+
+def looks():
+    """Тёмная тема, крупный шрифт, маленький экран."""
+    sh("cmd uimode night yes")
+    screen("read.ReadActivity", "-f 0x10008000")
+    shot("70-dark-hall")
+    if tap("Читать,", quiet=True, wait=3):
+        shot("71-dark-episode")
+    sh("cmd uimode night no")
+    sh("settings put system font_scale 1.3")
+    screen("read.ReadActivity", "-f 0x10008000")
+    shot("72-big-letters-hall")
+    swipe()
+    shot("73-big-letters-below")
+    sh("settings put system font_scale 1.0")
+    sh("wm size 720x1280")
+    sh("wm density 320")
+    time.sleep(2)
+    screen("read.ReadActivity", "-f 0x10008000")
+    shot("74-small-hall")
+    sh("wm size reset")
+    sh("wm density reset")
+
+
+def smooth():
+    """Плавно ли листается текст: в эмуляторе без видеокарты числа хуже, чем на телефоне, но сравнимы между выпусками."""
+    screen("read.ReadActivity", "-f 0x10008000")
+    if not tap("Читать,", scrolls=1, wait=3):
+        return
+    sh(f"dumpsys gfxinfo {PKG} reset")
+    for k in range(12):
+        swipe(k % 6 < 3, 180)
+    for line in sh(f"dumpsys gfxinfo {PKG}").splitlines():
+        if re.match(r"\s*(Total frames|Janky frames:|50th percentile|90th percentile|99th percentile)", line):
+            say("   " + line.strip())
+
+
+adb("root")
+time.sleep(3)
+adb("wait-for-device")
+W, H = (int(x) for x in re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
+say(f"Android {sh('getprop ro.build.version.release').strip()}, {W}x{H}, {sh('getprop ro.product.cpu.abilist').strip()}")
+sh("settings put global window_animation_scale 0; settings put global transition_animation_scale 0")
+sh("svc power stayon true; input keyevent 82")
+adb("logcat", "-c")
+if OLD:
+    stage("обновление с прошлого выпуска", update)
+installed = "package:" in sh(f"pm list packages {PKG}") and not OLD
+if not installed and not install(APK, "-r"):
+    say("!! не устанавливается")
+for name, f in (("первый запуск", first_start), ("проверка уровня", level), ("серия", story), ("напоминание", when), ("книга целиком", whole),
+                ("остальные экраны", rest), ("библиотека", library), ("тема и размеры", looks), ("плавность", smooth)):
+    stage(name, f)
+say(f"\nПадений: {len(falls)}. Не нашлось на экране: {', '.join(missed) or 'всё нашлось'}.")
+(OUT / "report.txt").write_text("\n".join(notes) + "\n", encoding="utf8")
+sys.exit(3 if falls else 0)

@@ -45,30 +45,39 @@ fun WordDialog(
     word: String,
     phrase: String?,
     onListen: () -> Unit,
-    onSave: (translation: String) -> Unit,
+    /** The word — in the form a dictionary has, if it was found there. */
+    onSave: (word: String, translation: String) -> Unit,
     onDismiss: () -> Unit
 ) {
     var translation by remember(word) { mutableStateOf<String?>(null) }
+    var look by remember(word) { mutableStateOf<com.brahmadeo.supertonic.tts.read.Look?>(null) }
     var failed by remember(word) { mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val dicts = remember(word) { com.brahmadeo.supertonic.tts.utils.DictStore.any(context) }
     var meaning by remember(word) { mutableStateOf(false) }
     LaunchedEffect(word) {
+        // English: the app's own dictionary, the meaning chosen by the phrase; other languages — the translator
         try {
-            translation = PhraseTranslator.translate(word, phrase ?: word)
-        } catch (_: Exception) {
+            look = com.brahmadeo.supertonic.tts.read.Look.word(context, word, phrase)
+            translation = look?.main ?: PhraseTranslator.translate(word, phrase ?: word)
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) {
             failed = true
         }
     }
     val tr = translation
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(word) },
+        title = { Text(look?.said ?: word) },
         text = {
             // (the articles scroll by themselves: no scroll around them)
             Column(modifier = if (meaning) Modifier else Modifier.verticalScroll(rememberScrollState())) {
                 when {
-                    tr != null -> Text(tr, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                    tr != null -> {
+                        look?.let { l -> listOfNotNull(l.ipa.takeIf { it.isNotEmpty() }?.let { "/$it/" }, l.word.takeIf { !it.equals(l.said, true) }?.let { "от $it" }).joinToString("   ").takeIf { it.isNotEmpty() }
+                            ?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) } }
+                        Text(tr, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        look?.more?.takeIf { it.isNotEmpty() }?.let { Text("Ещё: " + it.joinToString("; "), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp)) }
+                    }
                     failed -> Text(stringResource(AppR.string.player_translate_error), style = MaterialTheme.typography.bodyMedium)
                     else -> LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
                 }
@@ -88,7 +97,7 @@ fun WordDialog(
             }
         },
         confirmButton = {
-            TextButton(enabled = tr != null || failed, onClick = { onSave(tr ?: "") }) {
+            TextButton(enabled = tr != null || failed, onClick = { onSave(look?.word ?: word, tr ?: "") }) {
                 Text(stringResource(AppR.string.word_save))
             }
         },

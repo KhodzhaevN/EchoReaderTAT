@@ -1,0 +1,101 @@
+title: The Ransom of Red Chief
+ru: Вождь краснокожих
+level: A2
+kind: Комедия
+by: По рассказу О. Генри
+icon: slingshot
+color: 8C5A1E
+about: Двое жуликов похитили сына богача и ждут выкупа. Мальчику у них очень нравится. Это и есть беда.
+relic: feather | Two Feathers | Два пера | Носил грозный вождь десяти лет. За то, чтобы он их больше не носил, уплачено двести пятьдесят долларов.
+
+# A Good Idea
+It looked like a good idea. But wait until I tell you.
+Bill Driscoll and I were down in the south, in Alabama. We had about six hundred dollars, and we needed two thousand more. "People in small towns love their children," said Bill. "Let's take a child. His father will pay to get him back."
+We chose the only son of a rich man called Dorset. The boy was ten years old, and he had bright red hair.
+Two miles from the town there was a little mountain with a cave in it. We put our food and our blankets there. One evening we drove past Dorset's house. The boy was in the street. He was throwing stones at a cat.
+"Hey, little boy!" said Bill. "Would you like a bag of sweets and a nice ride?"
+The boy threw half a brick and hit Bill in the eye.
+"That will cost his father five hundred dollars more," said Bill.
+The boy fought like a bear, but at last we got him into the carriage, and we drove away. We took him up to the cave. Then I had to take the horse and the carriage back to the next village, and I came home on foot.
+When I came back, there was a fire in front of the cave. Bill was sitting beside it, and he was putting something on his nose, which was hurt. The boy was watching a pot of hot coffee. He had two big feathers in his red hair.
+He pointed a stick at me.
+"Stop!" he said. "Who are you, and how dare you walk into the camp of Red Chief?"
+"He's all right now," said Bill, and he looked at his legs. They were black and blue. "We're playing. I'm Old Hank the hunter, and I'm his prisoner. That boy can kick!"
+? What did the boy do when Bill offered him sweets? | He threw a brick at him | He asked for two bags | He called his father
+> "And you," said the boy to me, "are Snake-Eye, the spy. When the sun comes up, I shall tie you to a tree."
+~ south: юг; cave: пещера; blankets: одеяла; sweets: конфеты; ride: прокатиться; brick: кирпич; carriage: повозка; hurt: разбит; feathers: перья; dare: смеешь; chief: вождь; hunter: охотник; prisoner: пленник; kick: лягаться; spy: шпион; tie: привяжу; bear: медведь; beside: рядом
+
+# The Best Time of His Life
+The boy was having the best time of his life. He had forgotten that he was a prisoner himself.
+Then we had supper. He filled his mouth with bread and meat, and he began to talk. It went something like this:
+"I like this. I've never slept in a cave before. I had a rabbit once. I hate school. Are there any real bears here? I want some more meat. Why is your nose so red, Hank? Does the wind blow because the trees move? My father has a lot of money. Are the stars hot? I don't like girls. Can a fish sleep? How many apples do you need to make twelve?"
+Every few minutes he remembered that he was Red Chief. Then he took his stick and went to the door of the cave to look for enemies. Sometimes he gave a terrible shout, and Bill jumped. Bill was afraid of that boy from the first evening.
+"Red Chief," I said, "would you like to go home?"
+"Home? What for?" he said. "There's nothing to do at home. I like it here. You won't take me home again, Snake-Eye, will you?"
+"Not yet," I said. "We'll stay here in the cave for a while."
+"All right!" he said. "That'll be fine. I've never had such fun in all my life."
+We went to bed at about eleven. We put the boy between us. We weren't afraid that he would run away. He kept us awake for three hours, because he heard an enemy behind every tree. At last I fell asleep.
+In the morning I was woken by a terrible noise. It was not a shout, and it was not a cry. It was the sound that a strong, fat man makes when he is more afraid than ever before in his life.
+I jumped up to see what was the matter. Red Chief was sitting on Bill. He had one hand in Bill's hair, and in the other hand he had our bread knife.
+? Did the boy want to go home? | No, he was having great fun | Yes, he missed his father | Yes, but he was afraid to say it
+> I took the knife away. Then I remembered something, and I looked at the sky. The sun was just coming up. And he had promised to tie me to a tree.
+~ prisoner: пленник; supper: ужин; meat: мясо; blow: дует; enemies, enemy: враги, враг; terrible: ужасный; shout: вопль; for a while: пока, на время; fun: веселье; awake: не давал спать; woken: разбужен; what was the matter: что случилось; knife: нож; promised: обещал; missed: скучал
+
+# The Letter
+I was not afraid, of course. But I sat up and lit my pipe.
+"Why are you up so early, Sam?" asked Bill.
+"Me? Oh, my shoulder hurts," I said.
+"That isn't true," said Bill. "He was going to tie you to a tree when the sun came up. And you think that he will do it. He will, too, if he finds a rope. Isn't it awful, Sam? Do you think that anybody will pay money to get that boy back?"
+"Of course," I said. "Parents love a wild child like that."
+I climbed to the top of the little mountain and looked down at the town. I expected to see men with dogs and guns, looking for the boy. But everything was quiet. One man was walking behind a horse. Nobody was running, and nobody was crying.
+"Perhaps they haven't noticed yet," I thought.
+When I came back, Bill was standing with his back to the wall of the cave. The boy had a stone in his hand as big as an egg.
+"He put a hot potato down my neck," said Bill, "and then he stepped on it."
+"Nobody hits Red Chief," said the boy. He took a piece of leather and some string out of his pocket, and he went outside.
+"What's he doing now?" asked Bill, and he looked worried.
+We soon knew. There was a noise in the air. Bill gave a deep sigh, like a horse when you take off its saddle, and he fell over into the fire, on top of the pot of hot water. I had to pour cold water on his head for half an hour.
+After that we wrote the ransom letter to the boy's father. I wanted to ask for two thousand dollars, but Bill had tears in his eyes.
+"Nobody will pay two thousand for that wild cat," he said. "Ask for fifteen hundred, Sam. I will pay the other five hundred myself."
+? Why did Bill want to ask for less money? | Nobody would pay so much for the boy | He was sorry for the poor father | The boy had asked him to do it
+> "We have your boy," said the letter. "Leave the money tonight in the box under the big tree." And I took it to the post office. Bill stayed with the boy.
+~ ransom: выкуп; pipe: трубка; shoulder: плечо; rope: верёвка; awful: ужасно; wild: дикий; expected: ожидал; noticed: заметили; stepped: наступил; leather: кожа; string: верёвочка; worried: встревоженный; sigh: вздох; saddle: седло; pour: лить; tears: слёзы; climbed: поднялся; potato: картофелина
+
+# Ninety Miles
+Before I left, the boy came running up to me.
+"What can I play while you are away, Snake-Eye?" he asked.
+"Play with Mr Bill," I said. "What game is it?"
+"I'm the Black Rider," said Red Chief, "and I have to ride to the fort and tell the people that the enemy is coming. I'm tired of being a chief."
+"That's a nice game," I said. "Mr Bill will help you."
+"What do I have to do?" asked Bill, and he looked at the boy without much hope.
+"You're the horse," said the Black Rider. "Get down on your hands and knees."
+Bill got down on his hands and knees. There was a look in his eyes like a rabbit's when you catch it.
+"How far is it to the fort?" he asked.
+"Ninety miles," said the Black Rider, and he jumped on Bill's back. "And we're late. Run!"
+I went to the village. I sat in the post office and talked with people, and I sent my letter. When I came back to the cave, nobody was there. I sat down and waited.
+After half an hour Bill came slowly out of the trees. He stopped, took off his hat and wiped his face with a red handkerchief. And behind him, very quietly, came the boy, with a big smile on his face.
+"Sam," said Bill, "please don't be angry with me. I'm only a man. The boy is gone. I've sent him home. I rode those ninety miles, Sam, all of them. Then he gave me sand to eat, because horses eat grass, and there was no grass. And then for an hour I had to explain to him why holes are empty. So I took him to the road and showed him the way home. I'm sorry about the money. But it was the boy or me."
+He sat down, and his face was full of peace.
+? What did Bill have to be in the game? | The horse of the Black Rider | The enemy at the old fort | The chief of a big village
+> "Bill," I said, "how is your heart? Is it strong?" "Yes, quite strong," said Bill. "Why?" "Then you can turn round," I said, "and look behind you."
+~ rider: всадник; fort: форт, крепость; hope: надежда; get down: опускайся; knees: колени; catch: поймаешь; wiped: вытер; handkerchief: носовой платок; sand: песок; grass: трава; explain: объяснять; holes: дырки; empty: пустые; peace: покой; sent: отправил, отослал; miles: мили
+
+# The Answer
+Bill turned round and saw the boy. He sat down on the ground, and he began to pull at the grass. For an hour I was afraid for his head.
+"Don't worry," I told him. "His father will pay tonight, and at midnight it will all be over."
+So Bill tried to smile, and he promised the boy to play again when he felt a little better.
+In the evening I climbed into the big tree by the road and waited. When it was quite dark, a boy came on a bicycle and put a letter into the box. I waited for another hour. Then I took the letter back to the cave, and I read it to Bill. This is what it said:
+*Dear Sirs, I have your letter about my son. I think that you are asking for a little too much. I can offer you something better. Bring Johnny home, and pay me two hundred and fifty dollars, and I will take him back. It is better to come at night. The neighbours believe that he is lost, and I don't know what they will do to the men who bring him back. With great respect, Ebenezer Dorset.*
+"Two hundred and fifty!" I cried. "How dare he?"
+But I looked at Bill, and I stopped. His eyes were like the eyes of a sad dog.
+"Sam," he said, "what is two hundred and fifty dollars? We've got the money. One more night with this boy, and I shall go mad. I think that Mr Dorset is a very kind man."
+"To tell you the truth, Bill," I said, "I'm tired of him too."
+We took the boy home that night. We told him that his father had bought him a gun, and that we were all going to hunt bears in the morning.
+It was twelve o'clock when we knocked at Dorset's door. At that minute I should have been taking fifteen hundred dollars out of a box under a tree. And Bill was counting two hundred and fifty dollars into Dorset's hand.
+When the boy understood that we were leaving him, he gave a terrible shout, and he held on to Bill's leg with both arms. His father pulled him off slowly, like a plaster.
+"How long can you hold him?" asked Bill.
+"I'm not as strong as I was," said old Dorset, "but I think that I can promise you ten minutes."
+"That's enough," said Bill. "In ten minutes I shall be in Canada."
+It was a dark night, and Bill is fat, and I'm a good runner. But he was a mile and a half out of town before I could catch him.
+? Who paid in the end? | The two men paid the father | The father paid the two men | The neighbours paid them all
+> The end. The boy is probably still telling everybody that it was the best week of his life.
+~ worry: беспокойся; midnight: полночь; offer: предложить; neighbours: соседи; respect: уважение; go mad: сойду с ума; truth: правда; hunt: охотиться; knocked: постучали; counting: отсчитывал; held on: вцепился; plaster: пластырь; promise, promised: обещать, пообещал; catch: догнать; enough: достаточно; bicycle: велосипед; runner: бегун

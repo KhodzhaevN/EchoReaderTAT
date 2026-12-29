@@ -401,118 +401,106 @@ class EbookLibraryActivity : ComponentActivity() {
                     title = { Text(getString(R.string.library_title)) },
                     navigationIcon = {
                         if (!isHome) IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
                         }
                     },
                     actions = {
-                        // a shelf of covers / a list
-                        IconButton(onClick = {
-                            view = if (view == com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF) com.brahmadeo.supertonic.tts.ui.LibraryView.LIST
-                                else com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF
-                            com.brahmadeo.supertonic.tts.ui.LibraryView.set(ctx, view)
-                        }) {
-                            if (view == com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF)
-                                Icon(Icons.Default.ViewAgenda, contentDescription = getString(R.string.library_view_list))
-                            else Icon(Icons.Default.GridView, contentDescription = getString(R.string.library_view_shelf))
-                        }
-                        // the shelf's look: the user's own skin or the app's wood
-                        if (view == com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF) {
-                            var skinMenu by remember { mutableStateOf(false) }
-                            Box {
-                                IconButton(onClick = { skinMenu = true }) {
-                                    Icon(Icons.Default.Palette, contentDescription = getString(R.string.shelf_skin))
-                                }
-                                DropdownMenu(expanded = skinMenu, onDismissRequest = { skinMenu = false }) {
-                                    DropdownMenuItem(text = { Text(getString(R.string.shelf_skin_pick)) },
-                                        onClick = { skinMenu = false; shelfSkinLauncher.launch(arrayOf("image/*")) })
-                                    if (com.brahmadeo.supertonic.tts.utils.Skins.version.intValue >= 0 && com.brahmadeo.supertonic.tts.utils.Skins.hasShelf(ctx))
-                                        DropdownMenuItem(text = { Text(getString(R.string.shelf_skin_default)) },
-                                            onClick = { skinMenu = false; com.brahmadeo.supertonic.tts.utils.Skins.removeShelf(ctx) })
-                                }
-                            }
-                        }
-                        // EchoReaderTAT: «Учёба» — the words to repeat and how much is read
+                        // EchoReaderTAT: two buttons only. «Учёба» — the words to repeat and how much is read…
                         IconButton(onClick = { startActivity(android.content.Intent(ctx, com.brahmadeo.supertonic.tts.LearnActivity::class.java)) }) {
                             Icon(Icons.Default.School, contentDescription = "Учёба: карточки и прогресс")
                         }
-                        // 2.41: the reading copy — to another phone or just to keep
-                        var backupMenu by remember { mutableStateOf(false) }
+                        // …and everything else by its name in one menu (there were six pictures without a word)
+                        var menu by remember { mutableStateOf(false) }; var part by remember { mutableStateOf("") }
+                        val shelf = view == com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF
                         Box {
-                            IconButton(onClick = { backupMenu = true }) {
-                                Icon(Icons.Default.SettingsBackupRestore, contentDescription = "Чтение, синхронизация и копии")
-                            }
-                            DropdownMenu(expanded = backupMenu, onDismissRequest = { backupMenu = false }) {
-                                for (page in listOf("Все цитаты", "Статистика", "Что пропускать", "Синхронизация")) {
-                                    DropdownMenuItem(text = { Text(page) }, onClick = { backupMenu = false; extra = page })
+                            IconButton(onClick = { part = ""; menu = true }) { Icon(Icons.Default.MoreVert, contentDescription = "Ещё") }
+                            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) { when (part) {
+                                "" -> {
+                                    DropdownMenuItem(text = { Text(getString(if (shelf) R.string.library_view_list else R.string.library_view_shelf)) },
+                                        leadingIcon = { Icon(if (shelf) Icons.Default.ViewAgenda else Icons.Default.GridView, contentDescription = null) }, onClick = {
+                                            menu = false
+                                            view = if (shelf) com.brahmadeo.supertonic.tts.ui.LibraryView.LIST else com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF
+                                            com.brahmadeo.supertonic.tts.ui.LibraryView.set(ctx, view)
+                                        })
+                                    // the shelf's look: the user's own skin or the app's wood
+                                    if (shelf) DropdownMenuItem(text = { Text(getString(R.string.shelf_skin)) }, leadingIcon = { Icon(Icons.Default.Palette, contentDescription = null) }, onClick = { part = "skin" })
+                                    // the folder looked through for new books (Download, the card…)
+                                    DropdownMenuItem(text = { Text(getString(R.string.folder_title)) }, leadingIcon = { Icon(Icons.Default.FolderOpen, contentDescription = null) },
+                                        onClick = { if (bf.folder(ctx) == null) { menu = false; folderLauncher.launch(null) } else part = "folder" })
+                                    androidx.compose.material3.HorizontalDivider()
+                                    for (page in listOf("Все цитаты", "Статистика", "Что пропускать", "Синхронизация"))
+                                        DropdownMenuItem(text = { Text(page) }, onClick = { menu = false; extra = page })
+                                    // 2.41: the reading copy — to another phone or just to keep
+                                    DropdownMenuItem(text = { Text("Копия чтения") }, leadingIcon = { Icon(Icons.Default.SettingsBackupRestore, contentDescription = null) }, onClick = { part = "copy" })
+                                    androidx.compose.material3.HorizontalDivider()
+                                    // your own text (the old main screen) and the settings
+                                    if (!isHome) DropdownMenuItem(text = { Text(getString(R.string.library_paste_text)) }, leadingIcon = { Icon(androidx.compose.material.icons.Icons.Default.EditNote, contentDescription = null) },
+                                        onClick = { menu = false; setResult(RESULT_CANCELED); finish() })
+                                    DropdownMenuItem(text = { Text(getString(R.string.lexicon_title)) }, leadingIcon = { Icon(androidx.compose.material.icons.Icons.Default.Settings, contentDescription = null) },
+                                        onClick = { menu = false; startActivity(Intent(this@EbookLibraryActivity, LexiconActivity::class.java)) })
                                 }
-                                androidx.compose.material3.HorizontalDivider()
-                                Text("Места в книгах, цитаты и заметки, голоса книг, ударения, словарь, статистика", style = MaterialTheme.typography.labelMedium,
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
-                                DropdownMenuItem(text = { Text("Сохранить копию…") }, onClick = {
-                                    backupMenu = false
-                                    backupSave.launch("TeraTTS-копия-" + java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) + ".json")
-                                })
-                                DropdownMenuItem(text = { Text("Восстановить из копии…") }, onClick = {
-                                    backupMenu = false
-                                    backupOpen.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*"))
-                                })
-                                // 3.5: by itself, once a day, into Download/TeraTTS
-                                val auto = com.brahmadeo.supertonic.tts.utils.AutoBackup
-                                if (auto.available()) {
-                                    var autoOn by remember { mutableStateOf(auto.on(ctx)) }
-                                    fun toggle() {
-                                        autoOn = !autoOn
-                                        auto.setOn(ctx, autoOn)
-                                        askCopy = false
-                                        if (autoOn) auto.maybe(ctx)
+                                "skin" -> {
+                                    DropdownMenuItem(text = { Text(getString(R.string.shelf_skin_pick)) },
+                                        onClick = { menu = false; shelfSkinLauncher.launch(arrayOf("image/*")) })
+                                    if (com.brahmadeo.supertonic.tts.utils.Skins.version.intValue >= 0 && com.brahmadeo.supertonic.tts.utils.Skins.hasShelf(ctx))
+                                        DropdownMenuItem(text = { Text(getString(R.string.shelf_skin_default)) },
+                                            onClick = { menu = false; com.brahmadeo.supertonic.tts.utils.Skins.removeShelf(ctx) })
+                                }
+                                "folder" -> {
+                                    Text(getString(R.string.folder_watching, bf.label(ctx) ?: ""), style = MaterialTheme.typography.labelLarge,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                                    DropdownMenuItem(text = { Text(getString(R.string.folder_other)) },
+                                        onClick = { menu = false; folderLauncher.launch(null) })
+                                    DropdownMenuItem(text = { Text(getString(R.string.folder_stop)) },
+                                        onClick = { menu = false; bf.clear(ctx); folderTick.intValue++ })
+                                }
+                                "copy" -> {
+                                    Text("Места в книгах, цитаты и заметки, голоса книг, ударения, словарь, статистика", style = MaterialTheme.typography.labelMedium,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                                    DropdownMenuItem(text = { Text("Сохранить копию…") }, onClick = {
+                                        menu = false
+                                        backupSave.launch("TeraTTS-копия-" + java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date()) + ".json")
+                                    })
+                                    DropdownMenuItem(text = { Text("Восстановить из копии…") }, onClick = {
+                                        menu = false
+                                        backupOpen.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*"))
+                                    })
+                                    // 3.5: by itself, once a day, into Download/TeraTTS
+                                    val auto = com.brahmadeo.supertonic.tts.utils.AutoBackup
+                                    if (auto.available()) {
+                                        var autoOn by remember { mutableStateOf(auto.on(ctx)) }
+                                        fun toggle() {
+                                            autoOn = !autoOn
+                                            auto.setOn(ctx, autoOn)
+                                            askCopy = false
+                                            if (autoOn) auto.maybe(ctx)
+                                        }
+                                        DropdownMenuItem(
+                                            text = {
+                                                Column {
+                                                    Text(getString(R.string.auto_copy_title))
+                                                    val at = auto.lastAt(ctx)
+                                                    Text(when {
+                                                        !autoOn -> getString(R.string.auto_copy_off)
+                                                        auto.failed(ctx) -> getString(R.string.auto_copy_failed)
+                                                        at == 0L -> getString(R.string.auto_copy_where)
+                                                        else -> getString(R.string.auto_copy_last, java.text.DateFormat.getDateTimeInstance(
+                                                            java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(at)))
+                                                    }, style = MaterialTheme.typography.labelSmall)
+                                                }
+                                            },
+                                            trailingIcon = { androidx.compose.material3.Checkbox(checked = autoOn, onCheckedChange = { toggle() }) },
+                                            onClick = { toggle() })
                                     }
-                                    DropdownMenuItem(
-                                        text = {
-                                            Column {
-                                                Text(getString(R.string.auto_copy_title))
-                                                val at = auto.lastAt(ctx)
-                                                Text(when {
-                                                    !autoOn -> getString(R.string.auto_copy_off)
-                                                    auto.failed(ctx) -> getString(R.string.auto_copy_failed)
-                                                    at == 0L -> getString(R.string.auto_copy_where)
-                                                    else -> getString(R.string.auto_copy_last, java.text.DateFormat.getDateTimeInstance(
-                                                        java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date(at)))
-                                                }, style = MaterialTheme.typography.labelSmall)
-                                            }
-                                        },
-                                        trailingIcon = { androidx.compose.material3.Checkbox(checked = autoOn, onCheckedChange = { toggle() }) },
-                                        onClick = { toggle() })
                                 }
-                            }
-                        }
-                        // the folder looked through for new books (Download, the card…)
-                        var folderMenu by remember { mutableStateOf(false) }
-                        Box {
-                            IconButton(onClick = { if (bf.folder(ctx) == null) folderLauncher.launch(null) else folderMenu = true }) {
-                                Icon(Icons.Default.FolderOpen, contentDescription = getString(R.string.folder_title))
-                            }
-                            DropdownMenu(expanded = folderMenu, onDismissRequest = { folderMenu = false }) {
-                                Text(getString(R.string.folder_watching, bf.label(ctx) ?: ""), style = MaterialTheme.typography.labelLarge,
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
-                                DropdownMenuItem(text = { Text(getString(R.string.folder_other)) },
-                                    onClick = { folderMenu = false; folderLauncher.launch(null) })
-                                DropdownMenuItem(text = { Text(getString(R.string.folder_stop)) },
-                                    onClick = { folderMenu = false; bf.clear(ctx); folderTick.intValue++ })
-                            }
-                        }
-                        // your own text (the old main screen) and the settings
-                        if (!isHome) IconButton(onClick = { setResult(RESULT_CANCELED); finish() }) {
-                            Icon(androidx.compose.material.icons.Icons.Default.EditNote, contentDescription = getString(R.string.library_paste_text))
-                        }
-                        IconButton(onClick = { startActivity(Intent(this@EbookLibraryActivity, LexiconActivity::class.java)) }) {
-                            Icon(androidx.compose.material.icons.Icons.Default.Settings, contentDescription = getString(R.string.lexicon_title))
+                            } }
                         }
                     }
                 )
             },
             floatingActionButton = {
                 if (!isHome) FloatingActionButton(onClick = onOpenNew) {
-                    Icon(Icons.Default.Add, contentDescription = "Open New Ebook")
+                    Icon(Icons.Default.Add, contentDescription = "Добавить книгу")
                 }
             }
         ) { paddingValues ->

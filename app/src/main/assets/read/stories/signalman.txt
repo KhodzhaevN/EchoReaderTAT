@@ -40,7 +40,7 @@ He pointed to the red light he had looked at.
 He took me into his box, where there was a fire, a desk with a book, a telegraph and a little bell. He was an educated man, perhaps educated above that station. He had studied once, and wasted his chances, and gone down, and never risen again. He had no complaint to offer about that.
 
 While he was speaking, he twice broke off, turned pale, looked towards the little bell when it did NOT ring, opened the door, and looked out towards the red light near the mouth of the tunnel.
-? What was odd about the signalman's behaviour? | He looked at the bell when it was silent | He could not read | He never opened the door
+? What was odd about the signalman's behaviour? | He looked at a silent bell | He could not read or write | He never opened the door
 > "Tomorrow night," he said, "don't call out. And let me ask you: what made you cry 'Halloa! Below there!' tonight?"
 ~ halloa: эй!; flag: флажок; steep: крутой; cutting: выемка (для железной дороги); remarkable: примечательное; vague: смутный; trembling: дрожь; dripping: сочащийся водой; jagged: зазубренный; gloomy: мрачный; gloomier: ещё более мрачный; tunnel: туннель; chill: холодом; sallow: с желтоватым лицом; forcing: выдавливая; swear: поклясться; telegraph: телеграф; complaint: жалоба; rough: неровный; path: тропа; earthy: землистый; rushed: промчался; doubt: сомнение; replying: отвечая; behaviour: поведение; station: здесь — положение; wasted: растратил
 
@@ -72,7 +72,7 @@ He agreed that he ought to know something of the wind here, he who had passed so
 I asked his pardon, and he slowly added these words, touching my arm:
 
 "Within six hours after the appearance, the memorable accident on this line happened. And within ten hours the dead and wounded were brought along through the tunnel, over the spot where the figure had stood."
-? What happened a few hours after the figure appeared? | A terrible railway accident | A fire in the box | Nothing at all
+? What happened a few hours after the figure appeared? | A railway accident | A fire in the signal box | A great storm
 > "That was a year ago," he said. "Six or seven months passed. And then, one morning, I saw it again."
 ~ bending: наклоняясь; waved: взмахнута, машет; violently: яростно; utmost: крайний; passion: страсть; hoarse: хриплый; sleeve: рукав; stretched out: протянута; stains: пятна; alarm: тревога; resisting: сопротивляясь; frozen: ледяной; spine: спина; deception: обман; sense of sight: зрение; unnatural: неестественный; valley: долина; begged: просил; pardon: прощение; memorable: памятный; wounded: раненые; spot: место; whisper: шёпот; distant: далёкий; appearance: появление; blackness: чернота; telegraphed: телеграфировал; moonlight: лунный
 
@@ -120,7 +120,7 @@ I could think of nothing to say, and my mouth was very dry. The wind and the wir
 "Why, see," I said, "how your imagination misleads you. My eyes were on the bell, and my ears were open to it, and if I am a living man, it did NOT ring at those times."
 
 He shook his head. "I have never confused the spectre's ring with the man's. The ghost's ring is a strange vibration in the bell that comes from nothing else. I don't wonder that you failed to hear it. But I heard it."
-? What did the figure do the second time? | It covered its face with both hands | It rang the bell | It ran into the tunnel
+? What did the figure do the second time? | It covered its face | It rang the bell | It ran into the tunnel
 > It has come a third time. It waves and it calls. But the accident has not happened yet.
 ~ disagreeable: неприятный; shudder: дрожь; crept: пробежала; coincidence: совпадение; hollow: запавшие; recovered: оправился; spectre: призрак; leaned: прислонился; mourning: скорбь; attitude: поза; tombs: гробницы; faint: слабость, дурнота; ghastly: жуткий; confusion: мешанина; brake: тормоз; compartments: купе; involuntarily: невольно; precisely: в точности; wires: провода; wail: вой; judge: судите; agonised: мучительный; misleads: вводит в заблуждение; vibration: дрожание; confused: путал; imagination: воображение; nod: кивок; post: столб; shock: потрясение
 
@@ -152,7 +152,7 @@ His pain of mind was most pitiable to see. It was the mental torture of a consci
 "When it first stood under the danger-light," he went on, putting his dark hair back from his head, "why not tell me where that accident was to happen, if it must happen? Why not tell me how it could be averted, if it could have been averted? When on its second coming it hid its face, why not tell me instead: 'She is going to die. Let them keep her at home'? If it came, on those two occasions, only to show me that its warnings were true, and so to prepare me for the third, why not warn me plainly now? And I, Lord help me! A mere poor signalman on this lonely station! Why not go to somebody with credit to be believed, and power to act?"
 
 When I saw him in this state, I saw that for the poor man's sake, as well as for the public safety, what I had to do for the time was to calm his mind. I stayed with him until two in the morning, and I promised to come again. I had resolved to visit the wisest doctor I could hear of, and to take his opinion.
-? Why didn't the signalman telegraph a warning? | He could not explain what the danger was | The telegraph was broken | He was lazy
+? Why didn't the signalman telegraph a warning? | He could not name the danger | The telegraph had been broken | He was too tired
 > I promised to come back the next evening. I walked along the edge of the cutting, and I looked down at the mouth of the tunnel.
 ~ unwilling: неохотно; dismal: унылый; advantage: преимущество; dreadfully: ужасно; dreadful: ужасный; calamity: бедствие; haunting: преследование (призраком); handkerchief: платок; wiped: вытер; forehead: лоб; dismiss: уволить; pitiable: жалкий; torture: пытка; conscientious: добросовестный; oppressed: подавленный; endurance: сил, терпение; unintelligible: непостижимый; involving: связанный с; averted: предотвращён; occasions: случаи; plainly: прямо; mere: всего лишь; credit: доверие; resolved: решил; doorway: дверной проём; doubted: сомневаться; warning: предупреждение; certain: уверенный; wisest: самый мудрый; signalman: сигнальщик; thoughtfully: задумчиво; telegraph: телеграфировать
 
@@ -194,6 +194,6 @@ I started.
 "Ah! it was a dreadful time, sir. I never left off calling to him. I put this arm before my eyes not to see, and I waved this arm to the last. But it was no use."
 
 Without prolonging the story to dwell on any one of its curious circumstances more than on any other, I may, in closing it, point out the coincidence that the warning of the engine-driver included not only the words which the unfortunate signalman had repeated to me as haunting him, but also the words which I myself, and only in my own mind, had attached to the gesture he had imitated.
-? Whose gesture had the signalman seen all that time? | The engine-driver's, on the day of his own death | His father's | The young lady's
+? Whose gesture had the signalman seen all that time? | The engine-driver's | His dead father's | The beautiful young lady's
 > The end. "For God's sake, clear the way!" Those words he had never told me. I had only thought them.
 ~ extend: продлить; pursuing: продолжив; stroll: прогулка; mechanically: машинально; thrill: трепет; seized: охватил; passionately: страстно; nameless: безымянный; rehearsing: репетировал; gesture: жест; hut: навес, хижина; canvas: брезент; supports: подпорки; irresistible: непреодолимый; solemnly: торжественно; uncovering: обнажая; composed: спокойный; engine: паровоз; rail: рельс; curve: поворот; perspective-glass: подзорная труба; take heed: обращать внимание; prolonging: затягивая; dwell: останавливаться подробно; circumstances: обстоятельства; unfortunate: несчастный; haunting: преследующие; attached: связал; imitated: повторил; former: прежний; coincidence: совпадение; recognise: узнать; whistle: свисток; oppressed: угнетал; lighted: зажжён

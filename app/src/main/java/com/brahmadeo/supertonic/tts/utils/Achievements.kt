@@ -78,6 +78,9 @@ object Achievements {
         val q = com.brahmadeo.supertonic.tts.read.ReadStore.quest(c)
         f["rooms"] = q.rooms.toFloat(); f["torch"] = q.best.toFloat(); f["stories"] = q.relics.size.toFloat(); f["guards"] = q.guards.toFloat()
         f["finds"] = q.bag.size.toFloat(); f["legend"] = q.bag.keys.count { com.brahmadeo.supertonic.tts.read.LootCatalog.byId[it]?.tier == Tier.LEGEND }.toFloat()
+        f["gold"] = q.bag.values.count { com.brahmadeo.supertonic.tts.read.Loot.stars(it) == com.brahmadeo.supertonic.tts.read.Loot.STARS }.toFloat()
+        val whole = try { c.assets.list("read/books").orEmpty().map { it.substringBefore('.') }.toSet() } catch (_: Exception) { emptySet() }
+        f["whole"] = q.relics.count { it in whole }.toFloat()
         val got = got(c)
         f["medals"] = (got.size + sets.sumOf { it.size }).toFloat()
         // what happens by itself

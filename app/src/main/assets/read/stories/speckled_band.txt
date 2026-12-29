@@ -28,7 +28,7 @@ She lifted her veil, and we saw her face. It was grey and tired, like the face o
 "No. But you are holding half of a return ticket. And there is fresh mud on your left arm, in seven places. Only a small open carriage throws mud like that."
 
 "You are right," she said. "Sir, I cannot live like this any longer. I will go mad. My name is Helen Stoner, and I live with my stepfather. Two years ago my sister died. And last night, in the same room, I heard the same sound that she heard before her death."
-? How did Holmes know about the carriage? | From the mud on her arm | From a letter | From Watson
+? How did Holmes know about the carriage? | From the mud on her arm | From a letter she had sent | From Watson
 > "Last night I heard the same sound," said the lady. "The sound that my sister heard before she died."
 ~ madam: мадам; terror: ужас; veil: вуаль; hunted: загнанный; carriage: повозка; return ticket: обратный билет; mud: грязь; stepfather: отчим; sound: звук; mad: сойти с ума
 
@@ -39,18 +39,18 @@ She lifted her veil, and we saw her face. It was grey and tired, like the face o
 
 "Yes, a lot. A thousand pounds a year. She left it all to Dr Roylott while we lived with him. But when we marry, each of us must get a part of it. Our mother died eight years ago in a train accident.
 
-"After that he changed. He quarrels with everybody. He is terribly strong. Last week he threw a man into the river. His only friends are the gypsies who live on his land. And he loves Indian animals. He has a big wild cat and a baboon, and they walk freely around the house."
+"After that he changed. He quarrels with everybody. He is terribly strong. Last week he threw a man into the river. His only friends are the travellers who live in tents on his land. And he loves Indian animals. He has a big wild cat and a baboon, and they walk freely around the house."
 
 "Please tell me about your sister's death."
 
-"She was going to be married. Two weeks before the wedding she came into my room at night. 'Helen,' she said, 'do you ever whistle in your sleep?' 'No,' I said. 'Why?' 'Because at three o'clock every night I hear a low whistle.' She went back to her room, and I heard that she locked her door. We always locked our doors because of the animals.
+"She was going to be married. Two weeks before the wedding she came into my room at night. 'Helen,' she said, 'do you ever whistle in your sleep?' 'No,' I said. 'Why?' 'Because at three o'clock every night I hear a low whistle.' She went back to her room, and I heard her lock her door. We always locked our doors because of the animals.
 
 "That night I could not sleep. There was a storm. Suddenly I heard a wild scream. It was my sister's voice! I ran into the corridor. I heard a low whistle, and then a sound like falling metal.
 
 "Her door opened slowly. She stood there, white with terror. She fell into my arms and cried, 'Oh my God, Helen! It was the band! The speckled band!' She pointed at the doctor's room. Then she died."
-? What did Julia hear at three o'clock every night? | A low whistle | A baby | A train
+? What did Julia hear at three o'clock every night? | A low whistle | A crying baby | A train
 > "It was the band! The speckled band!" These were her last words. But what did they mean?
-~ whistle: свист, свистеть; married: вышла замуж; quarrels: ссорится; gypsies: цыгане; baboon: павиан; wedding: свадьба; scream: крик; band: лента, полоса, а ещё шайка; speckled: пёстрая, в крапинку; pointed: показала; pounds: фунты
+~ whistle: свист, свистеть; married: вышла замуж; quarrels: ссорится; travellers: кочевники, живут в шатрах; tents: шатры; baboon: павиан; wedding: свадьба; scream: крик; band: лента, полоса, а ещё шайка; speckled: пёстрая, в крапинку; pointed: показала; pounds: фунты
 
 # The Visitor Who Bent the Poker
 "Was she alone in the room?" asked Holmes.
@@ -59,7 +59,7 @@ She lifted her veil, and we saw her face. It was grey and tired, like the face o
 
 "What do you think?"
 
-"I think she died of fear. But what was she afraid of? I don't know. Maybe she meant a band of people, the gypsies."
+"I think she died of fear. But what was she afraid of? I don't know. Maybe she meant a band of people, the travellers."
 
 Holmes shook his head. "Please go on."
 
@@ -84,7 +84,7 @@ Then he threw it down and left.
 "A very friendly person," said Holmes, laughing. "I am not so big, but my hands are not much weaker." He picked up the poker, and with one quick movement he made it straight again.
 ? What did Dr Roylott do with the poker? | He bent it | He broke the window with it | He took it home
 > The doctor knows about Holmes now. And tonight Helen must sleep in her sister's room again.
-~ poker: кочерга; bent: согнул; huge: огромный; stepdaughter: падчерица; business: дела; iron: железный; straight: прямой; movement: движение; weaker: слабее; workers: рабочие; whistle: свист; gypsies: цыгане
+~ poker: кочерга; bent: согнул; huge: огромный; stepdaughter: падчерица; business: дела; iron: железный; straight: прямой; movement: движение; weaker: слабее; workers: рабочие; whistle: свист; travellers: кочевники, живут в шатрах
 
 # A Strange Room
 At noon Holmes came back with a paper in his hand.
@@ -150,7 +150,7 @@ I had never seen his face so dark. He walked up and down in the garden for a lon
 "I believe that you already know, Mr Holmes," said Helen, and she put her hand on his arm. "Then tell me, please, what killed my sister?"
 
 "I would like to have better proof before I speak."
-? What did Holmes find on top of the safe? | A saucer of milk | A letter | A gun
+? What did Holmes find on top of the safe? | A saucer of milk | A bottle of poison | A gun
 > No cat lives in the house. So who drinks the milk?
 ~ saucer: блюдце; safe: сейф; wooden: деревянный; lead: поводок; loop: петля; wicked: злой, порочный; crime: преступление; depends: зависит; proof: доказательство; disturb: мешать; shelf: полка
 
@@ -174,7 +174,7 @@ For half an hour I sat and listened. Then I heard another sound, very gentle, li
 At that moment Holmes jumped up, lit a match, and hit the bell rope with his stick, again and again.
 
 "You see it, Watson?" he shouted. "You see it?"
-? What did Holmes hit with his stick? | The bell rope | The door | The wild cat
+? What did Holmes hit with his stick? | The bell rope | The wild cat | The iron safe
 > "You see it, Watson?" shouted Holmes. I saw nothing. I heard a low, clear whistle.
 ~ signal: сигнал; climbed: влезли; fatal: смертельный; stick: палка; matches: спички; breath: дыхание; complete: полный; struck: пробили; lantern: фонарь; smell: запах; steam: пар; kettle: чайник; gentle: тихий; appeared: появился; rope: верёвка, шнур
 
@@ -199,9 +199,9 @@ I took a step forward. The band began to move. Out of the man's hair rose the fl
 
 Quickly he took the lead, put the loop around the snake's neck, and threw it into the iron safe.
 
-"I first thought of the gypsies, because the poor girl used the word 'band'," he told me on the train next day. "I was quite wrong. But then I saw the rope that was no rope, and the hole, and the bed that was fixed to the floor. I thought at once of a snake. The doctor taught it to come back when he whistled. He gave it milk. Every night he put it through the hole, and it went down the rope to the bed. It might not bite for a week, but one night it would.
+"I first thought of the travellers, because the poor girl used the word 'band'," he told me on the train next day. "I was quite wrong. But then I saw the rope that was no rope, and the hole, and the bed that was fixed to the floor. I thought at once of a snake. The doctor taught it to come back when he whistled. He gave it milk. Every night he put it through the hole, and it went down the rope to the bed. It might not bite for a week, but one night it would.
 
 "When I heard it, I hit it with my stick. It became angry, and it went back through the hole and bit the first person it saw. So in a way I am responsible for Dr Roylott's death. I cannot say that it will keep me awake at night."
-? What was the "speckled band"? | A snake | A group of gypsies | A rope
+? What was the "speckled band"? | A snake | A group of people | An old bell rope
 > The end. Check your bell rope before you go to sleep.
 ~ stared: смотрели неподвижно; ceiling: потолок; rose: поднялась; flat: плоский; swamp adder: болотная гадюка; deadliest: самая смертоносная; bit: укусила; violence: жестокость; pit: яма; responsible: ответственен; awake: не спящим; fixed: прикреплена; neck: шея; anger: злость; rope: верёвка, шнур; horror: ужас; violent: жестокие; wooden: деревянный; digs: роет; whistled: свистел; gown: халат

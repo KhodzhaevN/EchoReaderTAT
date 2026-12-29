@@ -945,7 +945,7 @@ class PlaybackActivity : ComponentActivity() {
                                 .setAction(PlaybackService.ACTION_PREVIEW)
                                 .putExtra("text", w).putExtra("voice", currentVoicePath).putExtra("speed", currentSpeed))
                         },
-                        onSave = { tr -> saveWord(w, tr, phrase); wordDone() },
+                        onSave = { word, tr -> saveWord(word, tr, phrase); wordDone() },
                         onDismiss = { wordDone() }
                     )
                 }

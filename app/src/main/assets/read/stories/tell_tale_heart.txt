@@ -22,7 +22,7 @@ And then I opened the lantern, just so much that a single thin ray fell upon the
 I did this for seven long nights. But I always found the eye closed. And so it was impossible to do the work, because it was not the old man who made me angry, but his Evil Eye.
 
 And every morning I went into his room and called him by name in a friendly voice, and asked him how he had slept.
-? Why did he want to kill the old man? | Because of his pale blue eye | For his gold | The old man insulted him
+? Why did he want to kill the old man? | Because of his eye | Because of his gold | Because of an insult
 > For seven nights the eye was closed. On the eighth night my finger slipped, and the old man sat up in bed.
 ~ mad: сумасшедший; senses: чувства; sharper: острее; destroy: разрушить; hearing: слух; heaven: небеса; hell: ад; insulted: оскорбил; vulture: гриф; pale: бледный; film: плёнка; handle: ручка; gently: осторожно; lantern: фонарь; disturb: потревожить; ray: луч; madman: безумец; slipped: соскользнул; evil: дурной; calmly: спокойно; care: осторожность; cleverly: ловко; madmen: безумцы
 
@@ -46,7 +46,7 @@ Still I did not move. But the beating grew quicker and quicker, and louder and l
 The old man's hour had come. With a loud shout I threw open the lantern and jumped into the room. He screamed once, only once. In a moment I pulled him to the floor and pulled the heavy bed over him. Then I smiled. For many minutes the heart beat on with a dull sound. At last it stopped. The old man was dead.
 
 His eye would trouble me no more.
-? What sound did he hear in the dark? | The beating of the old man's heart | The steps of a neighbour | A clock
+? What sound did he hear in the dark? | The beating of a heart | The steps of a neighbour | A clock
 > The work was done. It was four o'clock. And as the bell sounded, there came a knock at the street door.
 ~ hardly: едва; victory: победа; black as pitch: чёрная как смоль; steadily: неуклонно; thumb: большой палец; muscle: мышца; terror: ужас; soul: душа; pitied: жалел; thread: нить; spider: паук; furious: взбешённый; dull: глухой; wrapped: завёрнуты; cotton: вата; burst: лопнуть; neighbour: сосед; imagine: представить; beating: биение; screamed: закричал; vulture: гриф; lantern: фонарь
 
@@ -66,6 +66,6 @@ It was a low, dull, quick sound, such as a watch makes when it is wrapped in cot
 And still the men talked pleasantly, and smiled. Was it possible that they did not hear? No, no! They heard! They suspected! They KNEW! They were laughing at my horror! Anything was better than this! I could not bear those smiles any longer! I felt that I must scream or die! And now, again! Listen! Louder! Louder!
 
 "Villains!" I screamed. "Stop it! I admit it! Tear up the boards! Here, here! It is the beating of his terrible heart!"
-? Who heard the heart under the floor? | Only the storyteller | All the officers | The neighbours
+? Who heard the heart under the floor? | Only the storyteller | All the police officers | The neighbours
 > The end. How calmly he told you the whole story! Didn't he?
 ~ boards: доски; spot: пятно; search: обыскать; satisfied: удовлетворены; ached: болела; ringing: звон; get rid of: избавиться; argued: спорил; swore: ругался; scraped: скрёб; suspected: подозревали; bear: вынести; villains: негодяи; admit: признаю; tear up: оторвите; pleasantly: приятно; hid: спрятал; fear: бояться; cheerfully: весело; horror: ужас; dull: глухой; cleverly: ловко

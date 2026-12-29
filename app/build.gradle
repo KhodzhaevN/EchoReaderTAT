@@ -172,6 +172,21 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        // EchoReaderTAT: what goes to the phone. The code and the key are those of the debug build, but the app is not open to
+        // a debugger: Android compiles such an app in full, and lists and pages move two or three times faster. Nothing is
+        // thrown out of it or renamed, as R8 does in the release build (that one was never tried on this phone).
+        phone {
+            initWith debug
+            debuggable false
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release', 'debug']
+        }
+    }
+    lint {
+        checkReleaseBuilds = false
+    }
+    testOptions {
+        unitTests.all { maxHeapSize = '2g' }
     }
     compileOptions {
         coreLibraryDesugaringEnabled true

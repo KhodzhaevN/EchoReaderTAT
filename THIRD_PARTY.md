@@ -27,7 +27,11 @@
 - Рисунки на медалях (app/src/main/assets/ach/icons.txt) — game-icons.net, CC BY 3.0 (creativecommons.org/licenses/by/3.0).
   Авторы: Lorc, Delapouite, Skoll, John Colburn, Caro Asercion и другие. Взяты только контуры, координаты округлены.
 - Частоты и формы слов (app/src/main/assets/read/ranks.txt) — по wordfreq (CC BY-SA 4.0) и таблицам форм spaCy (MIT); сам список — CC BY-SA 4.0.
-- Истории (app/src/main/assets/read/stories) — «Лифт едет вниз» и «Последний автобус» написаны для приложения, остальные пересказаны по
-  произведениям, перешедшим в общественное достояние: Саки, О. Генри, У. У. Джейкобс, О. Уайльд, А. Конан Дойл, Р. Коннелл, Б. Стокер, Э. По,
+- Истории (app/src/main/assets/read/stories) — «Последний автобус», «Лифт едет вниз», «Ночной поезд» и «Требование 17» написаны для приложения, остальные пересказаны
+  по произведениям, перешедшим в общественное достояние: Саки, О. Генри, У. У. Джейкобс, О. Уайльд, А. Конан Дойл, Р. Коннелл, Б. Стокер, Э. По,
   Г. Уэллс, Ч. Диккенс, Ф. Стоктон.
+- Книги целиком (app/src/main/assets/read/books) — тексты Standard Ebooks (standardebooks.org), общественное достояние, правка издания — CC0 1.0. Порезаны на серии,
+  редкие слова заменены простыми (tools/make_books.py, tools/simple_words.txt).
+- Словарь (app/src/main/assets/read/dict.txt) — из английского Викисловаря (en.wiktionary.org, CC BY-SA 3.0) через open-dsl-dict/wiktionary-dict, с отбором, порядком значений
+  и ручными правками (tools/make_dict.py, tools/dict_fix.txt). Сам файл — CC BY-SA 3.0.
 - Список частых английских слов (app/src/main/assets/ach/common_en.txt) — отобран из wordfreq (CC BY-SA 4.0); сам список — CC BY-SA 4.0.

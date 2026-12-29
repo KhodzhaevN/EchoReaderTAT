@@ -1,0 +1,672 @@
+title: The Night Train
+ru: Ночной поезд
+level: A2
+kind: ЛитРПГ-комедия
+by: Оригинальная история
+icon: subway
+color: 27406B
+about: Последний поезд останавливается посреди ночи, потому что десять пассажиров слишком крепко спят. Не спит только Бен, составитель расписаний. И гусь.
+relic: ticket | A Ticket to Any Station | Билет до любой станции | Опоздать с ним невозможно. Прийти вовремя тоже.
+
+# Platform Five
+Ben Carter was always on time.
+It was his job, and it was also his character. He made timetables for a bus company. He knew when every bus in the city left, and when it came back. He had three clocks in his kitchen, and all three were right.
+So on Friday, at twenty to twelve at night, he was standing on platform five. His train left at midnight. It was the last one.
+In his arms he had a big box with holes in it. The box was from his grandmother's old neighbour, and it was for his grandmother.
+"What is in it?" Ben had asked.
+"Company," the neighbour had said. "Your grandmother lives alone. She needs somebody to talk to. Don't put your fingers in the holes."
+Ben put his finger in a hole. Something bit it.
+"Ow!" said Ben. He looked into the box. A cold yellow eye looked back at him. It was a goose.
+There was nobody else on the platform. The big clock said three minutes to twelve. And then the train came.
+Ben looked at the clock, and he did not like it. Trains were often late. Sometimes they were on time. But they were never early.
+He got on. It was carriage number ten, the last one. The light was low, and the people in the seats were asleep. Ben sat down, put the box on his knees and closed his eyes for one minute.
+When he opened them, it was very quiet. The train was not moving.
+"Are we there?" he thought, and he looked out of the window.
+There was no station outside. There were no trees, no lights, no night. There was only white, like a page with nothing on it.
+And then, in the silence, something on the wall went *ding*.
+? What was in the box? | A goose | A clock | A cake
+> Everybody on the train was asleep. Everybody but Ben. And the machine on the wall was printing a ticket with his name on it.
+~ timetables: расписания; platform: платформа; holes, hole: дырки, дырка; neighbour: сосед; company: фирма, а ещё общество, компания; bit: укусило; goose: гусь; carriage: вагон; knees: колени; silence: тишина; asleep: спящие, спят; wall: стена; printing: печатал
+
+# Level Zero
+It was an old ticket machine, small and green. Ben had not seen it before. It worked for a long time, and then a piece of paper fell into his hand.
+GOOD EVENING, BEN CARTER, it said.
+LEVEL: 0.
+COURAGE: 2. BEING ON TIME: 10. TALKING TO PEOPLE: 1.
+"What is this?" said Ben.
+The machine printed again. It was a very polite machine.
+THIS TRAIN HAS STOPPED. REASON: DREAMS.
+THERE ARE TEN CARRIAGES. IN SOME OF THEM SOMEBODY IS DREAMING TOO DEEPLY. A TRAIN CANNOT CARRY SUCH HEAVY DREAMS. PLEASE HELP THEM TO FINISH. THEN WE CAN GO.
+Ben read it twice. Then he did what everybody does. He looked for somebody who worked there. He walked along the carriage. There were a mother with a baby, a student with an open book, and an old man in a brown hat. All of them were asleep.
+"Excuse me," said Ben to the old man. "Excuse me! Sir!"
+The old man did not wake up. His lips were moving. He looked very unhappy.
+Ben went back to the machine. "Why me?" he asked it.
+YOU ARE THE ONLY PASSENGER WHO NEVER DREAMS.
+It was true. Ben slept from eleven to seven, and nothing ever happened in between. He had always thought that this was very practical.
+"This is a joke," he said loudly. "I make timetables. I can't go into other people's dreams. I don't even like other people's kitchens."
+"It is right about you, you know," said a deep, tired voice behind him. "You don't look like a dreamer."
+Ben turned round very slowly. There was nobody behind him. There was only his seat, and on the seat stood the box with holes in it.
+"Well?" said the box. "Are you going to open it, or do you want me to stand in here all night?"
+? Why did the machine choose Ben? | He never had dreams | He had bought a ticket | He was not afraid
+> Ben opened the box. The goose stepped out, looked at him from head to foot, and sighed.
+~ courage: смелость; polite: вежливый; reason: причина; dreams: сны; carriages, carriage: вагоны, вагон; unhappy: несчастный; carry: везти; heavy: тяжёлый; excuse me: простите; lips: губы; passenger: пассажир; practical: практично; deep: низкий, глубокий; sighed: вздохнул; stepped: шагнул
+
+# The Oldest Pupil
+"My name is Gordon," said the goose. "I know what you are going to ask. Yes, I can talk. No, I don't know why. Yes, all geese are like this inside, but the others have better manners, so they don't tell you."
+"I am asleep," said Ben. "I am having my first dream."
+"You are not that lucky. Now, are we going to help this old man, or are you going to make a timetable first?"
+Ben looked at the man in the brown hat. "How do we get into his dream?"
+"How do you wake a person up? You touch his shoulder. I think it works the other way too."
+Ben put the goose under his arm, because he did not want to go alone. He put his hand on the old man's shoulder. And he fell.
+He did not fall far. He fell onto a small wooden chair in a very big classroom. The windows were as high as a church. The clock on the wall was as big as a car. In front, on a tall desk, sat the teacher. It was an owl. It was an enormous owl in glasses.
+"You are late," said the owl.
+Nobody had ever said that to Ben before. It hurt more than he had expected.
+At the next desk sat the old man. He was wearing short trousers and a school tie, but he still had his white beard. He was writing, and his hand was shaking.
+"Sir, what is this?" whispered Ben.
+"The maths exam," whispered the old man. "I can't do it. I never can. I read the question, and when I come to the end, it is a different question."
+"How often do you have this dream?"
+"Every night," said the old man. "For forty-two years. But it always stopped. Tonight it doesn't stop."
+Then a shadow fell on Ben's desk. The owl was standing over him, and its eyes were like two yellow lamps.
+"And where," asked the owl, "is YOUR homework?"
+? What was the old man afraid of? | A maths exam | A big clock | A long night
+> "Where is your homework?" asked the owl. In thirty-one years Ben had never forgotten his homework. Until now.
+~ manners: манеры; lucky: везучий; shoulder: плечо; wooden: деревянный; church: церковь; owl: сова; enormous: огромный; beard: борода; whispered: прошептал; maths exam, exam: экзамен по математике, экзамен; shadow: тень; geese: гуси; classroom: класс; desk: парта, стол учителя; glasses: очки; homework: домашнее задание
+
+# Seven Times Blue
+"I am a new pupil," said Ben. It was not a very good answer, but the owl put a paper in front of him and went away.
+Ben looked at the paper. *Question one. A train leaves London at eight o'clock.* "Oh, good," he thought. "I can do this." *A second train is sad. How many apples did your mother have?*
+He read it again. Now it said: *What is seven times the colour blue?*
+"This isn't an exam," he whispered to Gordon. "Nobody can answer this."
+"Then stop answering," said the goose. "You are not good at maths. You are good at something else. What is it?"
+Ben thought about it. He was good at finding mistakes. When two buses came to one stop at the same time, he could feel it, like a stone in his shoe. And there was something wrong here.
+He turned over the paper. At the top there was a date: the twelfth of June, 1979.
+"Sir," he whispered to the old man, "what did you do after school?"
+"Quiet!" shouted the owl. The windows shook.
+"I became a baker," whispered the old man. "I am Plum. Plum's Bread. I have three shops."
+"Three shops! And do you count the money?"
+"Of course I do. Every evening."
+"And is it right?"
+The old man looked almost angry. "It is always right!"
+"Mr Plum," said Ben slowly, "this exam was in 1979. What mark did you get?"
+The old man opened his mouth, and closed it again. He put down his pencil. Something was happening behind his eyes, something very slow and very big.
+"I got a B," he said. "I had forgotten. My father bought me an ice cream."
+"Then you have finished it," said Ben. "You finished it forty-two years ago. So why are you still here?"
+There was a loud crack, like ice on a river. The big clock on the wall had stopped. And the owl was coming down from its desk.
+? What mark did Mr Plum get in 1979? | A good one | A very bad one | None at all
+> The clock had stopped. The owl came nearer and nearer. And old Mr Plum stood up in his short trousers.
+~ pupil: ученик; exam: экзамен; turned over: перевернул; mark: оценка; baker: пекарь; count: считать; pencil: карандаш; ice: лёд; crack: треск; mistakes: ошибки; stone: камень; shook: задрожали; feel: чувствовать
+
+# Bread at Five
+"Sit down, Plum!" said the owl.
+"No, thank you," said Mr Plum. His voice was shaking, but he stood. "I have bread to make. It is Saturday tomorrow, and people want rolls. I start at five in the morning, and I can't be here all night. I am sorry."
+He picked up his paper. There was not one word on it. He walked to the tall desk and put it down in front of the owl, very politely.
+Nobody breathed. The owl looked at the empty paper. Then it took off its glasses, and it became smaller. It became smaller and smaller, until it was just an ordinary owl, and a rather old one.
+"Thank heaven," said the owl. "I have wanted to go home for forty-two years. I couldn't leave before the last pupil." And it flew out of the window.
+The walls became thin, like smoke. For a moment Ben could smell warm bread.
+Then he was standing in the carriage again, with his hand on the old man's shoulder and the goose under his arm. Mr Plum was still asleep, but now he was smiling.
+*Ding*, said the machine.
+WELL DONE. LEVEL: 1. NEW SKILL: ASKING THE RIGHT QUESTION: 3. PRIZE: ONE BREAD ROLL.
+The roll was still warm. Ben put it in his pocket. Over the door to the next carriage a small red light turned green.
+"One," said Ben. "That wasn't so hard. But why didn't his dream just end? Dreams always end. That's what they do."
+Gordon did not answer. He was looking at something on the floor, under Mr Plum's seat. He turned it over with his beak.
+It was a button, large and grey. It did not belong to Mr Plum. His buttons were brown.
+"Somebody has been in this dream before us," said the goose. "And I think that he took something away with him."
+? What did the owl really want? | To go home at last | To find an empty paper | To eat Mr Plum
+> Somebody had been there before them. Somebody in a grey coat. And the next door was already open.
+~ rolls, roll: булочки, булочка; glasses: очки; smell: чувствовать запах; breathed: дышал; thank heaven: слава богу; smoke: дым; skill: навык; prize: приз; pocket: карман; beak: клюв; button: пуговица; belong: принадлежать; ordinary: обычный; empty: пустой
+
+# The Hungry Room
+In carriage nine it smelled of onions.
+A woman in a white cook's jacket was asleep by the window. Her hands were moving in her sleep. She was cutting something that was not there.
+"Ready?" said Ben.
+"I never liked restaurants," said Gordon. "You will see why."
+Ben touched her shoulder, and they fell into the noise.
+It was a kitchen, and it was as long as a street. A thousand pots were boiling on a thousand fires. In the middle of it all ran the woman in white, with six plates on each arm.
+"New waiter?" she shouted at Ben. "Good! Take these! Table one! Run!"
+"Actually, I'm not a..."
+"RUN!"
+He ran. Behind the kitchen door was the restaurant, and there Ben nearly dropped the plates. The tables were as high as houses. At the tables sat giants. They had forks like ladders, and they were all hitting the tables and shouting: "FOOD! FOOD! FOOD!"
+A plate flew over his head and broke against the wall. "TOO SALTY!" said a voice like thunder.
+"They always send it back," said the cook when Ben came running in again. Her name was Rosa, and her face was red and wet. "It is always too salty, or too cold, or too small. I cook all night. When I finish one plate, there are ten more. I haven't sat down since..." She stopped. "I don't remember when."
+"And if you just stop?" asked Ben.
+Rosa took him to the door and pointed. At table one, alone, sat a guest who did not shout. He was green. He had wings, and a very clean white napkin around his neck.
+"That is the critic," whispered Rosa. "He writes for the newspapers. When he doesn't like the food, he eats the cook."
+The dragon opened the menu. "I see that today's special," he said slowly, "is goose."
+? Why was Rosa afraid to stop cooking? | The dragon could eat her | The giants could not pay | The kitchen was too small
+> "Today's special," read the dragon, "is goose." In the kitchen, somebody hid behind a very large pot.
+~ onions: лук; smelled of: пахло; menu: меню; jacket: куртка; pots, pot: кастрюли, кастрюля; boiling: кипели; waiter: официант; plates, plate: тарелки, тарелка; nearly: чуть не; dropped: уронил; giants: великаны; forks: вилки; ladders: лестницы; salty: солёное; thunder: гром; wings: крылья; napkin: салфетка; critic: критик; dragon: дракон; special: блюдо дня; guest: гость
+
+# Today's Special
+"I will never forgive you for this," said the voice behind the pot.
+"I didn't write the menu!" said Ben.
+"Somebody did."
+That was a good point. Ben took the orders from the wall. There were hundreds of small white papers. *A soup that is also a cake. A fish that sings. The sea, but warmer.* Nobody could cook these things.
+And then he felt it again, the little stone in his shoe. All the orders were written by the same hand. He looked at the shopping list on the fridge. It was the same hand there too.
+"Rosa," he said, "who writes the orders?"
+"The guests, of course," said Rosa. She was making a small house out of carrots. "Table six wants a better house. I must be better. I must be faster. My restaurant opens in one week, you know. The real one. I have put all my money into it. What will people say?"
+"So nobody has said anything yet?"
+"Not yet," said Rosa. "But they will. They will all say it's too salty."
+*BOOM.* The kitchen jumped. The dragon had put his fist on the table.
+"COOK," he said. "I have been waiting for a hundred years. I will now count to ten. Then I will come into the kitchen, and I will find something to eat there."
+"ONE," said the dragon.
+"The goose!" cried Rosa. "Where is that goose? I'm so sorry, but it's him or me!"
+"TWO."
+Rosa opened every cupboard. Pots fell on the floor. Something white ran between Ben's legs.
+"THREE."
+"Rosa, wait!" shouted Ben. "Look at me! What do YOU eat? When you come home, and you are tired, and nobody is looking?"
+Rosa stopped, with a big knife in her hand.
+"FOUR," said the dragon.
+? Who had written all the orders? | Rosa herself | The green dragon | The guests at the tables
+> "What do you eat when nobody is looking?" asked Ben. And the dragon said: "Five."
+~ forgive: простить; orders: заказы; fridge: холодильник; carrots: морковь; fist: кулак; count: считать; cupboard: шкаф; knife: нож; shopping list: список покупок; faster: быстрее; the same hand: одна и та же рука, один почерк
+
+# One Small Pot
+"Potato soup," said Rosa. "My grandmother's. It is nothing. Potatoes, an onion, a little milk. You can't give that to a critic!"
+"SIX."
+"How long does it take?" asked Ben.
+"Twenty minutes!"
+"You have four numbers," said Ben. "But this is a dream, and I think he counts slowly. I will talk to him. Cook!"
+He took a chair and went out to table one. His knees were like water.
+"Good evening," he said to the dragon. "Before you say seven, can I ask you something? What time do you usually have dinner? I like to know these things. It's my job."
+Nobody had ever asked the dragon that. He thought about it. He said that he usually ate alone, very late, and standing up. He said that newspapers never let you finish a meal. He talked for a long time, and he forgot about the numbers.
+Then Rosa came out. She was carrying one small pot in both hands. She put it on the enormous table, and it looked like a button.
+The dragon bent his great head and tasted the soup. It was very quiet. Even the giants stopped shouting.
+A big hot tear fell on the white napkin.
+"My mother made this," said the dragon. "When I was small, and I was ill." He looked at the empty pot. "Is there a little more?"
+There was more. There was enough for everybody, even for the giants, and they said thank you. When the last bowl was clean, Rosa sat down. She sat down for the first time that night, and she ate a bowl of soup.
+Then the walls became thin like smoke.
+*Ding.* LEVEL: 2. SMALL TALK WITH DRAGONS: 4. PRIZE: ONE SPOON.
+"Ben," said Gordon quietly. "Don't turn round too fast. There is a man at the end of the carriage."
+? What helped the dragon to calm down? | The taste of home | A lot of money | A roast goose
+> A tall man in a grey coat was closing his suitcase. Something in it was shining. Then he walked through the door, and he was gone.
+~ potato, potatoes: картофельный, картошка; soup: суп; tasted: попробовал; taste: вкус; tear: слеза; spoon: ложка; carrying: несла; meal: еда, обед; small talk: светская беседа; calm down: успокоиться; roast: жареный; bowl: миска; bent: наклонил; suitcase: чемодан; shining: светилось; coat: пальто
+
+# The Bed Under the Bed
+They ran, but the man in grey had disappeared.
+Carriage eight was almost empty. A young man was asleep with his mouth open, and a small girl was asleep on his shoulder. She was about six years old. She had one red shoe and one blue one.
+"I'm not good with children," said Ben. "They ask things."
+"She will like me," said Gordon. "They always do. It's terrible."
+This time they fell softly. They fell onto a carpet. It was a child's bedroom at night, but everything was too big. The bed was as big as a house, and the space under it was as black as a cave.
+The girl was sitting on the carpet with a torch. She was not afraid at all.
+"Hello," she said. "I'm Lily. Is that a duck?"
+"It is NOT a duck," said Gordon.
+"There is a monster under my bed," said Lily. "Do you want to see him?"
+Ben did not want to see him, but she had already taken his hand. They crawled into the dark. There, in the far corner, sat the monster. He had long green hair, four arms and a great many teeth. He was holding a pillow in front of his face.
+"His name is Mr Dark," said Lily. "He won't come out. I told him that I'm not angry, but he only shakes."
+"Is he afraid of you?" asked Ben.
+"Of course not," said the monster, and his voice was very small. "I like Lily. It isn't Lily." He looked down at the floor. Then he put his mouth near Ben's ear. "I have a bed too, you know. I sleep under here."
+"Yes?"
+"And there is something under MY bed," whispered the monster.
+? Why was the monster shaking? | Something was under his own bed | Lily was very angry with him | He did not like the light
+> Ben lifted the monster's blanket and looked. Under the bed there was another bed. And under that one there was a voice.
+~ disappeared: исчез; carpet: ковёр; cave: пещера; torch: фонарик; monster: чудовище; crawled: поползли; corner: угол; teeth: зубы; pillow: подушка; blanket: одеяло; lifted: поднял; ear: ухо; duck: утка; shakes, shaking: дрожит, дрожал
+
+# Down and Down
+"Hello?" said the voice. "Are you from upstairs? Has it gone?"
+It was a smaller monster, blue and round, with three eyes. All three were full of fear.
+"Has what gone?" asked Ben.
+"The thing under my bed," said the blue monster.
+So they went on. Under the blue monster's bed there was a yellow one, no bigger than a dog. Under the yellow one's bed there were two pink ones, and they were holding hands. Every bed was smaller than the one before. Every monster was smaller too, and more afraid.
+"Come with us," said Lily to each of them. "We are going to look."
+And they came. They did not want to, but they wanted even less to stay alone. So there was a long line now, all on their knees in the dark: Lily with her torch, then Ben, then Gordon, then eleven monsters, each holding the tail of the one in front.
+"I want you to know," said Gordon, "that somebody is pulling my tail, and I am being very patient about it."
+"How deep does it go?" whispered Ben. He could not lift his head any more. He could not even use his elbows. The last bed was not bigger than a box for shoes.
+Lily stopped. "Listen," she said.
+They listened. Behind them, eleven monsters stopped breathing. And then everybody heard it.
+Something was crying under the last little bed. It was crying very quietly, like someone who has been crying for a long time and doesn't hope any more that somebody will come.
+"I don't want to see it," said Mr Dark at the end of the line. "What frightens all of us? It must be terrible!"
+Lily gave the torch to Ben. For the first time her hand was cold.
+"You look," she said. "You're the oldest."
+? What did they hear under the last bed? | Somebody crying | Loud laughing | A ticking clock
+> Ben lay down on the floor. He put out his arm with the torch. Two small eyes looked back at him.
+~ upstairs: наверху; fear: страх; round: круглый; pink: розовые; tail: хвост; patient: терпеливый; elbows: локти; frightens: пугает; breathing: дышать; hope: надеяться; torch: фонарик; pulling: тянет
+
+# The Smallest One
+The eyes were made of glass. One of them was a little loose.
+It was a rabbit. It was a toy rabbit, grey and very thin, with one long ear and one short one. It was sitting against the wall with its paws over its face.
+"Don't be afraid," said Ben. He was surprised at how soft his voice was. "Who are you?"
+"Nobody," said the rabbit. "I fell behind the bed. I waited for her to look for me. I called and called. I've been here for two years. I think she has forgotten me."
+Behind Ben there was a small sound.
+"BUTTON!" screamed Lily.
+Then there was no room for anybody, because Lily was under the bed too. She was holding the rabbit, and she was laughing and crying, and all her words came out at the same time.
+"I looked for you! I looked EVERYWHERE! Daddy said we left you on the beach. I was in bed for three days. I never, never forgot you!"
+"Not even for one day?" asked the rabbit.
+"Not even for one minute," said Lily.
+The monsters looked at each other. "It was only somebody sad," said the blue one slowly. "All this time. We were afraid of somebody sad." And Mr Dark blew his nose, very loudly, with all four hands.
+*Ding.* LEVEL: 3. LOOKING UNDER THINGS: 5. PRIZE: ONE TORCH.
+In the carriage, Lily was smiling in her sleep. But Ben was thinking.
+"Mr Plum's dream couldn't end," he said. "Rosa's couldn't end. This one went down and down for ever. It's like a bus with no last stop. Gordon, somebody is taking the last stop away! He is stealing the ends of their dreams!"
+The machine printed one more ticket, and this time it was red.
+WARNING. THERE IS A PASSENGER WITHOUT A TICKET ON THIS TRAIN.
+? Who was under the smallest bed? | A lost toy | A very old monster | Lily's father
+> Somebody was stealing the ends of dreams. And in the next carriage an old lady was looking for something. She did not know what.
+~ glass: стекло; loose: болтался; rabbit: кролик; toy: игрушка, игрушечный; paws: лапы; forgotten, forgot: забыла; room: место; beach: пляж; blew his nose: высморкался; stealing: крадёт; warning: внимание, предупреждение; for ever: бесконечно, навсегда; button: пуговка
+
+# The Office of Lost Things
+The old lady in carriage seven was very elegant. She slept with a straight back and with her hands on her handbag. But there were deep lines between her eyebrows, as if she had a difficult sum in her head.
+"Be careful," said Gordon. "The old ones have the biggest dreams."
+They landed in a corridor.
+It was the longest corridor in the world. On both sides there were shelves, and the shelves went up and up into the dark. They were full of umbrellas, gloves, keys, hats and single socks. At the end of the corridor there was a window, and over the window it said: LOST PROPERTY. ONE PERSON AT A TIME.
+The old lady was standing in front of it. Behind the glass sat a thin clerk with a rubber stamp.
+"Name?" said the clerk.
+"Mrs Hale," said the old lady. "Dorothy Hale."
+"What have you lost?"
+Mrs Hale opened her mouth. She closed it again. "I don't know," she said. "It was here this morning. It was... it was quite small, I think. I had it for forty years."
+"Colour?"
+"I don't remember."
+"If you don't know what you have lost," said the clerk, "we can't help you. Next!"
+He hit a paper with his stamp. There was nobody next. There was only Mrs Hale. She walked slowly to the end of the queue, which was herself, and waited. Then she went to the window again.
+"Name?" said the clerk.
+"How long has she been doing this?" whispered Ben.
+"Look at the floor," said Gordon.
+In front of the window the stone was worn down, as it is on the steps of very old churches.
+"What have you lost?" asked the clerk for the ten thousandth time. Then he looked at his watch. He took out a sign and hung it in the window.
+WE CLOSE IN FIVE MINUTES, said the sign. FOR EVER.
+? What did Mrs Hale tell the clerk? | She did not know what was lost | She had lost her best umbrella | She had come to the wrong place
+> Five minutes. A corridor without an end. And they did not even know what they were looking for.
+~ elegant: элегантная; handbag: сумочка; eyebrows: брови; sum: арифметическая задача; corridor: коридор; shelves: полки; umbrellas: зонты; thousandth: тысячный; gloves: перчатки; single: одиночный, без пары; clerk: служащий; rubber stamp, stamp: резиновая печать, печать; queue: очередь; worn down: стёрт; churches: церкви; sign: табличка; lost property: бюро находок
+
+# Shelf Number Nine Thousand
+"I will take the left side," said Ben. "You take the right side. Read everything!"
+They ran. There was a label on every shelf. At first the labels were ordinary: *Umbrellas, black. Umbrellas, blue.* But farther from the window they became strange.
+*A good idea, Tuesday,* read Ben. *A first tooth. The name of that actor. One whole summer.* There was a jar with nothing in it, and on the jar it said: *What I came into this room for.*
+"Four minutes!" called the clerk.
+On the other side Gordon had stopped running. He was standing in front of a low shelf, and he was very still.
+"What have you got?" shouted Ben.
+"Nothing," said Gordon. But he had put something under his wing, very quickly. It was small, and it was made of gold. "Nothing at all. Keep looking."
+There was no time to ask. Ben ran on. Behind him he could hear Mrs Hale's steps. She was walking along the shelves too, and she was talking to herself, as old people do.
+"It isn't my ring, I have my ring. It isn't the photo. It was in the kitchen, always in the kitchen, in the mornings..."
+And between the words, without noticing it, she was humming. It was just three notes, going up. Then she stopped, as if there was a wall there.
+Ben turned round. "What is that song?" he asked.
+"What song?" said Mrs Hale.
+"You were humming."
+"Was I? I don't sing, young man. I never could. It was Arthur who..." She put her hand on the shelf. "My husband. He whistled when he made the tea. Every morning for forty years. It drove me mad."
+"Three minutes!" called the clerk.
+"And how did it go?" asked Ben.
+Mrs Hale's eyes filled with tears.
+"That is what I've lost," she said.
+? What had Mrs Hale really lost? | Her husband's tune | Her gold ring | An old photo
+> She remembered his face and his hands. She remembered the kitchen. But the tune was gone, and the clerk was closing the window.
+~ label, labels: ярлык, ярлыки; umbrellas: зонты; clerk: служащий; farther: дальше; tooth: зуб; actor: актёр; jar: банка; still: неподвижно; wing: крыло; ring: кольцо; humming: напевала; notes: ноты; whistled: насвистывал; drove me mad: сводило меня с ума; tune: мелодия; noticing: замечая
+
+# The Wrong Song
+It was on shelf number nine thousand and four, between *One perfect apple* and *How to skip*. It was a small wooden box, and the label said: *The song that Arthur whistled in the kitchen.*
+Ben opened it. It was empty.
+"Two minutes!"
+"The man in grey," said Gordon. "He has been here too."
+Mrs Hale held the empty box in both hands. She did not cry. She only became a little smaller. "Well," she said. "Thank you for looking. It is silly, really. It was a very silly song."
+Ben felt terrible. He could not find a tune in a timetable. He looked at Gordon, and Gordon looked at him, and then the goose did something very brave.
+He began to whistle.
+A goose cannot whistle. It sounded like a bicycle falling into a river. But it began with three notes, going up. And then it went down.
+"No," said Mrs Hale. "It didn't go down there."
+"Oh, I think it did," said Gordon. He did it again, and it was even worse.
+Ben understood. He had never whistled in front of people in his life. He closed his eyes and whistled too. He made it slow and sad, like a song for a funeral.
+"No, no, no!" cried Mrs Hale. "Not like that! It was quick! He used to dance with the teapot! It went up, and then it jumped, you terrible men, like this!"
+And she whistled it. She whistled it from the beginning to the end, loud and clear, and her foot was dancing on the stone floor. When she came to the last note, she put both hands over her mouth.
+"There it is," she said. "There it is. Oh, Arthur."
+"One minute," said the clerk. He was wiping his eyes with the rubber stamp. "But I don't think that you need us any more, madam."
+*Ding.* LEVEL: 4. WHISTLING: 1. PLEASE STOP NOW.
+? How did they help Mrs Hale to remember? | They whistled it badly | They found it in a box | They sang it very well
+> Four green lights behind them. Ben opened the next door. In carriage six nobody was dreaming. The only passenger was wide awake.
+~ wooden: деревянная; label: ярлык; clerk: служащий; rubber stamp: резиновая печать; whistled: просвистел; skip: прыгать через скакалку; silly: глупый, глупо; brave: смелый; funeral: похороны; teapot: чайник; beginning: начало; wiping: вытирал; madam: мадам; bicycle: велосипед; whistle, whistling: свистеть, свист; wide awake: совсем не спал; tune: мелодия
+
+# A Man Without a Ticket
+Carriage six was clean and cold. There was a table by the window, and at the table sat a tall man in a grey coat. One button was missing. He was drinking tea. In front of him stood an old suitcase.
+"Sit down, Mr Carter," he said. "You're early."
+"I'm never early," said Ben. "I'm on time."
+"Of course." The man smiled, but only with his mouth. His eyes were grey, and there were dark rings under them. Ben had never seen such tired eyes. "You have questions. You're good at that. It's three now, isn't it? Your skill."
+"You take the ends of people's dreams," said Ben. "Why?"
+The man opened the suitcase, just a little. Light came out of it, warm and gold. Inside stood rows and rows of glass jars, and in each jar something was shining and moving.
+"Because they are beautiful," said the man, "and because people waste them. Look. *The door opens, and he is there.* That is from a nurse in Leeds. *She knew the answer all the time.* This one is from a boy. *And they all sat down together.* That is your cook. People have such things every night! And in the morning they brush their teeth and forget them."
+"They can't get out without them," said Ben. "They go round and round. That old man couldn't get out of his exam!"
+"Yes," said the man. "That is sad." He really looked sad. "But I haven't had a dream for thirty years, Mr Carter. Not one. Do you know what the nights are like?"
+Ben did know, a little. He said nothing.
+"I have never had one from a man like you," said the man in grey, and he took an empty jar out of his pocket. "It will be very rare."
+"You are out of luck," said Ben. "I don't dream."
+"Oh, but you will," said the man. "You will, in carriage two."
+? What did the man in grey keep in his jars? | The ends of dreams | Old train tickets | Very rare teas
+> "You will dream in carriage two," said the man in grey. Then he closed his suitcase and pulled the red handle on the wall.
+~ missing: не хватало; suitcase: чемодан; rings: круги; rows: ряды; jars, jar: банки, банка; waste: тратят впустую; nurse: медсестра; brush: чистят; rare: редкий; out of luck: не повезло; handle: ручка, рычаг
+
+# The Red Handle
+It was the emergency brake.
+The train was not moving, so it could not stop. It did something much worse. The whole carriage turned over, slowly, like a sleeper turning over in bed. The window opened, and the white came in.
+It was not snow, and it was not fog. It was just nothing, and it was coming in very fast. The table went first. One moment it was there, and the next moment there was a clean white hole in the air.
+"Hold on to something!" shouted Ben.
+"Hold on to WHAT?" shouted Gordon.
+The man in grey was already at the far door, with his suitcase under his arm. He did not hurry. Perhaps that was his mistake. Because a goose can run very fast when it is angry, and Gordon had been angry since platform five.
+There was a scream. There was a noise of tearing cloth.
+Then the door closed, and the man was gone.
+"I GOT HIM!" said Gordon. His beak was full of grey coat.
+Ben pulled the red handle up again with both hands. The carriage turned back. The window closed with a bang. Half of the seats had disappeared. Ben's left shoe had turned white, and it stayed white for ever. But they were alive.
+*Ding*, said a small voice from the corner. The machine was hanging by one screw. BITING: 9. THE MACHINE IS VERY HAPPY WITH THE GOOSE.
+"What have you got there?" asked Ben.
+It was a big piece of grey cloth with a pocket in it. In the pocket there was an old train ticket. It was yellow, and it was soft at the corners, as if somebody had held it many, many times.
+"So he does have a ticket," said Gordon.
+"No," said Ben slowly. "Look at the date. Look at the price."
+It was a child's ticket. *Edwin Grey. Age: nine. Return.*
+"He came on this train when he was a boy," said Ben. "And he never went back."
+? What did Gordon tear off? | A piece of a coat | The handle of a door | The corner of a ticket
+> In carriage five they heard a strange sound. It was a trumpet. And then came the sound of a thousand feet in the snow.
+~ suitcase: чемодан; scream: крик; beak: клюв; emergency brake: аварийный тормоз, стоп-кран; turned over, turning over: перевернулся, переворачивающийся; fog: туман; hole: дыра; hold on: держись; tearing: рвущейся; tear off: оторвать; cloth: ткань; bang: грохот; screw: винт; biting: кусание; return: туда и обратно; trumpet: труба
+
+# The War in the Snow
+In carriage five two old men were sleeping back to back. They had the same nose, the same ears and the same angry mouth. Each of them had turned his face away from the other.
+"Brothers," said Gordon. "One dream for two. It is cheaper."
+Ben touched both shoulders at the same time.
+He fell into snow up to his knees. It was a wide white field under a grey sky. On the left there was a hill with a castle of ice on it. On the right there was another hill, with another castle of ice. Between them, in long straight lines, stood the soldiers.
+They were snowmen. There were a thousand on each side, with carrots and coal eyes and buckets on their heads.
+"HALT!" said the nearest snowman. "Are you with King Albert or with King George?"
+"I'm with the bus company," said Ben.
+"A SPY!" shouted the snowman.
+They took him up the left hill. The snowmen looked at Gordon for a long time, at his white feathers and his long proud neck. Then they stood up straight and saluted.
+"General," they said.
+"At last," said Gordon.
+King Albert sat on a throne of ice, in an old brown cardigan and a paper crown. He was drinking tea from a flask.
+"So!" he said. "My brother sends spies now! What does he want?"
+"Nothing," said Ben. "I mean, I don't know him. How long has this war been going on?"
+"Thirty years."
+"And what is it about?"
+The king's face turned red. "HE knows what it's about!" he shouted. "Ask HIM! He started it!" He stood up and pointed at the other hill. A small dark figure was sitting there, on another throne, with another flask.
+"Tomorrow at dawn," said King Albert, "we attack for the last time."
+And far away, on the other hill, they heard the very same words.
+? Who was fighting in this war? | Two armies of snowmen | Two teams of bus drivers | A king and his son
+> A thousand snowmen on the left. A thousand snowmen on the right. And it would be dawn in one hour.
+~ castle: замок; soldiers: солдаты; snowmen, snowman: снеговики, снеговик; coal: угольные; buckets: вёдра; halt: стой; spy, spies: шпион, шпионы; feathers: перья; proud: гордая; saluted: отдали честь; general: генерал; throne: трон; cardigan: кофта; crown: корона; flask: термос; figure: фигура; dawn: рассвет; attack: нападаем
+
+# The Ladder
+"I will talk to the other one," said Ben.
+"They will shoot you," said King Albert. "He has very good snowballs. I taught him myself."
+But nobody shot at Ben. He walked down one hill and up the other, and it took him eleven minutes. King George sat on his throne in an old blue cardigan and a paper crown.
+"Did he send you to say sorry?" asked King George.
+"Not exactly," said Ben. "What should he be sorry for?"
+"He knows!"
+"Perhaps he has forgotten."
+"FORGOTTEN?" King George stood up, and his crown fell over one eye. "He took my ladder! In 1991! My good ladder! 'I will bring it back on Sunday,' he said. I waited all Sunday. I had made sandwiches."
+Ben walked down the hill and up the other one. Twelve minutes, because his feet were cold.
+"A ladder," he said to King Albert.
+"I was GOING to bring it back!" shouted King Albert. "I was ill that Sunday! I waited for him to call me and ask why I hadn't come. And did he call? He did not! Thirty years!"
+Down again and up again. Ben began to understand why buses are sometimes late.
+"He was ill," he said to King George. "He waited for you to call."
+King George opened his mouth and shut it again. He looked at the other hill for a long time. Then he took a pencil, and he wrote something on a small piece of paper. "Take him this," he said. "But don't tell him that my hand was shaking."
+When Ben was half way down, a snowman ran to him from the other side. He too had a small piece of paper. "From King Albert," he said. "He says that it is not important."
+Ben put one paper in each hand. And at that moment, on both hills, the trumpets sounded.
+The sun was coming up. Two thousand snowmen began to walk. And Ben was standing in the middle.
+? What did the brothers quarrel about? | A borrowed ladder | A pair of old boots | A piece of land
+> Two armies were coming nearer and nearer. Ben stood between them with a small piece of paper in each hand. Nobody was going to stop.
+~ ladder: лестница; shoot: застрелят; snowballs: снежки; exactly: точно, совсем; sorry: жаль, прости; pencil: карандаш; armies: армии; quarrel: поссорились; borrowed: взятая взаймы; shaking: дрожала; throne: трон; crown: корона; trumpets: трубы; taught: научил; half way: на полпути
+
+# Two Pieces of Paper
+"STOP!" shouted Ben.
+Nobody stopped. The snow shook under two thousand feet that were not really feet.
+He looked at Gordon. "You're a general! Do something!"
+"They only know one word," said Gordon, "and it is *attack*."
+There were a hundred metres left, then fifty. The first snowballs were already flying. One of them took Ben's hat off. He did not know what to do. There was no time to walk to the left, and there was no time to walk to the right. So, for the first time in his life, he opened somebody else's letters.
+He read the first one, and then the second one. And then he began to laugh. He could not help it. He stood between two armies with snow in his ears, and he laughed.
+"ALBERT!" he shouted, as loudly as he could. "GEORGE! I have a letter from your brother! It says: *I am cold. Are you?*"
+"WHICH ONE OF US?" shouted both kings together.
+"BOTH OF YOU!" shouted Ben. "THEY ARE THE SAME!"
+It became quiet. A thousand snowmen stopped. The other thousand walked into their backs. Somebody dropped a carrot.
+On the left hill, a small figure stood up. On the right hill, another small figure stood up. They began to walk. It took them eleven minutes, and nobody said a word.
+In the middle of the field they stopped. They looked at each other's cardigans.
+"You've got old," said George.
+"You've still got my ladder," said Albert. "I mean, I've got yours. I kept it dry."
+"I've got tea," said George. "It's still warm."
+They sat down on Ben's bag, because it was the only dry thing there. The sun came out, and the snowmen began to melt. They did it very politely. "It was an honour, sir," each of them said, and lifted his bucket.
+*Ding.* LEVEL: 5. STANDING IN THE MIDDLE: 7.
+? What was written in the two letters? | The same words | Two different lies | Plans of attack
+> Five green lights. But over the next door the light was not red. It was black. GOOD LUCK, printed the machine. BOSS FIGHT.
+~ shook: дрожал; carrot: морковка; flying: летели; laugh, laughed: смеяться, смеялся; dropped: уронил; melt: таять; honour: честь; bucket: ведро; lifted: приподнимал; still: всё ещё; both: оба; dry: сухой, сухая; attack: в атаку, нападать; boss fight: битва с боссом
+
+# Samantha the Unbeaten
+In carriage four a girl of about fifteen was asleep in the corner. She had a hood over her eyes and big headphones over the hood.
+"I know this kind," said Gordon. "They don't eat, and they don't go outside."
+"I know this kind too," said Ben. "I was this kind."
+They fell for a long time, and there was music.
+It was a castle, but something was wrong with it. All its edges were too straight, and the clouds moved in little jumps. Over Ben's head hung large yellow letters: TIMETABLE MAN, LEVEL 5. He tried to push them away, but they stayed there.
+He looked at Gordon, and his mouth fell open. Over the goose's head it said: ?????, LEVEL 99.
+"What does that mean?" asked Ben.
+"A mistake," said Gordon quickly. "It's a very bad game. Come on."
+In the great hall, at the end of a red carpet, stood a queen in black armour. She was five metres tall, and she had a sword as long as a bus. Over her head it said: SAMANTHA THE UNBEATEN.
+"Hello," said the queen. She had the voice of a girl with a cold. "Do you want to play? Everybody says yes, and then they go away."
+"Why do they go away?" asked Ben.
+"Because I always win," said the queen. She did not say it proudly. She said it as people say that it is raining. "I'm Sam. I've been the best for two years. Nobody can beat me. The game can't end before somebody does, so it doesn't end. My friends stopped playing in March."
+She lifted the sword. Behind Ben the heavy doors closed.
+"The rules are simple," said Sam. "You lose. Then you come back and lose again."
+Ben looked at his hands. In one hand he had a spoon. In the other hand he had a bread roll.
+READY, PLAYER TWO? asked a voice from the ceiling.
+"No," said Ben.
+GO! said the voice.
+? Why couldn't the game end? | Nobody could beat Sam | The doors were broken | Ben did not know the rules
+> A spoon and a bread roll against a sword as long as a bus. It took four seconds.
+~ hood: капюшон; headphones: наушники; edges: края; clouds: облака; armour: доспехи; sword: меч; proudly: гордо; beat: победить; heavy: тяжёлые; rules: правила; ceiling: потолок; unbeaten: непобеждённая; a cold: насморк; push: оттолкнуть
+
+# How to Lose
+Ben lost in four seconds. He woke up on a stone bench in the yard. LIVES: ONE MILLION, said the letters. There was plenty of time.
+The second time he lost in five seconds. The third time he fell over the red carpet, and he lost before the fight began.
+He did what he always did. He counted. Every twelve seconds the queen lifted the sword. After three hits she stepped to the left. It was a timetable, and nobody understood timetables better than Ben. By the thirtieth time he could stay alive for almost a minute.
+But he could not win. He hit the queen on the knee with his spoon, and she did not even notice.
+The forty-first time, a chicken ran into the hall. Nobody knew where it came from. Ben stepped back, sat down on the chicken, flew into the air, turned over twice and landed head first in a big vase.
+It was dark in the vase. He could hear his own legs moving in the air.
+And Ben began to laugh. He laughed so hard that the vase shook. It fell over, and he rolled out on the floor, and he could not stop.
+"Why are you laughing?" asked Sam. "You lost."
+"I know!" said Ben. "Did you see it? Did you see my face when the chicken..." And he was gone again.
+"You're losing," said Sam. "You have lost forty-one times. You're the worst player I've ever seen. People get angry when they lose. They throw things."
+"Do you?"
+The queen was silent. "I don't remember," she said. "I haven't lost for two years. I don't remember what it's like."
+"It's like this," said Ben, with a feather in his hair. "It's the best thing that has happened to me this week."
+Then something happened that had never happened in that hall before. Slowly, very slowly, Samantha the Unbeaten put her sword down on the floor.
+? What made Ben laugh? | He fell into a vase | He won the fight | He broke his spoon
+> The sword lay on the floor. "Show me," said the queen. "Show me how you do it."
+~ bench: скамейка; yard: двор; sword: меч; thirtieth: тридцатый; head first: вниз головой; carpet: ковёр; plenty: полно; counted: считал; stepped: шагала, шагнул; notice: заметила; vase: ваза; landed: приземлился; rolled: выкатился; silent: молчала; feather: перо; lose, losing: проигрывать, проигрываешь; knee: колено; chicken: курица
+
+# Player Two
+"First we need a worse game," said Ben. "This one is too good."
+They thought about it. Sam became smaller while she was thinking. By the time they were ready, she was an ordinary girl in a big black hood.
+The new game was called Carry the Goose. You had to put Gordon on your head and walk along the red carpet to the end. If the goose fell off, you lost. If you laughed, you lost. If the goose said something rude about your hair, and he always did, you had to begin again.
+"I want everybody to know," said Gordon, "that I am doing this against my will."
+Sam put him on her head. She took two steps. "Your left ear is higher than your right one," said Gordon, "and there is an old chip behind it."
+Sam laughed so hard that she sat down.
+GAME OVER, said the voice from the ceiling. It sounded very surprised. WINNER: TIMETABLE MAN.
+The walls stood still. The clouds stopped jumping.
+"I lost," said Sam. She touched her face, as if she was looking for something there. "I really lost." And then she said the word that nobody had said in that castle for two years.
+"Again!"
+They played eleven more times. Sam lost seven of them.
+"My little brother asked me to play yesterday," she said, when they were lying on the carpet. "I told him that he was too bad." She looked at the ceiling. "He really is very bad. He would be great at this."
+The walls became thin.
+*Ding.* LEVEL: 6. LOSING: 10. THIS IS THE MAXIMUM. WELL DONE.
+But Ben was not reading it. In the last moment, before the castle disappeared, he had looked at the letters over Gordon's head. The question marks were gone. There were words there now, small and clear.
+CONDUCTOR, said the letters. ON DUTY SINCE 1962. ASLEEP.
+? What did Sam learn from Ben? | Losing can be fun | A sword is not needed | Brothers are bad at games
+> "What is a conductor?" asked Ben. "What does it mean, asleep?" But Gordon did not answer. He was looking at the next door as if he knew it.
+~ carry: неси, нести; rude: грубое; against my will: против моей воли; chip: чипсина, ломтик картошки; still: неподвижно; lying: лежали; maximum: максимум; question marks: вопросительные знаки; conductor: проводник; on duty: на службе; ear: ухо; disappeared: исчез; steps: шага; ceiling: потолок; ordinary: обычная
+
+# One Minute, Thirty Years Ago
+Carriage three was dark and full of dust. It smelled of old paper and cold tea. There was only one passenger in it.
+He was not in a passenger's seat. He was sitting on the little folding chair by the door, where the staff sit. He was tall and thin, with a long neck and a white moustache. He wore a blue uniform with silver buttons. His cap had fallen onto his nose. In his sleep he looked angry.
+Ben looked at the man. Then he looked at the goose. He looked at the long neck.
+"Gordon," he said.
+"Don't," said Gordon.
+"He looks like..."
+"I know what he looks like," said Gordon. For the first time since platform five, his voice was not rude. It was only tired. "I hoped that we could go past quickly."
+He jumped up onto the empty seat opposite the sleeping man, and they sat like that for a while, face to face.
+"I worked on this train for thirty years," said the goose. "*Tickets, please. Wake up, sir. We're here, madam.* Every night I walked through ten carriages, and I woke people. Do you know what a face looks like when you wake it? For one moment it is still happy. Then it remembers. I did that. Every night, a hundred times."
+Ben did not say anything. It was a new skill, and he had learned it from Mrs Hale.
+"One night I sat down on that chair for one minute," said Gordon. "Just one. I thought, I would like to be something that wakes nobody. Something with a lake." He looked at his white wings. "You thought that I was a goose who could talk. I'm not, Ben. I am a man who is dreaming that he is a goose."
+"And the train?" asked Ben.
+"The train has had no conductor for thirty years," said Gordon. "That is how a man can travel on it without a ticket."
+? Who was sleeping on the folding chair? | Gordon himself | The man in grey | The train driver
+> "You can wake me up," said Gordon. "You only have to touch my shoulder. But I must tell you something first. I am happy there."
+~ dust: пыль; smelled of: пахло; folding chair: складной стул; staff: персонал; neck: шея; moustache: усы; uniform: форма; silver: серебряные; cap: фуражка; opposite: напротив; face to face: лицом к лицу; rude: грубый; lake: озеро; wings: крылья; hoped: надеялся; conductor: проводник; a while: некоторое время
+
+# The Lake
+It was early morning on the lake.
+There was no sound at all. White mist lay on the water, and the water was like glass. Under the trees some ducks were asleep, and nobody was going to wake them. There were no bells there, and no clocks.
+Ben sat down in the wet grass. The goose swam slowly up to him.
+"This is it," said Gordon. "Nobody asks me when we arrive. We don't arrive. It's always seven o'clock in the morning, and it never gets later."
+"It's beautiful," said Ben, and he meant it.
+"You can finish your work without me," said Gordon, looking at the water. "You are level six now. There are only two carriages left."
+Ben could make a list of reasons. He was good at lists. The train could not go without a conductor. The man in grey would never stop. All those people wanted to get home. But he looked at the quiet water, and he put the list away.
+He took Mr Plum's bread roll out of his pocket. It was still warm. He broke it, and he gave the bigger half to the goose.
+They ate. The sun did not come up, because it never did.
+"What was the best part of it?" asked Ben after a while. "Of the job, I mean."
+Gordon did not answer for a long time.
+"The last half hour," he said. "When it gets light. They look out of the window, and they see their own town, with the river and the ugly factory. And they begin to look for their shoes. Mothers do up their children's coats. They all smell of sleep, and they are all going home." He stopped. "They forget to say thank you. But they smile at the window. I used to stand at the door and watch."
+Something shone under his wing. It was the little golden thing from the Office of Lost Things.
+"I found it on shelf four thousand," said Gordon. "It had my name on it. I didn't want to tell you."
+It was a whistle.
+? What did Gordon like best in his work? | People looking out at their town | The quiet water of the lake | The money and the uniform
+> Gordon looked at the lake once more. He looked at it for a long time. Then he put the whistle to his beak.
+~ mist: туман; bells: звонки; swam: подплыл; wet: мокрая; reasons: доводы; ugly: некрасивая; factory: завод; do up: застёгивают; shone: блеснуло; whistle: свисток; meant it: сказал искренне; half: половина; beak: клюв; list: список
+
+# Tickets, Please
+It was not a loud sound. But every duck on the lake lifted its head, and the water began to move, and somewhere behind the trees the sun remembered what it had to do.
+"Seven o'clock and one minute," said Gordon. "Well. That's that."
+The light became so strong that Ben closed his eyes.
+When he opened them, he was alone. He was standing in carriage three with half a roll in his hand, and there was no goose under his arm. There was only one white feather on the floor.
+"Gordon?" he said. His voice sounded very small.
+"You're blocking the way," said somebody.
+The tall man on the folding chair had pushed his cap back from his eyes. He stood up, and it took a long time, because there was a lot of him. He brushed thirty years of dust from his sleeves. He looked at Ben from head to foot, and he sighed.
+"You need a haircut," said the conductor. "And your left shoe is white."
+Ben had never hugged a railway man before. He did it badly, but he did it.
+"Yes, yes," said Gordon. "That's enough." He moved his arms up and down, as if he was trying something. "I miss them already," he said. "The wings. You have no idea how practical they were."
+*Ding.* LEVEL: 7. THE TRAIN HAS A CONDUCTOR. THE MACHINE WOULD LIKE TO CRY, BUT IT HAS NO WATER.
+Gordon took a silver ticket punch from his pocket, and he tried it in the air. *Click.* His back became straight.
+"Now," he said, "there is a passenger without a ticket on MY train."
+They came to the next door. On the glass there was a white card with a name, as there is on the door of a dentist. Ben read it, and he felt cold.
+*Mr B. Carter.*
+He looked through the glass. He knew those seats. A young man was sleeping by the window, just where Ben had sat down at midnight, with a box on his knees.
+"But I'm awake," said Ben.
+"Are you?" said the conductor.
+? Who was sleeping in carriage two? | Ben Carter | A young dentist | The man in grey
+> Behind the glass Ben saw himself. His own eyes were closed. His own face was smiling. He had never seen himself smile like that.
+~ blocking: загораживаете; dust: пыль; cap: фуражка; folding chair: складной стул; conductor: проводник; brushed: стряхнул; sleeves: рукава; sighed: вздохнул; haircut: стрижка; hugged: обнимал; miss: скучаю; practical: практичные; ticket punch: компостер; click: щёлк; card: карточка; dentist: зубной врач; straight: прямой; awake: не сплю; feather: перо
+
+# The Perfect City
+"I can't go in with you," said Gordon. "It is your dream. But remember one thing. When it is too good, look for the door."
+Ben put his hand on his own shoulder. It was a strange feeling. Then he heard a clock strike eight.
+He was standing in a street, and the street was perfect.
+A blue bus came round the corner, and it stopped exactly at the line. The doors opened. One person got out, and one person got in. The doors closed. At the same moment a red bus came round the other corner. Nobody ran. Nobody waited. Every clock on every building showed the same time.
+"Good morning, Mr Carter," said a policeman. "Two million people, sir, and nobody was late yesterday."
+"Nobody?" said Ben.
+"Nobody, sir. Thanks to you."
+They had given him an office at the top of the highest tower. There was a table there, and on the table lay the whole city, small and alive, and he could move the buses with one finger. When he found a mistake, he made it right, and the little stone in his shoe was gone. It was all gone. For the first time in his life, nothing hurt.
+He worked all morning. He worked all day. It was wonderful.
+In the evening he looked down at the street. The people walked past each other, quickly and quietly. Nobody stood at the bus stops, because there was never any time to stand. So nobody talked about the weather. Nobody asked, "Is this seat free?" He watched for an hour, and he did not see two people say hello.
+"It's very quiet," he said to the policeman.
+"Yes, sir," said the policeman proudly. "We have taken out everything that made people late."
+On Ben's desk lay a letter in a grey envelope. There was one question in it, and there were two boxes under the question.
+STAY HERE FOR EVER? YES. YES.
+? Why did nobody talk in the perfect city? | They never had to wait | They were afraid of Ben | They did not know the language
+> There were two boxes, and next to both of them was the same word. Ben took his pen. And then he saw her, far down, on the other side of the street.
+~ perfect: идеальный; exactly: ровно; policeman: полицейский; tower: башня; quietly: тихо; proudly: гордо; envelope: конверт; boxes: квадратики; pen: ручка; strike: бить; corner: угол; mistake: ошибка; weather: погода; the whole: весь, целый
+
+# The Woman on the Bench
+There was one bench in the whole city, and somebody was sitting on it.
+She was a small old woman in a green hat. She had a cake on her knees, in a box with a ribbon. People walked past her and did not see her. The buses stopped, and she did not get in.
+Ben knew that hat.
+He ran down four hundred stairs, because he did not want to wait for the lift. "Gran?" he said. "What are you doing here?"
+"Oh, there you are, dear," said his grandmother. "I've been waiting for you. It's Sunday."
+"But I always come on Sunday!"
+"You did," said his grandmother. "And then you had to go at four, and then at half past three. And then you called, and that is nice too. It is quicker." She was not angry. That was the worst part of it. "I know that you are busy, Benny. I just come here with the cake. It's no trouble."
+Ben remembered now. He remembered that he had made the timetable for this city himself. There had been a small thing in it on Sundays, two hours long, and it did not fit. He had taken it out. *Not practical,* he had written.
+He sat down next to her. The big clock struck four.
+"Your bus is here," said his grandmother.
+"I see it," said Ben. His hands were shaking.
+The bus waited. All its passengers looked at him. Then it closed its doors and went away without him.
+Somewhere high up, a clock stopped. Another one went on. For the first time in that city, two clocks showed different times.
+"What kind of cake is it?" asked Ben.
+"Lemon," said his grandmother. She was smiling.
+The second bus came and went. The third one was late. Ben ate the cake with his fingers, and cracks ran across the perfect street like cracks in ice.
+"Wonderful," said a quiet voice behind the bench. "Now, please, don't move. This is exactly the moment."
+? What had Ben taken out of the timetable? | The Sunday visits | The slowest buses | His own birthday
+> The man in grey was standing behind them. He was holding an open jar. And Ben had not said the most important words yet.
+~ bench: скамейка; ribbon: лента; stairs: ступеньки; lift: лифт; gran: бабуля; trouble: беспокойство; fit: помещалась; practical: практично; struck: пробили; lemon: лимонный; cracks: трещины; jar: банка; went on: пошли дальше; quicker: быстрее
+
+# The Wrong Bus
+"Gran, I'm so..." said Ben.
+The jar closed. *Click.*
+And a clock struck eight.
+He was standing in a street, and the street was perfect. A blue bus came round the corner. "Good morning, Mr Carter," said a policeman. "Two million people, sir, and nobody was late yesterday."
+"Nobody?" said Ben.
+He worked all day. He saw a green hat, and he ran down four hundred stairs. "Gran, I'm so..."
+A clock struck eight.
+It happened nine times, or perhaps it was nine hundred. A dream without an end goes round and round. Each time Ben forgot everything. But his shoes did not forget. And one morning, when the blue bus came round the corner, there was a little stone in his left shoe, the white one.
+"This is wrong," thought Ben. He did not know what was wrong. But he looked at the street as he looked at his work. "It is a circle," he thought. "Somebody has made a circle, and it is a very good one. But there is no such thing as a perfect timetable. There is always one hole. I should know."
+He stood still, and he watched. Eight o'clock. Two minutes past. Five minutes past.
+At seven minutes past eight the blue bus and the red bus stopped at the same time. For one minute they stood side by side. For one minute nobody was looking.
+Ben had never in his life got on a wrong bus. He knew all the numbers. He knew that the blue one was his.
+He got on the red one.
+"This isn't your bus, sir," said the driver. He had gone very white.
+"I know," said Ben. "Drive, please. I don't care where."
+All the clocks in the city began to ring. The red bus jumped forward, past the tower, past the last house, faster and faster. In front of them was the wall of the world, and it was white.
+"There's no road there!" screamed the driver.
+"Good!" shouted Ben.
+? How did Ben get out of the circle? | He took the wrong bus | He broke all the clocks | He found a secret door
+> The red bus hit the wall and went through it like paper. Behind the wall there was no sky and no street. There was carriage number one.
+~ circle: круг; hole: дыра; still: неподвижно; side by side: бок о бок; ring: звонить; forward: вперёд; tower: башня; driver: водитель; perhaps: может быть; I don't care: мне всё равно; struck: пробили; through: сквозь; round and round: по кругу
+
+# The Collector
+Carriage number one was full of light.
+There were jars everywhere, on the floor, on the seats and on the shelves for bags. There were thousands of them, and in each one a little gold thing was moving and shining. At the far end, behind a glass door, the driver was asleep with his head on his arms.
+The man in grey was sitting in the middle, with Ben's jar in his hands.
+"I have never seen a better one," he said. He did not look surprised to see Ben. "You were going to say that you are sorry. It's a small thing. But look how it burns."
+"Give it back," said Ben. "I need it."
+"Everybody says that."
+"Tickets, please," said a deep voice.
+The conductor was standing in the door, and he filled it from side to side. He was not alone. Behind him, in the light, stood an old man in a brown hat and a woman in a cook's jacket. There was a little girl with a rabbit. There was an elegant old lady. There were two brothers in cardigans, and a girl with headphones around her neck. They were still half asleep, and they were holding hands.
+"Your ticket, sir," said Gordon.
+"I don't have one," said the man in grey. For the first time his voice was not steady.
+"You do," said Ben. He took it out of his pocket, yellow and soft. "Edwin Grey. Nine years old. Return."
+The man looked at the ticket as people look at a photo of their old house.
+"You came on this train as a boy," said Ben. "What happened?"
+It was quiet. A jar was singing somewhere, very softly.
+"I had a dream," said Edwin Grey at last. "It was the best one. I have never had one like it. I was nearly there. And then somebody shook my shoulder and said, *Hurry up. It's only a dream.* So I never saw the end." He looked at all his jars. "I have been looking for it ever since. It must be in one of these."
+Gordon took off his cap. His face was as white as a goose.
+"That was me," he said.
+? What was Edwin Grey looking for? | The end of his own dream | A ticket to his old town | The best jar in the world
+> "That was me," said Gordon. "It was my last night at work. I woke up a boy, and he cried." Nobody moved. Then Lily took one step forward.
+~ jars, jar: банки, банка; shining: сияла; headphones: наушники; conductor: проводник; burns: горит; filled: заполнил; elegant: элегантная; half asleep: в полусне; holding hands: держались за руки; steady: твёрдым; softly: тихо; nearly: почти; hurry up: поторопись; cap: фуражка; shook: потряс; ever since: с тех пор
+
+# The End
+"Tell us the dream," said Lily.
+Edwin Grey looked at her, and at the rabbit. Perhaps nobody had ever asked him.
+"There was a wall," he said, "and in the wall there was a small green door. Behind it I could hear people. They were talking and laughing in a garden, and somebody called my name. I had my hand on the door. That's all. That's where it stops."
+Nobody spoke for a moment. Then the old man in the brown hat put up his hand, as they do at school.
+"I think there was bread," said Mr Plum. "Somebody had just baked it."
+"A big table," said Rosa. "And everybody was sitting down. Even the cook."
+"There was somebody under the table," said Lily, "but he was only sad, and then he wasn't."
+"Somebody was whistling," said Mrs Hale.
+"They had put a ladder on the other side, in case the door was closed," said George. "My ladder," he added. Albert said nothing, but he moved a little closer.
+"And they were playing a really stupid game," said Sam, "and everybody was losing."
+They all looked at Ben.
+"And you were late," said Ben. "You were terribly late, and you were afraid to go in. But they had not begun without you. They had been waiting for you all the time."
+Edwin Grey put his hands over his face.
+Gordon went to him and bent down. It took a long time, because there was a lot of him. "Go back to sleep, son," he said gently. "I won't wake you this time. Not before the end."
+And the man in grey closed his tired eyes. He breathed in, and he breathed out. After a minute his face began to change, and it became younger and younger. He was smiling. He was opening a door.
+Then, one after another, all the jars opened.
+? What did the passengers give Edwin? | An end for his dream | A new ticket home | The keys to a garden
+> A thousand little lights flew up like birds. Behind the glass door the driver lifted his head. "Oh dear," he said. "What time is it?"
+~ garden: сад; baked: испёк; whistling: насвистывал; in case: на случай если; ladder: лестница; added: добавил; stupid: глупая, дурацкая; losing: проигрывали; terribly: ужасно; bent down: наклонился; son: сынок; gently: мягко; breathed: вдохнул, выдохнул; birds: птицы; jars: банки
+
+# Four Hours and Twelve Minutes
+The train arrived at twelve minutes past ten in the morning.
+The sun was shining on the river and on an ugly factory. All along the train people were looking for their shoes. An old man was telling a student how you make good bread. Two brothers were having an argument about a ladder, and they were both laughing. A cook was asleep again, but it was only ordinary sleep. In the first carriage a man in a grey coat was sleeping too. He was smiling, and nobody woke him up.
+"Did you sleep well?" somebody asked.
+"Like a stone," said somebody. "I don't remember anything."
+Ben stood on the platform. The box in his arms was very light. He looked inside. There was no goose in it. There was only one white feather, and a piece of paper: *Please excuse the delay. G.*
+He was four hours and twelve minutes late. He had never been late before in his life. He stood there and waited for the terrible feeling to come. It did not come. So he bought a lemon cake.
+His grandmother opened the door in her green hat.
+"Gran," said Ben, "I'm so sorry."
+He had to say it all at once, and it was very long. It was about Sundays, and about four o'clock, and about half past three. When he finished, his grandmother put her hand on his face.
+"You've got a white shoe," she said. "Come in, dear. We were waiting for you."
+"We?" said Ben.
+At the kitchen table sat a tall man with a long neck and a white moustache. He had a napkin around his neck, and he was looking at the empty cake plate with a cold eye.
+"He came an hour ago," whispered his grandmother. "He says that he knows you. He is very rude, and he has told me that my clock is wrong. I like him very much."
+"You're late," said Gordon.
+"I know," said Ben, and he sat down.
+In his pocket something went *ding*. He took out the last little ticket and read it under the table.
+LEVEL: 10. BEING LATE: 1. IT IS A START.
+? Who was waiting in the kitchen? | The conductor himself | An ordinary white goose | The man in the grey coat
+> The end. If your train stops in the middle of the night, don't worry. Look for a small green machine on the wall.
+~ argument: спор; ladder: лестница; lemon: лимонный; feather: перо; excuse: извините за; delay: задержка; factory: завод; all along: по всему; napkin: салфетка; neck: шея; moustache: усы; plate: тарелка; rude: грубый; ordinary: обычный; whispered: прошептала; terrible: ужасное; worry: беспокойтесь; light: лёгкая

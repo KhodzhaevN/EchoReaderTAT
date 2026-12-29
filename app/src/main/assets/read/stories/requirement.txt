@@ -1,0 +1,395 @@
+title: Requirement 17
+ru: Требование 17
+level: B1
+kind: Технотриллер
+by: Оригинальная история
+icon: strongbox
+color: 3A5168
+about: Системный аналитик находит в документе строчку, которую никто не писал, и удаляет её. Утром она снова на месте. До пятницы четыре дня.
+relic: papers | The Line Nobody Wrote | Строчка, которую никто не писал | Из-за неё сто человек остались стоять на месте. Это лучшее, что может сделать строчка.
+
+# The Extra Line
+Sam Reed was counting the requirements, because counting calmed him down.
+It was his second week at Croft Systems, and it was ten past seven on Monday evening. The office was almost empty. On his screen was a document called *Northgate Vault, version 2*. It was his first real project, and tomorrow the client was going to sign it.
+At Croft Systems a requirement was not just a sentence. That was what had made the company famous. In other companies somebody writes a document, and then the programmers read it, or say that they have read it. Here the system read the document itself. It read it every minute, day and night, and it turned every line with the word *shall* into a rule. If you wrote, *The system shall turn off the lights at midnight*, then at midnight the lights went off. So you had to be careful. A bad sentence here could lock a door.
+There were sixteen requirements for the new vault. Sam had written all of them, and he knew them the way you know your own teeth.
+*One. The system shall open the main door when the director presses the button.* Good. *Two. The system shall remember everybody who comes in.* Good. He went down the page, moving his lips. Fourteen. Fifteen. *Sixteen. The system shall close the main door after ten minutes.*
+Then he stopped, because there was something under it.
+*Seventeen. The system shall not open the main door on Friday at 21:40.*
+Sam read it three times. It had a number, and it ended with a full stop. It looked completely at home there.
+"Did I write you?" he asked it.
+He had not. He was sure of that. He sometimes forgot a birthday, but he had never forgotten a "shall not".
+Perhaps it was a joke. New people often get jokes. He looked around. Two programmers were putting on their coats. A cleaner was emptying the bins. Nobody was watching him, and nobody was trying not to laugh.
+He opened his notes from the meetings with the client and searched for "Friday". On Friday evening the new vault was going to open, of course, but nobody had said anything about a door that must stay closed.
+So he did what you do with a sentence that nobody has asked for. He selected line seventeen and pressed *Delete*. He counted again, from one to sixteen. Then he saved the document, turned off his lamp and went home, and he slept very well.
+At nine o'clock the next morning he opened the document to print it for the client.
+There were seventeen requirements.
+? What did Sam do with the strange line? | He deleted it at once | He showed it to his boss | He asked the cleaner about it
+> It was back. It had the same number and the same full stop. But this time there was a name next to it.
+~ requirements, requirement: требования, требование; vault: хранилище; client: заказчик; sign: подписать; shall: должна (так пишут требования); shall not: не должна; rule: правило; lock: запереть; director: директор; full stop: точка; completely: совершенно; programmers: программисты; cleaner: уборщик; bins: мусорные корзины; selected: выделил; calmed him down: успокаивало его
+
+# A Name on the Screen
+Sam liked documents because they had a memory. People forget, and people lie, but a good document remembers who changed a word, and when.
+He clicked on line seventeen.
+*Added today at 03:00. Author: D. Marsh.*
+At three in the morning Sam had been asleep. He hoped that D. Marsh, whoever he was, had a good reason not to be.
+He looked for the name in the list of employees. There were thirty-four people at Croft Systems, and none of them was called Marsh. He looked in the phone book of the building. He even looked at the paper in the kitchen where people wrote their names when they borrowed cups.
+"Excuse me," he said to the programmer at the next desk. His name was Colin, and he ate the same sandwich every day. "Do you know somebody called D. Marsh?"
+Colin stopped chewing. It was only for a second, but Sam noticed it. Noticing was his job.
+"No," said Colin, and he put on his headphones.
+Sam asked the woman at reception. She told him that she was new, and then she told him that she had worked there for six years. He asked the designer, who suddenly remembered an important phone call. It was strange. It was a very small question, but every time he asked it, the person in front of him turned into a closed door.
+At eleven he was standing by the coffee machine, which was broken, when somebody spoke behind him.
+"You should stop doing that."
+It was one of the testers. She was about his age, with short dark hair and a cup that said TRUST ME, I BREAK THINGS. Her name was Priya. They had never spoken before. (He had noticed her, of course. Noticing was his job.)
+"Stop doing what?"
+"Saying that name in the middle of the office." She hit the coffee machine on its left side, quite gently, and it began to work. "Where did you get it?"
+"It's in my document. He added a line last night."
+Priya looked at him for a long time. The coffee filled her cup, and then it ran over the top, and she didn't notice.
+"That isn't possible," she said at last.
+"The document says so. *D. Marsh, three o'clock in the morning.*"
+"Sam," said Priya quietly, "Daniel Marsh left this company three years ago. I was there. Two men walked him to the door with his things in a box, and his account was closed before he reached the street."
+? What did Priya say about Daniel Marsh? | He had left three years ago | He was working from home now | He had never been a real person
+> The account had been closed for three years. And last night somebody had used it, eleven hours before the client was going to sign.
+~ employees: сотрудники; borrowed: брали на время; chewing: жевать; noticed, notice: заметил, заметить; noticing: замечать; headphones: наушники; reception: стойка администратора; designer: дизайнер; testers: тестировщики; gently: легонько; account: учётная запись; memory: память; whoever: кем бы ни
+
+# Twenty to Ten
+Martin Croft had built the company himself, and he liked people to know it. On the wall of his office there was a photo of a garage. "That's where it all began," he told every visitor. He was a big, friendly man with a tired face, and he called everybody "my friend".
+"Sam, my friend! Is it ready?"
+"Almost," said Sam. "There is one extra line." He put the page on the desk and pointed at it.
+He was watching Mr Croft's face, so he saw it. The smile stayed where it was, but everything behind it went away. It was as if somebody had switched off the light in a room and left the door open.
+"Where did this come from?" asked Mr Croft.
+"I don't know. I deleted it last night, and this morning it was back. It was added by D. Marsh."
+"It's a bug," said Mr Croft.
+"A bug that knows what day it is?"
+It was quiet for a moment. In the next room a phone was ringing, and nobody answered it.
+"Listen," said Mr Croft, and now his voice was soft. "This is the biggest contract we have ever had. On Friday evening Northgate opens its new vault. There will be a hundred guests, and the mayor, and people with cameras. At twenty to ten the director presses a button, and the door opens. Everybody claps, and we have work for the next five years. Twenty to ten, Sam. Now read this line again."
+Twenty to ten in the evening was 21:40.
+"It says that the door won't open," said Sam slowly.
+"It says that a hundred people will see us look like idiots. Somebody doesn't like us. I don't know who, and I don't care." He took a red pen and drew a line through number seventeen. He pressed so hard that the paper tore. "Delete it. If it comes back, delete it again. Do it every morning until Friday. Don't talk about it, and don't lose any more time on it. All right, my friend?"
+"All right," said Sam.
+He went back to his desk and deleted the line. At two o'clock the client signed. Everybody shook hands, and there was a cake in the shape of a safe.
+But Sam couldn't enjoy the cake. He was thinking about something very small. He had told his boss that somebody had broken into their most important document. He had told him the name.
+And Mr Croft had not asked, "Who is that?"
+? What was going to happen on Friday at 21:40? | The new door would open | The guests would go home | The contract would end
+> That night Sam put his phone next to his bed. It was going to ring at ten to three. He wanted to see the line come back with his own eyes.
+~ garage: гараж; extra: лишняя; bug: ошибка в программе; contract: контракт; mayor: мэр; claps: аплодируют; tore: порвалась; shook hands: пожали руки; safe: сейф; shape: форма; broken into: взломал; soft: мягкий; pressed: нажал; twenty to ten: без двадцати десять; guests: гости
+
+# Three in the Morning
+It is strange to sit in your own kitchen in the middle of the night and wait for a sentence.
+Sam had made tea. The document was open on his laptop, and it was sixteen requirements long. Outside, a cat was walking along a wall. It was 02:58. Then it was 02:59.
+At exactly 03:00 the page moved.
+There were no letters coming one after another, as there are in films. One moment there was white space under line sixteen, and the next moment there was line seventeen, with its number and its full stop.
+Sam's heart was beating fast. He put his hands on the keys. Under the line he wrote: *Who are you?*
+He waited. The cat came back along the wall. Nothing happened. After ten minutes he had to admit that he was talking to a document.
+So he began to think, which he should have done at the beginning. A man who types makes mistakes. He comes at 02:57, or at 03:04. He stops to drink his tea. But this line had come at exactly three o'clock, two nights in a row.
+"You aren't a person at all," said Sam. "You're a machine. Somebody told you to do this."
+And a machine goes on doing what it has been told. It doesn't know that three years have passed.
+He opened the history again, but this time he didn't look at the top of the list. He went down. There were two weeks of his own changes. Under them there was a grey line, and under the grey line it said: *Older documents. Northgate Vault, version 1.*
+Nobody had told him that there had been a version 1.
+He clicked.
+*Requirement 17 added by D. Marsh.*
+*Requirement 17 deleted by M. Croft.*
+*Requirement 17 added by D. Marsh.*
+*Requirement 17 deleted by M. Croft.*
+It went on like that for a whole page. It was three years old, and you could still hear them shouting. Eleven times one man had written that sentence, and eleven times the other man had taken it out.
+After the eleventh time there was no more D. Marsh. There was only a comment at the very end. Somebody had deleted the comment too. But this was a good document, and it remembered.
+Sam read it, and his tea went cold in his hand.
+? Why did Sam decide that it was a machine? | It was exact to the second | It had answered his question | It had typed letter by letter
+> The comment was only six words long. *Ask them what happened to Tom.*
+~ laptop: ноутбук; beating: билось; admit: признать; types: печатает; in a row: подряд; exactly, exact: ровно, точно; version: версия; comment: примечание; shouting: как они кричат; history: история изменений; deleted: удалено; whole: целая
+
+# A Very Good Sentence
+They met in the park behind the office, because Priya said that the walls inside were thin. She had brought two sandwiches. One of them was for him, and he tried not to think about that too much.
+He told her everything. When he came to the comment, she stopped eating.
+"I don't know any Tom," she said. "I had only been here for a month then. I tested buttons. Nobody told me anything, and I was too shy to ask." She looked at the ducks on the water. "I've felt bad about that for three years. Daniel was the only one who took the time to explain things to me."
+"What was he like?"
+"Slow," said Priya, and she smiled. "Everybody said so. You told him that the button had to be green, and he asked you why. He asked *why* about everything. It drove people crazy. But his things never broke."
+Sam took out the page and put it on the bench between them.
+"Then look at this," he said. "I've read it a hundred times now, and do you know what? It's good. It's really good. Most requirements are only wishes. *The system should be fast. The door should be safe.* You can't test a wish. But this one is different. What shall not happen? The door shall not open. When? On Friday, at 21:40. You could test it tomorrow."
+"I would test 21:39 and 21:41 too," said Priya. "I always test the neighbours."
+"What I mean is that a crazy person doesn't write like this. An angry person doesn't, either. This was written by somebody who wanted to be understood. So he had a reason. There's only one thing wrong with his sentence."
+"What?"
+"He didn't write down the reason," said Sam. "Perhaps he thought that everybody knew."
+The wind tried to take the page, and they both put a hand on it at the same moment. For a second or two, neither of them moved.
+"Friday," said Priya quickly. "Not every day. Only Friday. So something happens in that building once a week."
+"Something that the door doesn't know about," said Sam.
+They looked at each other.
+"I'm going to Northgate this afternoon," he said. "I have to measure the wall for the big screen."
+"Then measure it," said Priya. "And ask why about everything."
+? What was missing from the sentence? | The reason for it | The exact time | The name of the door
+> The door of the Northgate Vault weighed eleven tons, and it opened without a sound. But it was not the door that Sam should have looked at.
+~ shy: стеснялась; ducks: утки; drove people crazy: сводило людей с ума; bench: скамейка; wishes, wish: пожелания, пожелание; neighbours: соседи; reason: причина; measure: измерить; weighed: весила; neither: ни один; explain: объяснить
+
+# Eleven Tons
+At Northgate you had to sign your name three times before you saw anything at all. After that there was a lift, and it went down for a long time.
+"We are thirty metres under the street," said Mrs Whitlock. She was the director, a thin woman in a grey suit, and she spoke as if every word cost money. "Nothing shakes here, and nothing gets wet. People bring us things that they can't replace. Paintings. The first copy of a famous book. One lady keeps her wedding cake here."
+"Why?" asked Sam.
+"Because she loved him, I suppose."
+Then the lift doors opened, and he saw it.
+He had written sixteen sentences about that door, but he had never met it. It was round and grey, and it was twice as tall as he was. When Mrs Whitlock and a guard turned their keys, it began to move, and it made no sound. That was the worst thing about it. Something so heavy should make a noise.
+Behind it was a large room, quite empty, and then another door. "This is where we receive things," said Mrs Whitlock. "The lights come on when somebody steps on the floor. On Friday a hundred people will walk in here behind the mayor."
+Sam measured the wall. He measured it very slowly, and he asked questions. Why did the door have to close after ten minutes? Because warm air was bad for the paintings. Why was the floor so clean? Because nearly everything came in on wheels.
+It really was a beautiful floor, one enormous piece of steel. A thin black line ran all the way around it, close to the walls, like the line around a lid.
+"And what happens here on Friday evenings?" he asked, with his back to her, as if it wasn't important.
+"Nothing," said Mrs Whitlock. "On a normal Friday everybody goes home at six."
+"So everything is switched off?"
+"Everything except the lift, of course. But the lift is not your business, Mr Reed. It belongs to another company. It's a different contract."
+Sam thought of the lift that had brought them down, and he wrote nothing.
+On the way out he saw a big new poster next to the door: NORTHGATE, A HUNDRED YEARS OF SAFETY. It had been put up in a hurry, and one corner had come loose. Under it there was something yellow. It was the edge of an old sign.
+He put out his hand to lift the paper.
+"I think that you have finished measuring," said Mrs Whitlock.
+? What did Mrs Whitlock say about the lift? | It belonged to another company | It was switched off on Fridays | It had stopped working long ago
+> There was a yellow sign under the poster. Sam had seen only one corner of it. In that corner there were two small black feet, and they were pointing up at the ceiling.
+~ lift: лифт; suit: костюм; replace: заменить; paintings: картины; wedding: свадебный; guard: охранник; receive: принимаем; steps: наступает; steel: сталь; lid: крышка; wheels: колёса; poster: плакат; loose: отклеился; edge: край; sign: знак, расписаться; safety: безопасность; ceiling: потолок; except: кроме; enormous: огромный
+
+# Christmas Lights
+The archive of Croft Systems was in perfect order. There was a folder for every project of the last twelve years. Sam found the one that was called *Northgate 1*, and he opened it.
+It was empty.
+"Somebody has cleaned up," said Priya. She had come to his desk with a laptop under her arm, as if she wanted to ask him about a bug. "But Daniel never trusted computers. He printed everything. His desk looked like a post office."
+"So where is the paper now?"
+"If they didn't burn it, it's in the basement. Everything that nobody wants is in the basement."
+They waited until everybody had gone home. Then they took the stairs, because the lift made a noise.
+The basement smelled of dust and old carpets. There were broken chairs down there, and screens as deep as ovens, and a plastic Christmas tree without a top. There were also about two hundred boxes. Somebody had written on each of them with a black pen, and nobody had ever put them in order.
+They had opened nineteen when they heard the door at the top of the stairs.
+Priya turned off the light. Sam pulled her behind the Christmas tree. It was not a good place to hide, but it was the only one. Somewhere behind the branches a small green light was blinking, on and off, on and off.
+Somebody was coming down, slowly and heavily. A torch moved over the boxes, over the chairs, and then over the tree. It stopped there. Sam had a plastic branch in his ear. He could feel that Priya was holding her breath.
+The person with the torch was eating something.
+"I came down to get a chair," said Colin's voice, to nobody. "I haven't seen anybody. I never see anything. That's why I still work here." There was a long pause. "If I wanted to find something that belonged to Daniel, I wouldn't look at the boxes with his name on them. They took those away. I'd look for Christmas lights." There was another pause. "He was a good man. I should have said so when it mattered."
+The torch went back up the stairs. The door closed.
+They stood in the dark for a little longer than they had to.
+"Christmas lights," whispered Priya.
+It was at the very back, a small brown box, and the letters on it were neat and black. Sam cut the tape with his key. On the top there really were some Christmas lights.
+Under them there was a thick pile of paper.
+? What did Colin do in the basement? | He helped them secretly | He took the box away | He called Mr Croft
+> On the first page somebody had written with a blue pen: *If you are reading this, they have started again.*
+~ archive: архив; folder: папка; trusted: доверял; basement: подвал; dust: пыль; carpets: ковры; ovens: печи, духовки; branches, branch: ветки, ветка; blinking: мигал; torch: фонарик; breath: дыхание; pause: пауза; mattered: было важно; neat: аккуратные; tape: скотч; pile: стопка; thick: толстая; stairs: лестница
+
+# Test 212
+They read it in the café by the station, because it was open until midnight and nobody there cared about software.
+Most of the pile was boring, and Sam had never been so happy to see boring pages. They were test reports. Each of them had a number, a question and an answer. *Test 14. Does the door open with only one key? It does not. PASS.* Daniel Marsh had small, clear handwriting, and he never used the word "probably".
+"Two hundred and ten," read Priya. "Two hundred and eleven." She turned the page, and then she turned it back. "Sam, there are two of them."
+There were two reports with the number 212. They had the same date, and they asked the same question.
+*Test 212. Does the door open on Friday at 21:40?*
+On the first one Daniel had written: *It does. It must not. FAIL. See the other contract, page 4. We can't give this to the client.*
+On the second one there was only one word, and it was printed, not written: *PASS.* It was signed by Martin Croft.
+For a while neither of them spoke. The coffee machine behind the bar made a noise like an angry cat.
+"I've been a tester for three years," said Priya. "I've seen people hate a bad result. I've seen people shout at it. One man asked me to test it again when the weather was better." She put her finger on the word. "But I've never seen anybody just change it. That isn't a mistake, Sam. That's a lie with a signature."
+"They were late," said Sam. He had found an old plan of the project. "Look. Daniel asked for four more weeks. Every week was going to cost them money. So Croft gave him a *pass* instead."
+"And the other contract? Page 4?"
+They went through the pile twice. It wasn't there.
+But at the very bottom they found something that was not a report. It was a piece of newspaper, no bigger than a bus ticket. It came from the local paper, and it was three years old. Somebody had underlined two words in it with a blue pen.
+*A night guard was found badly hurt at the Northgate building late on Friday evening. The company says that he fell on the stairs. Thomas Ellery, 58, lives alone in Mill Street.*
+Sam looked at the two words with the blue line under them. They were not the man's name.
+They were *the stairs*.
+? What had Mr Croft done with the bad result? | He had changed it to a good one | He had shown it to the client | He had asked for a new test
+> Mill Street was ten minutes away. It was half past eleven at night, but in one window there was still a light.
+~ software: программы; reports, report: отчёты, отчёт; pass: пройден; fail: не пройден; handwriting: почерк; probably: вероятно; result: результат; lie: ложь; signature: подпись; underlined: подчеркнул; guard: охранник; hurt: пострадавший; local: местная; instead: вместо этого; boring: скучная, скучные; contract: контракт
+
+# There Was Nothing There
+The man who opened the door was very big, and he was holding a walking stick.
+"If you're selling something, you've picked a funny time," he said.
+"Mr Ellery?" said Sam. "I'm sorry that it's so late. We saw your light. We'd like to ask you about Northgate."
+The big man looked at them for a long moment. "Are you from a newspaper?"
+"No. We work for Croft Systems."
+"Then you know that I can't talk about it," said Tom Ellery. "I signed a paper." He looked at the rain, and he looked at Priya's thin jacket. "But I haven't signed anything about tea."
+His kitchen was small and warm. "I worked at night for thirty years," he said. "You never really learn to sleep again." He put three cups on the table, and then he sat down, very carefully, like a man who has to think about his knees.
+Nobody said anything for a while.
+"I'm not talking about it," said Tom at last. "I'm only telling my cat." There was a grey cat on the chair by the window. It opened one eye. "They wrote that I fell on the stairs, cat. I worked in that building for eleven years, and there isn't a single stair on that floor. I would have noticed."
+"What does he remember?" Priya asked the cat.
+Tom almost smiled.
+"It was a Friday. I was doing my round, and I was alone, as I always was. I was walking past the big door when it opened. It just opened, all by itself, at twenty to ten at night. Somebody told me later that it was a test. The machine was testing itself." He turned his cup round and round. "I thought, *That's odd.* It was black inside. So I took my torch, and I said hello, like an idiot, and I went in to look. I took one step, cat. One step. And the next thing I saw was the ceiling of a hospital."
+"Did somebody hit you?" asked Sam.
+"That's what the police asked. No. There was nobody there."
+"Then what was there?"
+Tom didn't answer at once. He looked at the black window, and his big hand closed around the stick.
+"I told them that too," he said. "I told everybody, the police and the doctors and that Mr Croft of yours, with his flowers. They all wrote it down, and they all looked at me kindly, because I had hurt my head. But it's the truth, and I've never found a better way to say it."
+He put his cup down.
+"There was nothing there," said Tom Ellery.
+? What did Tom do when the door opened? | He took one step inside | He called the police | He ran back to the stairs
+> "Nothing," said Tom. They thanked him for the tea and went out into the rain. At five in the morning, in front of a hotel, Sam suddenly stood still.
+~ walking stick: трость; jacket: куртка; knees: колени; carefully: осторожно; round: обход; odd: странно; torch: фонарик; ceiling: потолок; kindly: ласково, по-доброму; truth: правда; single: единственный; by itself: само; testing: проверяла
+
+# The Man Who Went Down
+Tom Ellery told his cat a great many stories that night, and it was almost five when they left. The rain had stopped. At five in the morning a city belongs to delivery men.
+They were walking past the back of a hotel. A man in a white coat was standing on the pavement with a tower of fish boxes beside him. He pulled a handle on the wall. And then, quite slowly, without moving his feet, he began to sink into the ground.
+Sam stopped.
+First the man's shoes disappeared, and then his knees, and then his white coat. He was whistling. At last only his hat was left, and then that was gone too. Where he had been standing, there was a square black hole in the pavement.
+"It's a goods lift," said Priya. "For the kitchen. The pavement goes down, and he goes with it. Sam? What's the matter?"
+"Don't step back," said Sam.
+She looked behind her. She was standing about half a metre from the edge. In the dark you could hardly see it. You could have taken it for a wet place on the road.
+"The floor," said Sam. His mouth was dry. "It was one enormous piece of steel, and it had a thin black line all the way around it. I thought that it looked like a lid. Priya, how do they get an eleven-ton statue down to the lower rooms? Or a piano? They don't carry it down in our little lift. *Nearly everything comes in on wheels.*"
+"The floor is a lift," said Priya slowly.
+"She even told me! *Everything is switched off except the lift. It belongs to another company.* I thought she meant the one that we had come down in." He was talking faster and faster. "It's a big machine, so they have to test it once a week. When do you test something like that? When nobody is there. On Friday evening. The floor goes down to the bottom, all by itself, and after half an hour it comes back up. Nobody ever told the people who made the door. And nobody told the people who made the lift that there was a door."
+"*See the other contract,*" said Priya.
+"And the lights in that room only come on when you step on the floor."
+They both looked at the black square in the pavement.
+"He opened the door, he said hello, and he took one step," said Priya. "He told them the truth. There was nothing there."
+Far below them somebody was still whistling.
+"On Friday," said Sam, "a hundred people are going to walk in behind the mayor."
+? What was special about the floor in the vault? | It was a very large lift | It was made of black glass | It was always warm and wet
+> At nine o'clock on Thursday Sam walked into Mr Croft's office without knocking. He had not slept, and he had fish on his shoes.
+~ delivery: доставка; pavement: тротуар; handle: рычаг, ручка; sink: опускаться, тонуть; disappeared: исчезли; whistling: насвистывал; square: квадратная; hole: дыра; goods lift: грузовой лифт; hardly: едва; edge: край; lid: крышка; steel: сталь; statue: статуя; carry: несут; knocking: постучав; beside: рядом с; metre: метр
+
+# Access Denied
+Mr Croft listened to everything. He didn't shout. Once, when Sam said the name of Thomas Ellery, he closed his eyes.
+"Sit down," he said, when Sam had finished. He looked suddenly old. "I'll tell you something, and then you'll go home and sleep. I knew about the lift. Of course I knew. Daniel told me, and I didn't listen, and then that poor man fell. I think about him every day." He turned the red pen in his fingers. "So the next morning I called the lift company myself. I told them to move their test. They promised me that they would do it on Saturdays from now on. It was the first thing I did, Sam. That door is safe."
+"Did you check?" asked Sam.
+"I called them."
+"Yes. But did you check?"
+There was a silence. It was not a long one, but it was long enough.
+"I've been doing this for twelve years, my friend," said Mr Croft, and he wasn't smiling now. "You've been here for two weeks. You've been in my basement at night. You've been to the house of a man who signed a paper. And tomorrow is the most important day this company has ever had. Give me your card, please."
+At ten past nine Sam was standing in the street with a plant that didn't even belong to him. He tried to open the document on his phone. *Access denied*, it said.
+And the terrible thing was that Mr Croft had not lied. Sam was sure of it. The man really believed that the door was safe. He had believed it for three years, and he had never once gone to look.
+At eleven Priya called him. She was speaking very quietly.
+"I've just talked to the lift company," she said. "It isn't the same one. Northgate changed to a cheaper one last spring. I asked the woman when they test the big lift. She was very friendly. She said, *Every Friday at half past nine in the evening, dear. It's in the original contract.*"
+"Then they have to stop it!"
+"I said that. Only the client can change the time. So I called Mrs Whitlock's office. She's busy with the flowers. She'll call me back on Monday."
+"What about the police?"
+"And what would I tell them?" asked Priya. "That a sentence is worried?"
+Sam sat down on the edge of the pavement with the plant on his knees. He thought about a man who had seen all this coming, and who had written the same line eleven times.
+"Tom gets a card every Christmas," he said. "He showed it to me. There's an address on the back."
+? Why did Mr Croft think the door was safe? | He had made a phone call | He had checked it himself | He had seen a new contract
+> The address was in a small town by the sea, two hours away. Under it there was a picture of a clock. The first train left on Friday at six in the morning.
+~ promised: пообещали; silence: тишина; access denied: доступ запрещён; plant: комнатное растение; belong: принадлежать; cheaper: дешевле; original: первоначальный; busy: занята; worried: встревожено; pavement: тротуар; address: адрес; suddenly: вдруг; terrible: ужасное
+
+# The Clock Mender
+The shop was at the end of a narrow street, and behind it you could see the grey sea. There were about two hundred clocks inside. They hung on the walls, they stood on the shelves, and every one of them showed the same time. When they struck ten, all together, it was like standing inside a bell.
+The clock mender was a tall man with grey hair. He was sitting behind the counter with a very small screwdriver in his hand. He finished what he was doing. Then he put the screwdriver down, exactly where it belonged, and he looked at Priya.
+"You used to test buttons," he said.
+"I still do," said Priya. She looked as if she was going to cry. "Daniel, this is Sam. He has your document now."
+"Ah," said Daniel Marsh. He took off his glasses and cleaned them slowly. "And what did you think of number seventeen?"
+"I deleted it," said Sam. "Then I read it again. It's the best requirement I've ever seen. But you didn't write down why."
+"No," said Daniel. "I've been waiting for three years for somebody to come and ask me."
+He made tea, and he told them. It did not take long. He had found the page about the lift by chance, in a contract that nobody had asked him to read. He had written his line, and Croft had deleted it. That went on for two weeks. On the last Friday he decided to go to Northgate himself and stand in front of that door.
+"I missed the bus," said Daniel. "I, of all people. I waited for the next one. I came down in the lift at eighteen minutes to ten. If I had been two minutes earlier..." He looked at the clocks on the wall. "I heard him. I climbed down to him, and I held his hand until the doctors came. He was very polite about it."
+Nobody spoke. Two hundred clocks were ticking.
+"Afterwards there were lawyers," said Daniel. "They stopped the project, and everybody signed something. I signed too. I should have shouted. I'm not very good at shouting. So on my last day, before they came for me with the box, I built something that would go on saying it when I was gone."
+"The machine that puts the line back," said Sam.
+"I call it the robot. It's only a small program. It isn't clever, and it isn't brave." For the first time Daniel smiled. "But it's extremely patient."
+? Why was Daniel too late that Friday? | He had missed his bus | He had read the wrong clock | He had been stopped by lawyers
+> "It works once a day, at three in the morning," said Daniel. "That won't help you tonight. But there is one number that you could change."
+~ narrow: узкая; shelves: полки; struck: пробили; bell: колокол; counter: прилавок; screwdriver: отвёртка; glasses: очки; by chance: случайно; climbed: слез, спустился; polite: вежлив; ticking: тикали; lawyers: юристы; brave: храбрый; patient: терпеливый; extremely: чрезвычайно; mender: мастер по починке; robot: робот; program: программа
+
+# One Number
+"Where is it?" asked Sam. "Croft looked for it, didn't he? He must have looked."
+"He looked everywhere," said Daniel. "He looked in every computer that was on the list. But this one wasn't on the list. It was an old thing that I had found in the basement. I put it behind the Christmas tree and plugged it in." He drank some tea. "People never turn off a thing that they don't understand. They're afraid that something will stop. Did you see a small green light?"
+Sam remembered the dark, and the plastic branch in his ear, and something green that went on and off, on and off.
+"I thought it was one of the Christmas lights," he said.
+"Everybody does," said Daniel. "That's why it's still there."
+He took a piece of paper and drew it for them. There was one file on the old computer, and there was one line in the file. EVERY 86400 SECONDS. That was how many seconds there were in a day. Once a day the robot looked at the document. If number seventeen was there, it went back to sleep. If it wasn't there, it wrote it again.
+"Croft will delete it tonight, just before the show," said Sam. "He'll want to be sure. And then your robot won't look until three in the morning."
+"Unless somebody changes the number," said Priya. "From eighty-six thousand four hundred to one."
+"But not too early," said Daniel. "If he sees it in the afternoon, he'll have time to stop it."
+They looked at each other. It was twelve o'clock, and two hundred clocks told them so. They were two hours away from the office. And neither of them had a card that opened the door.
+"We need somebody on the inside," said Sam. "Somebody they won't notice. Somebody who..."
+He stopped. Then he took out his phone.
+It rang for a long time. At the other end somebody was chewing.
+"Colin," said Sam, "I need a man who never sees anything."
+There was a very long silence. Sam could hear the office behind it, the phones and the voices. He could hear Mr Croft laughing with somebody, rather loudly.
+"I've got two children, Sam," said Colin at last. "I've got a house that I'm still paying for."
+"I know," said Sam. "I'm sorry. I shouldn't have asked."
+"I ate my lunch at my desk that Friday too," said Colin. "Three years ago. Daniel stood next to me and said, *They won't listen to me, Colin. Will you come in with me?* And I said that I was eating."
+He breathed out.
+"I've never had dinner in the basement," said Colin. "I think I'll try it tonight."
+? What did they want Colin to change? | How often the robot looked | What the requirement said | When the show would begin
+> It was seven minutes past nine in the evening. There were a hundred people thirty metres under the street. And a sentence of twelve words was all that stood between them and the dark.
+~ plugged it in: включил в розетку; robot: робот; file: файл; unless: если только не; neither: ни у одного; chewing: жевал; silence: молчание; rather: довольно; breathed out: выдохнул; delete: удалит; inside: внутри; desk: стол; basement: подвал; branch: ветка; metres: метры
+
+# The Party Under the Street
+"Good evening, Tom," said the guard at the side door. He was an old man, and he looked at the uniform, which was a little too tight now, and at the walking stick. Then he looked at Sam and Priya. "Are these two with you?"
+"They're my grandchildren," said Tom Ellery.
+"You haven't got any grandchildren."
+"It's been a long three years," said Tom.
+The guard thought about it. Then he turned round and began to read a notice on the wall, very carefully, as if he had never seen it before. They walked past his back and into the lift.
+Down below there was music. The long white corridor was full of people in beautiful clothes. There were flowers everywhere, and waiters with silver trays, and three cameras on tall legs. At the end of the corridor, round and grey, and twice as tall as a man, stood the door. A red ribbon had been tied across it.
+Next to it was the big screen. *SIXTEEN PROMISES*, it said, and under that, in gold letters, were all of Sam's requirements. He looked at the bottom of the list. There were sixteen.
+"Colin," said Priya into her phone, with a hand over her other ear. "Are you there?" She listened. "He's in the basement. He's got a candle and two sandwiches. He says that he'll change the number when we tell him."
+"Not yet," said Sam.
+He had seen Mrs Whitlock beside the flowers, and he went straight to her. "Mrs Whitlock," he said, "please listen to me. When you open that door, the floor..."
+"The floor is perfectly clean," said Mrs Whitlock, without looking at him. "Are you with the waiters?" And she walked away to shake hands with a camera.
+On a small stage beside the door stood Mr Croft, in a dark blue suit, with a laptop in front of him. He was talking to the mayor, a cheerful round woman with a gold chain around her neck. While he was smiling at her, his eyes went to the bottom of the list. Sixteen. You could see how happy that number made him.
+Sam looked at his watch. It was twenty-nine minutes past nine. He put his hand flat on the white wall, and he waited.
+At half past nine the wall began to tremble. It was very light, no more than a cat makes when you touch it. The music was loud, and the guests were laughing, and nobody else noticed it at all.
+But Tom Ellery had stopped in the middle of the corridor. All the colour had gone out of his face.
+"That's it," he said. "I'd forgotten. That's the sound."
+Behind eleven tons of steel, in the dark, the floor was going down.
+? What did Sam feel in the wall at half past nine? | The lift had begun its test | The music was getting louder | The big door was opening
+> Twenty-one minutes to ten. The musicians stopped playing. "Now, Colin," said Priya. And Mr Croft lifted his arms. "Ladies and gentlemen, please count with me!"
+~ uniform: форма; tight: тесная; grandchildren: внуки; notice: объявление; corridor: коридор; waiters: официанты; trays: подносы; ribbon: лента; stage: сцена; cheerful: весёлая; chain: цепь; laptop: ноутбук; tremble: дрожать; flat: плашмя; promises: обещаний; silver: серебряные; steel: сталь; musicians: музыканты; guests: гости
+
+# 21:40
+"Ten!" said a hundred voices. "Nine! Eight!"
+Sam was trying to get to the front, but nobody wanted to move. A man with a glass in his hand told him to wait his turn.
+"Three! Two! One!"
+The clock above the door changed to 21:40. Mrs Whitlock smiled at the cameras for the first time in her life, and she pressed the button.
+Nothing happened.
+She pressed it again. A hundred people looked at the door. The door did not look at anybody. On the big screen, under the sixteen promises, there was a new line in gold.
+*Seventeen. The system shall not open the main door on Friday at 21:40.*
+Somebody began to laugh. Then a few more people did.
+"One moment," said Mr Croft. "A small joke from our programmers." His finger came down on the key. The line went away. "Now, please!"
+Mrs Whitlock pressed the button. But the line was already back.
+"I think it's shy!" said the mayor, and now everybody was laughing. A camera turned to Mr Croft. His face was wet. He hit the key again and again, like a man who is trying to kill a fly, and each time the line came back, quiet and polite, with its full stop at the end.
+At the back of the crowd Priya took Sam's hand. She was laughing too. "It works," she said. "It works, Sam! It won't open!"
+Sam felt his legs go weak. He leaned against the wall. He could feel it trembling. *The best requirement I've ever seen,* he thought. *Clear, and short, and you can test it.*
+And then he heard her voice in his head. It was not the voice that was laughing beside him. It was from Wednesday, on a bench in the park.
+*I would test 21:39 and 21:41 too. I always test the neighbours.*
+He stopped breathing. He looked at the clock above the door.
+A lift test takes half an hour. Daniel had known that. But he had written down the minute when his own test failed, and nobody had ever asked him about the next one. It was a very good sentence. But it was only one minute long.
+"Priya," said Sam. "What time is it?"
+The numbers above the door changed.
+*21:41.*
+"Try it once more, dear," said the mayor to Mrs Whitlock.
+"NO!" shouted Sam.
+But a hundred people were laughing, and nobody heard him. Mrs Whitlock pressed the button. And the great round door, eleven tons of steel, began to open, without a sound.
+? What was wrong with Requirement 17? | It was only about one minute | It was not in the document | It was written in the wrong place
+> Everybody clapped. Behind the door it was completely dark. The mayor lifted her golden scissors, cut the ribbon, and took the first step.
+~ turn: очередь; shy: стесняется; fly: муха; crowd: толпа; weak: слабые; leaned: прислонился; trembling: дрожит; bench: скамейка; breathing: дышать; clapped: захлопали; scissors: ножницы; ribbon: лента; polite: вежливая; programmers: программисты; neighbours: соседей; lifted: подняла; completely: совершенно
+
+# One Step
+Sam did not remember afterwards how he had got there. A tray fell. Somebody screamed. A man with a glass was sitting on the floor. And Sam was standing in the open door with his arms out, and his back to the dark.
+"Don't move!" he shouted. "Nobody move!"
+The music stopped. In the silence you could hear the ice in the glasses.
+"Who is this man?" asked Mrs Whitlock.
+"He used to work for me," said Mr Croft. His voice was shaking. "I'm so sorry, everybody. Will somebody please take him out?"
+Two guards came forward. Sam couldn't step back. He knew exactly how much floor there was behind his heels. There was about the length of a hand.
+"There's no floor in there," he said.
+"What a strange young man," said the mayor, quite kindly. She came one step closer, with the golden scissors in her hand, and she looked over his shoulder. "It's only dark, dear. The lights will come on when we..."
+Sam caught her by the arm. The scissors slipped out of her fingers. They hit the steel at the edge with a bright little sound. They turned over once in the light, and they were gone.
+Everybody waited for them to land.
+One.
+Two.
+It is surprising how long a second is, when a hundred people are counting it.
+Then, from very far down, there came a small, clear noise, like a coin at the bottom of a well.
+Nobody said a word. Somewhere behind the flowers a waiter quietly put down his tray. The mayor looked at her empty hand, and then at her shoes. They were red, and they stood ten centimetres from the end of the world. Very slowly, she took one step back. Then all of them did, a hundred people at the same time, and it sounded like the sea.
+An old man with a walking stick came through the crowd. People made way for him, and they didn't know why. He took a torch from his belt and pointed it into the dark. The light went down a grey steel wall, down and down, and it still did not find the floor.
+"There you are," said Tom Ellery softly. "I told them. There was nothing there."
+Mr Croft had not moved. He was still holding one finger over the key.
+"Saturdays," he said. "They told me that it would be on Saturdays." He looked around, as if somebody could help him. Then he saw Tom, and he sat down on the edge of his little stage, among the flowers. "I called them. I really did call them."
+"Did you check?" asked Sam, but he said it quietly this time.
+"No," said Martin Croft. "I was afraid of what I would find."
+? What showed everybody the danger? | The scissors fell a long way | The lights came on at last | Tom told them his story
+> On Monday there was a new document on Sam's screen. There were seventeen requirements in it. And this time number seventeen had a reason.
+~ afterwards: потом; tray: поднос; ice: лёд; shaking: дрожал; heels: пятки; length: длина; slipped: выскользнули; edge: край; coin: монета; well: колодец; centimetres: сантиметров; crowd: толпа; made way: расступались; belt: пояс; softly: тихо; among: среди; stage: сцена; scissors: ножницы; kindly: ласково; guards: охранники
+
+# Requirement 18
+*Seventeen. The system shall not open the main door when the floor is not in its place. Reason: on 12 May a man called Thomas Ellery took one step.*
+Sam read it aloud, twice, and then he looked at the tall man on the other side of the desk.
+"It doesn't say Friday any more," said Daniel Marsh.
+"No. Friday was never the problem. The problem was the floor. If they change the time again, or the company, or the day of the week, it will still be true."
+Daniel thought about it slowly. He thought about everything slowly. It was one of the reasons why they had asked him to come back, two days a week. The other days he had his clocks.
+"It's better than mine," he said at last.
+"I only added the *why*," said Sam. "And Priya has already tested the neighbours."
+A lot had changed since Friday. There was a photo on the front page of every newspaper, and in the photo there was a pair of golden scissors. Mrs Whitlock had read both contracts, side by side, for the first time in her life, and she had taken down the poster with her own hands. Now everybody could see the yellow sign with the little black man on it. The lift company and the door company had met. It turned out that their offices were in the same street.
+As for Martin Croft, he had told the police everything. He did it without a lawyer. After that he went to Mill Street, and he stood in front of a door for a long time before he knocked. Nobody knows what was said there. But the light was on until five in the morning, and Tom's cat had a great deal to listen to.
+"And the robot?" asked Daniel. "I suppose that I should turn it off now."
+"Colin won't let you," said Sam. "He has put it on his desk. He says that somebody should keep an eye on us."
+In the evening, when the office was empty, Sam counted the requirements once more. There were sixteen promises and one good reason. He turned off his lamp and went home, and he slept very well.
+At nine o'clock the next morning he opened the document.
+There were eighteen.
+*Eighteen. Sam shall buy Priya a coffee.*
+He looked round. On the other side of the office somebody with short dark hair was looking very hard at her screen. Her ears were pink.
+Noticing was his job. He pressed *Delete*, just to see what would happen, and he leaned back in his chair and waited.
+It took exactly one second.
+? Why was the new requirement better? | It was about the real danger | It was shorter than the old one | It was signed by the mayor
+> The end. If you ever find a line that nobody wrote, don't delete it at once. Ask it why.
+~ aloud: вслух; requirements, requirement: требования, требование; reason, reasons: причина, причины; contracts: договоры; side by side: рядом; pair: пара; it turned out: оказалось; lawyer: адвокат; knocked: постучал; keep an eye on: присматривать за; leaned back: откинулся; pink: розовые; exactly: ровно; as for: что касается; suppose: полагаю; police: полиция; promises: обещаний

@@ -41,3 +41,6 @@ rust-pocketq/.cargo/
 *.onnx.opt2
 *.onnx.opt2.data
 *.onnx.opt2.part*
+
+# Python
+__pycache__/

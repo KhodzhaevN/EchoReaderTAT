@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -175,3 +176,15 @@ internal fun fitLine(share: Float) = "${Fit.of(share).label}, знакомо ${M
 internal fun form(n: Int, one: String, few: String, many: String): String { val a = n % 10; val b = n % 100; return "$n " + if (a == 1 && b != 11) one else if (a in 2..4 && b !in 12..14) few else many }
 /** «2 100»: a big number as it is read. */
 internal fun thousands(n: Int): String { val s = (n / 10 * 10).toString(); return if (s.length > 3) s.dropLast(3) + "\u00A0" + s.takeLast(3) else s }
+
+/** Under the first screens of the app, while a voice is chosen or on its way: one may read already. */
+@Composable
+internal fun ReadMeanwhile(onClick: () -> Unit) = androidx.compose.material3.Surface(color = MaterialTheme.colorScheme.secondaryContainer) {
+    androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().clickable(onClick = onClick).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Glyph("open-book", 26.dp, MaterialTheme.colorScheme.onSecondaryContainer)
+        Column(Modifier.padding(start = 16.dp).weight(1f)) {
+            Text("Читать истории прямо сейчас", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
+            Text("Голос для этого не нужен", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
+        }
+    }
+}

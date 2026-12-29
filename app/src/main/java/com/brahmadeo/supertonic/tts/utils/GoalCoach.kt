@@ -18,9 +18,11 @@ import java.time.ZoneId
 
 /**
  * EchoReaderTAT: what keeps the reading going day after day.
- *  - An evening reminder (20:00 by default) — only when today's goal is not reached yet: the streak at stake,
+ *  - A reminder at the reader's hour (20:00 by default) — only when the day does not count yet: the streak at stake,
  *    the cards waiting, or a word of encouragement (a different one each day).
- *  - «Goal reached» when the voice has read the day's minutes: the streak.
+ *  - «Goal reached» when the voice has read the day's minutes.
+ *  - One count of days in a row for the whole app (the torch of «Читать», [com.brahmadeo.supertonic.tts.read.Quest]):
+ *    a day counts by the goal reached or by an episode read.
  *  - Experience and levels: minutes read + cards repeated + books finished (the medals: [Achievements]).
  * The numbers come from ReadingTools (listening minutes by day) and the cards (LearnActivity).
  */
@@ -47,7 +49,9 @@ object GoalCoach {
     class Stats(
         val today: Int, val goal: Int, val streak: Int, val streakAtStake: Int, val due: Int,
         val words: Int, val learnt: Int, val totalMin: Int, val books: Int, val reviews: Int,
-        val xp: Int, val level: Int, val levelFrom: Int, val levelTo: Int
+        val xp: Int, val level: Int, val levelFrom: Int, val levelTo: Int,
+        /** Today counts already: by the minutes or by an episode. */
+        val counted: Boolean = false
     )
 
     fun minutesOn(c: Context, d: LocalDate): Int = ((reading(c).getLong("ms:$d", 0L)) / 60000L).toInt()
@@ -56,11 +60,13 @@ object GoalCoach {
         val goal = Cards.goal(c)
         val now = LocalDate.now()
         val today = minutesOn(c, now)
-        // the streak with today (once reached) and the one that today can still save
-        var s = 0
-        var d = if (today >= goal) now else now.minusDays(1)
-        while (minutesOn(c, d) >= goal && s < 3650) { s++; d = d.minusDays(1) }
-        val atStake = if (today >= goal) 0 else s
+        // the streak with today (once it counts) and the one that today can still save
+        val read = com.brahmadeo.supertonic.tts.read.ReadStore
+        read.oneStreak(c) { byMinutes(c, goal) }
+        if (today >= goal) read.light(c)
+        val q = read.quest(c); val s = q.torchOn(read.today())
+        val counted = q.torch > 0 && q.day == read.today()
+        val atStake = if (counted) 0 else s
         val all = reading(c).all
         val totalMin = (all.filterKeys { it.startsWith("ms:") }.values.sumOf { (it as? Long) ?: 0L } / 60000L).toInt()
         val books = all.filterKeys { it.startsWith("done:") }.values.flatMap { (it as? Set<*>) ?: emptySet<Any>() }.distinct().size
@@ -73,13 +79,21 @@ object GoalCoach {
         while (50 * level * level <= xp) level++
         return Stats(today, goal, s, atStake, cards.count { it.isNew || it.due <= todayDay }, cards.size,
             cards.count { it.box >= Cards.LEARNT_BOX }, totalMin, books, reviews, xp, level,
-            50 * (level - 1) * (level - 1), 50 * level * level)
+            50 * (level - 1) * (level - 1), 50 * level * level, counted)
+    }
+
+    /** The days in a row with the goal reached by minutes alone, and the last of them: how it was counted before the one streak. */
+    private fun byMinutes(c: Context, goal: Int): Pair<Int, Long> {
+        val now = LocalDate.now(); val last = if (minutesOn(c, now) >= goal) now else now.minusDays(1)
+        var s = 0; var d = last
+        while (minutesOn(c, d) >= goal && s < 3650) { s++; d = d.minusDays(1) }
+        return s to last.toEpochDay()
     }
 
     // ------------------------------------------------------------------ the best streak
 
     fun bestStreak(c: Context, st: Stats): Int {
-        val best = maxOf(p(c).getInt("best_streak", 0), st.streak)
+        val best = maxOf(p(c).getInt("best_streak", 0), st.streak, com.brahmadeo.supertonic.tts.read.ReadStore.quest(c).best)
         if (best != p(c).getInt("best_streak", 0)) p(c).edit().putInt("best_streak", best).apply()
         return best
     }
@@ -90,10 +104,10 @@ object GoalCoach {
     fun nudge(st: Stats): Pair<String, String> {
         val left = (st.goal - st.today).coerceAtLeast(0)
         return when {
-            left == 0 && st.streak > 1 -> "🔥 ${st.streak} ${days(st.streak)} подряд!" to "Цель выполнена. Завтра — ${st.streak + 1}-й день."
-            left == 0 -> "🎉 Цель на сегодня выполнена" to "Возвращайтесь завтра — начнётся серия."
-            st.streakAtStake > 0 -> "🔥 Серия ${st.streakAtStake} ${days(st.streakAtStake)} — не прерывайте" to
-                "Осталось $left мин — и серия станет ${st.streakAtStake + 1}."
+            st.counted && st.streak > 1 -> "🔥 ${st.streak} ${days(st.streak)} подряд" to "Сегодняшний день засчитан."
+            st.counted -> "День засчитан" to "Завтра он станет вторым подряд."
+            st.streakAtStake > 0 -> "🔥 ${st.streakAtStake} ${days(st.streakAtStake)} подряд, не прерывайте" to
+                "Хватит одной серии на три минуты. Или $left мин в плеере."
             st.due > 0 -> "📚 ${st.due} ${cardsWord(st.due)} ждут повторения" to "Пара минут — и слова останутся с вами надолго."
             else -> CHEERS[(LocalDate.now().dayOfYear) % CHEERS.size] to "До цели $left мин."
         }
@@ -204,6 +218,7 @@ object GoalCoach {
             if (p(c).getString("celebrated", "") == today) return
             // cheap first: the minutes against the goal (the full numbers read the cards file)
             if (minutesOn(c, LocalDate.now()) < Cards.goal(c)) return
+            com.brahmadeo.supertonic.tts.read.ReadStore.light(c)
             val st = stats(c)
             if (st.today < st.goal) return
             p(c).edit().putString("celebrated", today).apply()
@@ -236,18 +251,12 @@ object GoalCoach {
     internal fun remindNow(c: Context) {
         if (!remindOn(c)) return
         val st = stats(c)
-        if (st.today >= st.goal) return
-        // «Читать»: today's room is passed — the habit is kept, nothing to call for; not yet — the story itself calls
-        val read = com.brahmadeo.supertonic.tts.read.ReadStore
-        if (read.started(c)) {
-            if (read.roomsToday(c) > 0) { if (st.streakAtStake == 0) return } else {
-                val torch = read.quest(c).torchOn(read.today())
-                read.hook(c)?.let { (book, line) ->
-                    notify(c, ID_REMIND, line, book + ". Три минуты — и узнаете, что дальше." + if (torch > 1) " Факел горит $torch ${days(torch)}." else "",
-                        com.brahmadeo.supertonic.tts.read.ReadActivity.intent(c, go = true))
-                    return
-                }
-            }
+        if (st.counted) return
+        // the story itself calls, if one is begun
+        com.brahmadeo.supertonic.tts.read.ReadStore.hook(c)?.let { (book, line) ->
+            notify(c, ID_REMIND, line.ifEmpty { book }, "$book. Три минуты, и узнаете, что дальше." + if (st.streakAtStake > 1) " Уже ${st.streakAtStake} ${days(st.streakAtStake)} подряд." else "",
+                com.brahmadeo.supertonic.tts.read.ReadActivity.intent(c, go = true))
+            return
         }
         val (title, text) = nudge(st)
         notify(c, ID_REMIND, title, text)

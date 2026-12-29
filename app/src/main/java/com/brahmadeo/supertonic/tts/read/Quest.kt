@@ -6,7 +6,8 @@ import kotlin.random.Random
 /**
  * EchoReaderTAT, «Подземелье библиотеки»: the rules of the game around reading. An episode read is a room passed.
  * Every room has a find; every fifth — a chest; after every tenth stands a guard, beaten with the reader's own words.
- * The torch burns while something is read each day; oil keeps it through a day missed. Nothing is ever taken away.
+ * The torch is the app's one count of days in a row: a day is counted by an episode read or by the day's minutes
+ * reached in the player ([light]); oil keeps it through a day missed. Nothing is ever taken away.
  */
 data class Quest(
     val rooms: Int = 0, val guards: Int = 0, val torch: Int = 0, val best: Int = 0, val oil: Int = 1, val day: Long = 0, val today: Int = 0,
@@ -23,12 +24,19 @@ data class Quest(
     fun torchOn(now: Long): Int = if (torch == 0 || now - day - 1 <= oil) torch else 0
     fun todayOn(now: Long) = if (now == day) today else 0
 
+    /** The day counts without a room: the day's minutes were heard or read elsewhere in the app. */
+    fun light(now: Long): Quest {
+        if (now <= day && torch > 0) return this
+        val t = torchOn(now); val missed = if (t > 0) (now - day - 1).coerceAtLeast(0).toInt() else 0
+        return copy(torch = t + 1, best = maxOf(best, t + 1), oil = oil - missed, day = now, today = 0)
+    }
+
     class Room(val quest: Quest, val finds: List<Loot>, val chest: Boolean, val oil: Boolean, val saved: Int, val lit: Boolean)
 
     /** A room passed on [now]. [key]: the keeper's question was answered right — the finds are better. */
     fun pass(now: Long, key: Boolean, rnd: Random): Room {
-        val first = now != day || rooms == 0
-        val missed = if (rooms == 0 || now <= day) 0L else now - day - 1
+        val first = now != day || torch == 0
+        val missed = if (torch == 0 || now <= day) 0L else now - day - 1
         val saved = if (torchOn(now) > 0 && missed > 0) missed.toInt() else 0
         val t = if (!first) torch else torchOn(now) + 1
         val n = rooms + 1; val chest = n % CHEST == 0
@@ -39,7 +47,7 @@ data class Quest(
             have[l.id] = (have[l.id] ?: 0) + 1; got += l
         }
         val o = oil - saved; val gives = chest && o < OIL
-        return Room(copy(rooms = n, torch = t, best = maxOf(best, t), oil = if (gives) o + 1 else o, day = now, today = if (first) 1 else today + 1,
+        return Room(copy(rooms = n, torch = t, best = maxOf(best, t), oil = if (gives) o + 1 else o, day = now, today = todayOn(now) + 1,
             dry = d, bag = have, keys = keys + if (key) 1 else 0), got, chest, gives, saved, first)
     }
 

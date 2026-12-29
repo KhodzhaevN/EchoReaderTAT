@@ -62,11 +62,15 @@ class ReadActivity : ComponentActivity() {
     override fun onCreate(s: Bundle?) {
         enableEdgeToEdge(); super.onCreate(s)
         stack.value = s?.getString("stack") ?: start(intent)
+        // the first time after the update: the days in a row counted by minutes and by the torch become one
+        val app = applicationContext; if (s == null) Thread { try { com.brahmadeo.supertonic.tts.utils.GoalCoach.stats(app) } catch (e: Exception) { android.util.Log.w("Read", "streak: ${e.message}") } }.start()
         val fromLibrary = callingActivity != null
         setContent { SupertonicTheme { AchPopHost(); Screens(fromLibrary) } }
     }
     private fun start(i: Intent?): String { val key = ReadStore.current(this); return if (i?.getBooleanExtra(EXTRA_GO, false) == true && key != null) "hall\nread:$key" else "hall" }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (i.getBooleanExtra(EXTRA_GO, false) && !stack.value.lines().last().startsWith("read:")) stack.value = start(i) }
+    /** The words looked up go on to the common dictionary with ContexTAT. */
+    override fun onStop() { super.onStop(); com.brahmadeo.supertonic.tts.utils.ContexLink.soon(this, force = true) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("stack", stack.value) }
 
     @Composable
@@ -80,7 +84,8 @@ class ReadActivity : ComponentActivity() {
         val r = all.last(); val arg = r.substringAfter(':', "")
         when (r.substringBefore(':')) {
             "hall" -> HallScreen(nav, tick)
-            "shelf" -> ShelfScreen(nav, tick)
+            "shelf" -> ShelfScreen(nav, tick, whole = false)
+            "whole" -> ShelfScreen(nav, tick, whole = true)
             "own" -> OwnScreen(nav, tick)
             "advice" -> AdviceScreen(nav)
             "bag" -> BagScreen(nav, tick)
@@ -121,7 +126,6 @@ private fun Reading(key: String, onClose: () -> Unit, onGuard: () -> Unit, onSto
     var n by remember { mutableIntStateOf(0) }; var x by remember { mutableStateOf<Pair<Piece, Words>?>(null) }; var none by remember { mutableStateOf(false) }
     var done by remember { mutableStateOf<Pair<ReadStore.Done, List<ReadStore.Looked>>?>(null) }; var then by remember { mutableStateOf<Pair<Story, Float>?>(null) }
     LaunchedEffect(key, n) { x = null; done = null; val p = ReadStore.piece(c, key); if (p == null) none = true else x = p to ReadStore.words(c) }
-    fun save(p: Piece, l: List<ReadStore.Looked>) { val app = c.applicationContext; if (l.isNotEmpty()) Thread { ReadStore.toCards(app, p.book, l) }.start() }
     val p = x; val d = done
     when {
         none -> Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
@@ -130,7 +134,7 @@ private fun Reading(key: String, onClose: () -> Unit, onGuard: () -> Unit, onSto
             Button(onClose) { Text("Вернуться в зал") }
         }
         p == null -> Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-        d != null -> RewardScreen(p.first, d.first, d.second, then, onNext = { save(p.first, it); n++ }, onGuard = { save(p.first, it); onGuard() }, onStory = { s, l -> save(p.first, l); onStory(s) }, onEnough = { save(p.first, it); onClose() })
+        d != null -> RewardScreen(p.first, d.first, d.second, then, onNext = { n++ }, onGuard = onGuard, onStory = onStory, onEnough = onClose)
         else -> EpisodeScreen(p.first, p.second, onClose, onDone = { k, l -> scope.launch { val r = ReadStore.done(c, p.first, k, l); if (r.finished != null) then = ReadStore.forYou(c).firstOrNull { it.first.id != r.finished.id }; done = r to l } })
     }
 }

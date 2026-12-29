@@ -40,7 +40,7 @@ The warm black water closed over his head.
 He came up and shouted, but the lights of the yacht were already going away, smaller and smaller, until they were gone.
 
 Rainsford was a man who knew how to keep calm. He remembered the shots. He began to swim towards them.
-? What did Rainsford think about hunted animals? | Their feelings do not matter | They are clever | We must protect them
+? What did Rainsford think about hunted animals? | Their feelings do not matter | They are cleverer than hunters | We must protect them
 > He was alone in the black sea. The only way was towards the shots.
 ~ mystery: загадка; yacht: яхта; trap: ловушка; sailors: моряки; jaguars: ягуары; hunting: охота; hunter: охотник; philosopher: философ; the hunted: те, на кого охотятся; deck: палуба; pipe: трубка; shots: выстрелы; rail: перила; balance: равновесие; big-game: крупный зверь; worth: стоить; nonsense: чепуха; rope: канат
 
@@ -68,7 +68,7 @@ The gate was real. The stone steps were real. The heavy door with a knocker in t
 The door opened suddenly, and gold light poured out. The first thing Rainsford saw was the largest man he had ever seen. He had a black beard down to his belt.
 
 In his hand was a long gun, and he was pointing it straight at Rainsford's heart.
-? What surprised Rainsford about the hunt? | The gun was very light for a large animal | There was no blood | The hunter had no boots
+? What surprised Rainsford about the hunt? | The gun was too small | There was no blood | The hunter had no boots
 > The giant did not say a word. His finger was on the trigger.
 ~ strokes: гребки; recognise: узнать; pistol: пистолет; strength: сила; jungle: джунгли; edge: край; crashed: продрался; bushes: кусты; cartridge: гильза; aloud: вслух; odd: странно; wounded: ранил; boots: сапоги; enormous: огромный; cliff: утёс; gate: ворота; knocker: дверной молоток; evil: злой; poured: полился; beard: борода; belt: ремень; pointing: целился; trigger: курок; terrified: перепуганный
 
@@ -96,7 +96,7 @@ For a moment the general did not reply. He smiled his curious smile.
 "Tigers?" asked Rainsford in surprise.
 
 "No. Tigers have only their claws and their instinct. Hunting tigers stopped interesting me years ago. I knew all they could do." He filled Rainsford's glass. "I live for danger, Mr Rainsford. So I had to invent a new animal."
-? Why did the general stop hunting tigers? | It was too easy for him | There were none left | He was afraid of them
+? Why did the general stop hunting tigers? | It was too easy for him | There were no tigers left | He was afraid of them
 > "I had to invent a new animal to hunt," said the general. "You will find it amusing."
 ~ robber: грабитель; giant: великан; slim: стройный; evening clothes: вечерний костюм; leopards: леопарды; handsome: красивый; eyebrows: брови; moustache: усы; fellow: парень; savage: дикарь; host: хозяин; passion: страсть; buffalo: буйвол; curious: странный; claws: когти; instinct: инстинкт; invent: придумать; amusing: забавно; game: дичь; reply: ответить; yacht: яхта; uncomfortable: неловко
 
@@ -172,7 +172,7 @@ Ivan brought him hunting clothes, a bag of food and a long knife.
 For two hours Rainsford fought his way through the bushes. "I must keep calm," he said between his teeth. First he only wanted to put as much space as possible between himself and the general. Then he stopped. Running straight was useless. It would only bring him to the sea.
 
 "I'll give him a track to follow," he thought.
-? How long must Rainsford stay alive to win? | Until midnight of the third day | One hour | A week
+? How long must Rainsford stay alive to win? | Three days | Three hours | Three weeks
 > "Outdoor chess," said the general. Rainsford had three hours, a knife, and his own head.
 ~ pack: стая; firmly: твёрдо; grape: виноградина; suggest: предположить, предложить; chest: грудь; woodcraft: умение жить в лесу; prize: приз; value: ценность; beaten: побеждён; mainland: материк; avoid: избегать; swamp: болото; quicksand: зыбучие пески; dusk: сумерки; useless: бесполезно; track: след; midnight: полночь; woods: лес; amusing: забавный; foolish: глупый; chess: шахматы
 
@@ -200,7 +200,7 @@ In the darkness he heard soft steps. Then there was a crash and a sharp scream o
 He jumped up. Beside the pit stood a man with an electric torch.
 
 "You have done well, Rainsford," the general called. "Your Burmese tiger pit has taken one of my best dogs. Again you win a point. I'm going home for a rest. Thank you for a most amusing evening."
-? Why did the general not shoot Rainsford under the tree? | He wanted to play longer | He did not see him | He had no pistol
+? Why did the general not shoot Rainsford under the tree? | He wanted to play longer | He did not see him in the tree | He had no pistol
 > At dawn Rainsford heard a new sound, and it froze his blood. It was the barking of a pack of dogs.
 ~ loops: петли; foxes: лисы; torn: изодранный; branches: ветки; limb: толстый сук; devil: дьявол; inch by inch: дюйм за дюймом; spread: расплылась; Cossack: казак; terror: ужас; slid: соскользнул; leaned: прислонилось; congratulate: поздравить; wound: рана; dug: вырыл; pit: яма; sharp: острый; torch: фонарь; barking: лай; froze: заморозил; dawn: рассвет; shoulder: плечо
 
@@ -232,6 +232,6 @@ Rainsford did not smile. "I am still a hunted animal," he said in a low, hard vo
 The general made one of his deepest bows. "I see," he said. "Splendid! One of us will be food for the dogs. The other will sleep in this very excellent bed. On guard, Rainsford."
 
 He had never slept in a better bed, Rainsford decided.
-? How did the story end? | Rainsford killed the general | The general let him go | The dogs found him
+? How did the story end? | Rainsford killed the general | The general let Rainsford go | The dogs found Rainsford
 > The end. Now read the first episode again: "Who cares how a jaguar feels?"
 ~ leads: поводки; blade: лезвие; vine: лиана; nerve: выдержка; hissed: шипела; bay: залив; flask: фляжка; spoiled: испортили; replace: заменить; escaped: сбежал; curtains: занавески; bows: поклоны; splendid: великолепно; on guard: защищайтесь; raised: повысили; excellent: превосходный; castle: замок; congratulate: поздравляю; jungle: джунгли

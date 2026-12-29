@@ -510,104 +510,74 @@ private fun Confetti() {
 private fun ProgressPane() {
     val c = LocalContext.current
     var goal by remember { mutableIntStateOf(Cards.goal(c)) }
-    class Data(val today: Int, val week: List<Int>, val streak: Int, val month: Int, val year: Int,
-               val books: Int, val words: Int, val learnt: Int, val due: Int)
-    var data by remember { mutableStateOf<Data?>(null) }
-    // the motivation: the level, the line of the day (the medals: «Коллекция»)
-    class Coach(val st: GoalCoach.Stats)
-    var coach by remember { mutableStateOf<Coach?>(null) }
-    LaunchedEffect(goal) {
-        coach = withContext(Dispatchers.IO) {
-            val st = GoalCoach.stats(c)
-            GoalCoach.bestStreak(c, st)
-            Coach(st)
-        }
-    }
+    class Data(val st: GoalCoach.Stats, val week: List<Int>, val month: Int, val year: Int, val books: Int, val known: Int, val tested: Boolean)
+    var data by remember { mutableStateOf<Data?>(null) }; var more by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(goal) {
         data = withContext(Dispatchers.IO) {
             ReadingTools.listen(c, 0, true)
-            val all = c.getSharedPreferences("ReadingTools", 0).all
-            fun minutesOn(d: LocalDate) = (((all["ms:$d"] as? Long) ?: 0L) / 60000L).toInt()
-            val now = LocalDate.now()
-            val week = (6 downTo 0).map { minutesOn(now.minusDays(it.toLong())) }
-            // the days in a row the goal was reached (today counts once reached; not yet — from yesterday)
-            var streak = 0
-            var d = if (minutesOn(now) >= goal) now else now.minusDays(1)
-            while (minutesOn(d) >= goal && streak < 3650) { streak++; d = d.minusDays(1) }
+            val st = GoalCoach.stats(c); GoalCoach.bestStreak(c, st)
+            val all = c.getSharedPreferences("ReadingTools", 0).all; val now = LocalDate.now()
             fun sum(prefix: String) = (all.filterKeys { it.startsWith("ms:$prefix") }.values.sumOf { (it as? Long) ?: 0L } / 60000L).toInt()
             val books = all.filterKeys { it.startsWith("done:${now.year}") }.values.flatMap { (it as? Set<*>) ?: emptySet<Any>() }.distinct().size
-            val cards = Cards.all(c)
-            val today = now.toEpochDay()
-            Data(minutesOn(now), week, streak, sum(now.toString().take(7)), sum(now.toString().take(4)), books,
-                cards.size, cards.count { it.box >= Cards.LEARNT_BOX }, cards.count { it.isNew || it.due <= today })
+            val read = com.brahmadeo.supertonic.tts.read.ReadStore
+            Data(st, (6 downTo 0).map { GoalCoach.minutesOn(c, now.minusDays(it.toLong())) }, sum(now.toString().take(7)), sum(now.toString().take(4)), books, read.known(c), read.tested(c))
         }
     }
     val dd = data
     if (dd == null) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Pulse() }; return }
+    val st = dd.st
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
-        coach?.let { NudgeCard(GoalCoach.nudge(it.st)) }
+        NudgeCard(GoalCoach.nudge(st))
         // a week in a row: the goal may grow (asked once a week)
-        coach?.let { co ->
-            var raise by remember(co) { mutableStateOf(GoalCoach.raiseTo(c, co.st)) }
-            raise?.let { to ->
-                Spacer(Modifier.height(12.dp))
-                RaiseCard(goal, to,
-                    onYes = { goal = to; Cards.setGoal(c, to); GoalCoach.raiseAnswered(c); raise = null },
-                    onNo = { GoalCoach.raiseAnswered(c); raise = null })
-            }
+        var raise by remember(st) { mutableStateOf(GoalCoach.raiseTo(c, st)) }
+        raise?.let { to ->
+            Spacer(Modifier.height(12.dp))
+            RaiseCard(goal, to,
+                onYes = { goal = to; Cards.setGoal(c, to); GoalCoach.raiseAnswered(c); raise = null },
+                onNo = { GoalCoach.raiseAnswered(c); raise = null })
         }
         Spacer(Modifier.height(16.dp))
-        GoalRing(dd.today, goal)
-        Spacer(Modifier.height(12.dp))
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (m in listOf(5, 10, 15, 20, 30, 45, 60))
-                FilterChip(selected = goal == m, onClick = { goal = m; Cards.setGoal(c, m) }, label = { Text("$m мин") })
-        }
-        Text("цель на день", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-
+        GoalRing(st.today, goal)
         Spacer(Modifier.height(20.dp))
+        // three numbers that matter: the days, the words, the cards
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatTile(if (dd.streak > 0) "🔥 ${dd.streak}" else "—", streakWord(dd.streak), Modifier.weight(1f), glow = dd.streak > 0)
-            StatTile("${dd.learnt} / ${dd.words}", "слов выучено", Modifier.weight(1f))
-        }
-        Spacer(Modifier.height(12.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatTile(hours(dd.month), "за месяц", Modifier.weight(1f))
-            StatTile(hours(dd.year), "за год", Modifier.weight(1f))
-            StatTile("${dd.books}", "книг дочитано", Modifier.weight(1f))
+            StatTile(if (st.streak > 0) "🔥 ${st.streak}" else "—", if (st.streak == 0) "дни подряд" else "${GoalCoach.days(st.streak)} подряд", Modifier.weight(1f), glow = st.streak > 0)
+            StatTile("${st.learnt} из ${st.words}", "слов выучено", Modifier.weight(1f))
+            StatTile("${st.due}", "повторить", Modifier.weight(1f))
         }
         Spacer(Modifier.height(24.dp))
         Text("Последние 7 дней", style = MaterialTheme.typography.titleSmall, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
         WeekBars(dd.week, goal)
-        coach?.let { co ->
-            Spacer(Modifier.height(24.dp))
-            LevelCard(co.st)
-        }
-        Spacer(Modifier.height(24.dp))
-        RecapCard()
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(20.dp))
         ReminderRow()
-        if (dd.due > 0) {
+        // the goal, the sums, the level, the month: for one who looks for them
+        androidx.compose.material3.TextButton(onClick = { more = !more }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) { Text(if (more) "Свернуть" else "Цель, итоги и уровень") }
+        if (more) {
+            Text("Цель на день", style = MaterialTheme.typography.titleSmall, modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 8.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (m in listOf(5, 10, 15, 20, 30, 45, 60))
+                    FilterChip(selected = goal == m, onClick = { goal = m; Cards.setGoal(c, m) }, label = { Text("$m мин") })
+            }
+            Text("День засчитывается и без неё, если прочитана хотя бы одна серия.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
             Spacer(Modifier.height(20.dp))
-            Text("К повторению сегодня: ${dd.due} — вкладка «Карточки»", style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary, modifier = Modifier.fillMaxWidth())
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                StatTile(hours(dd.month), "за месяц", Modifier.weight(1f))
+                StatTile(hours(dd.year), "за год", Modifier.weight(1f))
+                StatTile("${dd.books}", "книг дочитано", Modifier.weight(1f))
+            }
+            if (dd.tested) Text("Ваш словарь — около ${dd.known / 10 * 10} слов.", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(top = 16.dp))
+            Spacer(Modifier.height(20.dp))
+            LevelCard(st)
+            Spacer(Modifier.height(20.dp))
+            RecapCard()
         }
-        Spacer(Modifier.height(12.dp))
-        Text("Считается время, когда звучит голос.", style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth())
     }
 }
 
 private fun hours(min: Int) = if (min < 60) "$min мин" else "${min / 60} ч ${min % 60} мин"
-
-private fun streakWord(n: Int): String {
-    val m10 = n % 10; val m100 = n % 100
-    val w = when { m10 == 1 && m100 != 11 -> "день"; m10 in 2..4 && m100 !in 12..14 -> "дня"; else -> "дней" }
-    return if (n == 0) "серия: начните сегодня" else "$w подряд с целью"
-}
 
 /** Today against the goal: a ring that fills from zero when shown (drawing only). */
 @Composable
@@ -762,14 +732,14 @@ private fun ReminderRow() {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Напоминать вечером", style = MaterialTheme.typography.titleSmall)
-                    Text("Только если цель дня ещё не выполнена", style = MaterialTheme.typography.bodySmall,
+                    Text("Напоминать о чтении", style = MaterialTheme.typography.titleSmall)
+                    Text("Только если день ещё не засчитан", style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 androidx.compose.material3.Switch(checked = on, onCheckedChange = { on = it; GoalCoach.setRemind(c, it, hour) })
             }
             if (on) Row(Modifier.padding(top = 8.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (h in listOf(18, 19, 20, 21, 22))
+                for (h in listOf(7, 8, 9, 12, 13, 18, 19, 20, 21, 22, 23))
                     FilterChip(selected = hour == h, onClick = { hour = h; GoalCoach.setRemind(c, on, h) }, label = { Text("$h:00") })
             }
         }

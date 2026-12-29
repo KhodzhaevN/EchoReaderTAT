@@ -25,6 +25,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -101,8 +103,7 @@ internal fun GuardScreen(onClose: () -> Unit) {
                 }
                 prize?.let { l -> val k = remember { Animatable(0f) }; LaunchedEffect(l) { k.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 180f)) }
                     Column(Modifier.padding(top = 22.dp).graphicsLayer { scaleX = 0.4f + 0.6f * k.value; scaleY = scaleX; alpha = k.value.coerceIn(0f, 1f) }, horizontalAlignment = Alignment.CenterHorizontally) {
-                        MedalView(lookOf(l), 148.dp, null); Text(l.en, style = serif(24, 30, Night.text), textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp)); Text(l.ru, style = MaterialTheme.typography.bodyMedium, color = Night.muted)
-                        Text(l.flavor, style = MaterialTheme.typography.bodyMedium, color = Night.text, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp)) }
+                        Find(l, remember(l) { ReadStore.quest(c).bag[l.id] ?: 1 }, false) }
                     FireButton(onClose, Modifier.fillMaxWidth().padding(top = 24.dp)) { Text("Спуститься ниже", style = MaterialTheme.typography.titleMedium) } }
                 if (prize == null) TextButton(onClose, Modifier.padding(top = 10.dp, bottom = 24.dp)) { Text("Вернуться позже", color = Night.muted) } else Box(Modifier.height(30.dp))
             }
@@ -115,54 +116,52 @@ internal fun GuardScreen(onClose: () -> Unit) {
 internal fun BagScreen(nav: Nav, tick: Int) {
     val c = LocalContext.current; val q = remember(tick) { ReadStore.quest(c) }; var all by remember { mutableStateOf<List<Story>>(emptyList()) }
     LaunchedEffect(Unit) { all = ReadStore.stories(c) }
-    var open by remember { mutableStateOf<Triple<com.brahmadeo.supertonic.tts.ui.MedalArt.Look, Triple<String, String, String>, String>?>(null) }
+    class Card(val look: com.brahmadeo.supertonic.tts.ui.MedalArt.Look, val en: String, val ru: String, val lines: List<String>, val note: String)
+    var open by remember { mutableStateOf<Card?>(null) }
     Page("Находки", nav) { pad -> LazyVerticalGrid(GridCells.Adaptive(96.dp), Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item(span = { GridItemSpan(maxLineSpan) }) { Text("Чем полнее сундук, тем чаще старая вещь возвращается с продолжением. Три звезды — золотая рама.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp)) }
         for (t in listOf(Tier.LEGEND, Tier.EPIC, Tier.RARE, Tier.COMMON)) {
             val list = LootCatalog.ALL.filter { it.tier == t }
             item(span = { GridItemSpan(maxLineSpan) }) { Text("${NAMES[t]}: ${list.count { it.id in q.bag }} из ${list.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 6.dp, top = 16.dp)) }
-            items(list, key = { it.id }) { l -> val n = q.bag[l.id] ?: 0
-                Cell(if (n > 0) l.en else "Не найдено", n > 0, { MedalView(lookOf(l, n == 0), 76.dp, null) }) { open = Triple(lookOf(l), Triple(l.en, l.ru, l.flavor), if (n > 1) "Найдено $n раза".replace("раза", if (n % 10 in 2..4 && n % 100 !in 12..14) "раза" else "раз") else "") } }
+            items(list, key = { it.id }) { l -> val n = q.bag[l.id] ?: 0; val stars = Loot.stars(n)
+                Cell(if (n > 0) l.en else "Не найдено", n > 0, { MedalView(lookOf(l, n == 0), 76.dp, null) }, if (n > 0) "★".repeat(stars) else "") { open = Card(lookOf(l), l.en, l.ru, listOfNotNull(l.flavor, l.more.takeIf { stars > 1 }), "★".repeat(stars) + "☆".repeat(Loot.STARS - stars)) } }
         }
         item(span = { GridItemSpan(maxLineSpan) }) { Text("Реликвии историй: ${q.relics.size} из ${all.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(start = 6.dp, top = 16.dp)) }
-        items(all, key = { "s" + it.id }) { s -> val has = s.id in q.relics; Cell(if (has) s.relic.en else s.ru, has, { MedalView(lookOf(s, !has), 76.dp, null) }) { open = Triple(lookOf(s), Triple(s.relic.en, s.relic.ru, s.relic.flavor), "«${s.ru}» дочитана") } }
+        items(all, key = { "s" + it.id }) { s -> val has = s.id in q.relics; Cell(if (has) s.relic.en else s.ru, has, { MedalView(lookOf(s, !has), 76.dp, null) }, "") { open = Card(lookOf(s), s.relic.en, s.relic.ru, listOf(s.relic.flavor), "«${s.ru}» дочитана") } }
     } }
-    open?.let { (look, t, note) -> AlertDialog(onDismissRequest = { open = null }, confirmButton = { TextButton({ open = null }) { Text("Закрыть") } }, icon = { MedalView(look, 132.dp, null) },
-        title = { Text(t.first, style = serif(22, 28, MaterialTheme.colorScheme.onSurface), textAlign = TextAlign.Center) }, text = { Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-            Text(t.second, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center); Text(t.third, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp))
-            if (note.isNotEmpty()) Text(note, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp)) } }) }
+    open?.let { x -> AlertDialog(onDismissRequest = { open = null }, confirmButton = { TextButton({ open = null }) { Text("Закрыть") } }, icon = { MedalView(x.look, 132.dp, null) },
+        title = { Text(x.en, style = serif(22, 28, MaterialTheme.colorScheme.onSurface), textAlign = TextAlign.Center) }, text = { Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+            Text(x.ru, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+            for (l in x.lines) Text(l, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp))
+            Text(x.note, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp)) } }) }
 }
 private val NAMES = mapOf(Tier.LEGEND to "Легендарные", Tier.EPIC to "Эпические", Tier.RARE to "Редкие", Tier.COMMON to "Обычные")
 
 @Composable
-private fun Cell(name: String, has: Boolean, art: @Composable () -> Unit, onClick: () -> Unit) = Column(Modifier.clip(RoundedCornerShape(14.dp)).clickable(enabled = has, onClick = onClick).padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-    art(); Text(name, style = MaterialTheme.typography.labelMedium, color = if (has) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp)) }
+private fun Cell(name: String, has: Boolean, art: @Composable () -> Unit, stars: String, onClick: () -> Unit) = Column(Modifier.clip(RoundedCornerShape(14.dp)).clickable(enabled = has, onClick = onClick).padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    art(); if (stars.isNotEmpty()) Text(stars, style = MaterialTheme.typography.labelSmall, color = if (stars.length == Loot.STARS) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(name, style = MaterialTheme.typography.labelMedium, color = if (has) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp)) }
 
-/** The level: words from common to rare, three of each kind, until they stop being known. A minute or so. */
+/** The level: each next word is chosen by the answers before it. A minute and a half. */
 @Composable
 internal fun TestScreen(nav: Nav, onDone: () -> Unit) {
-    val c = LocalContext.current; val rnd = remember { Random(System.nanoTime()) }
-    val done = remember { ArrayList<Triple<Int, Int, Int>>() }
-    var band by remember { mutableIntStateOf(0) }; var asks by remember { mutableStateOf(LevelWords.ask(0, rnd)) }; var i by remember { mutableIntStateOf(0) }; var right by remember { mutableIntStateOf(0) }; var n by remember { mutableIntStateOf(1) }
-    var result by remember { mutableStateOf<Int?>(null) }; var next by remember { mutableStateOf<Story?>(null) }
-    fun answer(o: String?) {
-        val r = right + if (o == asks[i].right) 1 else 0
-        if (i + 1 < asks.size) { right = r; i++; n++; return }
-        done += Triple(band, r, asks.size)
-        if (LevelWords.ends(done)) { val k = Stock.fromTest(done); ReadStore.setKnown(c, k); result = k } else { band++; asks = LevelWords.ask(band, rnd); i = 0; right = 0; n++ }
-    }
+    val c = LocalContext.current; var run by remember { mutableStateOf<LevelWords.Run?>(null) }; var n by remember { mutableIntStateOf(1) }
+    var result by remember { mutableStateOf<Belief?>(null) }; var next by remember { mutableStateOf<Story?>(null) }
+    LaunchedEffect(Unit) { val w = ReadStore.words(c); run = LevelWords.Run(w, Random(System.nanoTime()), ReadStore.known(c)) }
+    fun answer(o: String?) { val r = run ?: return; r.answer(o); if (r.over) { ReadStore.setTested(c, r.belief); result = r.belief } else n = r.count }
     LaunchedEffect(result) { if (result != null) next = ReadStore.forYou(c).firstOrNull { ReadStore.read(c, it.first.id) == 0 }?.first }
     Page("Проверка уровня", nav) { pad -> Column(Modifier.fillMaxSize().padding(pad).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-        val k = result
-        if (k == null) {
-            val a = asks[i]
-            Text("Слово $n. Их будет не больше ${Stock.BANDS.size * LevelWords.PER_BAND}.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
-            Text(a.word, style = serif(40, 50, MaterialTheme.colorScheme.onSurface), modifier = Modifier.padding(top = 26.dp, bottom = 22.dp))
+        val b = result; val r = run
+        if (b == null) { if (r != null) {
+            val a = remember(n) { r.ask }
+            LinearProgressIndicator(progress = { (n - 1) / LevelWords.MOST.toFloat() }, modifier = Modifier.fillMaxWidth().padding(top = 14.dp))
+            Text(a.word, style = serif(40, 50, MaterialTheme.colorScheme.onSurface), modifier = Modifier.padding(top = 30.dp, bottom = 22.dp))
             for (o in a.options) Text(o, style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh).clickable { answer(o) }.padding(horizontal = 18.dp, vertical = 17.dp))
-            TextButton({ answer(null) }, Modifier.padding(top = 4.dp)) { Text("Не знаю") }
-            Text("Не угадывайте: так книги подберутся точнее.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, bottom = 24.dp))
-        } else {
-            Text("Около ${thousands(k)} слов", style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(top = 26.dp))
-            Text("Это уровень ${Stock.level(k)}. Оценка примерная: дальше её уточнит само чтение.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+            FilledTonalButton({ answer(null) }, Modifier.fillMaxWidth().padding(top = 4.dp).height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Не знаю") }
+            Text("Не угадывайте: следующее слово подбирается по вашим ответам. Всего их не больше ${LevelWords.MOST}.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp, bottom = 24.dp))
+        } } else {
+            Text("Около ${thousands(b.known)} слов", style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(top = 26.dp))
+            Text("Ваш уровень: ${Stock.levelLine(b)}. Скорее всего, вы знаете от ${thousands(b.range.first)} до ${thousands(b.range.second)} слов. Дальше оценку уточнит само чтение: по тому, какие слова вы смотрите.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
             next?.let { s -> Text("Вам подойдёт", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 30.dp, bottom = 12.dp))
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable { onDone(); nav.go("story:${s.id}") }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     StoryCover(s, Modifier.padding(end = 16.dp).height(118.dp)); Column { Text(s.ru, style = MaterialTheme.typography.titleLarge); Text(s.about, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp)) } } }

@@ -1,0 +1,120 @@
+title: The Red-Headed League
+ru: Союз рыжих
+level: A2
+kind: Детектив
+by: По рассказу Артура Конан Дойла
+icon: comb
+color: A8481F
+about: Рыжему лавочнику платят за то, что он переписывает энциклопедию от руки. Восемь недель. Потом на двери появляется записка.
+relic: scroll-quill | Everything About the Letter A | Всё о букве «А» | Переписано от руки за восемь недель. До «Б» дело не дошло.
+
+# Red Hair
+One autumn day I went to see my friend Sherlock Holmes. He was not alone. In the big chair by the fire sat a heavy man of about fifty, and his hair was the reddest that I had ever seen.
+"You have come at the right moment, Watson," said Holmes. "This is Mr Jabez Wilson. He has just begun to tell me a very strange story. Mr Wilson, please begin again."
+The man took an old newspaper out of his pocket. "It all began with this, sir," he said. "Read it for yourself."
+I took the paper and read:
+*TO ALL RED-HEADED MEN. There is a free place in the Red-Headed League. The work is very easy, and we pay four pounds a week. Come on Monday at eleven o'clock to 7 Pope's Court, Fleet Street.*
+I read it twice. "What does it mean?" I asked.
+Holmes laughed quietly, as he always did when he was happy. "It is a little unusual, isn't it?" he said. "Look at the date, Watson."
+"It is two months old," I said.
+"Very good. And now, Mr Wilson?"
+"Well, sir," said the red-headed man, "I have a small shop. I lend people money, and they leave me their watches and their rings. It is not a big business. I used to have two assistants, but now I have only one. And I can pay him only because he works for half the money."
+"Half?" said Holmes. "What is the name of this kind young man?"
+"Vincent Spaulding. He is very quick, sir. He could earn twice as much in another shop. But if he is happy, why should I give him ideas?"
+"Why, indeed?" said Holmes. "You are a lucky man. Has he no bad habits at all?"
+"Only one," said Mr Wilson. "He loves photographs. He takes a picture, and then he runs down into the cellar with it, like a rabbit into its hole. He is always down there. But he is a good worker."
+"I am sure that he is," said Holmes, and he closed his eyes. "Please go on."
+? What was strange about the assistant? | He worked for half the money | He had never seen the newspaper | He wanted to have a rabbit
+> It was the assistant who had found the newspaper. "Oh, Mr Wilson," he had said, "I wish that I had red hair!"
+~ red-headed: рыжий, рыжие; league: союз; lend: даю в долг; pounds: фунты; assistants, assistant: помощники, помощник; earn: зарабатывать; habits: привычки; cellar: подвал; hole: нора; indeed: в самом деле; rings: кольца; unusual: необычно; lucky: везучий
+
+# The Street of Oranges
+This is what Mr Wilson told us.
+I had never heard of the Red-Headed League. "Where does the money come from?" I asked my assistant.
+"From an American," said Spaulding. "He was very rich and very strange, and he had red hair himself. When he died, he left all his money to red-headed men. The work is nothing, and the pay is wonderful. But your hair must be really red, like fire."
+Well, you can see my hair, gentlemen. So on Monday I closed the shop, and we went there together.
+I never want to see such a thing again, Mr Holmes. Every man in London with a little red in his hair had come to Fleet Street. The street looked like a box of oranges. I wanted to go home. But Spaulding pushed, and he pulled, and soon we were at the top of the stairs.
+In the office there were only a table and two chairs. Behind the table sat a small man, and his hair was even redder than mine. His name was Duncan Ross. He said a few words to each man, and each man went away sadly. But when he saw me, he got up and closed the door.
+"This is Mr Jabez Wilson," said my assistant, "and he would like to have the place."
+The small man looked at my hair until I felt quite shy. Then he took it in both hands, and he pulled. He pulled until I shouted.
+"There is water in your eyes," he said. "That is good. It means that your hair is your own. I am very sorry, but we have to be careful. People have tried to trick us with false hair, and once with paint."
+Then he went to the window and shouted to the street that the place was taken. There was a long sad noise from below, and all the red heads went away.
+"When can you begin?" asked Mr Ross.
+? Why did the small man pull his hair? | To see if it was real | To make him go away | To give it to the League
+> "The work is from ten to two," said Mr Ross. "And there is one rule. You must never leave the building. Not for anything."
+~ gentlemen: господа; even: даже, ещё; shy: неловко; trick: обмануть; false: фальшивые; paint: краска; below: внизу, снизу; rule: правило; oranges: апельсины; stairs: лестница; pushed: толкался; pulled, pull: тянул, дёрнул, дёргать; building: здание
+
+# The Letter A
+"And what is the work?" I asked.
+"You will copy the big encyclopaedia," said Mr Ross. "Here is the first book. You must bring your own pen and paper. We give you this table and this chair."
+I went home, and I didn't know what to think. By the evening I was sure that it was a joke. Who pays four pounds a week for that? But in the morning I bought a bottle of ink, and I went back.
+It was all true. Mr Ross told me to begin with the letter A, and then he left me. At two o'clock he came back, said that I had done a lot, and locked the door behind me.
+It went on like this, day after day, Mr Holmes. Every Saturday he put four gold pounds on the table. At first he often came in to look at me. Later he didn't come at all. But I never left the room, because I didn't know when he might come, and it was such a good place.
+Eight weeks went by. I had written about apples and Africa and animals. I had filled a whole shelf with my writing, and I hoped that I would get to the letter B before Christmas. And then, suddenly, it was all over.
+"Over?" said Holmes.
+"Yes, sir. This morning I went there at ten o'clock, as usual. The door was locked, and there was a small card on it. Here it is."
+He showed us a piece of white card. It said:
+*THERE IS NO RED-HEADED LEAGUE ANY MORE.*
+Holmes and I looked at the card, and then at the sad red face behind it. And then we both began to laugh. We laughed until we could not stop.
+"I don't see anything funny!" cried Mr Wilson, and his face became as red as his hair.
+"No, no," said Holmes. "Please sit down. I am very glad that you came to me. It is much more serious than you think."
+? What did Mr Wilson do for eight weeks? | He copied a big book | He cleaned an empty office | He sold paper and ink
+> "Tell me about your assistant," said Holmes. "Has he got a white mark on his forehead?" Mr Wilson looked at him with his mouth open. "Yes, sir. How did you know?"
+~ encyclopaedia: энциклопедия; copy: переписывать; ink: чернила; locked: запер, заперта; shelf: полка; card: карточка; usual: обычно; serious: серьёзный; mark: пятно, отметина; forehead: лоб; went by: прошло; glad: рад; letter: буква
+
+# The Knees
+When Mr Wilson had gone, Holmes sat in his chair for almost an hour and did not say a word. Then he jumped up. "Come, Watson!" he said. "Let us go for a walk."
+Mr Wilson's shop was in a quiet little square. Holmes walked slowly up and down, and he looked at the houses. Then he did something odd. He hit the ground two or three times with his stick, as hard as he could. After that he went to the door of the shop and knocked.
+A small man with a clever face opened it at once.
+"Excuse me," said Holmes. "How do I get to the station from here?"
+"Third street on the right, fourth on the left," said the man, and he closed the door.
+"That is a clever man," said Holmes when we were walking away. "I know of only three men in London who are cleverer."
+"So you wanted to see his face," I said.
+"Not his face."
+"What, then?"
+"The knees of his trousers."
+"And what did you see?"
+"What I expected to see."
+"And why did you hit the ground with your stick?"
+"My dear Watson," said Holmes, "this is a time for looking, not for talking. We have seen the front of this quiet little square. Now let us see what is behind it."
+We turned the corner, and it was another world. It was one of the biggest streets in London, full of people and noise. We could not believe that the quiet square was just behind these fine houses.
+"Let me see," said Holmes. "I want to remember them all. There is a shop, and then a newspaper office, and then a restaurant. And what is that big house with the iron doors?"
+"That is a bank," I said.
+"Yes," said Holmes, and he smiled. "That is a bank."
+? What did Holmes want to see at the shop? | The knees of a man's trousers | The face of a clever man | The road to the station
+> "Somebody is planning a great crime," said Holmes. "Come to Baker Street at ten tonight. And, Watson, put your gun in your pocket."
+~ square: площадь; odd: странное; ground: земля; stick: трость; knocked: постучал; excuse me: простите; clever, cleverer: умный, умнее; trousers: брюки; knees: колени; expected: ожидал; iron: железные; bank: банк; corner: угол; planning: замышляет; crime: преступление
+
+# In the Dark
+At ten o'clock there were two other men in the room. One of them was Jones, a policeman. The other was a long, thin, sad man, and his name was Merryweather. He was the director of the bank.
+"I hope that this isn't a joke, Mr Holmes," he said. "I play cards every Saturday night. This is the first time in twenty-seven years that I have stayed away."
+"Tonight you will play for more money than ever before," said Holmes. "And you, Jones, will meet a man that you have wanted for a long time. His name is John Clay."
+"Clay!" cried Jones. "The thief? I have been after him for years, and I have never even seen his face!"
+We drove through the dark streets. Mr Merryweather took us into the bank by a side door. We went down some stone stairs, and then through a heavy iron gate, and then down again. At last we were standing in a great dark cellar. It was full of big boxes.
+"Nobody can get in here from above," said Mr Merryweather proudly. "And nobody can get in from below." He hit the floor with his stick. Then he stopped. "Dear me!" he said. "It sounds quite empty!"
+"Please be quiet!" said Holmes. He lay down with his lamp and looked at the stones in the floor, one after another. Then he jumped up again. "They will come when poor Mr Wilson is asleep. Mr Merryweather, please tell the doctor what is in these boxes."
+"It's gold," whispered the director. "French gold. Thirty thousand pieces of it."
+"And now," said Holmes, "we must sit in the dark."
+He covered the lamp. I have never known such darkness. I sat with my gun on my knees, and I listened to three men breathing. I thought that the whole night had gone by. It was only an hour.
+? What was in the boxes in the cellar? | Gold from France | Old papers of the bank | Guns for the police
+> And then I saw a light. It was a thin yellow line between two stones of the floor. It became wider. And a white hand came up out of the ground.
+~ director: директор; thief: вор; stayed away: не пришёл; gate: решётка, ворота; above: сверху; below: снизу; proudly: гордо; cellar: подвал; gold: золото; pieces: монеты, штуки; covered: прикрыл; darkness: темнота; breathing: как дышат; wider: шире; dear me: боже мой
+
+# The Best Idea of John Clay
+The hand felt the floor around it. Then it disappeared, and everything was dark again, but only for a moment. One of the big stones turned over with a loud noise. In the light from the hole we saw a clever young face. The man climbed out, and then he helped his friend. The friend was small, and he had very red hair.
+"Everything is quiet," whispered the first man. "Have you got the bags? Oh no! Jump, Archie, jump!"
+Holmes had him by the neck. The other man jumped back into the hole, and a piece of his coat stayed in Jones's hand. I saw a gun, but Holmes's stick came down on it, and it fell on the stones.
+"It's no good, John Clay," said Holmes.
+"So I see," said the other man quietly. "But my friend got away, I think."
+"There are three policemen at Mr Wilson's door," said Holmes.
+"You have thought of everything! Well done."
+"Well done to you, too," said Holmes. "Your red-headed idea was very new and very good."
+Later that night we sat by the fire in Baker Street, and he explained it to me.
+"Why did they pay Mr Wilson for that silly work? There was only one possible reason, Watson. They wanted him out of his house for four hours every day. But there was nothing in his shop. So it was something under it. I thought of the assistant, who was always in the cellar. What can a man do in a cellar, every day, for two months? He can dig a tunnel. That's why I looked at his knees. They were dirty and worn, because he had spent so many hours on the ground. And then I saw the bank."
+"And how did you know that they would come tonight?"
+"They had closed the League," said Holmes. "They didn't need it any more. So the tunnel was ready."
+"It's wonderful!" I cried.
+"It saves me from being bored," said Holmes, and he closed his eyes.
+? What was the League really for? | To keep Mr Wilson out of the house | To help all red-headed men | To find a clever new assistant
+> The end. And somewhere in London there is still a shelf of papers about apples, Africa and animals.
+~ felt: ощупала; turned over: перевернулся; hole: дыра; climbed: вылез; neck: шея; got away: сбежал; silly: глупая; reason: причина; dig: копать; tunnel: подземный ход; worn: протёртые; bored: скука; possible: возможная; disappeared: исчезла; spent: провёл

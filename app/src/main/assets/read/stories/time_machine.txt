@@ -76,7 +76,7 @@ When he came back, he ate like a wild animal. We watched him in silence. At last
 "There were others. They put soft little hands on my back and shoulders. They wanted to make sure that I was real. Then one of them asked me a question, and I understood it from his hands. He wanted to know if I had come from the sun in a thunderstorm!
 
 "On the little clocks of my machine I read the date. It was the year eight hundred and two thousand, seven hundred and one."
-? What were the people of the future like? | Small, beautiful and weak | Huge and cruel | Clever and strong
+? What were the people of the future like? | Small, beautiful and weak | Huge, ugly and very cruel | Clever, tall and strong
 > The year was 802,701. The people laughed and gave me flowers. I thought that I was in paradise. I was wrong.
 ~ nightmare: кошмар; wing: крыло; puffs: клубы; faint: едва видимые; impatient: нетерпеливый; fool: дурак; thunder: гром; hail: град; mist: туман; enormous: огромный; statue: статуя; sphinx: сфинкс; cruel: жестокий; creature: существо; purple: пурпурный; sandals: сандалии; thunderstorm: гроза; paradise: рай; shoulders: плечи; bushes: кусты; drawn back: отодвинут; blown: вышвырнут; make sure: убедиться; dimensions: измерения; unbelievably: невероятно; enormously: невероятно
 
@@ -98,7 +98,7 @@ When he came back, he ate like a wild animal. We watched him in silence. At last
 "I had the little handles in my pocket, so nobody could have moved the machine in time. But it had been moved in space. By whom? Those little people were too weak and too lazy.
 
 "In the morning I found marks on the grass, as if something heavy had been pulled along it. They led to the sphinx. In its base there were metal doors, without handles. I hit them with my hands. I thought I heard something move inside. I thought I heard a sound like a laugh."
-? Where was the Time Machine? | Inside the base of the statue | In the river | On the hill
+? Where was the Time Machine? | Inside the base of the statue | At the bottom of the river | On the hill among the trees
 > The marks on the grass led to a closed metal door. Behind the door somebody laughed.
 ~ curtains: занавески; dust: пыль; pillows: подушки; mankind: человечество; hunger: голод; explanation: объяснение; took hold: схватила; trace: след; madman: безумец; lazy: ленивый; base: основание; cheek: щека; fields: поля; shining: сияющий; space: пространство; marks: следы; sphinx: сфинкс
 
@@ -136,7 +136,7 @@ When he came back, he ate like a wild animal. We watched him in silence. At last
 "The match burned my fingers and went out. I had only four left. In the dark I felt their hands on my clothes, on my arms, pulling at me gently. I shouted. They moved away, and then they came back, more boldly, whispering to each other.
 
 "I ran for the well. They caught me from behind. I kicked with all my strength and climbed, while one little beast followed me for some way and almost took my boot as a prize."
-? What surprised the Traveller about the meal? | It was meat, but there were no large animals | It was cold | It was fruit
+? What surprised the Traveller about the meal? | It was meat in a world without cattle | It was cold, though a fire was burning | It was fruit from his own garden
 > There were no cows, no sheep and no horses in that world. So whose meat was on the table?
 ~ thud: глухой стук; engine: двигатель; factories: фабрики; masters: хозяева; comfort: удобство; roughly: грубо; throat: горло; eyelids: веки; wondered: задумался; boldly: смело; kicked: пинался; beast: тварь; prize: добыча; the Haves: имущие; the Have-nots: неимущие; smell: запах; hall: зал; tunnel: туннель; yards: ярды; lean over: наклониться; underground: подземный; shone: блестели
 
@@ -154,9 +154,9 @@ When he came back, he ate like a wild animal. We watched him in silence. At last
 "Then a strange thing happened. The Morlocks began to run, and I saw a red light behind the black trees. It was my first fire, coming after me. The whole forest was burning.
 
 "I looked for Weena, but she was gone. All night I walked up and down, among blind, crying Morlocks, and called her name. In the morning I limped on over the smoking ash. I felt terribly alone. I thought of this house, of this fireside, of some of you. It was more like the sorrow of a dream than a real loss. But that morning it left me absolutely alone."
-? Why was the forest on fire? | The Traveller's own fire had spread | The Morlocks lit it | There was a storm
+? What set the forest on fire? | The Traveller's own fire | The Morlocks | Lightning from the storm
 > Weena was gone. The matches were gone. And in front of the sphinx the metal doors stood open.
-~ habit: привычка; cattle: скот; ant-like: похожие на муравьёв; weapon: оружие; proved: оказалось; ancient: древний; palace: дворец; porcelain: фарфор; camphor: камфора; flame: пламя; iron bar: железный прут; inhuman: бесчеловечно; descendants: потомки; humanity: человечность; fainted: потеряла сознание; bones: кости; blows: удары; limped: хромал; ash: пепел; sorrow: печаль; loss: потеря; sphinx: сфинкс; edge: край; spread: распространился; run short: закончилась
+~ habit: привычка; cattle: скот; ant-like: похожие на муравьёв; weapon: оружие; proved: оказалось; ancient: древний; palace: дворец; porcelain: фарфор; camphor: камфора; flame: пламя; iron bar: железный прут; inhuman: бесчеловечно; descendants: потомки; humanity: человечность; fainted: потеряла сознание; bones: кости; blows: удары; limped: хромал; ash: пепел; sorrow: печаль; loss: потеря; sphinx: сфинкс; edge: край; run short: закончилась
 
 # The Trap
 "I came back to the white sphinx in the afternoon. And now came a most unexpected thing. The metal doors were open. Inside, in a small room, on a raised place, was the Time Machine. It had even been cleaned and oiled.
@@ -182,6 +182,6 @@ The doctor studied them by the lamp. "I don't know this kind," he said slowly. "
 The next day I went to see him again. He had a camera in one hand and a bag in the other. "Give me half an hour," he said, "and I will prove it to you." I heard a cry from the workshop, and a crash of glass, and a wind blew round me as I opened the door. The Time Traveller was not there. The machine was gone.
 
 I waited for him. But I am beginning to fear that I must wait a lifetime. He disappeared three years ago. And, as everybody knows now, he has never returned.
-? What did the Traveller bring back from the future? | Two white flowers | A Morlock's boot | A book
+? What did the Traveller bring back from the future? | Two white flowers | A Morlock's iron bar | A book
 > The end. If you see him, tell him that dinner is getting cold.
 ~ unexpected: неожиданный; raised: приподнятый; surrender: капитуляция; trap: ловушка; whispers: шёпот; loose: отдельные, без коробка; slipped: выскользнула; huge: огромный; insects: насекомые; background: фон; sand: песок; unbelievable: невероятный; lifetime: целая жизнь; prove: доказать; preparations: приготовления; fixed: закреплён; calm: спокойствие; horror: ужас; camera: фотоаппарат; placed: положил; sphinx: сфинкс; workshop: мастерская; oiled: смазана

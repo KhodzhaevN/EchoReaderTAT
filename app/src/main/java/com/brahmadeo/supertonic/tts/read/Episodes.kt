@@ -37,6 +37,13 @@ object Episodes {
     }
     private fun sentence(t: String, from: Int, to: Int): Int? { for (i in from until minOf(to, t.length - 1)) if (t[i] in ".!?" && t[i + 1].isWhitespace()) return i + 1; return null }
 
+    private val LOUD = Regex("\\b[A-Z]{2,}(?:['’][A-Z]+)?(?:[ ,]+(?:[A-Z]{2,}(?:['’][A-Z]+)?|[AI]))+\\b|\\b[A-Z]{3,}\\b|\\b(?:HE|ME|WE|IT|GO|NO|SO|MY|IS|DO|TO|ON|IN|OF|AT|UP)\\b")
+    private val SHORT = setOf("USA", "FBI", "CIA", "VIP", "BBC", "ATM", "GPS")
+
+    /** For the voice: words in capitals are said, not spelled («WHICH ONE OF US?»); real short names stay as they are. */
+    fun aloud(text: String): String = LOUD.replace(text) { m ->
+        m.value.split(' ').joinToString(" ") { w -> if (w == "I" || w.trimEnd(',') in SHORT) w else w.lowercase() }.replaceFirstChar { it.uppercase() } }
+
     /** The first sentence of [text] from [at]: what waits in the next episode. */
     fun opening(text: String, at: Int, max: Int = 160): String {
         val s = text.substring(at.coerceIn(0, text.length)).trimStart().replace(Regex("\\s+"), " ")

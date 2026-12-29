@@ -102,7 +102,7 @@ Then he cried out. His wife and son ran to him.
 "Well, I don't see the money," said his son, and he picked the thing up from the floor. "And I don't think I ever will."
 
 They sat by the fire again. Outside, the wind was higher than ever. When the old people went up to bed, Herbert said to them, "I think you will find the money in a big bag in the middle of your bed, and something horrible will sit on top of the wardrobe and watch you."
-? What did Mr White wish for? | Two hundred pounds | A new house | To be a king
+? What did Mr White wish for? | Two hundred pounds | A new house in town | The life of a king
 > He wished for two hundred pounds. And in his hand the paw moved.
 ~ pounds: фунты; famous: знаменитый; paid: заплатил; ashamed: стыдно; clearly: ясно; wardrobe: шкаф; horrible: ужасный; picked: поднял
 
@@ -136,7 +136,7 @@ She stopped. She understood what he meant. She saw it in his face.
 "The company is very sorry," said the man. "The company takes no blame. But for your son's work they want to give you some money."
 
 Mr White stood up. His dry lips made two words. "How much?"
-? Who came to the house? | A man from Herbert's factory | The soldier Morris | A doctor
+? Who came to the house? | A man from the factory | The soldier with the red face | A doctor
 > "How much?" asked the father. And he already knew the answer.
 ~ factory: фабрика; shelf: полка; stranger: незнакомец; silk: шёлковый; gate: калитка; hurt: ранен; pain: боль; caught in the machine: попал в механизм; blame: вина; lips: губы
 
@@ -145,7 +145,7 @@ Mr White stood up. His dry lips made two words. "How much?"
 
 They buried their son two miles away and came back to a house that was full of silence. The days passed. They almost never talked now, and the days were long.
 
-One night, a week later, the old man woke up and put out his hand. He was alone. The room was dark, and he heard that somebody was crying at the window.
+One night, a week later, the old man woke up and put out his hand. He was alone. The room was dark, and he heard somebody crying at the window.
 
 "Come back," he said softly. "You will be cold."
 
@@ -174,7 +174,7 @@ He went down in the dark. The paw was in its place. When he came back, even his 
 He raised his hand.
 
 "I wish my son alive again."
-? Why was Mr White afraid of the second wish? | He knew how terrible his son looked | He wanted more money | He did not love his son
+? Why was Mr White afraid of the second wish? | He had seen his son's body | He wanted more money first | He did not love his only son
 > "I wish my son alive again." The paw fell to the floor. They waited in the dark and listened.
 ~ buried: похоронили; silence: тишина; softly: мягко; mad: сошла с ума; alive: живой; raised: поднял; matter: дело; asleep: спящий
 
@@ -199,13 +199,13 @@ A loud knock.
 
 "For God's sake, don't let it in!" cried the old man.
 
-She ran down. He heard that she pulled the chair to the door. "The lock!" she cried. "I can't reach it!"
+She ran down. He heard her pull a chair to the door. "The lock!" she cried. "I can't reach it!"
 
 But her husband was on his hands and knees. He was looking for the paw. If he could only find it before the thing outside got in! Knock after knock shook the house. He heard the lock open. And at that moment he found the monkey's paw, and he made his third and last wish.
 
 The knocking stopped suddenly. He heard the door open. A cold wind came up the stairs, and then a long, loud cry from his wife. He ran down to her side, and then to the gate.
 
 The street lamp shone on a quiet and empty road.
-? What did Mr White probably wish for at the end? | That his son would go back to his grave | To be rich | To live in India
+? What did Mr White probably wish for at the end? | For his son to go back to the grave | For a lot of money for his wife | For a new and happy life in India
 > The end. Nobody ever tells you what the third wish was. But you know it.
 ~ knock: стук; candle: свеча; relief: облегчение; stair: ступенька; matches: спички; breathe: дышать; screamed: закричала; for God's sake: ради бога; reach: дотянуться; shook: сотрясал; shone: светил; grave: могила
