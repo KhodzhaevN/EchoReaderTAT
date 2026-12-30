@@ -1,6 +1,9 @@
 package com.brahmadeo.supertonic.tts.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,51 +16,36 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.brahmadeo.supertonic.tts.R
 
+/** The home library's top: the last book, where new ones come from, and a voice if there is none yet. */
 @Composable
 internal fun LibraryActions(
     empty: Boolean, title: String?,
-    onResume: () -> Unit, onOpen: () -> Unit, onPaste: () -> Unit, onVoice: () -> Unit
+    onResume: () -> Unit, onCatalog: () -> Unit, onOpen: () -> Unit, onPaste: () -> Unit, voiced: Boolean, onVoice: () -> Unit
 ) {
-    Surface(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            val full = Modifier.widthIn(max = 560.dp).fillMaxWidth()
-            if (empty) {
-                Text(stringResource(R.string.home_start), modifier = full.semantics { heading() },
-                    style = MaterialTheme.typography.headlineSmall)
-                Text(stringResource(R.string.home_hint), modifier = full.padding(bottom = 12.dp))
-            }
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        val full = Modifier.widthIn(max = 560.dp).fillMaxWidth()
+        if (empty) {
+            Text("Добавить книгу", style = MaterialTheme.typography.titleLarge, modifier = full.padding(start = 20.dp, top = 20.dp, bottom = 4.dp).semantics { heading() })
+            AddWays(onCatalog, onOpen, onPaste, full)
+        } else Column(full.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (title != null) {
-                Button(onClick = onResume, modifier = full.heightIn(min = 60.dp)) {
+                Button(onClick = onResume, modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp)) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(stringResource(R.string.home_continue), style = MaterialTheme.typography.titleMedium)
-                        Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                        Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                     }
                 }
             }
-            if (empty) {
-                Button(onClick = onOpen, modifier = full.heightIn(min = 52.dp)) {
-                    Text(stringResource(R.string.library_open_first))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(onClick = onCatalog, modifier = Modifier.weight(1f).heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = 10.dp)) {
+                    Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(20.dp)); Text("Каталог", maxLines = 1, modifier = Modifier.padding(start = 8.dp))
                 }
-                OutlinedButton(onClick = onPaste, modifier = full.heightIn(min = 52.dp)) {
-                    Text(stringResource(R.string.library_paste_text))
+                FilledTonalButton(onClick = onOpen, modifier = Modifier.weight(1f).heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = 10.dp)) {
+                    Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(20.dp)); Text("Свой файл", maxLines = 1, modifier = Modifier.padding(start = 8.dp))
                 }
-            } else {
-                FlowRow(modifier = full, horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilledTonalButton(onClick = onOpen, modifier = Modifier.weight(1f).widthIn(min = 144.dp).heightIn(min = 48.dp),
-                        contentPadding = PaddingValues(10.dp)) {
-                        Text(stringResource(R.string.library_open_first), textAlign = TextAlign.Center)
-                    }
-                    FilledTonalButton(onClick = onPaste, modifier = Modifier.weight(1f).widthIn(min = 144.dp).heightIn(min = 48.dp),
-                        contentPadding = PaddingValues(10.dp)) {
-                        Text(stringResource(R.string.library_paste_text), textAlign = TextAlign.Center)
-                    }
-                }
-            }
-            TextButton(onClick = onVoice, modifier = full.heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.home_voice))
             }
         }
+        if (!voiced) VoiceCard(onVoice, full.padding(horizontal = 16.dp, vertical = 8.dp))
+        else if (!empty) TextButton(onClick = onVoice, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.home_voice)) }
     }
 }

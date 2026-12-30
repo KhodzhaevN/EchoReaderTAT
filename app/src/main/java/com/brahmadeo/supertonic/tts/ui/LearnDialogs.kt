@@ -33,7 +33,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.brahmadeo.supertonic.tts.R as AppR
-import com.brahmadeo.supertonic.tts.utils.PhraseTranslator
 import com.brahmadeo.supertonic.tts.utils.Quotes
 
 /**
@@ -62,7 +61,7 @@ fun WordDialog(
             look = com.brahmadeo.supertonic.tts.read.Look.word(context, word, phrase)
             // why it is said so: an English phrase only
             if (look != null && phrase != null) { val at = phrase.indexOf(word, ignoreCase = true); if (at >= 0) notes = com.brahmadeo.supertonic.tts.read.Grammar.of(com.brahmadeo.supertonic.tts.read.ReadStore.words(context), phrase, at) }
-            translation = look?.main ?: PhraseTranslator.translate(word, phrase ?: word)
+            translation = look?.main ?: com.brahmadeo.supertonic.tts.bi.Interpreter.any(context, word, phrase ?: word)
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) {
             failed = true
         }

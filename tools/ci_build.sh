@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Правила раздела «Читать» и сборка для телефона (GitHub Actions). Если правило нарушено, сборки не будет.
+# Правила («Читать», перевод и субтитры, каталог) и сборка для телефона (GitHub Actions). Если правило нарушено, сборки не будет.
 # Если не получилась именно быстрая сборка (phone), собирается обычная (debug): обновление всё равно выйдет,
 # а причина останется в журнале.
 set -uo pipefail
 
-build() { ./gradlew "test$1UnitTest" --tests 'com.brahmadeo.supertonic.tts.read.*' "assemble$1" --stacktrace; }
+build() { ./gradlew "test$1UnitTest" --tests 'com.brahmadeo.supertonic.tts.read.*' --tests 'com.brahmadeo.supertonic.tts.bi.*' --tests 'com.brahmadeo.supertonic.tts.catalog.*' "assemble$1" --stacktrace; }
 
 kind=phone
 if ! build Phone; then

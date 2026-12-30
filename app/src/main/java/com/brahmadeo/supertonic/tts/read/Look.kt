@@ -1,11 +1,11 @@
 package com.brahmadeo.supertonic.tts.read
 
 import android.content.Context
-import com.brahmadeo.supertonic.tts.utils.PhraseTranslator
+import com.brahmadeo.supertonic.tts.bi.Interpreter
+import com.brahmadeo.supertonic.tts.bi.Sentences
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * EchoReaderTAT: a word looked up. [range] — its place in the text (or of the phrase it belongs to: «gave up»), [said] — as it
@@ -23,11 +23,11 @@ class Look(val range: IntRange, val said: String, val word: String, val ipa: Str
             val some = hits.filter { it.entry != null }
             // one meaning only: nothing to choose from
             some.firstOrNull()?.let { h -> if (h.entry!!.senses.size == 1 && some.size == 1) return@withContext of(h, 0) }
-            val ru = if (some.isEmpty()) null else russian(around(ReadStore.sentence(text, at.first), said))
+            val ru = if (some.isEmpty()) null else russian(c, around(sentence(text, at.first), said))
             if (ru != null) for (h in some) { val i = book.sense(h.entry!!, ru); if (i >= 0) return@withContext of(h, i) }
             some.firstOrNull()?.let { return@withContext of(it, 0) }
             // not in the dictionary: a name, a rare word — the translator alone
-            val t = try { withTimeoutOrNull(20_000) { PhraseTranslator.translate(said, ReadStore.sentence(text, at.first)) } } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+            val t = try { Interpreter.one(c, said, "en", sentence(text, at.first)).lines[0]?.takeIf { it.isNotBlank() } } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
             t?.let { Look(at, said, said, "", it, emptyList()) }
         }
 
@@ -47,8 +47,11 @@ class Look(val range: IntRange, val said: String, val word: String, val ipa: Str
             at(c, t, m.range)
         }
 
-        /** The sentence in Russian; null — the translator is not there yet (its model comes at the first use) or thinks too long. */
-        private suspend fun russian(s: String): String? = try { withTimeoutOrNull(1500) { PhraseTranslator.translate(s) }?.takeIf { t -> t.any { it in 'а'..'я' } } } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+        /** The sentence in Russian; null — the translator is not there or thinks too long: the word is waited for by the finger. */
+        private suspend fun russian(c: Context, s: String): String? = try { Interpreter.soon(c, s, 1500)?.takeIf { t -> t.any { it in 'а'..'я' } } } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+        /** Cut as the translation under the paragraph is: then its translation is there already. */
+        private fun sentence(text: String, at: Int): String { val a = text.lastIndexOf('\n', maxOf(0, at - 1)) + 1; val z = text.indexOf('\n', at).let { if (it < 0) text.length else it }
+            val p = text.substring(a, z); return Sentences.at(Sentences.of(p), at - a)?.let { p.substring(it).trim() } ?: ReadStore.sentence(text, at) }
 
         /** Not more than a couple of lines around the word: a long sentence takes long. */
         private fun around(s: String, word: String): String {

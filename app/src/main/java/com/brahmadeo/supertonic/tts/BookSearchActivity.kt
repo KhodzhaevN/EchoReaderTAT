@@ -67,6 +67,8 @@ class BookSearchActivity : ComponentActivity() {
     companion object {
         const val EXTRA_CHAPTER = "search_chapter"
         const val EXTRA_OFFSET = "search_offset"
+        /** EchoReaderTAT: a word to look for at once («Где ещё в книге»). */
+        const val EXTRA_QUERY = "search_query"
         private const val MAX_HITS = 500
     }
 
@@ -99,14 +101,15 @@ class BookSearchActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     private fun SearchScreen(onBack: () -> Unit, onPick: (Hit) -> Unit) {
-        var query by remember { mutableStateOf("") }
-        var submitted by remember { mutableStateOf("") }
-        var runs by remember { mutableIntStateOf(0) }
+        val given = remember { intent.getStringExtra(EXTRA_QUERY).orEmpty().trim() }
+        var query by remember { mutableStateOf(given) }
+        var submitted by remember { mutableStateOf(given) }
+        var runs by remember { mutableIntStateOf(if (given.isEmpty()) 0 else 1) }
         val hits = remember { mutableStateListOf<Hit>() }
         var busy by remember { mutableStateOf(false) }
         var progress by remember { mutableStateOf("") }
         val focus = remember { FocusRequester() }
-        LaunchedEffect(Unit) { try { focus.requestFocus() } catch (_: Exception) {} }
+        LaunchedEffect(Unit) { if (given.isEmpty()) try { focus.requestFocus() } catch (_: Exception) {} }
 
         LaunchedEffect(runs) {
             val q = fold(submitted.trim())

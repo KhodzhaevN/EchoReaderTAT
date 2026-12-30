@@ -144,13 +144,13 @@ class PlaybackActivity : ComponentActivity() {
         }
     }
 
-    private fun openSearch() {
+    private fun openSearch(word: String = "") {
         endPeek(show = true)
         com.brahmadeo.supertonic.tts.utils.BookSession.adopt(this, currentText)
         if (com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(this) == null) {
             Toast.makeText(this, getString(R.string.search_no_book), Toast.LENGTH_SHORT).show(); return
         }
-        searchLauncher.launch(Intent(this, BookSearchActivity::class.java))
+        searchLauncher.launch(Intent(this, BookSearchActivity::class.java).putExtra(BookSearchActivity.EXTRA_QUERY, word))
     }
 
     /** A chapter shown at a found place ([offset] in its text): that phrase lit, read from it if it was reading. */
@@ -219,6 +219,48 @@ class PlaybackActivity : ComponentActivity() {
         } catch (_: Exception) {}
     }
 
+    // ---- EchoReaderTAT: a word touched on an English page: its card stands over the text, the voice waits ----
+    private val wordActions by lazy {
+        com.brahmadeo.supertonic.tts.bi.WordActions(
+            pause = { if (isPlayingState.value) { stressPaused = true; try { playbackService?.pause() } catch (_: Exception) {} } },
+            resume = { wordDone() },
+            cancel = { stressPaused = false },
+            say = { t -> sayWord(t) },
+            save = { w, tr, phrase -> keepWord(w, tr, phrase) },
+            forget = { w -> dropWord(w) },
+            saved = { w -> com.brahmadeo.supertonic.tts.utils.Quotes.archive(this).any { it.isWord && it.text.equals(w, ignoreCase = true) } },
+            find = { w -> openSearch(w) })
+    }
+
+    /** A word or a phrase said: by the book's voice, or by the phone's own while the app has none. */
+    private fun sayWord(t: String) {
+        if (currentVoicePath.isEmpty() || !com.brahmadeo.supertonic.tts.utils.AssetManager.isReady(this)) {
+            com.brahmadeo.supertonic.tts.bi.Speak.say(this, t) { Toast.makeText(this, "В телефоне нет английского голоса. Голос программы можно скачать в настройках.", Toast.LENGTH_LONG).show() }
+            return
+        }
+        try { startService(Intent(this, PlaybackService::class.java).setAction(PlaybackService.ACTION_PREVIEW)
+            .putExtra("text", t).putExtra("voice", currentVoicePath).putExtra("speed", currentSpeed)) } catch (_: Exception) { }
+    }
+
+    private fun keepWord(w: String, tr: String, phrase: String): Boolean {
+        val book = com.brahmadeo.supertonic.tts.utils.BookSession.scopeFor(this, currentText)
+        if (com.brahmadeo.supertonic.tts.utils.Quotes.add(this, book, chapterTitle(), w, tr = tr, ex = phrase.ifEmpty { w })) {
+            quotesTick.intValue++; com.brahmadeo.supertonic.tts.utils.ContexLink.soon(this, force = true) }
+        return true
+    }
+    /** Taken back out of the cards — if it is this book's; one from another book is kept (it may be learnt already). */
+    private fun dropWord(w: String) {
+        val q = com.brahmadeo.supertonic.tts.utils.Quotes; val book = com.brahmadeo.supertonic.tts.utils.BookSession.scopeFor(this, currentText)
+        q.of(this, book).firstOrNull { it.isWord && it.text.equals(w, ignoreCase = true) }?.let { q.remove(this, it); quotesTick.intValue++ }
+    }
+    private fun keepPhrase(t: String, tr: String): Boolean {
+        val bs = com.brahmadeo.supertonic.tts.utils.BookSession; val book = bs.scopeFor(this, currentText); val at = textState.value.indexOf(t)
+        val added = com.brahmadeo.supertonic.tts.utils.Quotes.add(this, book, chapterTitle(), t, ch = peekState.value?.shown ?: if (bs.isCurrent(this, currentText)) bs.currentIndex(this) else -1, offset = at, tr = tr)
+        quotesTick.intValue++
+        Toast.makeText(this, if (added) "Фраза в словарике" else "Эта фраза уже есть", Toast.LENGTH_SHORT).show()
+        return true
+    }
+
     private fun chapterTitle(): String =
         currentText.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() }?.take(80) ?: ""
 
@@ -244,6 +286,7 @@ class PlaybackActivity : ComponentActivity() {
 
     private fun playLoopPhrase() {
         if (currentText.isEmpty() || loopIndex < 0) return
+        if (noVoice()) { loopOff(); return }
         if (loopIndex != loopHeard) { loopHeard = loopIndex; loopTimes = 0 }
         if (++loopTimes == 10) com.brahmadeo.supertonic.tts.utils.Achievements.flag(this, "echo")
         loopArmed = false
@@ -823,6 +866,7 @@ class PlaybackActivity : ComponentActivity() {
                     loopMode = loopModeState.intValue,
                     onLoopCycle = { setLoop((loopModeState.intValue + 1) % 3, currentIndexState.intValue.coerceAtLeast(0)) },
                     onLoopPhrase = { i -> setLoop(if (loopModeState.intValue == 2) 2 else 1, i) },
+                    words = wordActions, onPhraseKeep = { t, tr -> keepPhrase(t, tr) },
                     onSearch = if (isBookState.value) ({ openSearch() }) else null,
                     onSleepTimer = { m ->
                         com.brahmadeo.supertonic.tts.utils.SleepTimer.set(this@PlaybackActivity, m)
@@ -937,6 +981,12 @@ class PlaybackActivity : ComponentActivity() {
                         }
                     )
                 }
+                if (voiceAsk.value) androidx.compose.material3.AlertDialog(
+                    onDismissRequest = { voiceAsk.value = false },
+                    title = { androidx.compose.material3.Text("Нужен голос") },
+                    text = { androidx.compose.material3.Text("Голос скачивается один раз, от 105 МБ, и дальше читает без интернета. Место в книге сохранится.") },
+                    confirmButton = { androidx.compose.material3.TextButton(onClick = { voiceAsk.value = false; startActivity(MainActivity.voice(this@PlaybackActivity)) }) { androidx.compose.material3.Text("Выбрать голос") } },
+                    dismissButton = { androidx.compose.material3.TextButton(onClick = { voiceAsk.value = false }) { androidx.compose.material3.Text("Читать глазами") } })
                 wordState.value?.let { (w, phrase) ->
                     com.brahmadeo.supertonic.tts.ui.WordDialog(
                         word = w, phrase = phrase,
@@ -1174,8 +1224,22 @@ class PlaybackActivity : ComponentActivity() {
         finish()
     }
 
+    /** EchoReaderTAT: a book is read by eye without any voice; asked to be read aloud, it says what is missing. */
+    private val voiceAsk = mutableStateOf(false)
+    private fun noVoice(): Boolean {
+        val am = com.brahmadeo.supertonic.tts.utils.AssetManager
+        if (!am.isReady(this)) { voiceAsk.value = true; return true }
+        // the book was opened before the voice came
+        if (currentVoicePath.isEmpty()) {
+            val p = getSharedPreferences("SupertonicPrefs", MODE_PRIVATE); val dir = File(filesDir, "${am.MODEL_VERSION}/voice_styles")
+            val v = p.getString("selected_voice", null)?.takeIf { File(dir, it).exists() } ?: dir.list()?.sorted()?.firstOrNull() ?: run { voiceAsk.value = true; return true }
+            currentVoicePath = File(dir, v).absolutePath; p.edit().putString("last_voice_path", currentVoicePath).apply()
+        }
+        return false
+    }
+
     private fun startPlaybackFromIntent() {
-        if (currentText.isEmpty()) return
+        if (currentText.isEmpty() || noVoice()) return
         saveState()
         try {
             // continue where this text was left off (or from the start if it is new / finished)
@@ -1222,6 +1286,7 @@ class PlaybackActivity : ComponentActivity() {
 
     /** 2.41: the book's own voice and pace (BookVoice): brought back on opening it, the first time taken from now. */
     private fun bookVoiceOnOpen() {
+        if (currentVoicePath.isEmpty()) return        // read by eye, no voice yet: nothing to keep
         val book = com.brahmadeo.supertonic.tts.utils.BookSession.scopeFor(this, currentText)
         if (book.isEmpty()) return
         val bv = com.brahmadeo.supertonic.tts.utils.BookVoice
@@ -1233,7 +1298,7 @@ class PlaybackActivity : ComponentActivity() {
             prefs.putFloat("last_speed", got.speed).putFloat("speed", got.speed)
             com.brahmadeo.supertonic.tts.utils.BookSession.log(this, "book's own pace: ${got.speed}")
         }
-        val v = got.voice
+        val v = got.voice?.takeIf { it.isNotEmpty() }
         if (v != null && !currentVoicePath.contains(';') && File(currentVoicePath).name != v) {
             val dir = File(filesDir, "${com.brahmadeo.supertonic.tts.utils.AssetManager.MODEL_VERSION}/voice_styles")
             val f = File(dir, v)
@@ -1247,7 +1312,7 @@ class PlaybackActivity : ComponentActivity() {
     }
 
     private fun bookVoiceKeep() {
-        if (!isBookState.value) return
+        if (!isBookState.value || currentVoicePath.isEmpty()) return
         val book = com.brahmadeo.supertonic.tts.utils.BookSession.scopeFor(this, peekState.value?.voiceText ?: currentText)
         com.brahmadeo.supertonic.tts.utils.BookVoice.save(this, book, currentVoicePath, currentSpeed)
     }
@@ -1379,7 +1444,7 @@ class PlaybackActivity : ComponentActivity() {
         if (added) {
             val ctx = this
             uiScope.launch {
-                val tr = try { com.brahmadeo.supertonic.tts.utils.PhraseTranslator.translate(s) } catch (_: Exception) { "" }
+                val tr = try { com.brahmadeo.supertonic.tts.bi.Interpreter.any(ctx, s) } catch (_: Exception) { "" }
                 if (tr.isNotEmpty()) {
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                         com.brahmadeo.supertonic.tts.utils.Quotes.setTranslation(ctx, book, s, tr)
@@ -1532,7 +1597,7 @@ class PlaybackActivity : ComponentActivity() {
     }
 
     private fun playFromIndex(index: Int) {
-        if (currentText.isEmpty()) return
+        if (currentText.isEmpty() || noVoice()) return
         // 2.17: the voice comes to the chapter looked at — it is the book's chapter now
         peekState.value?.let { p -> peekState.value = null; adoptPeek(p) }
         restartOnPlay = false
@@ -1656,6 +1721,7 @@ class PlaybackActivity : ComponentActivity() {
 
     /** A chapter of a book: "this chapter or the whole book?"; any other text is saved at once. */
     private fun startExport() {
+        if (noVoice()) return
         if (currentText.isEmpty()) {
             Toast.makeText(this, "No text to save", Toast.LENGTH_SHORT).show()
             return

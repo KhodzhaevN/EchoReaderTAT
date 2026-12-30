@@ -96,7 +96,25 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.withStyle
+import androidx.compose.material.icons.filled.Translate
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import com.brahmadeo.supertonic.tts.R as AppR
+import com.brahmadeo.supertonic.tts.bi.Bi
+import com.brahmadeo.supertonic.tts.bi.CoachCard
+import com.brahmadeo.supertonic.tts.bi.Interpreter
+import com.brahmadeo.supertonic.tts.bi.Marks
+import com.brahmadeo.supertonic.tts.bi.Parallel
+import com.brahmadeo.supertonic.tts.bi.Phrase
+import com.brahmadeo.supertonic.tts.bi.PhraseActions
+import com.brahmadeo.supertonic.tts.bi.PhraseSheet
+import com.brahmadeo.supertonic.tts.bi.Picked
+import com.brahmadeo.supertonic.tts.bi.Sentences
+import com.brahmadeo.supertonic.tts.bi.TranslationSheet
+import com.brahmadeo.supertonic.tts.bi.TwinLine
+import com.brahmadeo.supertonic.tts.bi.WordActions
+import com.brahmadeo.supertonic.tts.bi.WordCard
 import com.brahmadeo.supertonic.tts.ui.components.IndeterminateWavyProgressIndicator
 import com.brahmadeo.supertonic.tts.ui.components.WavyCircularProgressIndicator
 
@@ -292,13 +310,17 @@ fun PlaybackScreen(
     loopMode: Int = 0,
     onLoopCycle: (() -> Unit)? = null,
     // the long press: repeat this phrase again and again
-    onLoopPhrase: ((Int) -> Unit)? = null
+    onLoopPhrase: ((Int) -> Unit)? = null,
+    // EchoReaderTAT: a book in another language: a word touched, a phrase held
+    words: WordActions = WordActions(),
+    onPhraseKeep: ((text: String, tr: String) -> Boolean)? = null
 ) {
     // ⚙ while reading: the sheet of the reading's settings
     var sheetOpen by remember { mutableStateOf(false) }
     // 2.13: «Аа» — the look of the book, also while listening
     var lookOpen by remember { mutableStateOf(false) }
     var panelPx by remember { mutableStateOf(0) }
+    var barPx by remember { mutableIntStateOf(0) }
     // the page under the text: plain, paper, parchment, dark (chosen in the reading's sheet)
     val pageCtx = androidx.compose.ui.platform.LocalContext.current
     // the type, and the user's own page picture (taken again when it is changed)
@@ -316,7 +338,7 @@ fun PlaybackScreen(
         } else if (uri != null) android.widget.Toast.makeText(pageCtx, pageCtx.getString(AppR.string.skin_bad_picture), android.widget.Toast.LENGTH_SHORT).show()
     }
     // the book as pages to turn (or the ribbon), how a page turns, whether it rustles
-    var pageMode by remember { mutableStateOf(PageMode.paged(pageCtx)) }
+    var pageChosen by remember { mutableStateOf(PageMode.paged(pageCtx)) }
     var pageAnim by remember { mutableStateOf(PageMode.anim(pageCtx)) }
     var pageSound by remember { mutableStateOf(PageMode.sound(pageCtx)) }
     // the pages' own "phrase at the top" and "show phrase i" (the paged view registers them)
@@ -330,6 +352,40 @@ fun PlaybackScreen(
     val index = currentIndex.coerceIn(0, (n - 1).coerceAtLeast(0))
     val book = remember(text, sentences) { bookPageOf(text, sentences) }
     val layouts = remember(book) { HashMap<Int, TextLayoutResult>() }
+    // EchoReaderTAT: a book in another language: its translation under the paragraphs (as a ribbon only: a page cut to the
+    // screen has no room that could grow), a word explained by one touch, a phrase by a long one
+    remember { Bi.load(pageCtx) }
+    val foreign = remember(text) { book != null && Bi.foreign(text) }
+    val english = remember(text) { foreign && Bi.english(text) }
+    val translator = Interpreter.changed.value
+    val twin = remember(book, translator) { if (foreign && book != null) Parallel(book.text, book.paragraphs, if (english) "en" else "auto") else null }
+    val twinOn = twin != null && showList && Bi.mode.value != Bi.OFF
+    val pageMode = pageChosen && !twinOn
+    val choosePaged: (Boolean) -> Unit = { v -> pageChosen = v; PageMode.setPaged(pageCtx, v); if (v && twinOn) Bi.setMode(pageCtx, Bi.OFF) }
+    val marks = remember { Marks() }
+    LaunchedEffect(english, text) { if (english) marks.load(pageCtx) }
+    LaunchedEffect(twin, twinOn) {
+        if (twin != null && twinOn) twin.run(pageCtx.applicationContext, snapshotFlow { listState.layoutInfo.visibleItemsInfo.let { v -> if (v.isEmpty()) IntRange.EMPTY else v.first().index..v.last().index } })
+    }
+    var picked by remember(book) { mutableStateOf<Picked?>(null) }
+    var pickLow by remember { mutableStateOf(false) }          // the word is low on the screen: its card stands above
+    var phraseHeld by remember(book) { mutableStateOf<Phrase?>(null) }
+    var biOpen by remember { mutableStateOf(false) }
+    var meaningOf by remember { mutableStateOf<String?>(null) }
+    var coach by remember(english) { mutableStateOf(english && !Bi.hinted(pageCtx)) }
+    val help = remember(book, english, foreign) {
+        if (!foreign || book == null) null else Help(english, marks, { picked },
+            onWord = { p, at, low -> pickLow = low; coach = false; picked = Picked(p, at, book.text.substring(book.paragraphs[p].first, book.paragraphs[p].last + 1)) },
+            onPhrase = { p, at ->
+                val para = book.text.substring(book.paragraphs[p].first, book.paragraphs[p].last + 1)
+                val r = Sentences.at(Sentences.of(para), at) ?: para.indices
+                phraseHeld = Phrase(para.substring(r).trim(), para, book.chunkAt(book.paragraphs[p].first + r.first))
+            })
+    }
+    // the voice waits while a word or a phrase is looked at, and goes on after it
+    val looking = picked != null || phraseHeld != null || meaningOf != null
+    var looked by remember { mutableStateOf(false) }
+    LaunchedEffect(looking) { if (looking) words.pause() else if (looked) words.resume(); looked = looking }
 
     // followVoice: the text scrolls after the voice until the user scrolls it by hand;
     // then "Play" starts from the top visible phrase (as in Moon+ Reader)
@@ -348,7 +404,8 @@ fun PlaybackScreen(
     // looking at another chapter: the screen does not follow the voice (it is elsewhere)
     LaunchedEffect(peeking, text) { if (peeking) followVoice = false }
     // the phrase shaded as heard: none in a chapter only looked at
-    val heardIdx = if (peeking) -1 else currentIndex
+    // (no voice chosen yet, the book is read by eye: no phrase is «the one heard»)
+    val heardIdx = if (peeking || voiceNow.isEmpty() && !isServiceActive && !isPlaying) -1 else currentIndex
     // read by eye: the phrase at the top after scrolling / turning by hand — the place shown (%, the
     // line, ★) follows it, not the voice's place; and where the pages stand (kept through a rotation)
     var eyeAt by remember(text) { mutableStateOf<Int?>(null) }
@@ -557,6 +614,14 @@ fun PlaybackScreen(
         } else ctl?.show(androidx.core.view.WindowInsetsCompat.Type.navigationBars())
         onDispose { ctl?.show(androidx.core.view.WindowInsetsCompat.Type.navigationBars()) }
     }
+    // EchoReaderTAT: the light of the page, while the page is on the screen
+    val light = BookFont.light.floatValue
+    DisposableEffect(light) {
+        val win = (barsView.context as? android.app.Activity ?: (barsView.context as? android.content.ContextWrapper)?.baseContext as? android.app.Activity)?.window
+        fun put(v: Float) { win?.let { w -> val a = w.attributes; a.screenBrightness = v; w.attributes = a } }
+        if (light >= 0f) put(light)
+        onDispose { if (light >= 0f) put(android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE) }
+    }
     // reading starts: the bars go; it stops (■, the sleep timer, a long pause): they come back, so
     // "play" is at hand at once
     var wasSpeaking by remember { mutableStateOf(speaking) }
@@ -581,6 +646,11 @@ fun PlaybackScreen(
         })
     }
     val tapText: (Int) -> Unit = { _ -> if (speaking) barsHidden = !barsHidden else chrome = !chrome }
+    // a touch on what is not text: a word's card goes first, then the buttons come and go
+    val isSpeaking by rememberUpdatedState(speaking)
+    val blankTap: () -> Unit = { if (picked != null) picked = null else if (isSpeaking) barsHidden = !barsHidden else chrome = !chrome }
+    SideEffect { help?.blank = blankTap }
+    androidx.activity.compose.BackHandler(enabled = picked != null) { picked = null }
     // reading by eye: the screen stays on; listening: too, unless turned off in «Аа» (2.13: listening
     // and reading at once, the screen went dark under the eyes)
     val view = androidx.compose.ui.platform.LocalView.current
@@ -693,7 +763,8 @@ fun PlaybackScreen(
             onSearch = onSearch,
             onTimeline = onTimeline,
             onCharacters = onCharactersClick,
-            onStress = { stressFor = -1 },
+            onStress = if (foreign) null else ({ stressFor = -1 }),
+            onTranslation = if (foreign) ({ biOpen = true }) else null,
             showList = showList,
             onToggleList = { showList = !showList },
             onSettings = onSettings,
@@ -705,11 +776,25 @@ fun PlaybackScreen(
             onPickPage = { pagePicker.launch(arrayOf("image/*")) },
             fontSize = BookFont.size.floatValue, onFontSize = { v -> BookFont.setSize(pageCtx, v) },
             fontFamily = BookFont.family.value, onFontFamily = { f -> BookFont.setFamily(pageCtx, f) },
-            paged = pageMode, onPaged = { v -> pageMode = v; PageMode.setPaged(pageCtx, v) },
+            paged = pageMode, onPaged = choosePaged,
             pageAnim = pageAnim, onPageAnim = { a -> pageAnim = a; PageMode.setAnim(pageCtx, a) },
             pageSound = pageSound, onPageSound = { v -> pageSound = v; PageMode.setSound(pageCtx, v) },
             typeset = BookFont.typeset.value, onTypeset = { v -> BookFont.setTypeset(pageCtx, v) }
         )
+    }
+
+    phraseHeld?.let { x ->
+        PhraseSheet(x, if (english) "en" else "auto", PhraseActions(
+            readHere = { i -> words.cancel(); if (peeking) onReadHere(i) else playFrom(i) },
+            loop = onLoopPhrase?.let { f -> { i: Int -> words.cancel(); followVoice = true; f(i) } },
+            say = words.say, keep = onPhraseKeep,
+            who = { i -> words.cancel(); onSentenceLongClick(i) }
+        ), onDismiss = { phraseHeld = null })
+    }
+    if (biOpen) TranslationSheet(english, onDismiss = { biOpen = false })
+    meaningOf?.let { w ->
+        AlertDialog(onDismissRequest = { meaningOf = null }, title = { Text(w) }, text = { WordMeaning(w) },
+            confirmButton = { TextButton(onClick = { meaningOf = null }) { Text(stringResource(AppR.string.quotes_close)) } })
     }
 
     if (lookOpen) {
@@ -722,7 +807,7 @@ fun PlaybackScreen(
             fontSize = BookFont.size.floatValue, onFontSize = { v -> BookFont.setSize(pageCtx, v) },
             fontFamily = BookFont.family.value, onFontFamily = { f -> BookFont.setFamily(pageCtx, f) },
             typeset = BookFont.typeset.value, onTypeset = { v -> BookFont.setTypeset(pageCtx, v) },
-            paged = pageMode, onPaged = { v -> pageMode = v; PageMode.setPaged(pageCtx, v) },
+            paged = pageMode, onPaged = choosePaged,
             pageAnim = pageAnim, onPageAnim = { an -> pageAnim = an; PageMode.setAnim(pageCtx, an) },
             pageSound = pageSound, onPageSound = { v -> pageSound = v; PageMode.setSound(pageCtx, v) }
         )
@@ -774,7 +859,7 @@ fun PlaybackScreen(
         ) {
             if (paged && book != null) {
                 PagedBookView(
-                    book = book, sentences = sentences, index = if (peeking) -1 else index,
+                    book = book, sentences = sentences, index = if (heardIdx < 0) -1 else index,
                     fraction = currentFraction,
                     heardAt = if (pageAnchor >= 0) pageAnchor else heardWord ?: heard?.first ?: book.ranges.getOrNull(index)?.first ?: -1,
                     speaking = speaking, followVoice = followVoice, onFollow = { followVoice = it; if (!it) awayTouch++ },
@@ -789,20 +874,23 @@ fun PlaybackScreen(
                     // the phrase heard or the page being looked at stays in sight)
                     reserve = if (speaking && !hideBars) maxOf(28.dp, with(LocalDensity.current) { panelPx.toDp() }) else 28.dp,
                     cache = pageCache, onAnchor = { a -> pageAnchor = a },
-                    onBlankTap = { if (speaking) barsHidden = !barsHidden else chrome = !chrome },
+                    onBlankTap = blankTap,
                     footer = if (!speaking && !chrome) placeLabel else null,
                     onTap = { i -> tapText(i) }, onLongPress = { i -> longFor = i }, onWord = onWordDoubleTap,
                     onNextChapter = onPageEnd ?: onNextChapter,
                     register = { t, j -> pagedTop = t; pagedJump = j },
                     onPageShown = eyePlace,
-                    focus = focusOn,
+                    focus = focusOn, help = help,
                     modifier = Modifier.fillMaxSize()
                 )
             }
             Column(modifier = Modifier.fillMaxSize()) {
                 // ---- the text ----
                 val side = BookFont.sidePad(androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.toFloat(), LocalDensity.current.fontScale).dp
-                Box(modifier = Modifier.weight(1f).fillMaxWidth().pageTexture(if (paged) PageStyles.PLAIN else pageStyle).padding(horizontal = side)) {
+                Box(modifier = Modifier.weight(1f).fillMaxWidth().pageTexture(if (paged) PageStyles.PLAIN else pageStyle)
+                    // (the margins: a touch there shows and hides the buttons, as one between the lines)
+                    .then(if (paged) Modifier else Modifier.pointerInput(Unit) { detectTapGestures(onTap = { blankTap() }) })
+                    .padding(horizontal = side)) {
                     if (paged) {
                         // the pages are drawn under this column (PagedBookView)
                     } else if (showList && book != null) {
@@ -814,22 +902,31 @@ fun PlaybackScreen(
                             state = listState,
                             contentPadding = PaddingValues(vertical = 12.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.fillMaxSize().pointerInput(Unit) {
-                                detectTapGestures(onTap = { if (!(isServiceActive || isPlaying)) chrome = !chrome else barsHidden = !barsHidden })
-                            }
+                            // (the line of the place has its own strip below: the text ran under it)
+                            modifier = Modifier.fillMaxSize().padding(bottom = if (!speaking && !chrome) 24.dp else 0.dp).pointerInput(Unit) { detectTapGestures(onTap = { blankTap() }) }
                         ) {
                             items(book.paragraphs.size) { p ->
-                                BookParagraph(
-                                    book = book, p = p, sentences = sentences,
-                                    current = if (p in curParas && heardIdx >= 0) index else -1,
-                                    mark = sleepMark,
-                                    focus = focusOn,
-                                    fraction = if (p in curParas) currentFraction else -1f,
-                                    onLayout = { layouts[p] = it },
-                                    onTap = { i -> tapText(i) },
-                                    onLongPress = { i -> longFor = i },
-                                    onWord = onWordDoubleTap
-                                )
+                                val here: @Composable () -> Unit = {
+                                    BookParagraph(
+                                        book = book, p = p, sentences = sentences,
+                                        current = if (p in curParas && heardIdx >= 0) index else -1,
+                                        mark = sleepMark,
+                                        focus = focusOn,
+                                        fraction = if (p in curParas) currentFraction else -1f,
+                                        onLayout = { layouts[p] = it },
+                                        onTap = { i -> tapText(i) },
+                                        onLongPress = { i -> longFor = i },
+                                        onWord = onWordDoubleTap,
+                                        help = help
+                                    )
+                                }
+                                if (twin != null && twinOn) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    here()
+                                    val pr = book.paragraphs[p]
+                                    // what is heard, in the paragraph's own letters: its translation is lit too
+                                    val lit = if (heardIdx < 0 || heard == null || heard.last < pr.first || heard.first > pr.last) null else (heard.first - pr.first).coerceAtLeast(0)..(minOf(heard.last, pr.last) - pr.first)
+                                    TwinLine(twin, p, lit, twinStyle(), heardShade())
+                                } else here()
                             }
                         }
                         AwayButtons(!followVoice && speaking, listState.isScrollInProgress, stay = peeking,
@@ -862,7 +959,7 @@ fun PlaybackScreen(
                             placeLabel,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.align(Alignment.BottomEnd).padding(bottom = 2.dp)
+                            modifier = Modifier.align(Alignment.BottomEnd).clip(MaterialTheme.shapes.extraSmall).clickable { chrome = true }.padding(start = 16.dp, top = 5.dp, bottom = 3.dp)
                         )
                     }
                     // 2.36 (as KOReader's «back», Smart AudioBook Player's «undo»): a skip, «Читать отсюда»,
@@ -876,7 +973,7 @@ fun PlaybackScreen(
                 if ((speaking && !hideBars) || chrome) {
                     // ---- the place and the buttons: one narrow panel ----
                     Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()
-                        .onSizeChanged { if (speaking && it.height != panelPx) panelPx = it.height }) {
+                        .onSizeChanged { barPx = it.height; if (speaking && it.height != panelPx) panelPx = it.height }) {
                         Column(modifier = Modifier.padding(horizontal = 12.dp).padding(top = 2.dp, bottom = 6.dp)) {
                             var seeking by remember { mutableStateOf<Float?>(null) }
                             val fraction = if (n > 1) shown.toFloat() / (n - 1) else 0f
@@ -918,6 +1015,7 @@ fun PlaybackScreen(
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
+                                    if (foreign) TwinButton(twinOn, Modifier.size(40.dp), onToggle = { Bi.toggle(pageCtx) }, onMore = { biOpen = true })
                                     AaButton { lookOpen = true }
                                 }
                             }
@@ -1045,7 +1143,9 @@ fun PlaybackScreen(
                                             Icon(Icons.Default.Search, contentDescription = stringResource(AppR.string.search_title))
                                         }
                                     }
-                                    IconButton(onClick = onCharactersClick) {
+                                    // (a book in English: the translation at hand; who speaks in it is in ⚙)
+                                    if (foreign) TwinButton(twinOn, Modifier.size(48.dp), onToggle = { Bi.toggle(pageCtx) }, onMore = { biOpen = true })
+                                    else IconButton(onClick = onCharactersClick) {
                                         Icon(Icons.Default.People, contentDescription = stringResource(AppR.string.characters_title))
                                     }
                                     SleepButton(sleepLeft, onSleepTimer, onSleepMark)
@@ -1062,6 +1162,14 @@ fun PlaybackScreen(
                     }
                 }
             }
+
+            // EchoReaderTAT: the word touched: its card low on the screen, or above if the word itself is low
+            val bar = with(LocalDensity.current) { (if ((speaking && !hideBars) || chrome) barPx else 0).toDp() }
+            picked?.let { x ->
+                WordCard(x, english, marks, words, onMeaning = { w -> meaningOf = w }, onAsk = { phraseHeld = Phrase(x.phrase, x.paragraph, book?.chunkAt(book.paragraphs[x.p].first + x.sentence.first) ?: 0, x.said); picked = null }, onClose = { picked = null },
+                    modifier = if (pickLow) Modifier.align(Alignment.TopCenter).windowInsetsPadding(if (paged) WindowInsets.statusBars else WindowInsets(0)) else Modifier.align(Alignment.BottomCenter).padding(bottom = bar))
+            }
+            if (coach && picked == null && !peeking) CoachCard(onTwin = { Bi.setHinted(pageCtx); coach = false; Bi.setMode(pageCtx, Bi.SHOWN) }, onDone = { Bi.setHinted(pageCtx); coach = false }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bar))
 
             // Export Overlay
             if (isExporting) {
@@ -1234,6 +1342,7 @@ private fun PagedBookView(
     toCurrent: Boolean = true,      // «К текущему месту» may be shown (not while the jumps are locked)
     peeking: Boolean = false,
     focus: Boolean = false,         // 2.26: «чтение глазами» — all but what is heard paler
+    help: Help? = null,
     onToVoice: () -> Unit = { onFollow(true) },
     onReadHere: (Int) -> Unit = {},
     modifier: Modifier = Modifier
@@ -1254,15 +1363,18 @@ private fun PagedBookView(
             val gap = with(dens) { 10.dp.roundToPx() }
             val wPx = constraints.maxWidth - 2 * padX
             val hPx = constraints.maxHeight - padTop - padBottom
-            val pageKey = listOf(wPx, hPx, style, dens.density, dens.fontScale)
+            // (bold letters are wider: the pages are cut with them)
+            val bold = help != null && Bi.bold.value
+            val pageKey = listOf(wPx, hPx, style, dens.density, dens.fontScale, bold)
             val pages: List<BookPageOut> = if (wPx <= 0 || hPx <= 0) emptyList()
             else if (cache.key == pageKey) cache.pages
-            else remember(book, wPx, hPx, style, dens) {
+            else remember(book, wPx, hPx, style, dens, bold) {
                 paginate(book, { p ->
                     val r = book.paragraphs[p]
                     measurer.measure(
                         buildAnnotatedString {
                             withStyle(ParagraphStyle(textIndent = TextIndent(firstLine = 1.5.em))) { append(book.text.substring(r.first, r.last + 1)) }
+                            if (bold) boldStarts(book.text.substring(r.first, r.last + 1))
                         },
                         style = style,
                         constraints = Constraints(maxWidth = wPx)
@@ -1331,7 +1443,8 @@ private fun PagedBookView(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .zIndex(if (anim == PageMode.FLIP && o > 0f) 1f else 0f)
+                            // turned like a leaf, every page lies on the one after it (at rest too: both stand in the same place)
+                            .zIndex(if (anim == PageMode.FLIP) -page.toFloat() else 0f)
                             .graphicsLayer {
                                 if (anim == PageMode.FLIP) {
                                     if (o > 0f) {
@@ -1399,7 +1512,7 @@ private fun PagedBookView(
                                                 fraction = if (f.p in curParas) fraction else -1f,
                                                 focus = focus,
                                                 onLayout = { },
-                                                onTap = onTap, onLongPress = onLongPress, onWord = onWord
+                                                onTap = onTap, onLongPress = onLongPress, onWord = onWord, help = help
                                             )
                                         }
                                     }
@@ -1550,9 +1663,16 @@ private fun BookParagraph(
     onLayout: (TextLayoutResult) -> Unit,
     onTap: (Int) -> Unit,
     onLongPress: (Int) -> Unit,
-    onWord: (String, List<String>, List<String>) -> Unit = { _, _, _ -> }
+    onWord: (String, List<String>, List<String>) -> Unit = { _, _, _ -> },
+    help: Help? = null              // EchoReaderTAT: a book in another language — its words are explained
 ) {
     val pr = book.paragraphs[p]
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val para = remember(book, p) { book.text.substring(pr.first, pr.last + 1) }
+    val hard = if (help == null || !help.english || !Bi.colour.value) emptyList() else remember(para, help.marks.seq.intValue, Bi.sureSeq.value) { help.marks.hard(ctx, para) }
+    val own = if (help == null || !help.english || !Bi.mine.value) emptyList() else remember(para, help.marks.seq.intValue) { help.marks.mine(para) }
+    val lit = help?.picked?.invoke()?.takeIf { it.p == p }?.lit
+    val accent = MaterialTheme.colorScheme.primary
     val onSurface = MaterialTheme.colorScheme.onSurface
     // 2.30: a marker, as in Moon+ Reader: the theme's colour at a fifth was hardly seen on the paper pages.
     // 2.32: a calm blue, as Google Play Books reads aloud (the yellow of 2.30 was too loud on the paper);
@@ -1560,10 +1680,15 @@ private fun BookParagraph(
     val darkPage = onSurface.luminance() > 0.5f
     val blue = androidx.compose.ui.graphics.Color(if (darkPage) 0xFF6E9BE0 else 0xFF4A7FC9)
     val shade = blue.copy(alpha = if (darkPage) 0.20f else 0.12f)
-    val strong = blue.copy(alpha = if (darkPage) 0.30f else 0.20f)
+    val strong = heardShade()
     val ann = buildAnnotatedString {
         withStyle(ParagraphStyle(textIndent = TextIndent(firstLine = 1.5.em))) {
-            append(book.text.substring(pr.first, pr.last + 1))
+            append(para)
+        }
+        if (help != null) {
+            if (Bi.bold.value) boldStarts(para)
+            for (r in hard) addStyle(SpanStyle(color = accent), r.first, r.last + 1)
+            for (r in own) addStyle(SpanStyle(textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline), r.first, r.last + 1)
         }
         val r = book.ranges.getOrNull(current)
         if (r != null && r.last >= pr.first && r.first <= pr.last) {
@@ -1592,11 +1717,21 @@ private fun BookParagraph(
             val e = minOf(m.last, pr.last) + 1 - pr.first
             if (e > s) addStyle(SpanStyle(textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline), s, e)
         }
+        if (lit != null && lit.last < para.length) addStyle(SpanStyle(background = accent.copy(alpha = 0.26f)), lit.first, lit.last + 1)
     }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    var place by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val tap by rememberUpdatedState(onTap)
     val long by rememberUpdatedState(onLongPress)
     val word by rememberUpdatedState(onWord)
+    /** The word under the finger is explained; false — there is no word there. */
+    fun explain(pos: Offset): Boolean {
+        val l = layout ?: return false; val h = help ?: return false
+        val r = wordPlace(l, para, pos, h.english) ?: return false
+        // (a word low on the screen: its card must not lie over it)
+        val y = place?.takeIf { it.isAttached }?.let { it.localToRoot(pos).y / it.findRootCoordinates().size.height.coerceAtLeast(1) } ?: 0f
+        h.onWord(p, r, y > 0.56f); return true
+    }
     Text(
         ann,
         style = BookFont.style(MaterialTheme.typography.bodyLarge, remember(book) { BookFont.isCyrillic(book.text) }),
@@ -1604,7 +1739,17 @@ private fun BookParagraph(
         onTextLayout = { layout = it; onLayout(it) },
         modifier = Modifier
             .fillMaxWidth()
-            .pointerInput(book, p) {
+            .then(if (help == null) Modifier else Modifier.onGloballyPositioned { place = it })
+            .then(if (help == null) Modifier else Modifier.pointerInput(book, p, help, Bi.oneTouch.value) {
+                fun other(pos: Offset) { if (help.picked() != null || layout == null) help.blank() else layout?.let { tap(book.chunkAt(pr.first + it.getOffsetForPosition(pos))) } }
+                detectTapGestures(
+                    onTap = { pos -> if (!Bi.oneTouch.value || !explain(pos)) other(pos) },
+                    onLongPress = { pos -> layout?.let { help.onPhrase(p, it.getOffsetForPosition(pos)) } },
+                    // (with one touch enough, nothing waits for the second)
+                    onDoubleTap = if (Bi.oneTouch.value) null else ({ pos -> explain(pos) })
+                )
+            })
+            .then(if (help != null) Modifier else Modifier.pointerInput(book, p) {
                 detectTapGestures(
                     onTap = { pos -> layout?.let { tap(book.chunkAt(pr.first + it.getOffsetForPosition(pos))) } },
                     onLongPress = { pos -> layout?.let { long(book.chunkAt(pr.first + it.getOffsetForPosition(pos))) } },
@@ -1616,8 +1761,48 @@ private fun BookParagraph(
                         }
                     }
                 )
-            }
+            })
     )
+}
+
+/** EchoReaderTAT: what a paragraph in another language can ask for. [picked] — the word whose card is open. */
+private class Help(val english: Boolean, val marks: Marks, val picked: () -> Picked?, val onWord: (p: Int, at: IntRange, low: Boolean) -> Unit, val onPhrase: (p: Int, at: Int) -> Unit) { var blank: () -> Unit = {} }
+
+/** Where the word under the finger stands; null — the finger is on a margin, an indent, the end of a short line. */
+private fun wordPlace(l: TextLayoutResult, t: String, pos: Offset, english: Boolean): IntRange? {
+    if (t.isEmpty() || pos.y > l.size.height) return null
+    val line = l.getLineForVerticalPosition(pos.y); val slack = (l.getLineBottom(line) - l.getLineTop(line)) * 0.35f
+    if (pos.x > l.getLineRight(line) + slack || pos.x < l.getHorizontalPosition(l.getLineStart(line), true) - slack) return null
+    val at = l.getOffsetForPosition(pos).coerceIn(0, t.length - 1)
+    if (english) return com.brahmadeo.supertonic.tts.read.Words.WORD.findAll(t).map { it.range }.firstOrNull { at in it || at == it.last + 1 }
+    fun letter(i: Int) = i in t.indices && (t[i].isLetter() || (t[i] == '\'' || t[i] == '’' || t[i] == '-') && i > 0 && i < t.length - 1 && t[i - 1].isLetter() && t[i + 1].isLetter())
+    val i = if (letter(at)) at else if (letter(at - 1)) at - 1 else return null
+    var a = i; while (letter(a - 1)) a--; var b = i; while (letter(b + 1)) b++
+    return a..b
+}
+
+private val LETTERS = Regex("\\p{L}+")
+/** «Bionic» reading: the beginning of every word is bold. */
+private fun androidx.compose.ui.text.AnnotatedString.Builder.boldStarts(t: String) { for (m in LETTERS.findAll(t)) addStyle(SpanStyle(fontWeight = FontWeight.Bold), m.range.first, m.range.first + Bi.boldOf(m.value.length)) }
+
+/** The light on what is heard: the same in the book and in its translation. */
+@Composable
+private fun heardShade(): androidx.compose.ui.graphics.Color {
+    val dark = MaterialTheme.colorScheme.onSurface.luminance() > 0.5f
+    return androidx.compose.ui.graphics.Color(if (dark) 0xFF6E9BE0 else 0xFF4A7FC9).copy(alpha = if (dark) 0.30f else 0.20f)
+}
+/** The translation is set in the book's own type, a step smaller. */
+@Composable
+private fun twinStyle(): androidx.compose.ui.text.TextStyle { val s = BookFont.style(MaterialTheme.typography.bodyLarge, true); return s.copy(fontSize = s.fontSize * 0.84f, textAlign = TextAlign.Start) }
+
+/** «Перевод»: a touch shows and hides it, a long one opens how it is set. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun TwinButton(on: Boolean, modifier: Modifier, onToggle: () -> Unit, onMore: () -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    Box(modifier.clip(CircleShape).background(if (on) cs.secondaryContainer else androidx.compose.ui.graphics.Color.Transparent).combinedClickable(onLongClick = onMore, onLongClickLabel = "Настроить перевод", onClickLabel = if (on) "Убрать перевод" else "Показать перевод", onClick = onToggle), contentAlignment = Alignment.Center) {
+        Icon(Icons.Default.Translate, contentDescription = "Перевод под абзацем", tint = if (on) cs.primary else cs.onSurfaceVariant, modifier = Modifier.size(22.dp))
+    }
 }
 
 /** Sleep timer: a clock (or the minutes left); tap — 15…60 minutes, to the end of the chapter, off. */

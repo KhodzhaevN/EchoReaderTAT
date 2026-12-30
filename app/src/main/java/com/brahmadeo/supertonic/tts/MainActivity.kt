@@ -49,6 +49,10 @@ class MainActivity : ComponentActivity() {
     companion object {
         /** 1.93: TeraTTS was chosen in the settings without its files — download it */
         const val EXTRA_DOWNLOAD_TERA = "download_tera"
+        /** EchoReaderTAT: the reader wants a voice now (the library, the player) */
+        const val EXTRA_CHOOSE_VOICE = "choose_voice"
+        private const val WELCOMED = "echo_welcomed"
+        fun voice(c: android.content.Context): Intent = Intent(c, MainActivity::class.java).putExtra(EXTRA_CHOOSE_VOICE, true).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
     // 1.88: the app's own language on Android 12 and older
     override fun attachBaseContext(newBase: android.content.Context) =
@@ -131,6 +135,7 @@ class MainActivity : ComponentActivity() {
             uiScope.launch {
                 val localPath = withContext(Dispatchers.IO) { try { EbookManager.importBook(this@MainActivity, it) } catch (e: Exception) { null } }
                 if (localPath != null) {
+                    if (welcome.value) { welcomeDone(); openLibraryHome(localPath); return@launch }
                     val intent = Intent(this@MainActivity, EbookOutlineActivity::class.java).apply {
                         putExtra(EbookOutlineActivity.EXTRA_URI, localPath)
                     }
@@ -141,6 +146,15 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    // ---- EchoReaderTAT: the first run: one begins with reading, a voice comes when it is wanted ----
+    private val welcome = androidx.compose.runtime.mutableStateOf(false)
+    private fun welcomed() = getSharedPreferences("SupertonicPrefs", MODE_PRIVATE).getBoolean(WELCOMED, false)
+    private fun welcomeDone() { welcome.value = false; getSharedPreferences("SupertonicPrefs", MODE_PRIVATE).edit().putBoolean(WELCOMED, true).apply() }
+    private val catalogLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        r.data?.getStringExtra(com.brahmadeo.supertonic.tts.catalog.CatalogActivity.RESULT_PATH)?.let { welcomeDone(); openLibraryHome(it) } }
+    /** Without a voice the app is the library and the reader for the eyes. */
+    private fun chooseVoice() { libraryIsHome = false; libraryBehind.value = true; welcome.value = false; if (!viewModel.isDownloading.value) choosingVoice.value = true }
 
     private val ebookOutlineLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -235,7 +249,12 @@ class MainActivity : ComponentActivity() {
             initializeEngine()
             // the screen made anew (turned, brought back by the system): the file sent was opened already
             if (savedInstanceState == null || intent?.action != Intent.ACTION_VIEW) handleIntent(intent)
-        } else {
+        } else if (intent.getBooleanExtra(EXTRA_CHOOSE_VOICE, false) || savedInstanceState?.getBoolean("choosing", false) == true) choosingVoice.value = true
+        else if (intent?.action == Intent.ACTION_MAIN || intent?.action == null) {
+            // (the library under a screen made anew is there already)
+            if (!welcomed()) welcome.value = true else if (savedInstanceState == null) openLibraryHome()
+        } else if (isBookFile(intent)) { if (savedInstanceState == null) handleIntent(intent) else openLibraryHome() }
+        else {
             deferredIntent = intent
             choosingVoice.value = true
         }
@@ -255,6 +274,7 @@ class MainActivity : ComponentActivity() {
         // library under it — "Back" from the book leads to the books, not to this text screen
         // (it is «Вставить текст» in the library now)
         if (savedInstanceState == null && intent?.action == Intent.ACTION_MAIN && AssetManager.isReady(this)) {
+            welcomeDone()
             openLibraryHome()
             val sp = getSharedPreferences("SupertonicPrefs", MODE_PRIVATE)
             // (or the library alone, if so chosen: «Открывать с библиотеки»)
@@ -268,8 +288,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             SupertonicTheme(voiceFile = viewModel.selectedVoiceFile.value) {
                 com.brahmadeo.supertonic.tts.ui.AchPopHost()
+                if (welcome.value) com.brahmadeo.supertonic.tts.ui.WelcomeScreen(
+                    onStories = { welcomeDone(); openLibraryHome(stories = true) },
+                    onCatalog = { catalogLauncher.launch(com.brahmadeo.supertonic.tts.catalog.CatalogActivity.intent(this@MainActivity)) },
+                    onFile = { ebookLauncher.launch(arrayOf("*/*")) },
+                    onVoice = { welcomeDone(); chooseVoice() })
                 // the voices are a long way to come: the stories need none of them and can be read at once
-                if (choosingVoice.value || viewModel.isDownloading.value) androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.fillMaxSize()) {
+                else if (choosingVoice.value || viewModel.isDownloading.value) androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.fillMaxSize()) {
                     androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.weight(1f)) {
                     if (choosingVoice.value) {
                             com.brahmadeo.supertonic.tts.ui.FirstVoiceScreen(
@@ -293,6 +318,8 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
+                    // (the choice can be left: the library reads without a voice)
+                    androidx.activity.compose.BackHandler(enabled = choosingVoice.value && welcomed()) { choosingVoice.value = false; openLibraryHome() }
                     com.brahmadeo.supertonic.tts.read.ReadMeanwhile { startActivity(com.brahmadeo.supertonic.tts.read.ReadActivity.intent(this@MainActivity)) }
                 } else {
                     if (viewModel.showQueueDialog.value) {
@@ -348,7 +375,7 @@ class MainActivity : ComponentActivity() {
                     // came from the library («Вставить текст»): system "Back" returns to the books, not out of the app
                     androidx.activity.compose.BackHandler(enabled = libraryBehind.value) { openLibraryHome() }
                     MainScreen(
-                        onLibraryClick = if (AssetManager.isReady(this@MainActivity)) ({ openLibraryHome() }) else null,
+                        onLibraryClick = { openLibraryHome() },
                         inputText = viewModel.inputText.value,
                         onInputTextChange = { 
                             val before = viewModel.inputText.value
@@ -687,7 +714,7 @@ class MainActivity : ComponentActivity() {
         val incoming = deferredIntent
         deferredIntent = null
         if (incoming != null) handleIntent(incoming)
-        if ((incoming ?: intent)?.action == Intent.ACTION_MAIN && !libraryIsHome) openLibraryHome()
+        if ((incoming ?: intent)?.let { it.action == Intent.ACTION_MAIN || it.getBooleanExtra(EXTRA_CHOOSE_VOICE, false) } == true && !libraryIsHome) openLibraryHome()
     }
 
     private fun startDownload() {
@@ -824,7 +851,7 @@ class MainActivity : ComponentActivity() {
 
     private fun generateAndPlay(text: String) {
         if (!AssetManager.isReady(this)) {
-            startDownload()
+            chooseVoice()
             return
         }
 
@@ -864,7 +891,7 @@ class MainActivity : ComponentActivity() {
 
     private fun addToQueue(text: String) {
         if (!AssetManager.isReady(this)) {
-            startDownload()
+            chooseVoice()
             return
         }
 
@@ -894,7 +921,7 @@ class MainActivity : ComponentActivity() {
 
     private fun playNow(text: String) {
         if (!AssetManager.isReady(this)) {
-            startDownload()
+            chooseVoice()
             return
         }
 
@@ -911,12 +938,9 @@ class MainActivity : ComponentActivity() {
 
     /** A book continued at its place: the player opens there; "Play" (or [autoPlay]) goes on from it. */
     private fun openPlayerAtPlace(text: String, autoPlay: Boolean) {
-        if (!AssetManager.isReady(this)) {
-            startDownload()
-            return
-        }
-        val voiceDir = File(filesDir, "${AssetManager.MODEL_VERSION}/voice_styles")
-        val stylePath = File(voiceDir, viewModel.selectedVoiceFile.value).absolutePath
+        // no voice yet: the book opens for the eyes; the voice is offered when the reader asks to hear it
+        val stylePath = if (!AssetManager.isReady(this)) "" else File(File(filesDir, "${AssetManager.MODEL_VERSION}/voice_styles"), viewModel.selectedVoiceFile.value).absolutePath
+        val autoPlay = autoPlay && stylePath.isNotEmpty()
         startActivity(Intent(this, PlaybackActivity::class.java).apply {
             putExtra(PlaybackActivity.EXTRA_TEXT, com.brahmadeo.supertonic.tts.utils.TextHandoff.wrap(this@MainActivity, text))
             putExtra(PlaybackActivity.EXTRA_VOICE_PATH, stylePath)
@@ -935,11 +959,11 @@ class MainActivity : ComponentActivity() {
     /** On this screen from the library («Вставить текст»): "Back" goes to the books again. */
     private val libraryBehind = androidx.compose.runtime.mutableStateOf(false)
 
-    private fun openLibraryHome(book: String? = null) {
+    private fun openLibraryHome(book: String? = null, stories: Boolean = false) {
         libraryIsHome = true
         libraryBehind.value = false
         ebookOutlineLauncher.launch(Intent(this, EbookLibraryActivity::class.java).putExtra(EbookLibraryActivity.EXTRA_HOME, true)
-            .putExtra(EbookLibraryActivity.EXTRA_OPEN, book))
+            .putExtra(EbookLibraryActivity.EXTRA_OPEN, book).putExtra(EbookLibraryActivity.EXTRA_STORIES, stories))
     }
 
     /** A book file sent to the app (a file manager, a browser): imported and opened like one from the library. */
@@ -955,10 +979,7 @@ class MainActivity : ComponentActivity() {
             // 3.15: the library opens the book itself. It used to be put under the contents, both started from here:
             // the chapter chosen came back to this screen, lying under the library, and was never opened — the book
             // sent from a file manager was seen in the library, its text was not
-            if (AssetManager.isReady(this@MainActivity)) { openLibraryHome(localPath); return@launch }
-            ebookOutlineLauncher.launch(Intent(this@MainActivity, EbookOutlineActivity::class.java).apply {
-                putExtra(EbookOutlineActivity.EXTRA_URI, localPath)
-            })
+            welcomeDone(); openLibraryHome(localPath)
         }
         return true
     }
@@ -980,7 +1001,12 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent?) {
         if (intent == null) return
         // a book file opened with / sent to TeraTTS
-        val bookUri: Uri? = when {
+        val bookUri = bookFile(intent)
+        if (bookUri != null) { openBookFile(bookUri); return }
+        textOf(intent)
+    }
+    private fun isBookFile(intent: Intent?) = intent != null && bookFile(intent) != null
+    private fun bookFile(intent: Intent): Uri? = when {
             intent.action == Intent.ACTION_VIEW && intent.data?.scheme in listOf<String?>("content", "file") -> intent.data
             intent.action == Intent.ACTION_SEND && intent.type != "text/plain" ->
                 @Suppress("DEPRECATION") (intent.getParcelableExtra<android.os.Parcelable>(Intent.EXTRA_STREAM) as? Uri)
@@ -988,7 +1014,7 @@ class MainActivity : ComponentActivity() {
                 @Suppress("DEPRECATION") (intent.getParcelableExtra<android.os.Parcelable>(Intent.EXTRA_STREAM) as? Uri)
             else -> null
         }
-        if (bookUri != null) { openBookFile(bookUri); return }
+    private fun textOf(intent: Intent) {
         if (intent.action == Intent.ACTION_SEND && intent.type == "text/plain") {
             // a text sent from an app that read it in a wrong encoding ("Âàñèëèé") is turned back
             val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT)?.let { com.brahmadeo.supertonic.tts.utils.TextEncoding.repair(it) }
@@ -1033,9 +1059,12 @@ class MainActivity : ComponentActivity() {
         viewModel.canResume.value = isPlayingPref
     }
 
+    override fun onSaveInstanceState(outState: Bundle) { super.onSaveInstanceState(outState); outState.putBoolean("choosing", choosingVoice.value) }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_CHOOSE_VOICE, false)) { if (!AssetManager.isReady(this)) chooseVoice(); return }
         if (choosingVoice.value || viewModel.isDownloading.value) {
             if (intent.action != Intent.ACTION_MAIN) deferredIntent = intent
             return

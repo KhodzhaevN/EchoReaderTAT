@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Subject
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Toc
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.LinearScale
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -88,6 +89,8 @@ internal fun ReadingSheet(
     onTimeline: (() -> Unit)? = null,
     onCharacters: () -> Unit,
     onStress: (() -> Unit)? = null,
+    // EchoReaderTAT: a book in another language: its translation, how the words behave
+    onTranslation: (() -> Unit)? = null,
     showList: Boolean,
     onToggleList: () -> Unit,
     onSettings: () -> Unit,
@@ -139,6 +142,7 @@ internal fun ReadingSheet(
             // ---- at hand: the phrase to the quotes, the quotes, the contents, the search, the characters, the view ----
             // (2.07: seven at most — scrolls sideways on a narrow screen)
             Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.SpaceEvenly) {
+                if (onTranslation != null) SheetAction(Icons.Default.Translate, "Перевод") { onDismiss(); onTranslation() }
                 if (onQuote != null) SheetAction(Icons.Default.Star, stringResource(AppR.string.quote_add_short)) { onQuote() }
                 if (onQuotes != null) SheetAction(Icons.Default.FormatQuote, stringResource(AppR.string.quotes_title)) { onDismiss(); onQuotes() }
                 if (onToc != null) SheetAction(Icons.Default.Toc, stringResource(AppR.string.player_toc)) { onDismiss(); onToc() }

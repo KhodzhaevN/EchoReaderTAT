@@ -32,6 +32,10 @@
   Г. Уэллс, Ч. Диккенс, Ф. Стоктон.
 - Книги целиком (app/src/main/assets/read/books) — тексты Standard Ebooks (standardebooks.org), общественное достояние, правка издания — CC0 1.0. Порезаны на серии,
   редкие слова заменены простыми (tools/make_books.py, tools/simple_words.txt).
+- Каталог (app/src/main/assets/catalog/books.tsv, ru.tsv; делает tools/make_catalog.py) — список книг Standard Ebooks с описаниями издания (CC0 1.0), подсчёт слов
+  сделан по их текстам и ranks.txt. Русские названия подобраны для приложения. Сами книги в APK не входят: скачиваются с GitHub (github.com/standardebooks) по выбору читателя.
+  Показаны книги, у авторов и переводчиков которых в России истекли права (70 лет после смерти).
+- Project Gutenberg (gutenberg.org) — поиск и скачивание по выбору читателя. Заголовок и лицензия Gutenberg из текста убираются, название в книге не используется.
 - Словарь (app/src/main/assets/read/dict.txt) — из английского Викисловаря (en.wiktionary.org, CC BY-SA 3.0) через open-dsl-dict/wiktionary-dict, с отбором, порядком значений
   и ручными правками (tools/make_dict.py, tools/dict_fix.txt). Сам файл — CC BY-SA 3.0.
 - Список частых английских слов (app/src/main/assets/ach/common_en.txt) — отобран из wordfreq (CC BY-SA 4.0); сам список — CC BY-SA 4.0.

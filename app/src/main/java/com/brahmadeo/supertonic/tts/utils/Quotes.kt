@@ -196,6 +196,12 @@ object Quotes {
         return sb.toString()
     }
 
+    /** EchoReaderTAT: a word is one card, whatever books it was kept from: put right and thrown out in all of them. */
+    @Synchronized
+    fun edit(c: Context, text: String, word: Boolean, tr: String, ex: String) = save(c, all(c).map { if (it.isWord == word && it.text.trim().equals(text.trim(), true)) it.copy(tr = tr.trim(), ex = if (word) ex.trim().ifEmpty { it.text } else "") else it })
+    @Synchronized
+    fun drop(c: Context, text: String, word: Boolean) = save(c, all(c).filterNot { it.isWord == word && it.text.trim().equals(text.trim(), true) })
+
     @Synchronized
     fun remove(c: Context, q: Quote) = save(c, all(c).filterNot { it.book == q.book && it.text == q.text && it.at == q.at })
 
@@ -211,10 +217,10 @@ object Quotes {
         for (q in list.sortedBy { it.at }) {
             var tr = q.tr
             if (tr.isEmpty()) {
-                tr = try { PhraseTranslator.translate(q.text, q.ex.ifEmpty { q.text }) } catch (_: Exception) { "" }
+                tr = try { com.brahmadeo.supertonic.tts.bi.Interpreter.any(c, q.text, q.ex) } catch (_: Exception) { "" }
                 if (tr.isNotEmpty()) setTranslation(c, q.book, q.text, tr)
             }
-            val exTr = if (q.ex.isEmpty()) "" else try { PhraseTranslator.translate(q.ex) } catch (_: Exception) { "" }
+            val exTr = if (q.ex.isEmpty()) "" else try { com.brahmadeo.supertonic.tts.bi.Interpreter.any(c, q.ex) } catch (_: Exception) { "" }
             val kind = if (q.isWord) "" else "03_фразы"
             val chapter = Regex("\\d+").find(q.chapter)?.value ?: ""
             sb.append(listOf(q.text, tr, q.ex, exTr, kind, chapter, "", "", "").joinToString("\t") { clean(it) }).append('\n')

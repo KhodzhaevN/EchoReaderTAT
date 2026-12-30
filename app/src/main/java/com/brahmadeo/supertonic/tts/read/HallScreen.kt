@@ -210,7 +210,7 @@ private val PART = Regex(" \\(\\d+\\)$")
 @Composable
 private fun Contents(n: Int, title: String, note: String, done: Boolean, here: Boolean, onClick: () -> Unit) = Row(Modifier.fillMaxWidth().clickable(enabled = done || here, onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
     Text("$n", style = MaterialTheme.typography.titleMedium, color = if (here) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(36.dp))
-    Text(title, style = serif(17, 23, if (done || here) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline), modifier = Modifier.weight(1f))
+    Text(title, style = serif(17, 23, if (done || here) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant), modifier = Modifier.weight(1f))
     Text(note, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 10.dp))
 }
 

@@ -55,7 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.brahmadeo.supertonic.tts.R as AppR
-import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 /**
  * 2.13, «Аа»: the look of the book in one place (as Kobo, Moon+): the page, the type, the space between
@@ -100,6 +100,10 @@ internal fun LookControls(
     var size by remember(fontSize) { mutableStateOf(fontSize) }
     var spacing by remember { mutableStateOf(BookFont.spacing.floatValue) }
     var margin by remember { mutableStateOf(BookFont.margin.floatValue) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val fontPicker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch { val ok = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { BookFont.takeOwn(context, uri) }
+            if (ok) { BookFont.useOwn(context); onFontFamily(BookFont.OWN) } else android.widget.Toast.makeText(context, "Это не файл шрифта. Нужен TTF или OTF.", android.widget.Toast.LENGTH_LONG).show() } }
     Column(modifier = Modifier.fillMaxWidth()) {
             // ---- the page under the text: the app's ones or the user's own picture ----
             Text(stringResource(AppR.string.page_style_title), style = MaterialTheme.typography.titleSmall)
@@ -113,6 +117,12 @@ internal fun LookControls(
                 FilterChip(selected = false, onClick = { onPickPage() },
                     label = { Text(stringResource(if (hasCustomPage) AppR.string.page_style_custom_change else AppR.string.page_style_custom_pick)) })
             }
+            // ---- EchoReaderTAT: how bright this page is, whatever the phone's own light ----
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+                Text("Яркость страницы", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                FilterChip(selected = BookFont.light.floatValue < 0f, onClick = { BookFont.setLight(context, -1f) }, label = { Text("Как в телефоне") })
+            }
+            Slider(value = BookFont.light.floatValue.let { if (it < 0f) 0.5f else it }, onValueChange = { BookFont.light.floatValue = it.coerceIn(0.01f, 1f) }, onValueChangeFinished = { BookFont.setLight(context, BookFont.light.floatValue) }, valueRange = 0.01f..1f)
             // ---- the type: its size and kind ----
             Spacer(modifier = Modifier.padding(top = 6.dp))
             Text(stringResource(AppR.string.font_title) + "  " + String.format(java.util.Locale.US, "%.0f", size),
@@ -129,6 +139,9 @@ internal fun LookControls(
                     label = { Text(stringResource(AppR.string.font_serif), fontFamily = androidx.compose.ui.text.font.FontFamily.Serif) })
                 FilterChip(selected = fontFamily == BookFont.SANS, onClick = { onFontFamily(BookFont.SANS) },
                     label = { Text(stringResource(AppR.string.font_sans), fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif) })
+                // EchoReaderTAT: a type of one's own, from a file
+                if (BookFont.ownName.value.isNotEmpty()) FilterChip(selected = fontFamily == BookFont.OWN, onClick = { BookFont.useOwn(context); onFontFamily(BookFont.OWN) }, label = { Text(BookFont.ownName.value, maxLines = 1) })
+                FilterChip(selected = false, onClick = { try { fontPicker.launch(arrayOf("font/*", "application/x-font-ttf", "application/x-font-otf", "application/octet-stream", "*/*")) } catch (_: Exception) { } }, label = { Text(if (BookFont.ownName.value.isEmpty()) "Свой шрифт…" else "Другой…") })
             }
             // set like a book: hyphens and both edges even
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {

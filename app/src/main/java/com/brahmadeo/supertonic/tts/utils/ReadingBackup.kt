@@ -19,13 +19,15 @@ import org.json.JSONObject
 object ReadingBackup {
     private const val FORMAT = "teratts-reading"
     /** 3.6: the listening statistics and «Что пропускать» — some of the store's entries ([ReadingTools.copied]). */
-    private const val TOOLS = "ReadingTools"
+    private const val TOOLS = "ReadingTools"; private const val BI = "Bilingual"
     /** Kept whole (added where the phone has no such entry). */
     private val FIXED = listOf("TeraBookPositions", "TeraReadingPositions", "BookVoice", "StressHere", TOOLS,
         // EchoReaderTAT: the medals and the cards' memory (what was learnt)
         "AchGlobal", "BookAch", "LearnCards",
         // and «Читать»: the game, the places in the stories, the reader's folders
-        "ReadQuest", "BookFolders")
+        "ReadQuest", "BookFolders",
+        // the translation: how it is shown and the words the reader said they know (the keys are never copied)
+        BI)
     /** The characters' voices, names, paces: one store per book («…@<hash of the book>») and a common one. */
     private val PER_BOOK = listOf("TeraCharacterVoices", "TeraCharacterAliases", "TeraCharacterSpeeds", "TeraCharacterManual")
 
@@ -119,6 +121,10 @@ object ReadingBackup {
                     e.putStringSet(k, mine.map { it.toString() }.toSet() + (item.optJSONArray("v")?.let { a -> (0 until a.length()).map { a.optString(it) } } ?: emptyList())); other++; continue
                 }
                 if (name == "BookAch" && mine is Long && k.startsWith("ms:")) { if (item.optLong("v") > mine) e.putLong(k, item.optLong("v")); continue }
+                // the words said to be known: those of both phones
+                if (name == BI && k == "sure" && mine is String) {
+                    e.putString(k, (mine.split('\n') + item.optString("v").split('\n')).filter { it.isNotEmpty() }.toSortedSet().joinToString("\n")); other++; continue
+                }
                 if (mine != null) {
                     // a book's place: the later one wins
                     val newer = name == "TeraBookPositions" && (mine as? String)?.let { m ->
@@ -142,6 +148,7 @@ object ReadingBackup {
             e.apply()
         }
         ReadingTools.load(c)      // «Что пропускать» from the copy works at once
+        com.brahmadeo.supertonic.tts.bi.Bi.again(c)
         val quotes = Quotes.merge(c, root.optJSONArray("quotes") ?: JSONArray())
         var words = 0
         root.optJSONArray("lexicon")?.let { a ->

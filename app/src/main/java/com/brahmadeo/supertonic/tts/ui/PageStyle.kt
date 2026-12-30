@@ -229,7 +229,8 @@ internal object BookFont {
         if (loaded) return
         loaded = true
         size.floatValue = prefs(c).getFloat("book_font_size", DEFAULT).coerceIn(MIN, MAX)
-        family.value = prefs(c).getString("book_font_family", SERIF)?.takeIf { it == SANS } ?: SERIF
+        family.value = prefs(c).getString("book_font_family", SERIF)?.takeIf { it == SANS || it == OWN } ?: SERIF
+        loadOwn(c); light.floatValue = prefs(c).getFloat("book_light", -1f)
         builtin.value = prefs(c).getBoolean("book_font_builtin", false)
         typeset.value = prefs(c).getBoolean("book_justify", false)
         spacing.floatValue = prefs(c).getFloat("book_line_spacing", SP_DEFAULT).coerceIn(SP_MIN, SP_MAX)
@@ -318,7 +319,7 @@ internal object BookFont {
     }
 
     fun setFamily(c: Context, f: String) {
-        family.value = if (f == SANS) SANS else SERIF
+        family.value = if (f == SANS || f == OWN) f else SERIF
         prefs(c).edit().putString("book_font_family", family.value).apply()
     }
 
@@ -330,7 +331,37 @@ internal object BookFont {
     private val ptSerif by lazy { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.brahmadeo.supertonic.tts.R.font.pt_serif)) }
     private val ptSans by lazy { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.brahmadeo.supertonic.tts.R.font.pt_sans)) }
 
+    // ---- EchoReaderTAT: the reader's own type (a .ttf or .otf file) ----
+    const val OWN = "own"
+    private val own = androidx.compose.runtime.mutableStateOf<androidx.compose.ui.text.font.FontFamily?>(null)
+    val ownName = androidx.compose.runtime.mutableStateOf("")
+    private fun ownFile(c: Context) = java.io.File(c.filesDir, "fonts/own.font")
+    private fun loadOwn(c: Context) {
+        val f = ownFile(c); ownName.value = if (f.isFile) prefs(c).getString("book_font_own_name", "")?.ifEmpty { "Свой шрифт" } ?: "Свой шрифт" else ""
+        own.value = if (f.isFile) try { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(f)) } catch (_: Exception) { null } else null
+        if (own.value == null && family.value == OWN) family.value = SERIF
+    }
+    /** The file copied in and tried; false — it is no type. Call off the screen's thread. */
+    fun takeOwn(c: Context, uri: android.net.Uri): Boolean {
+        val f = ownFile(c); val part = java.io.File(f.path + ".part"); part.parentFile?.mkdirs()
+        try {
+            c.contentResolver.openInputStream(uri)?.use { i -> part.outputStream().use { i.copyTo(it) } } ?: return false
+            // (an unreadable file gives the phone's usual type or an error: both mean no)
+            if (part.length() !in 1_000L..40_000_000L || android.graphics.Typeface.createFromFile(part).let { it == null || it == android.graphics.Typeface.DEFAULT }) { part.delete(); return false }
+            val name = try { c.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } } catch (_: Exception) { null }
+            if (!part.renameTo(f)) { part.copyTo(f, overwrite = true); part.delete() }
+            prefs(c).edit().putString("book_font_own_name", name.orEmpty().substringBeforeLast('.').replace('_', ' ').take(28)).apply()
+            return true
+        } catch (_: Exception) { part.delete(); return false }
+    }
+    fun useOwn(c: Context) { loadOwn(c); if (own.value != null) setFamily(c, OWN) }
+
+    /** The light of the page itself: a share of the brightest; below zero — as the phone has it. */
+    val light = androidx.compose.runtime.mutableFloatStateOf(-1f)
+    fun setLight(c: Context, v: Float) { light.floatValue = v; prefs(c).edit().putFloat("book_light", v).apply() }
+
     fun fontFamily(): androidx.compose.ui.text.font.FontFamily = when {
+        family.value == OWN && own.value != null -> own.value!!
         builtin.value && family.value == SANS -> ptSans
         builtin.value -> ptSerif
         family.value == SANS -> androidx.compose.ui.text.font.FontFamily.SansSerif

@@ -29,7 +29,7 @@ object BookConverter {
     /** [cover]: the book's cover picture (FB2 <coverpage>), [coverMime] its type ("image/jpeg"). */
     class Book(val title: String, val author: String, val chapters: List<Chapter>,
                val cover: ByteArray? = null, val coverMime: String? = null,
-               val notes: List<String> = emptyList())
+               val notes: List<String> = emptyList(), val lang: String = "ru")
 
     /**
      * Marks an EPUB made by this converter that keeps the cover (2: since 1.6.19). Books converted
@@ -127,6 +127,7 @@ object BookConverter {
             name.endsWith(".fb2.zip") -> "fb2zip"
             name.endsWith(".fb3") -> "fb3"
             name.endsWith(".txt") -> "txt"
+            name.endsWith(".srt") || name.endsWith(".vtt") || name.endsWith(".ass") || name.endsWith(".ssa") -> "subs"
             name.endsWith(".zip") -> "fb2zip" // checked for an .fb2 member later
             head.contains("<FictionBook") -> "fb2"
             else -> null
@@ -165,11 +166,13 @@ object BookConverter {
             }
             "fb3" -> parseFb3(source)
             "txt" -> parseTxt(source)
+            // EchoReaderTAT: a film's subtitles
+            "subs" -> Subtitles.parse(decodeText(source.readBytes()), title ?: source.nameWithoutExtension)
             else -> throw IllegalArgumentException("unsupported format $format")
         }
         // the imported copy is called book_<hash>: that is no title for the library
         val unnamed = parsed.title.isBlank() || parsed.title == source.nameWithoutExtension || parsed.title.startsWith("book_")
-        val book = if (unnamed && !title.isNullOrBlank()) Book(title, parsed.author, parsed.chapters, parsed.cover, parsed.coverMime, parsed.notes) else parsed
+        val book = if (unnamed && !title.isNullOrBlank()) Book(title, parsed.author, parsed.chapters, parsed.cover, parsed.coverMime, parsed.notes, parsed.lang) else parsed
         writeEpub(postprocess(book), target)
     }
 
@@ -552,7 +555,7 @@ object BookConverter {
         if (out.isEmpty()) throw IllegalArgumentException("no text found in the book")
         // untitled chapters get a number
         out.forEachIndexed { i, c -> if (c.title.isEmpty()) c.title = "${i + 1}" }
-        return Book(book.title, book.author, out, book.cover, book.coverMime, book.notes)
+        return Book(book.title, book.author, out, book.cover, book.coverMime, book.notes, book.lang)
     }
 
     private fun joinTitles(a: String, b: String): String =
@@ -631,7 +634,7 @@ object BookConverter {
             val opf = StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\" unique-identifier=\"uid\">\n<metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n")
                 .append("<dc:identifier id=\"uid\">urn:teratts:").append(System.currentTimeMillis()).append("</dc:identifier>\n")
                 .append("<dc:title>").append(esc(book.title)).append("</dc:title>\n")
-                .append("<dc:language>ru</dc:language>\n")
+                .append("<dc:language>").append(book.lang).append("</dc:language>\n")
             if (book.author.isNotEmpty()) opf.append("<dc:creator>").append(esc(book.author)).append("</dc:creator>\n")
             if (cover != null) opf.append("<meta name=\"cover\" content=\"cover-image\"/>\n")
             opf.append("<meta name=\"$CONVERTER_MARK\" content=\"$CONVERTER_VERSION\"/>\n")

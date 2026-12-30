@@ -294,6 +294,9 @@ object ReadStore {
     private fun mixKey(f: File) = "mix:${f.name}#${f.length()}"
     fun ownMix(c: Context, path: String): Words.Mix? = Words.Mix.decode(p(c).getString(mixKey(File(path)), null))
 
+    /** The text of a book is at hand (it was made a moment ago): counted without opening it again. */
+    suspend fun counted(c: Context, path: String, text: String) { val m = words(c).mix(text); p(c).edit().putString(mixKey(File(path)), m.encode()).apply() }
+
     /** The book's words counted (once): how many of them the reader knows. An empty count — the book is not in English. */
     suspend fun countOwn(c: Context, path: String): Words.Mix? {
         ownMix(c, path)?.let { return it }

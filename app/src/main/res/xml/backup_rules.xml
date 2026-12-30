@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EchoReaderTAT: the keys of the reader's own translators and models never leave the phone; the kept translations are made anew -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="BilingualKeys.xml" />
+    <exclude domain="sharedpref" path="TeraRoleLlm.xml" />
+    <exclude domain="database" path="translations.db" />
+</full-backup-content>

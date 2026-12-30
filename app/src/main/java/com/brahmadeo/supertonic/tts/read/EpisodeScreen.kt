@@ -89,7 +89,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.brahmadeo.supertonic.tts.ui.theme.Motion
 import com.brahmadeo.supertonic.tts.utils.AssetManager
-import com.brahmadeo.supertonic.tts.utils.PhraseTranslator
 import com.brahmadeo.supertonic.tts.utils.ReadingTools
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -164,7 +163,8 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
     fun whole(line: Int) {
         if (ears && line !in shown || russian(x.paragraphs[line])) return
         if (line in lines) { lines.remove(line); return }
-        lines[line] = "…"; scope.launch { lines[line] = try { PhraseTranslator.translate(x.paragraphs[line]) } catch (e: CancellationException) { throw e } catch (_: Exception) { "Перевод абзаца не загрузился. Нужен интернет, один раз." } }
+        lines[line] = "…"; scope.launch { lines[line] = try { val p = x.paragraphs[line]; val a = com.brahmadeo.supertonic.tts.bi.Interpreter.translate(c, com.brahmadeo.supertonic.tts.bi.Sentences.of(p).map { p.substring(it) }, around = p)
+            if (a.whole) a.lines.joinToString(" ") else a.trouble ?: "Перевести абзац не получилось." } catch (e: CancellationException) { throw e } catch (_: Exception) { "Перевести абзац не получилось." } }
     }
 
     val cs = MaterialTheme.colorScheme
@@ -185,7 +185,8 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
             Box(Modifier.fillMaxWidth().height(3.dp).background(cs.surfaceContainerHighest)) {
                 Box(Modifier.fillMaxSize().graphicsLayer { scaleX = if (scroll.maxValue == 0) 1f else scroll.value / scroll.maxValue.toFloat(); transformOrigin = TransformOrigin(0f, 0.5f) }.background(Night.flame))
             }
-            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 22.dp).navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+            // (the strip under the system's bar is not for the text: it ran under it)
+            Column(Modifier.fillMaxSize().navigationBarsPadding().verticalScroll(scroll).padding(horizontal = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(Modifier.widthIn(max = 620.dp).fillMaxWidth()) {
                     if (x.name.isNotEmpty()) Text(x.name, style = serif(size + 9, (size + 9) * 5 / 4), modifier = Modifier.padding(top = 26.dp, bottom = 14.dp))
                     else Box(Modifier.height(20.dp))
@@ -238,7 +239,7 @@ private fun russian(t: String) = t.count { it in 'а'..'я' || it in 'А'..'Я' 
 internal fun LookCard(said: String, a: Look?, failed: Boolean, notes: List<Grammar.Note> = emptyList()) {
     val cs = MaterialTheme.colorScheme
     Text(said, style = serif(21, 27, cs.onSurface))
-    if (a != null && (a.ipa.isNotEmpty() || !a.word.equals(said, true))) Text(listOfNotNull(a.ipa.takeIf { it.isNotEmpty() }?.let { "/$it/" }, a.word.takeIf { !it.equals(said, true) }?.let { "от $it" }).joinToString("   "),
+    if (a != null && (a.ipa.isNotEmpty() || !a.word.equals(said, true))) Text(listOfNotNull(a.word.takeIf { !it.equals(said, true) }?.let { "от $it" }, a.ipa.takeIf { it.isNotEmpty() }?.let { "/$it/" }).joinToString("  "),
         style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
     Text(if (a != null) a.main else if (failed) "Нет в словаре, а переводчик ещё не загружен. Ему один раз нужен интернет." else "…", style = MaterialTheme.typography.titleMedium, color = if (a == null) cs.onSurfaceVariant else cs.primary, modifier = Modifier.padding(top = 4.dp))
     if (a != null && a.more.isNotEmpty()) Text("Ещё: " + a.more.joinToString("; "), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))

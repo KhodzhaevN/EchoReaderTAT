@@ -82,7 +82,6 @@ import androidx.compose.ui.unit.sp
 import com.brahmadeo.supertonic.tts.ui.theme.Motion
 import com.brahmadeo.supertonic.tts.ui.theme.SupertonicTheme
 import com.brahmadeo.supertonic.tts.utils.GoalCoach
-import com.brahmadeo.supertonic.tts.utils.PhraseTranslator
 import com.brahmadeo.supertonic.tts.utils.Quotes
 import com.brahmadeo.supertonic.tts.utils.ReadingTools
 import kotlinx.coroutines.Dispatchers
@@ -201,7 +200,8 @@ internal object Cards {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LearnScreen(startTab: Int = 0, onBack: () -> Unit) {
-    var tab by remember { mutableIntStateOf(startTab.coerceIn(0, 2)) }
+    // (the numbers of the tabs are known outside: 0 cards, 1 progress, 2 collection; the words came later and are 3)
+    var tab by remember { mutableIntStateOf(startTab.coerceIn(0, 3)) }; val row = listOf(0, 3, 1, 2)
     Scaffold(topBar = {
         Column {
             TopAppBar(
@@ -210,18 +210,14 @@ private fun LearnScreen(startTab: Int = 0, onBack: () -> Unit) {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад") }
                 }
             )
-            TabRow(selectedTabIndex = tab) {
-                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Карточки") })
-                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Прогресс") })
-                Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text("Коллекция") })
-            }
+            TabRow(selectedTabIndex = row.indexOf(tab)) { for (n in row) Tab(selected = tab == n, onClick = { tab = n }, text = { Text(when (n) { 0 -> "Карточки"; 1 -> "Прогресс"; 2 -> "Коллекция"; else -> "Слова" }, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Visible, style = MaterialTheme.typography.titleSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit(0f, androidx.compose.ui.unit.TextUnitType.Sp))) }) }
         }
     }) { pad ->
         // tabs change by a short fade and a slight shift (transform + opacity)
         AnimatedContent(
             targetState = tab,
             transitionSpec = {
-                val dir = if (targetState > initialState) 1 else -1
+                val dir = if (row.indexOf(targetState) > row.indexOf(initialState)) 1 else -1
                 (fadeIn(tween(Motion.MEDIUM, easing = Motion.EaseOut)) +
                     slideInHorizontally(tween(Motion.MEDIUM, easing = Motion.EaseOut)) { w -> dir * w / 10 }) togetherWith
                     fadeOut(tween(Motion.SHORT))
@@ -229,7 +225,7 @@ private fun LearnScreen(startTab: Int = 0, onBack: () -> Unit) {
             label = "learnTab",
             modifier = Modifier.padding(pad).fillMaxSize()
         ) { t ->
-            when (t) { 0 -> CardsPane(); 1 -> ProgressPane(); else -> com.brahmadeo.supertonic.tts.ui.CollectionPane(coverage = { CoverageBlock(it) }, loading = { Pulse() }) }
+            when (t) { 0 -> CardsPane(); 1 -> ProgressPane(); 3 -> com.brahmadeo.supertonic.tts.ui.WordsPane(); else -> com.brahmadeo.supertonic.tts.ui.CollectionPane(coverage = { CoverageBlock(it) }, loading = { Pulse() }) }
         }
     }
 }
@@ -309,7 +305,7 @@ private fun FlipCard(card: Cards.Card, speak: ((String) -> Unit)?, onGrade: (Boo
     // a word kept without its translation: translated now (offline once the language is there), and kept
     LaunchedEffect(card.key) {
         if (back.isBlank()) {
-            val tr = try { PhraseTranslator.translate(card.front) } catch (_: Exception) { "" }
+            val tr = try { com.brahmadeo.supertonic.tts.bi.Interpreter.any(c, card.front, card.example) } catch (_: Exception) { "" }
             if (tr.isNotBlank()) {
                 back = tr; card.back = tr
                 withContext(Dispatchers.IO) { try { Quotes.setTranslation(c, card.book, card.front, tr) } catch (_: Exception) {} }

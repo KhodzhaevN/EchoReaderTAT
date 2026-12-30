@@ -122,10 +122,10 @@ android {
         applicationId "ru.tolyos.teratts"
         minSdk 24
         targetSdk 36
-        // each CI build is a new version (3.23.<build>): the app's updater finds it among the releases
+        // each CI build is a new version (4.0.<build>; before, 3.23.<build>): the app's updater finds it among the releases
         def ciBuild = (System.getenv('GITHUB_RUN_NUMBER') ?: '0').toInteger()
-        versionCode 323 + ciBuild
-        versionName "3.23.${ciBuild}-tera"
+        versionCode 400 + ciBuild
+        versionName "4.0.${ciBuild}-tera"
 
         ndk {
             abiFilters "arm64-v8a", "armeabi-v7a", "x86", "x86_64"
@@ -226,6 +226,8 @@ kotlin {
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     testImplementation 'junit:junit:4.13.2'
+    // (the rules are tried on the computer: Android's own JSON is only a sketch there)
+    testImplementation 'org.json:json:20240303'
     implementation 'androidx.core:core-ktx:1.18.0'
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'com.google.android.material:material:1.13.0'

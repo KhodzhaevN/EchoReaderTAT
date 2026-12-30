@@ -16,8 +16,8 @@ object BookFolder {
     private const val PREFS = "TeraBookFolder"
     private const val KEY_URI = "tree"
     private const val KEY_SEEN = "seen"
-    /** Book files only: not PDF and TXT (Download is full of them that are not books). */
-    private val EXT = listOf(".epub", ".fb2", ".fb2.zip", ".fb3")
+    /** Book files and subtitles: not PDF and TXT (Download is full of them that are not books). */
+    private val EXT = listOf(".epub", ".fb2", ".fb2.zip", ".fb3", ".srt")
 
     class Found(val uri: Uri, val name: String, val size: Long) {
         val key get() = "$name|$size"
@@ -78,7 +78,7 @@ object BookFolder {
                     val low = name.lowercase()
                     if (EXT.none { low.endsWith(it) }) continue
                     val f = Found(DocumentsContract.buildDocumentUriUsingTree(tree, id), name, cur.getLong(3))
-                    val bare = low.replace(Regex("""(\.(fb2|fb3|epub))?(\.zip)?$"""), "").trim()
+                    val bare = low.replace(Regex("""(\.(fb2|fb3|epub|srt))?(\.zip)?$"""), "").trim()
                     if (f.key in seen || bare in have) continue
                     out.add(f)
                 }

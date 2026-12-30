@@ -157,7 +157,7 @@ internal fun StoryCover(s: Story, modifier: Modifier = Modifier, share: Float = 
 /** The main button of the dungeon: the colour of fire. */
 @Composable
 internal fun FireButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
-    Button(onClick, modifier.heightIn(min = 54.dp), enabled = enabled, shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = Night.flame, contentColor = Night.ink),
+    Button(onClick, modifier.heightIn(min = 54.dp), enabled = enabled, shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = Night.flame, contentColor = Night.ink, disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest, disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant),
         contentPadding = PaddingValues(horizontal = 22.dp, vertical = 12.dp), content = content)
 
 /** A row that leads somewhere: a sign, a name, what is there. */

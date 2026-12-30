@@ -42,14 +42,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 /** EchoReaderTAT: the constructions the touched word is a part of. The name is seen at once, what it is for — on a touch. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun GrammarNotes(notes: List<Grammar.Note>) {
     val cs = MaterialTheme.colorScheme
     for (n in notes) { var open by remember(n) { mutableStateOf(false) }
         Column(Modifier.padding(top = 8.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(cs.surfaceContainer).clickable(onClickLabel = if (open) "Свернуть" else "Почему так") { open = !open }.padding(horizontal = 12.dp, vertical = 10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(n.said, style = serif(16, 21, cs.onSurface), modifier = Modifier.weight(1f, fill = false).padding(end = 10.dp))
-                Text(n.name, style = MaterialTheme.typography.labelLarge, color = cs.tertiary, modifier = Modifier.weight(1f))
+                // (side by side while both fit, else the name goes under)
+                FlowRow(Modifier.weight(1f).padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                    Text(n.said, style = serif(16, 21, cs.onSurface))
+                    Text(n.name, style = MaterialTheme.typography.labelLarge, color = cs.tertiary)
+                }
                 Icon(if (open) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, contentDescription = null, tint = cs.onSurfaceVariant)
             }
             if (open) Text(n.why, style = MaterialTheme.typography.bodyMedium, color = cs.onSurface, modifier = Modifier.padding(top = 6.dp))

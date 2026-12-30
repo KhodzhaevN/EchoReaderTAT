@@ -138,7 +138,11 @@ object EbookManager {
 
     /** "Мастер и Маргарита.fb2.zip" → "Мастер и Маргарита". */
     private fun cleanName(name: String?): String? =
-        name?.replace(Regex("""(?i)(\.(fb2|fb3|epub|pdf|txt))?(\.zip)?$"""), "")?.trim()?.takeIf { it.isNotEmpty() }
+        name?.replace(Regex("""(?i)(\.(fb2|fb3|epub|pdf|txt|srt|vtt|ass|ssa))?(\.zip)?$"""), "")?.trim()?.takeIf { it.isNotEmpty() }
+
+    /** EchoReaderTAT: who wrote the book, if it came from the catalogue. */
+    fun author(context: Context, path: String): String? = context.getSharedPreferences(NAMES, Context.MODE_PRIVATE).getString("author:$path", null)
+    fun setAuthor(context: Context, path: String, author: String) = context.getSharedPreferences(NAMES, Context.MODE_PRIVATE).edit { putString("author:$path", author) }
 
     /** The name the book file had on the phone (the copy inside the app is book_<hash>). */
     fun originalName(context: Context, path: String): String? =
@@ -174,6 +178,9 @@ object EbookManager {
         }
         return null
     }
+
+    /** What the file is by its first lines, when neither its name nor its type tells: subtitles have the arrow between two times. */
+    private fun subtitles(file: File): Boolean = try { file.inputStream().use { val b = ByteArray(4096); val n = it.read(b); String(b, 0, maxOf(n, 0), Charsets.ISO_8859_1) }.let { h -> h.startsWith("WEBVTT") || Regex("\\d{2}:\\d{2}[,.]\\d{3} --> ").containsMatchIn(h) || h.contains("[Script Info]") } } catch (_: Exception) { false }
 
     fun importBook(context: Context, uri: Uri): String? {
         val name = cleanName(displayNameOf(context, uri))
@@ -211,6 +218,7 @@ object EbookManager {
                 lowerName.endsWith(".fb2") -> "fb2"
                 lowerName.endsWith(".fb3") -> "fb3"
                 lowerName.endsWith(".txt") -> "txt"
+                lowerName.endsWith(".srt") || lowerName.endsWith(".vtt") || lowerName.endsWith(".ass") || lowerName.endsWith(".ssa") -> "srt"
                 lowerName.endsWith(".zip") -> "zip"
                 uriString.endsWith(".pdf") || uriString.contains(".pdf?") -> "pdf"
                 uriString.endsWith(".epub") || uriString.contains(".epub?") -> "epub"
@@ -236,7 +244,7 @@ object EbookManager {
                 }
             } ?: return null
             // the content decides (an .fb2 shown as "bin" or without a name still opens)
-            val extension = sniff(tmp) ?: byName
+            val extension = sniff(tmp) ?: if (byName !in setOf("epub", "pdf") && subtitles(tmp)) "srt" else byName
             val stamp = digest.digest().take(8).joinToString("") { "%02x".format(it) }
             File(context.filesDir, "ebooks/book_$stamp.$extension").takeIf { it.exists() }
                 ?.let { tmp.delete(); return it.absolutePath }
@@ -258,6 +266,7 @@ object EbookManager {
                 "fb2.zip" -> "fb2zip"
                 "fb3" -> "fb3"
                 "txt" -> "txt"
+                "srt" -> "subs"
                 else -> BookConverter.detectFormat(displayName ?: destFile.name, header)
             }
             if (format != null) {

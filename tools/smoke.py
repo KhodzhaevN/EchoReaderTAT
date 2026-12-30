@@ -265,7 +265,15 @@ def first_start():
         sh(f"pm grant {PKG} android.permission.{p}")
     say(f"   первый запуск: {screen('MainActivity', wait=7)} мс")
     shot("10-first-start")
-    tap("Читать истории прямо сейчас", wait=3)
+    if tap("Выбрать", whole=True, wait=2):                                  # голос можно и не выбирать: «Назад» ведёт в библиотеку
+        shot("10-voices")
+        back()
+        time.sleep(3)
+        shot("10-library-new")
+    sh(f"pm clear {PKG}")
+    russian()
+    screen("MainActivity", wait=6)
+    tap("Начать с коротких историй", wait=5)
     shot("11-hall-new")
     swipe()
     shot("12-hall-new-below")
@@ -422,6 +430,106 @@ def library():
             shot("65-own-episode")
 
 
+def words_on_page():
+    """Абзацы книги на экране: их места, верхний первым."""
+    return sorted((b for t, _, b in nodes() if len(t) > 60 and re.search(r"[a-z]{3}", t)), key=lambda b: b[1])
+
+
+def book():
+    """Книга из каталога от поиска до чтения без голоса: слово, фраза, кнопки, перевод под абзацем."""
+    screen("MainActivity", "-f 0x10008000 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER", wait=6)
+    shot("90-home")
+    if not tap("Каталог", scrolls=1, wait=5):
+        return
+    shot("91-catalog")
+    tap("Название или автор", wait=1)
+    sh("input text holmes")
+    time.sleep(2.5)
+    shot("92-catalog-search")
+    if not tap("The Adventures of Sherlock Holmes", wait=3):
+        return
+    shot("93-catalog-book")
+    t0 = time.time()
+    if not tap("Скачать и читать", scrolls=1, wait=1):
+        return
+    while time.time() - t0 < 90 and not spot("Главы") and not spot("Попробуйте"):
+        time.sleep(1.5)
+    say(f"   книга скачана и открыта за {time.time() - t0:.0f} с")
+    shot("94-chapters")
+    if not tap("A Scandal in Bohemia", scrolls=1, wait=6):
+        return
+    shot("95-reader-first")
+    tap("Понятно", quiet=True)
+    for b in words_on_page()[:3]:
+        for dx in (0.3, 0.55, 0.75):
+            touch(b[0] + (b[2] - b[0]) * dx, b[1] + 40, 3.0)
+            if spot("В словарик"):
+                break
+        if spot("В словарик"):
+            break
+    if spot("В словарик"):
+        shot("96-word")
+        tap("Вся фраза", wait=4)
+        tap("В словарик", wait=1)
+        shot("96-word-phrase")
+        tap("Закрыть карточку", quiet=True)
+    else:
+        missed.append("карточка слова в книге")
+        say("!! касание слова не открыло карточку")
+    if body := words_on_page():
+        b = body[min(1, len(body) - 1)]
+        x, y = int(b[0] + (b[2] - b[0]) * 0.5), b[1] + 40
+        sh(f"input swipe {x} {y} {x} {y} 900")
+        time.sleep(4)
+        shot("97-phrase")
+        if not spot("Читать вслух отсюда"):
+            say("!! удержание фразы не открыло лист")
+        back()
+    touch(10, H * 0.45, 1.5)                                                # поле слева: кнопки
+    shot("98-bars")
+    if tap("Перевод под абзацем", wait=9):
+        shot("99-parallel")
+        ru = [t for t in texts() if len(re.findall(r"[а-яё]", t)) > 40]
+        say(f"   абзацев с переводом на экране: {len(ru)}" + (f", первый: «{ru[0][:90]}…»" if ru else " (сеть эмулятора могла не пустить)"))
+        swipe()
+        time.sleep(4)
+        shot("99-parallel-below")
+    if not spot("Аа", whole=True):
+        touch(10, H * 0.45, 1.5)
+    if tap("Аа", whole=True, wait=2):                                       # страницами: листается, слово под пальцем то же
+        shot("99-look")
+        if tap("Страницами", scrolls=3, wait=1.5):
+            back()
+            time.sleep(1)
+            shot("99-pages")
+            sh(f"input swipe {int(W * 0.8)} {H // 2} {int(W * 0.2)} {H // 2} 200")
+            time.sleep(1.5)
+            shot("99-pages-next")
+            touch(10, H * 0.45, 1.5)
+            if tap("Аа", whole=True, wait=2):
+                tap("Лентой", scrolls=3, wait=1)
+                back()
+    if spot("Читать вслух") or (touch(10, H * 0.45, 1.5) or spot("Читать вслух")):
+        tap("Читать вслух", wait=2)
+        shot("99-no-voice")
+        if not tap("Читать глазами", quiet=True):
+            say("!! без голоса приложение не предложило его скачать")
+    sh("cmd uimode night yes")
+    time.sleep(3)
+    shot("99-parallel-dark")
+    sh("cmd uimode night no")
+
+
+def tools_():
+    """Слова, справка, настройки перевода."""
+    screen("LearnActivity", "-f 0x10008000")
+    if tap("Слова", wait=2):
+        shot("56-words")
+    screen("bi.HelpActivity", "-f 0x10008000")
+    tap("Как включить перевод под абзацем", quiet=True)
+    shot("57-help")
+
+
 def looks():
     """Тёмная тема, крупный шрифт, маленький экран."""
     sh("cmd uimode night yes")
@@ -478,7 +586,7 @@ installed = "package:" in sh(f"pm list packages {PKG}") and not OLD
 if not installed and not install(APK, "-r"):
     say("!! не устанавливается")
 for name, f in (("первый запуск", first_start), ("проверка уровня", level), ("серия", story), ("напоминание", when), ("на слух и вслух", by_ear), ("история с выбором", choice), ("книга целиком", whole),
-                ("остальные экраны", rest), ("библиотека", library), ("тема и размеры", looks), ("плавность", smooth)):
+                ("остальные экраны", rest), ("библиотека", library), ("книга из каталога", book), ("слова и справка", tools_), ("тема и размеры", looks), ("плавность", smooth)):
     stage(name, f)
 say(f"\nПадений: {len(falls)}. Не нашлось на экране: {', '.join(missed) or 'всё нашлось'}. Почти не видно: {'; '.join(faint) or 'всё видно'}.")
 (OUT / "report.txt").write_text("\n".join(notes) + "\n", encoding="utf8")
