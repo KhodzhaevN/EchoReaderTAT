@@ -88,7 +88,7 @@ object Interpreter {
                     if (tr.size != part.size) throw NetError(-1, "ответ не разобран")
                     val m = part.indices.filter { tr[it].isNotBlank() }.associate { part[it] to tr[it].trim() }; got += m; TranslationStore.of(c).put(tag(c, e, from), m) }
                 fails = 0; rest = 0
-            } catch (x: CancellationException) { throw x } catch (x: Exception) { failed(); why = said(e, x) }
+            } catch (x: CancellationException) { throw x } catch (x: Exception) { android.util.Log.w("Interpreter", "$e: ${(x as? NetError)?.code} ${x.message?.take(120)}"); failed(); why = said(e, x) }
         }
         val over = ask.filter { it !in got }
         if (over.isNotEmpty()) try {

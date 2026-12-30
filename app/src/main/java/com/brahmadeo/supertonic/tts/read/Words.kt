@@ -1,6 +1,12 @@
 package com.brahmadeo.supertonic.tts.read
 
 /**
+ * One match after another, by one and the same matcher. Kotlin's own findAll makes a new one for every match, and Android copies the
+ * whole text into each: a book of a hundred thousand words was counted for minutes. For anything longer than a page.
+ */
+internal inline fun Regex.each(text: CharSequence, f: (java.util.regex.Matcher) -> Unit) { val m = toPattern().matcher(text); while (m.find()) f(m) }
+
+/**
  * EchoReaderTAT, «Читать»: how hard a text is for this reader. English words stand in the list by how often
  * they are met (assets/read/ranks.txt: a word and its forms a line); a reader who knows about N words knows,
  * most likely, the first N of them. A book fits when nearly all its words are among them.
@@ -37,12 +43,10 @@ class Words(lines: Sequence<String>) {
         val n = IntArray(BINS + 1); var total = 0
         // a word met with a capital letter inside a sentence is a name wherever it stands with one
         val names = HashSet<String>()
-        for (m in WORD.findAll(text)) if (m.value[0].isUpperCase() && m.value !in names && rank(m.value) > 700 && inside(text, m.range.first)) names += m.value
-        for (m in WORD.findAll(text)) {
-            if (m.value in names) continue
-            val r = rank(m.value)
-            total++; n[if (r == UNKNOWN) BINS else ((r - 1) / STEP).coerceAtMost(BINS - 1)]++
-        }
+        WORD.each(text) { m -> if (text[m.start()].isUpperCase()) { val w = m.group(); if (w !in names && rank(w) > 700 && inside(text, m.start())) names += w } }
+        // (a book has some thousands of different words: each is looked for in the list once)
+        val seen = HashMap<String, Int>()
+        WORD.each(text) { m -> val w = m.group(); if (w !in names) { total++; n[seen.getOrPut(w) { val r = rank(w); if (r == UNKNOWN) BINS else ((r - 1) / STEP).coerceAtMost(BINS - 1) }]++ } }
         return Mix(n, total)
     }
     /** Not the first word of a sentence: a capital letter here means a name. */

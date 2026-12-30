@@ -93,8 +93,8 @@ def pale(name, im):
     """Каждая надпись на экране должна быть видна: чёрное по чёрному картинка сама не покажет."""
     for t, _, b in nodes():
         x = (max(0, b[0]), max(0, b[1]), min(im.width, b[2]), min(im.height, b[3]))
-        if len(t.strip()) < 2 or x[2] - x[0] < 12 or x[3] - x[1] < 12:
-            continue
+        if len(t.strip()) < 2 or x[2] - x[0] < 12 or x[3] - x[1] < 12 or (b[1] + b[3]) / 2 > im.height * 0.96:
+            continue                                                        # (под полосой жестов строка видна наполовину)
         k = contrast(im, x)
         if k < 2.2:
             faint.append(f"{name}: «{t[:40]}» {k:.1f}")
@@ -386,7 +386,7 @@ def when():
 
 
 def whole():
-    screen("read.ReadActivity")
+    screen("read.ReadActivity", "-f 0x10008000")
     tap("Книги целиком", scrolls=4)
     shot("40-whole")
     tap("Оз", scrolls=2, wait=2.5)
@@ -452,8 +452,14 @@ def book():
     t0 = time.time()
     if not tap("Скачать и читать", scrolls=1, wait=1):
         return
-    while time.time() - t0 < 90 and not spot("Главы") and not spot("Попробуйте"):
-        time.sleep(1.5)
+    stage_, since = "", t0
+    while time.time() - t0 < 150 and not spot("Главы") and not spot("Попробуйте"):
+        now = next((t for t in texts() if re.match(r"Соединение|Скачано|Глава \d|Собирается", t)), "")
+        if now.split(" ")[0] != stage_.split(" ")[0]:
+            if stage_:
+                say(f"   {stage_.split(' ')[0]}: {time.time() - since:.0f} с")
+            stage_, since = now, time.time()
+        time.sleep(0.7)
     say(f"   книга скачана и открыта за {time.time() - t0:.0f} с")
     shot("94-chapters")
     if not tap("A Scandal in Bohemia", scrolls=1, wait=6):
@@ -490,6 +496,8 @@ def book():
     if tap("Перевод под абзацем", wait=9):
         shot("99-parallel")
         ru = [t for t in texts() if len(re.findall(r"[а-яё]", t)) > 40]
+        said = adb("logcat", "-d", "-v", "brief", "Interpreter:W", "*:S").strip().splitlines()
+        say("   переводчик: " + (said[-1][-140:] if any("Interpreter" in x for x in said) else "отвечает без ошибок"))
         say(f"   абзацев с переводом на экране: {len(ru)}" + (f", первый: «{ru[0][:90]}…»" if ru else " (сеть эмулятора могла не пустить)"))
         swipe()
         time.sleep(4)

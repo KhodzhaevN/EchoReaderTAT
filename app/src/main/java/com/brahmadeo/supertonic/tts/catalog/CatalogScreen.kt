@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -238,6 +239,8 @@ private fun Take(file: java.io.File, onOpen: (String) -> Unit, bring: suspend ((
     var busy by remember(file) { mutableStateOf(false) }; var stage by remember(file) { mutableStateOf("") }; var bad by remember(file) { mutableStateOf<String?>(null) }; val here = remember(file) { file.isFile }
     Button(enabled = !busy, onClick = { busy = true; bad = null; stage = if (here) "" else "Соединение"
         scope.launch { try { onOpen(bring { s -> scope.launch { stage = s } }.absolutePath) } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Catalog", "take: $e"); bad = Fetch.said(e) } finally { busy = false } } },
+        // (what is being done is said on the button itself: it is to be read, not only seen as shut)
+        colors = ButtonDefaults.buttonColors(disabledContainerColor = cs.surfaceContainerHighest, disabledContentColor = cs.onSurface),
         modifier = Modifier.fillMaxWidth().padding(top = 20.dp).heightIn(min = 54.dp), shape = RoundedCornerShape(16.dp)) { Text(if (busy) stage else if (here) "Читать" else "Скачать и читать", style = MaterialTheme.typography.titleMedium) }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
     bad?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.error, modifier = Modifier.padding(top = 10.dp)) }

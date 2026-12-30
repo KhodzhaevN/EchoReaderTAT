@@ -411,6 +411,8 @@ class EbookOutlineActivity : ComponentActivity() {
             if (book != null) item {
                 val r = ready
                 val line = when {
+                    // (no voice yet: the book is read by eye, and nothing is said of voices)
+                    !com.brahmadeo.supertonic.tts.utils.AssetManager.isReady(this@EbookOutlineActivity) -> "Выберите главу. Место запомнится само."
                     r == null -> "Смотрю, какие главы уже озвучены…"
                     r.isEmpty() -> "Для выбранного голоса готовых глав нет: книга читается вживую."
                     else -> {

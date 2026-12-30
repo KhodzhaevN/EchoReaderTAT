@@ -1,5 +1,6 @@
 package com.brahmadeo.supertonic.tts.utils
 
+import com.brahmadeo.supertonic.tts.read.each
 import android.content.Context
 import android.util.Log
 import org.json.JSONArray
@@ -45,15 +46,16 @@ object BookLook {
         val low = HashMap<String, Int>(); val caps = HashMap<String, Int>(); val firstAt = HashMap<String, Int>()
         var tokens = 0; var latin = 0; var base = 0
         for ((_, text) in chapters) {
-            for (m in WORD.findAll(text)) {
+            WORD.each(text) { m ->
                 tokens++
-                val w = m.value
+                val w = m.group()
                 if (w[0] in 'a'..'z' || w[0] in 'A'..'Z') latin++
                 if (w[0].isLowerCase()) low[w] = (low[w] ?: 0) + 1
             }
-            for (m in NAME.findAll(text)) {
-                caps[m.value] = (caps[m.value] ?: 0) + 1
-                if (m.value !in firstAt) firstAt[m.value] = base + m.range.first
+            NAME.each(text) { m ->
+                val w = m.group()
+                caps[w] = (caps[w] ?: 0) + 1
+                if (w !in firstAt) firstAt[w] = base + m.start()
             }
             base += text.length
         }

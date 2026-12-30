@@ -2,6 +2,7 @@ package com.brahmadeo.supertonic.tts.utils
 
 import android.content.Context
 import com.brahmadeo.supertonic.tts.Cards
+import com.brahmadeo.supertonic.tts.read.each
 import java.io.File
 import java.util.Locale
 
@@ -22,8 +23,8 @@ object BookWords {
 
     fun count(text: String, into: HashMap<String, Int>): Int {
         var n = 0
-        for (m in WORD.findAll(text)) {
-            val w = m.value.lowercase(Locale.ROOT).replace('’', '\'')
+        WORD.each(text) { m ->
+            val w = m.group().lowercase(Locale.ROOT).replace('’', '\'')
             into[w] = (into[w] ?: 0) + 1
             n++
         }
