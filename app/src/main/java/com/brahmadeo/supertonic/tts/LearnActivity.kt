@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloat
@@ -113,7 +114,7 @@ class LearnActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        enableEdgeToEdge(); super.onCreate(savedInstanceState)
         val tab = intent.getIntExtra("tab", 0)
         setContent { SupertonicTheme { com.brahmadeo.supertonic.tts.ui.AchPopHost(); LearnScreen(startTab = tab, onBack = { finish() }) } }
     }
@@ -425,6 +426,15 @@ private fun CardBack(card: Cards.Card, back: String) {
                 append("»")
             }
             Text(text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        }
+        // the same word in another book: a new line for it tells more than the old one said again
+        val c = LocalContext.current; var other by remember(card.key) { mutableStateOf<Pair<String, String>?>(null) }
+        LaunchedEffect(card.key) { if (card.isWord) other = try { com.brahmadeo.supertonic.tts.read.ReadStore.elsewhere(c, card.front, card.example) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { null } }
+        other?.let { (line, book) ->
+            Spacer(Modifier.height(18.dp))
+            Text("А ещё так:", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(line, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+            Text(book, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 2.dp))
         }
     }
 }

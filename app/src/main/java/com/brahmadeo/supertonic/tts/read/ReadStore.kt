@@ -22,7 +22,7 @@ class Piece(
     /** «s:<story>» or «b:<path>» */
     val key: String, val book: String, val number: Int, val total: Int, val name: String, val paragraphs: List<String>,
     val gloss: Map<String, String>, val question: Question?, val hook: String, val story: Story?,
-    internal val chapter: Int = -1, internal val next: Triple<Int, Float, String>? = null, val slanted: Map<Int, List<IntRange>> = emptyMap()
+    internal val chapter: Int = -1, internal val next: Triple<Int, Float, String>? = null, val slanted: Map<Int, List<IntRange>> = emptyMap(), val choice: Choice? = null
 ) {
     val last get() = if (story != null) number == total else next == null
     val words by lazy { paragraphs.sumOf { p -> Words.WORD.findAll(p).count() } }
@@ -51,11 +51,11 @@ object ReadStore {
     private fun load(c: Context): List<Story> {
         fun all(dir: String, read: (String, String) -> Story) = c.assets.list("read/$dir").orEmpty().filter { it.endsWith(".txt") }.mapNotNull { f ->
             try { read(f.removeSuffix(".txt"), "read/$dir/$f") } catch (e: Exception) { android.util.Log.w("Read", "story $f: ${e.message}"); null } }
-        return (all("stories") { id, f -> c.assets.open(f).bufferedReader().useLines { StoryParser.parse(id, it) } } +
+        return (all("stories") { id, f -> val app = c.applicationContext; StoryParser.short(id) { app.assets.open(f).reader() } } +
             all("books") { id, f -> val app = c.applicationContext; StoryParser.book(id) { app.assets.open(f).reader() } })
             .sortedWith(compareBy({ it.whole }, { it.level }, { ORDER.indexOf(it.id).let { i -> if (i < 0) 99 else i } }, { it.title }))
     }
-    private val ORDER = listOf("last_bus", "night_train", "red_headed", "red_chief", "going_down", "requirement", "invisible_man", "dangerous_game", "signalman")
+    private val ORDER = listOf("last_bus", "interpreter", "night_train", "red_headed", "red_chief", "going_down", "requirement", "invisible_man", "dangerous_game", "signalman")
 
     /** The dictionary of the app: opened at the first word looked up. */
     @Volatile private var book: WordBook? = null
@@ -63,7 +63,10 @@ object ReadStore {
 
     /** How hard a story is: counted once a run. */
     private val mixes = HashMap<String, Words.Mix>()
-    suspend fun mix(c: Context, s: Story): Words.Mix { val w = words(c); return withContext(Dispatchers.Default) { synchronized(mixes) { mixes.getOrPut(s.id) { Words.Mix.decode(s.counted) ?: w.mix(s.episodes.joinToString("\n") { it.paragraphs.joinToString("\n") }) } } } }
+    suspend fun mix(c: Context, s: Story): Words.Mix {
+        synchronized(mixes) { mixes[s.id] ?: Words.Mix.decode(s.counted)?.also { mixes[s.id] = it } }?.let { return it }
+        val w = words(c); return withContext(Dispatchers.Default) { synchronized(mixes) { mixes.getOrPut(s.id) { w.mix(s.episodes.joinToString("\n") { it.paragraphs.joinToString("\n") }) } } }
+    }
 
     class Advice(val need: Int, val title: String, val by: String, val kind: String, val why: String)
     suspend fun advice(c: Context): List<Advice> = withContext(Dispatchers.IO) { c.assets.open("read/books.txt").bufferedReader().useLines { l ->
@@ -104,6 +107,9 @@ object ReadStore {
     fun ownVoice(c: Context) = p(c).getBoolean("own_voice", true)
     fun setOwnVoice(c: Context, on: Boolean) = p(c).edit().putBoolean("own_voice", on).apply()
 
+    fun slowVoice(c: Context) = p(c).getBoolean("slow_voice", false)
+    fun setSlowVoice(c: Context, on: Boolean) = p(c).edit().putBoolean("slow_voice", on).apply()
+
     /** Episodes of the story read so far. */
     fun read(c: Context, story: String) = p(c).getInt("st:$story", 0)
     fun current(c: Context): String? = p(c).getString("cur", null)
@@ -130,8 +136,42 @@ object ReadStore {
     private suspend fun ofStory(c: Context, id: String, at: Int = -1): Piece? {
         val s = stories(c).firstOrNull { it.id == id } ?: return null
         val n = (if (at >= 0) at else read(c, id)).takeIf { it < s.episodes.size } ?: 0           // read to the end: from the beginning again
-        val e = s.episodes[n]
-        return Piece("s:$id", s.title, n + 1, s.episodes.size, e.title, e.paragraphs, s.gloss(n), e.question ?: ask(c, e.paragraphs), e.hook, s, slanted = e.slanted)
+        val e = s.episodes[n].after(decided(c, id).filterKeys { it < n }.values.toSet())
+        return Piece("s:$id", s.title, n + 1, s.episodes.size, e.title, e.paragraphs, s.gloss(n), if (e.choice != null) null else e.question ?: ask(c, e.paragraphs), e.hook, s, slanted = e.slanted, choice = e.choice)
+    }
+
+    /** What the reader decided in a story: the episode (from 0) — the flag of the way taken. */
+    fun decided(c: Context, id: String): Map<Int, String> = p(c).getString("way:$id", "").orEmpty().split(',').mapNotNull { x -> x.substringBefore('=').toIntOrNull()?.let { it to x.substringAfter('=') } }.toMap()
+    /** A decision stands until the story is read anew; what was decided after it goes. */
+    fun decide(c: Context, id: String, episode: Int, flag: String) = p(c).edit().putString("way:$id", (decided(c, id).filterKeys { it < episode } + (episode to flag)).entries.joinToString(",") { "${it.key}=${it.value}" }).apply()
+
+    // ------------------------------------------------------------------ the reader's own words in the books
+
+    @Volatile private var meets: Meet? = null
+    suspend fun meet(c: Context): Meet = meets ?: Meet(words(c)).also { meets = it }
+    /** The words of the cards not learnt yet (the latest ones): from the books and, through ContexTAT, from the games. */
+    suspend fun mine(c: Context): Meet.Mine { val m = meet(c); return withContext(Dispatchers.IO) { try { m.mine(Cards.all(c).filter { it.isWord && it.box < Cards.LEARNT_BOX && it.front.length < 40 }.take(500).map { it.front }) } catch (e: Exception) { m.mine(emptyList()) } } }
+    /** How many of them are met in each of the adapted stories (counted when the hall is open already). */
+    suspend fun mineIn(c: Context): Map<String, Int> { val m = mine(c); if (m.isEmpty) return emptyMap(); val k = meet(c)
+        return withContext(Dispatchers.Default) { stories(c).filter { !it.whole }.associate { s -> s.id to s.episodes.asSequence().flatMap { it.paragraphs.asSequence() }.flatMap { k.find(it, m).asSequence() }.map { it.second }.toSet().size } } }
+
+    /** How else a word is said: a sentence of another story or book and its name. "" — nothing was found (it is not looked for again). */
+    private val elsewhere = HashMap<String, Pair<String, String>>()
+    suspend fun elsewhere(c: Context, word: String, not: String): Pair<String, String>? {
+        val id = word.lowercase(); synchronized(elsewhere) { elsewhere[id] }?.let { return it.takeIf { x -> x.first.isNotEmpty() } }
+        val k = meet(c); val know = known(c)
+        val found = withContext(Dispatchers.IO) {
+            var best: Triple<String, String, Float>? = null
+            for (s in stories(c)) {
+                if (best != null && (best.third > 2.55f || s.whole && best.third > 2.2f)) break
+                val text = if (!s.whole) s.episodes.asSequence().flatMap { it.paragraphs.asSequence() } else null
+                val x = if (text != null) k.example(word, text, know, not) else try { c.assets.open("read/books/${s.id}.txt").bufferedReader().use { r -> k.example(word, r.lineSequence().dropWhile { !it.startsWith("# ") }.filter { it.length > 17 && it[0] != '#' }, know, not) } } catch (_: Exception) { null }
+                if (x != null && (best == null || x.second > best.third)) best = Triple(x.first, s.title, x.second)
+            }
+            best?.let { it.first to it.second } ?: ("" to "")
+        }
+        synchronized(elsewhere) { elsewhere[id] = found }
+        return found.takeIf { it.first.isNotEmpty() }
     }
     /** An episode of a story read before, to be looked at again. */
     suspend fun again(c: Context, id: String, n: Int): Piece? = ofStory(c, id, n)
@@ -187,12 +227,16 @@ object ReadStore {
 
     /** A word looked up; [kept] — it went to the cards by this look (and not long ago by another). */
     class Looked(val word: String, val tr: String, val phrase: String) { @Volatile var kept = false }
-    class Done(val room: Quest.Room, val before: Quest, val known: Int, val was: Int, val finished: Story?)
+    /** [met] — the reader's own words that stood in the episode and were not looked up. */
+    class Done(val room: Quest.Room, val before: Quest, val known: Int, val was: Int, val finished: Story?, val met: List<String> = emptyList(), val hook: String = "")
 
     /** The room is passed: the place moves on, the finds are given, the stock of words is corrected. Off the screen's thread. */
-    suspend fun done(c: Context, x: Piece, key: Boolean, looked: List<Looked>): Done = withContext(Dispatchers.IO) { finish(c, x, key, looked, words(c)) }
+    suspend fun done(c: Context, x: Piece, key: Boolean, looked: List<Looked>): Done = withContext(Dispatchers.IO) {
+        val met = try { val m = mine(c); val k = meet(c); val up = looked.map { k.key(it.word) }.toSet(); x.paragraphs.flatMap { k.find(it, m) }.map { it.second }.distinct().filter { k.key(it) !in up } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { emptyList() }
+        finish(c, x, key, looked, words(c), met)
+    }
 
-    private fun finish(c: Context, x: Piece, key: Boolean, looked: List<Looked>, w: Words): Done {
+    private fun finish(c: Context, x: Piece, key: Boolean, looked: List<Looked>, w: Words, mine: List<String>): Done {
         val before = quest(c)
         val room = before.pass(today(), key, Random.Default)
         var q = room.quest; val e = p(c).edit()
@@ -211,11 +255,13 @@ object ReadStore {
         val met = x.paragraphs.flatMap { t -> Words.WORD.findAll(t).filter { !names(it, t) }.map { w.rank(it.value) }.toList() }.filter { it != Words.UNKNOWN }.toSet()
         val reader = reader(c); val now = Stock.after(reader, met, looked.map { w.rank(it.word) }.toSet())
         e.putInt("known", now.known).putFloat("sure", now.sd.toFloat())
-        if (x.last) { e.remove("cur"); e.remove("hook") } else e.putString("cur", x.key).putString("hook", x.book + "\n" + x.hook)
+        // (what comes next may depend on what was decided a moment ago)
+        val hook = if (x.choice != null && s != null) s.episodes[x.number - 1].after(decided(c, s.id).filterKeys { it < x.number }.values.toSet()).hook else x.hook
+        if (x.last) { e.remove("cur"); e.remove("hook") } else e.putString("cur", x.key).putString("hook", x.book + "\n" + hook)
         e.remove("trace").putString("quest", q.encode()).apply(); trace = null
         com.brahmadeo.supertonic.tts.utils.Achievements.check(c)
         HookWidget.refresh(c)
-        return Done(Quest.Room(q, room.finds, room.chest, room.oil, room.saved, room.lit), before, now.known, reader.known, finished)
+        return Done(Quest.Room(q, room.finds, room.chest, room.oil, room.saved, room.lit), before, now.known, reader.known, finished, mine, hook)
     }
 
     /** A word looked up goes to the cards at once (and from there — to the common dictionary): nothing is lost, whatever way the episode is left. */

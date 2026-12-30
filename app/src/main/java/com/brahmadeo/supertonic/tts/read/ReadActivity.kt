@@ -65,7 +65,7 @@ class ReadActivity : ComponentActivity() {
         // the first time after the update: the days in a row counted by minutes and by the torch become one
         val app = applicationContext; if (s == null) Thread { try { com.brahmadeo.supertonic.tts.utils.GoalCoach.stats(app) } catch (e: Exception) { android.util.Log.w("Read", "streak: ${e.message}") } }.start()
         val fromLibrary = callingActivity != null
-        setContent { SupertonicTheme { AchPopHost(); Screens(fromLibrary) } }
+        setContent { SupertonicTheme { AchPopHost(hold = stack.value.substringAfterLast('\n').let { it.startsWith("read:") || it.startsWith("again:") }); Screens(fromLibrary) } }
     }
     private fun start(i: Intent?): String { val key = ReadStore.current(this); return if (i?.getBooleanExtra(EXTRA_GO, false) == true && key != null) "hall\nread:$key" else "hall" }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (i.getBooleanExtra(EXTRA_GO, false) && !stack.value.lines().last().startsWith("read:")) stack.value = start(i) }

@@ -20,6 +20,8 @@ Automatic copy (Android 10 and later) is off until you turn it on. When on, the 
     *   **Storage (READ_EXTERNAL_STORAGE):** Used to read ebook files or documents for text extraction.
     *   **Foreground Service:** Used to allow continuous audio playback while the app is in the background or when the screen is off.
     *   **Wake Lock:** Ensures the device doesn't sleep during synthesis or playback.
+*   **Saying aloud:** When you tap "Сказать" or "Рассказать" after an episode, the speech recognition of your phone opens (usually Google's). It listens and may process the sound on its own servers under its own policy. This app has no access to the microphone and receives only the recognised text, which is not stored.
+*   **ContexTAT:** If ContexTAT is installed on the same phone, saved words and the progress of cards are exchanged with it directly on the device.
 *   **No Tracking:** We do not use any third-party analytics, tracking SDKs, or advertising libraries.
 
 ## Changes to This Privacy Policy

@@ -20,13 +20,19 @@ class ReadTest {
     @Test fun storiesSpeakGoodEnglish() {
         val slips = listOf("""\b[Hh]ow long (am|are|is) (I|you|he|she|it|we|they|these|those|the)\b""", """\b[Hh]ow do(es)? (you|he|she|they) (come|get) here\b""", """\bheard that (he|she|somebody|someone|they|it) \w+(ed|ing)\b""",
             """\b[Ww]hen is that\?""", """\bfor \w+ (years|months|weeks|days) \w+ (do|does) not\b""", """\b(got|came) so far\.""", """\bago\b[^.!?"]{0,60}\b(walk|walks|goes|comes|runs|falls|opens|finds|takes|sees|says)\b""", """\b(a) [aeio][a-z]+\b(?<!a one)(?<!a once)""", """\b(\w+) \1\b(?<!had had)(?<!that that)(?<!very very)""").map(::Regex)
-        for (x in stories) for (e in x.episodes) for (t in e.paragraphs + e.hook + listOfNotNull(e.question?.text)) for (r in slips) r.find(t)?.let { m -> if (m.value.lowercase().split(' ').let { w -> w.size != 2 || w[0] != w[1] || w[0] !in FINE }) assertTrue("${x.id}, «${e.title}»: ${m.value} — $t", false) }
+        for (x in stories) for (e in allWays(x)) for (t in e.paragraphs + e.hook + listOfNotNull(e.question?.text, e.choice?.prompt) + e.choice?.ways.orEmpty().flatMap { listOf(it.text, it.reply) }) for (r in slips) r.find(t)?.let { m -> if (m.value.lowercase().split(' ').let { w -> w.size != 2 || w[0] != w[1] || w[0] !in FINE }) assertTrue("${x.id}, «${e.title}»: ${m.value} — $t", false) }
     }
     private val FINE = setOf("very", "no", "yes", "eleven", "beep", "on", "down", "door", "doors", "knock", "tick", "ha", "oh", "never", "thud", "louder", "slowly", "up", "again", "and", "wait", "please", "well", "now", "look")
 
+    /** Every episode of a story for every way it may go. */
+    private fun allWays(s: Story): List<Episode> { var ways = listOf(emptySet<String>()); val out = ArrayList<Episode>()
+        for (e in s.episodes) { e.choice?.let { c -> ways = ways.flatMap { w -> c.ways.map { w + it.flag } }.distinct() }           // (what comes next is known when the choice is made)
+            if (e.asks.isEmpty()) out += e else ways.forEach { out += e.after(it) } }
+        return out }
+
     /** The right answer cannot be told by its length. */
     @Test fun questionsAreFair() {
-        val q = stories.flatMap { it.episodes }.map { it.question!! }
+        val q = stories.flatMap { it.episodes }.mapNotNull { it.question }
         val long = q.count { it.right.length >= 1.25 * it.wrong.maxOf(String::length) }; val short = q.count { it.right.length <= 0.75 * it.wrong.minOf(String::length) }
         assertTrue("long $long, short $short of ${q.size}", long <= q.size / 8 && short <= q.size / 6)
     }
@@ -93,10 +99,16 @@ class ReadTest {
         for (s in stories) {
             for (t in listOf(s.title, s.ru, s.kind, s.by, s.about, s.relic.en, s.relic.ru, s.relic.flavor)) assertTrue(s.id, t.isNotBlank())
             assertTrue(s.level in listOf("A1", "A2", "B1", "B2")); assertTrue(s.episodes.size >= 3)
-            for (e in s.episodes) {
-                assertTrue("${s.id}: ${e.title}", e.words in 120..900 && e.hook.isNotEmpty() && e.gloss.isNotEmpty())
-                val q = e.question!!; assertEquals("${s.id}: ${q.text}", 4, (q.wrong + q.right).toSet().size + 1)
+            for (e in allWays(s)) {
+                assertTrue("${s.id}: ${e.title}, ${e.words}", e.words in 120..900 && e.hook.isNotEmpty() && e.gloss.isNotEmpty() && (e.question == null) != (e.choice == null))
+                e.question?.let { q -> assertEquals("${s.id}: ${q.text}", 4, (q.wrong + q.right).toSet().size + 1) }
+                for (t in e.paragraphs + e.hook) assertTrue("${s.id}: $t", t[0] !in "[+!")
             }
+            // the head says the truth about the text, so the text need not be read for the hall (tools/check_stories.py --count)
+            val h = StoryParser.short(s.id) { File(assets, "stories/${s.id}.txt").reader() }
+            assertEquals(s.id, s.episodes.size, h.size); assertEquals(s.id, s.episodes.sumOf { it.words }, h.words); assertEquals(s.title, h.title); assertFalse(h.whole)
+            assertEquals(s.id, words.mix(s.episodes.joinToString("\n") { it.paragraphs.joinToString("\n") }).encode(), h.counted)
+            assertEquals(s.episodes.map { it.paragraphs }, h.episodes.map { it.paragraphs })
             assertTrue(StoryParser.fb2(s).contains("</FictionBook>"))
         }
     }
@@ -184,5 +196,53 @@ class ReadTest {
         for (a in f.questions) { assertEquals(4, a.options.toSet().size); assertTrue(a.right in a.options) }
         while (!f.over) f.answer(f.questions[f.at].right); assertTrue(f.won)
         val g = Fight.make(mine, other, Random(5)); while (!g.over) { val a = g.questions[g.at]; g.answer(a.options.first { it != a.right }) }; assertFalse(g.won); assertEquals(0, g.hearts)
+    }
+
+    /** What was decided is remembered: the later episodes and the line that calls on go by it. */
+    @Test fun storyWithChoice() {
+        val s = StoryParser.parse("x", sequenceOf("title: T", "# One", "Hello.", "! Say it?", "+ Yes | told | Good.", "+ No | kept | Hm.", "> [told] He knows.", "> [kept] He waits.", "# Two", "[told] \"I know,\" he said.", "[!told] \"Tell me,\" he *said*.", "The end.", "> Bye."))
+        assertEquals("Say it?", s.episodes[0].choice!!.prompt); assertEquals(listOf("told", "kept"), s.episodes[0].choice!!.ways.map { it.flag })
+        assertEquals("He knows.", s.episodes[0].after(setOf("told")).hook); assertEquals("He waits.", s.episodes[0].after(setOf("kept")).hook)
+        assertEquals(listOf("\"I know,\" he said.", "The end."), s.episodes[1].paragraphs)                              // nothing decided yet — the first way
+        val e = s.episodes[1].after(setOf("kept")); assertEquals(listOf("\"Tell me,\" he said.", "The end."), e.paragraphs); assertEquals(1, e.slanted[0]!!.size); assertEquals("Bye.", e.hook)
+        val i = stories.first { it.id == "interpreter" }; val flags = i.episodes.flatMap { x -> x.choice?.ways.orEmpty().map { it.flag } }.toSet()
+        assertEquals(5, i.episodes.count { it.choice != null }); assertTrue(i.episodes.flatMap { it.asks }.all { it in flags })
+        assertTrue(allWays(i).filter { it.title == "The First Tram" }.map { it.paragraphs }.toSet().size >= 12)              // so many ends it has
+        // the words saved in the game are all in the story
+        val m = Meet(words); val text = allWays(i).flatMap { it.paragraphs + it.hook + it.choice?.ways.orEmpty().flatMap { w -> listOf(w.text, w.reply) } }.distinct()
+        for (w in listOf("suspect", "interrogation", "cooperate", "urgent", "confirm", "permit", "objective", "reckless", "ambush", "honestly", "prank", "privilege", "bring up", "figure out", "after all")) {
+            val k = m.mine(listOf(w)); val apart = w == "bring up" || w == "figure out"                                      // «bring it up», «figure this out»
+            assertTrue(w, if (apart) text.any { t -> Regex("${w.substringBefore(' ')} (it|this) ${w.substringAfter(' ')}").containsMatchIn(t) } else text.any { m.find(it, k).isNotEmpty() }) }
+    }
+
+    /** The reader's own words are found in a text in whatever form, and a sentence with a word is found in the books. */
+    @Test fun ownWordsAreMet() {
+        val m = Meet(words); val mine = m.mine(listOf("suspect", "give up", "whisper", "the", "ancient tomb of the king of kings"))
+        assertEquals(3, mine.size)                                                                                          // the commonest words and whole sentences are not looked for
+        assertEquals(listOf("suspected" to "suspect", "gave up" to "give up"), m.find("Nobody suspected him, so he gave up.", mine).let { l -> l.map { (r, w) -> "Nobody suspected him, so he gave up.".substring(r) to w } })
+        assertTrue(m.find("He gave it, up to the end.", mine).isEmpty()); assertTrue(m.find("A door.", Meet(words).mine(emptyList())).isEmpty())
+        val (s, _) = m.example("whisper", stories.asSequence().flatMap { it.episodes.asSequence() }.flatMap { it.paragraphs.asSequence() }, 2000)!!
+        assertTrue(s, m.find(s, m.mine(listOf("whisper"))).isNotEmpty() && s.length in 18..150); assertEquals(null, m.example("vlkoslak", sequenceOf("He was here."), 2000))
+        val hard = words.hard("The reluctant ghost whispered something ghastly to the bewildered old gentleman, and he fainted at once.", 1500, setOf("ghost")); assertTrue("${hard.size}", hard.size in 1..2)
+        assertTrue(words.hard("He was there and I saw him.", 1500, emptySet()).isEmpty())
+    }
+
+    @Test fun saidAloud() {
+        fun say(line: String, heard: String) = Say.check(line, heard).let { h -> Say.places(line).filterIndexed { i, _ -> !h.ok[i] }.map { line.substring(it) } }
+        assertEquals(emptyList<String>(), say("I don't know her, Mr Holt!", "i do not know her mister Holt")); assertEquals(listOf("painting"), say("Where is the painting now?", "where is the pain now"))
+        assertEquals(emptyList<String>(), say("There are two of them.", "their are too of them")); assertEquals(5, Say.check("One two three four five", "").all); assertEquals(0, Say.check("One two", "").right)
+        for (e in stories.flatMap { it.episodes }) { val l = Say.line(e.paragraphs, emptyList()); assertTrue("${e.title}: $l", l != null && Words.WORD.findAll(l).count() in 5..13 && e.paragraphs.any { l in it })
+            val k = Say.keys(words, e.paragraphs, 2000, e.gloss.keys); assertTrue("${e.title}: $k", k.size in 3..5 && k.toSet().size == k.size) }
+        assertEquals(setOf("steal"), Say.used(words, listOf("steal", "prank"), "Somebody stole it."))
+    }
+
+    @Test fun whyItIsSaidSo() {
+        fun names(t: String, w: String) = Grammar.of(words, t, t.indexOf(w)).map { it.name }
+        assertTrue("Past Perfect" in names("When he came, she had already gone home.", "gone")); assertTrue("Present Perfect" in names("You have never seen her before.", "seen"))
+        assertTrue("Пассив" in names("The window was broken by a stone.", "broken")); assertTrue("Past Continuous" in names("The sun was shining on the river.", "shining"))
+        assertTrue("used to" in names("He used to live here.", "used")); assertTrue(names("He was used to the noise.", "used").let { "be used to" in it && "used to" !in it })
+        assertTrue(names("She was taller than her brother.", "than").any { "равнен" in it }); assertTrue(names("If I had known, I would have come.", "If").any { "Условие" in it })
+        assertTrue(names("The old man sat in the garden.", "garden").isEmpty()); assertTrue(names("He took the key.", "took").single() == "Неправильный глагол")
+        for (e in stories.flatMap { it.episodes }) for (p in e.paragraphs) for (m in Words.WORD.findAll(p)) { val n = Grammar.of(words, p, m.range.first); assertTrue(n.size <= 2 && n.all { it.said.isNotBlank() && it.why.length > 10 && it.said in p }) }
     }
 }

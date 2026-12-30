@@ -50,6 +50,7 @@ import com.brahmadeo.supertonic.tts.ui.MedalArt
 import com.brahmadeo.supertonic.tts.ui.MedalView
 import com.brahmadeo.supertonic.tts.ui.lighter
 import com.brahmadeo.supertonic.tts.ui.theme.Motion
+import com.brahmadeo.supertonic.tts.utils.Achievements
 import com.brahmadeo.supertonic.tts.utils.GoalCoach
 import com.brahmadeo.supertonic.tts.utils.MedalShape
 import com.brahmadeo.supertonic.tts.utils.Tier
@@ -73,6 +74,8 @@ internal fun RewardScreen(x: Piece, d: ReadStore.Done, looked: List<ReadStore.Lo
     LaunchedEffect(d) { delay(120); haptic.performHapticFeedback(HapticFeedbackType.LongPress); open.animateTo(1f, spring(dampingRatio = 0.58f, stiffness = 170f)) }
     LaunchedEffect(d) { delay(420); rest.animateTo(1f, tween(380, easing = Motion.EaseOut)) }
     val q = d.room.quest; val best = d.room.finds.maxBy { it.tier }
+    // the medals earned by this episode are shown here, under the find, not over it
+    val medals = remember(d) { Achievements.pops.toList() }; LaunchedEffect(d) { Achievements.pops.removeAll(medals) }
 
     Box(Modifier.fillMaxSize().background(Night.stone)) {
         // the light behind the find: of its rarity's colour
@@ -95,9 +98,18 @@ internal fun RewardScreen(x: Piece, d: ReadStore.Done, looked: List<ReadStore.Lo
                             Text(if (d.room.saved > 0) "Масло спасло его, пока вас не было. Осталось: ${q.oil}." else if (q.torch == 1) "На сегодня этого уже достаточно." else "Сегодняшний день засчитан.", style = MaterialTheme.typography.bodyMedium, color = Night.muted)
                         }
                     }
+                    for (g in medals.take(3)) Row(Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(18.dp)).background(Night.wall).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        MedalView(g.look, 44.dp, null)
+                        Column(Modifier.padding(start = 10.dp)) {
+                            Text("Медаль «${g.medal.title}»", style = MaterialTheme.typography.titleMedium, color = Night.text)
+                            Text(g.medal.flavor, style = MaterialTheme.typography.bodyMedium, color = Night.muted)
+                        }
+                    }
                     if (d.room.oil) Text("В сундуке нашлось масло: пропущенный день факел не погасит. Запас: ${q.oil} из ${Quest.OIL}.", style = MaterialTheme.typography.bodyMedium, color = Night.muted, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 12.dp))
                     // the stock of words is spoken of when it passes a hundred, not every time
                     if (d.known / 100 > d.was / 100) Text("Ваш словарь: уже около ${thousands(d.known)} слов.", style = MaterialTheme.typography.bodyMedium, color = Night.muted, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 12.dp))
+                    if (d.met.isNotEmpty()) Text((if (d.met.size == 1) "Встретилось ваше слово: " else "Встретились ваши слова: ") + d.met.take(6).joinToString(", ") + ". Вы прочли его без подсказки.".let { if (d.met.size == 1) it else it.replace("его", "их") },
+                        style = MaterialTheme.typography.bodyMedium, color = Night.flame, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 16.dp))
                     if (looked.isNotEmpty()) {
                         Text(if (looked.size == 1) "Новое слово уже в карточках" else "Новые слова уже в карточках", style = MaterialTheme.typography.titleSmall, color = Night.text, modifier = Modifier.padding(top = 22.dp))
                         FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -110,7 +122,7 @@ internal fun RewardScreen(x: Piece, d: ReadStore.Done, looked: List<ReadStore.Lo
                         }
                         if (looked.any { it.kept }) Text("Знакомое можно убрать нажатием.", style = MaterialTheme.typography.bodyMedium, color = Night.dim, modifier = Modifier.padding(top = 8.dp))
                     }
-                    if (d.finished == null && x.hook.isNotEmpty()) Text(x.hook, style = serif(22, 31, Night.text), textAlign = TextAlign.Center, modifier = Modifier.padding(top = 30.dp))
+                    if (d.finished == null && d.hook.isNotEmpty()) Text(d.hook, style = serif(22, 31, Night.text), textAlign = TextAlign.Center, modifier = Modifier.padding(top = 30.dp))
                     Box(Modifier.height(20.dp))
                     when {
                         q.guardWaits -> { val f = LootCatalog.floor(q.floor - 1)
@@ -120,7 +132,7 @@ internal fun RewardScreen(x: Piece, d: ReadStore.Done, looked: List<ReadStore.Lo
                         d.finished != null -> { if (then != null) {
                                 Text("Дальше может быть это", style = MaterialTheme.typography.titleSmall, color = Night.muted)
                                 Row(Modifier.fillMaxWidth().padding(top = 10.dp).clip(RoundedCornerShape(18.dp)).background(Night.wall).clickable { onStory(then.first) }.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    StoryCover(then.first, Modifier.size(width = 64.dp, height = 94.dp))
+                                    StoryCover(then.first, Modifier.size(width = 64.dp, height = 94.dp), small = true)
                                     Column(Modifier.padding(start = 14.dp)) { Text(then.first.ru, style = MaterialTheme.typography.titleMedium, color = Night.text); Text(then.first.about, style = MaterialTheme.typography.bodyMedium, color = Night.muted) } } } }
                         else -> FireButton(onNext, Modifier.fillMaxWidth()) { Text("Дальше", style = MaterialTheme.typography.titleMedium) }
                     }

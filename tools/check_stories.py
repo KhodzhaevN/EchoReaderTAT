@@ -1,8 +1,12 @@
 """Проверка историй для раздела «Читать»: формат, подсказки, соответствие уровню.
 
     python tools/check_stories.py [имя]
+    python tools/check_stories.py --count      посчитать серии и слова и записать в начало файлов
 
 Для каждой серии: сколько слов, какая доля знакома читателю этого уровня (без подсказок) и какие трудные слова без подсказки.
+Посчитанное заранее (строки episodes, words, count) нужно, чтобы зал открывался сразу, не читая все истории целиком.
+
+История с выбором: «! вопрос», «+ ответ | метка | что вышло», а строка «[метка] …», «[!метка] …», «[a&!b] …» звучит, только если выбрано так.
 """
 import pathlib
 import re
@@ -42,21 +46,64 @@ def parse(p):
         if not line:
             continue
         if line.startswith("# "):
-            eps.append({"title": line[2:], "text": [], "q": None, "hook": "", "gloss": {}})
+            eps.append({"title": line[2:], "text": [], "q": None, "hook": "", "gloss": {}, "ask": "", "ways": [], "lines": [], "hooks": []})
         elif not eps:
             k, v = line.split(":", 1)
             head[k] = v.strip()
         elif line.startswith("? "):
             eps[-1]["q"] = [x.strip() for x in line[2:].split("|")]
         elif line.startswith("> "):
-            eps[-1]["hook"] = line[2:]
+            eps[-1]["hooks"].append(cond(line[2:]))
+        elif line.startswith("! "):
+            eps[-1]["ask"] = line[2:]
+        elif line.startswith("+ "):
+            eps[-1]["ways"].append([x.strip() for x in line[2:].split("|")])
         elif line.startswith("~ "):
             for g in line[2:].split(";"):
                 k, v = g.split(":", 1)
                 eps[-1]["gloss"][k.strip().lower()] = v.strip()
         else:
-            eps[-1]["text"].append(line)
+            eps[-1]["lines"].append(cond(line))
+    # как история идёт, если всегда выбирать первое: по этому пути считаются слова
+    way = set()
+    for e in eps:
+        e["text"] = [t for c, t in e["lines"] if goes(c, way)]
+        e["hook"] = next((t for c, t in reversed(e["hooks"]) if goes(c, way | {w[1] for w in e["ways"][:1]})), "")
+        way |= {w[1] for w in e["ways"][:1] if len(w) > 1}
     return head, eps
+
+
+def cond(line):
+    m = re.match(r"\[([^\]]+)\]\s*(.*)", line)
+    return (m.group(1), m.group(2)) if m else ("", line)
+
+
+def goes(c, way):
+    return all((x[1:] not in way) if x.startswith("!") else x in way for x in c.split("&")) if c else True
+
+
+def paths(eps):
+    """Все пути по истории: какие метки набраны к каждой серии."""
+    ways = [frozenset()]
+    out = []
+    for e in eps:
+        out.append(ways)
+        if e["ways"]:
+            ways = [w | {x[1]} for w in ways for x in e["ways"]]
+    return out
+
+
+def count():
+    from make_books import mix       # тот же счёт, что и Words.mix в приложении
+    for p in sorted((ROOT / "stories").glob("*.txt")):
+        _, eps = parse(p)
+        words = sum(len(WORD.findall("\n".join(e["text"]).replace("*", ""))) for e in eps)
+        total, n = mix("\n".join("\n".join(e["text"]).replace("*", "") for e in eps))
+        lines = [x for x in p.read_text(encoding="utf8").split("\n") if not re.match(r"(episodes|words|count): ", x)]
+        i = next(k for k, x in enumerate(lines) if x.startswith("relic:")) + 1
+        lines[i:i] = [f"episodes: {len(eps)}", f"words: {words}", f"count: {total};{','.join(map(str, n))}"]
+        p.write_text("\n".join(lines), encoding="utf8", newline="\n")
+        print(p.stem, len(eps), words)
 
 
 # ошибки, которые в этих историях уже были: настоящее вместо прошедшего, «How long are you here?», «an» и «a»
@@ -68,6 +115,8 @@ SLIPS = [re.compile(x) for x in (
 
 
 def main():
+    if "--count" in sys.argv:
+        return count()
     r = ranks()
     bad = 0
     sizes = [0, 0, 0]
@@ -82,7 +131,8 @@ def main():
         print(f"\n== {p.stem} {head['level']} «{head['ru']}», серий {len(eps)}, слов {sum(len(WORD.findall(' '.join(e['text']))) for e in eps)}")
         for n, e in enumerate(eps, 1):
             text = "\n".join(e["text"])
-            low = " " + re.sub(r"[^a-z']+", " ", (text + " " + e["hook"] + " " + " ".join(e["q"] or [])).lower().replace("’", "'").replace(" '", " ")) + " "
+            all_ways = " ".join([t for _, t in e["lines"] + e["hooks"]] + [e["ask"]] + [x for w in e["ways"] for x in w])
+            low = " " + re.sub(r"[^a-z']+", " ", (all_ways + " " + " ".join(e["q"] or [])).lower().replace("’", "'").replace(" '", " ")) + " "
             glossed = set()
             for g in e["gloss"]:
                 for part in g.split(","):
@@ -90,13 +140,25 @@ def main():
                     if q not in low:
                         print(f"   серия {n}: подсказки «{part.strip()}» нет в тексте"); bad += 1
                     glossed |= set(q.split())
-            if not e["q"] or len(e["q"]) != 4 or not e["hook"] or not e["gloss"]:
+            if e["ways"]:
+                if not e["ask"] or len(e["ways"]) < 2 or any(len(w) != 3 for w in e["ways"]) or not e["hook"] or not e["gloss"] or e["q"]:
+                    print(f"   серия {n}: выбор записан не целиком"); bad += 1
+            elif not e["q"] or len(e["q"]) != 4 or not e["hook"] or not e["gloss"]:
                 print(f"   серия {n}: не хватает вопроса, крючка или подсказок"); bad += 1
             else:
                 # верный ответ не должен выделяться длиной
                 right, wrong = len(e["q"][1]), [len(x) for x in e["q"][2:]]
                 sizes[0 if right <= 0.75 * min(wrong) else 2 if right >= 1.25 * max(wrong) else 1] += 1
-            for line in e["text"] + [e["hook"]] + (e["q"] or [])[:1]:
+            known = {x[1] for y in eps[: n if e["ways"] else n - 1] for x in y["ways"]}
+            for c, _ in e["lines"] + e["hooks"]:
+                for x in c.split("&") if c else []:
+                    if x.lstrip("!") not in known:
+                        print(f"   серия {n}: метки «{x}» никто не ставит"); bad += 1
+            for way in paths(eps)[n - 1]:
+                k = len(WORD.findall(" ".join(t for c, t in e["lines"] if goes(c, way))))
+                if not 120 <= k <= 900:
+                    print(f"   серия {n}: {k} слов на пути {sorted(way)}"); bad += 1
+            for line in [t for _, t in e["lines"] + e["hooks"]] + [x for w in e["ways"] for x in (w[0], w[2])] + (e["q"] or [])[:1]:
                 for x in SLIPS:
                     if m := x.search(line):
                         print(f"   серия {n}: похоже на ошибку «{m.group()}»: {line[:90]}"); bad += 1

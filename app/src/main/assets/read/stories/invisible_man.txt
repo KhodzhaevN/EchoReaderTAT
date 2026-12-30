@@ -7,6 +7,9 @@ icon: bandaged
 color: 4A4F5A
 about: Зимой в деревенской гостинице появляется постоялец, забинтованный с головы до ног. Он никогда не снимает перчаток. Потом выясняется, что снимать их не с чего.
 relic: spectacles | The Blue Glasses | Синие очки | За ними никого нет. В самом прямом смысле.
+episodes: 10
+words: 4657
+count: 4558;2832,357,220,146,105,67,68,173,150,35,33,38,13,12,11,22,64,35,15,8,4,4,0,4,4,2,2,3,3,4,2,6,1,2,1,5,3,0,2,1,2,1,2,1,0,3,7,2,9,0,6,4,1,0,0,1,3,1,0,3,2,0,0,0,2,0,0,1,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,2,0,0,0,0,0,0,0,4,0,1,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,2,0,0,0,0,0,0,6,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,27
 
 # The Man in Bandages
 The stranger came on foot, through the snow, on the coldest day of February. He was carrying a small black bag. He was covered from head to foot, and his soft hat hid every part of his face except the shining end of his nose. He walked into the Coach and Horses more dead than alive.

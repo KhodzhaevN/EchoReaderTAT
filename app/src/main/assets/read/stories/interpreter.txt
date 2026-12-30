@@ -1,0 +1,219 @@
+title: The Interpreter
+ru: Переводчик
+level: A2
+kind: Детектив с выбором
+by: Оригинальная история
+icon: telepathy
+color: 5D3A63
+about: Два часа ночи, допрос, пропавшая картина. Подозреваемая говорит только по-русски, инспектор только по-английски. Между ними вы, и всё зависит от того, как вы переведёте.
+relic: notebook | The Night Notebook | Ночной блокнот | Единственная улика, написанная вашей рукой.
+episodes: 10
+words: 2828
+count: 2716;1727,207,143,84,64,41,40,94,74,22,16,21,11,17,5,3,36,18,12,4,1,3,0,8,2,1,2,0,11,0,2,0,4,1,0,0,3,0,0,0,1,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,4,0,1,1,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,7,0,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,5,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3
+
+# Seven Minutes Past Two
+Your phone rings. The room is dark. You look at the clock: 2:07.
+"Is this the interpreter?" says a voice. "My name is Inspector Holt. I'm sorry to wake you, but it's urgent. How soon can you be at the police station on Mill Street?"
+"What happened?" you ask.
+"Somebody stole a painting from the City Museum tonight. We have a suspect. But she only speaks Russian, and I only speak English."
+Twenty minutes later you walk into the station. Your hair is wet from the rain. Holt is a tall man with grey hair and a cup of cold coffee in his hand.
+"Here are the rules," he says. "She speaks, and you tell me what she said. No more, no less. You don't ask her questions. I ask the questions. And you write everything down in this."
+He gives you a small black notebook.
+"Everything?"
+"Everything. In a few months a judge will read it."
+Then he opens a door.
+It is the interrogation room. There is one lamp in it, one table and three chairs. A woman of about thirty is sitting at the table. She is wearing a long silver dress and a policeman's jacket over it. She has no shoes on her feet.
+"Ask her name," says Holt.
+You ask. The woman doesn't look at Holt. She looks at you, and suddenly she smiles.
+«Меня зовут Вера. Слава богу, это вы. Я вас знаю.»
+You have never seen her before in your life.
+"Well?" says Holt. He is holding his pen over the paper. "What did she say? That was longer than a name."
+! What do you tell Holt?
++ "Her name is Vera. That's all." | secret | Holt writes it down: Vera. It was a small thing, and you left it out. The notebook lies open in front of you, and the page is very white.
++ "Her name is Vera. And she says that she knows me." | open | Holt puts his pen down. He looks at Vera, and then he looks at you for a long time. "Does she?" he says. "All right. I'm glad that I heard it from you."
+> Vera puts her hand into her hair and takes something out of it. Holt jumps up from his chair.
+~ inspector: инспектор; interpreter: устный переводчик; urgent: срочно; police station: полицейский участок; stole: украл; painting: картина; museum: музей; suspect: подозреваемая; rules: правила; no more, no less: ни больше ни меньше; notebook: блокнот; judge: судья; interrogation: допрос; lamp: лампа; silver: серебристое; jacket: куртка; wake: будить; suddenly: вдруг
+
+# All Doors
+It is a gold plastic card. There are three words on it: DIRECTOR. ALL DOORS.
+"We searched her!" says Holt. "Twice! Where was it?"
+You translate the question.
+«В причёске. Я актриса, у меня там целый склад.»
+"In her hair," you say. "She's an actress. She says that she keeps half of her things there."
+Holt doesn't laugh, but his mouth moves a little.
+"This card belongs to Mr Ashcombe," he says. "He is the director of the museum. Did you steal it too?"
+"No," says Vera in English. It is one of her ten English words. Then she goes back to Russian and speaks fast, and you run after her with your pen.
+There was a big party at the museum tonight. There were two hundred guests, a piano and very small sandwiches. At ten o'clock the lights went out for one minute. When they came back, there was an empty place on the wall. "The Woman in Grey" was gone, and it is the most expensive painting in the city.
+"Yes, I know all that," says Holt. "And at five past ten we caught you at the back door. It was a perfect ambush. A man called us at ten minutes to ten. He didn't give his name. He only said: 'Go to the back door of the museum. Quickly.' And there you were, with an empty bag and no shoes."
+«Туфли жали.»
+"Her shoes hurt," you translate.
+"And where is the painting?" Holt hits the table with his hand, and the lamp jumps. "Ask her that!"
+Vera looks at the card. Then she looks at you.
+«Я буду помогать. Я всё расскажу. Но пусть он сначала посмотрит на часы. Когда ему позвонили? И когда погас свет?»
+"She'll cooperate," you say. "She'll tell you everything. But first she wants you to think about the time. When did that man call you? And when did the lights go out?"
+Holt opens his mouth. He looks at his papers. Then he closes his mouth again.
+? What was strange about the phone call? | It came before the lights went out | It came after the police found Vera | It came from the phone of the director
+> Somebody told the police about the crime ten minutes before it happened.
+~ translate: переводите; gold: золотая; director: директор; searched: обыскали; actress: актриса; belongs to: принадлежит; guests: гости; piano: рояль; sandwiches: бутерброды; expensive: дорогая; caught: поймали; ambush: засада; empty: пустой, пустая; hurt: жали, делали больно; cooperate: сотрудничать; crime: преступление; the lights went out, lights go out: погас свет; steal: украли
+
+# Only a Joke
+Holt goes out and comes back with three cups of tea. There is sugar in Vera's cup. "That's a good sign," you think.
+"Start from the beginning," he says.
+Vera holds the cup in both hands. She says a few words and stops, and then you say them in English. Soon you are working together like two people on one bicycle.
+She works in a small theatre. The theatre is very poor. So in the evenings she goes to other people's parties. She was a ghost at a wedding once, and a dead queen at a birthday. People scream, and then they laugh, and then they pay her.
+A week ago a man came to the theatre. He had an expensive coat and beautiful manners. He told her about a big party at his museum. In the middle of the party, he said, the lights must go out, and the most famous painting must disappear. The guests will be terrified. Then, at midnight, the painting comes back, and everybody laughs and drinks champagne.
+"He gave her five hundred pounds," you say. "He promised another five hundred after the party."
+"And she believed him?" says Holt.
+You ask her. Vera puts the cup down. Her face is red.
+«Честно? Я думала, это просто розыгрыш.»
+You know the word *розыгрыш*. A friend calls you and speaks in a funny voice, or he hides your shoes and waits behind the door. That is it. But what is it in English? It is three o'clock in the morning, and all the words in your head are asleep.
+"Come on," says Holt. "Honestly, what's so difficult about it?"
+! What do you write in the notebook?
++ "Honestly? I thought it was just a game." | game | "A game," says Holt, and his voice is cold. "Twelve million pounds, and for her it's a game." He stands up. "Maybe an hour in a cell will help her to be serious."
++ "Honestly? I thought it was just a prank." | prank | "A prank," says Holt slowly, and he draws a line under the word. "So somebody told her that it wasn't real. A prank always has an author. I want his name."
+> [game] The heavy door of the cell closes behind Vera. She doesn't understand why.
+> [prank] Vera says the name. This time nobody needs an interpreter.
+~ sign: знак; bicycle: велосипед; theatre: театр; ghost: привидение; wedding: свадьба; queen: королева; scream: кричат; manners: манеры; must: должны, должна; disappear: исчезнуть; terrified: в ужасе; midnight: полночь; champagne: шампанское; promised: пообещал; prank: розыгрыш, шутка над кем-то; cell: камера; serious: серьёзной; author: автор; honestly: честно, честно говоря; hides: прячет; difficult: сложного
+
+# The Man with Beautiful Manners
+[game] An hour is a long time at night. You sit in the corridor and drink bad coffee. You think about one word. At four o'clock they bring Vera back, and now she doesn't smile at you.
+[game] «Это была не игра. Меня обманули. Вы ведь это перевели?»
+[game] "Inspector," you say, "I made a mistake. She didn't say 'a game'. She said 'a prank'. Somebody lied to her, and she believed him." Holt looks at your notebook. "One word," he says, "and I lost an hour." But he sits down.
+[game] "So who paid you?" he asks Vera.
+[prank] "Say that again," says Holt.
+«Эшкомб. Директор музея.»
+It is very quiet in the room. You can hear the lamp.
+"Mr Ashcombe," says Holt at last. "The director. He cried tonight. I gave him my handkerchief."
+"He gave her his own card for the doors," you translate. "He told her that the camera over the back door was broken. He said that a white van would wait for her there. She had to put the painting into the van, and that was all."
+Holt gets up and walks to the wall and back. He is thinking with his feet.
+"Let me figure this out," he says. "The director pays an actress to steal his own painting. He gives her his card. He sends a van. And then somebody calls the police, and we catch her at his back door. Why? If you want to sell a painting, you don't call the police. If you want a funny party, you don't call the police. So who calls the police?"
+You are only an interpreter. You are not here to think. But it is four in the morning, and you say it.
+"Somebody who wants you to find the thief. And not the painting."
+Holt stops. He looks at you as if one of the chairs has just spoken.
+"Can anybody confirm her story?" he asks. "Is there a letter? A message? Anything?"
+Vera thinks. Then she looks down at her feet.
+? What did Mr Ashcombe tell Vera to do with the painting? | To put it into a white van | To give it to his guests | To hang it on another wall
+> "Wait," says Vera's face, before she says a word. "There was something."
+~ corridor: коридор; lied: солгал; handkerchief: носовой платок; camera: камера; broken: сломана; van: фургон; figure this out: разобраться в этом; thief: вор; as if: как будто; confirm: подтвердить; message: сообщение; believed: поверила; catch: ловим; steal: украсть
+
+# One Little Word
+The man with beautiful manners was very careful. He never wrote to Vera. He only called her, and each time it was from a new number.
+"I was reckless," you translate. "I didn't ask who he really was. I needed the money. There is a hole in the roof of our theatre, and when it rains, it rains on the king."
+"On the king?" says Holt.
+"On the actor who plays the king."
+Holt writes something down. You are almost sure that it is the word *king*.
+Vera is still thinking. Now she speaks slowly, and she looks at the floor. She was afraid of only one thing. What if the police come? What will she tell them? She asked Mr Ashcombe about it. He laughed. He was very kind. And then he did something.
+«И он дал мне разрешение.»
+You lift your pen, and you stop.
+*Разрешение.* It can be just a word. Somebody nods and says "yes", and there it is. But it can also be a piece of paper with a name and a stamp on it. In Russian it is the same word. In English it is not. Vera doesn't say which one it was, and she doesn't know that you need it. She is already talking about the king and the rain again.
+You remember the rules: no more, no less, and no questions.
+Holt looks at his watch. "Well? What did he do?"
+! What do you say?
++ "He allowed her to do it." | allow | "Allowed!" says Holt. "They all say that. Somebody always allowed them." He doesn't write it down. Vera looks at his pen. It isn't moving, and she doesn't understand why.
++ "He gave her a permit." | permit | "A permit?" Holt's chair falls over. "A real one? On paper? With his name on it? Where is it?"
++ You break the rule and ask Vera: "A word or a paper?" | ask | "Hey!" says Holt. "I ask the questions here!" But Vera has already answered: «Бумагу! С печатью!» "A paper," you say. "A permit, with a stamp on it." And Holt forgets to be angry.
+> [allow] "Why isn't he looking for my shoes?" Vera asks you in Russian. What shoes?
+> [!allow] Vera points at her feet. "Shoes," she says in English. It is her eleventh word.
+~ careful: осторожен; reckless: безрассудной; hole: дыра; roof: крыша; actor: актёр; nods: кивает; stamp: печать; allowed: разрешил; permit: письменное разрешение, пропуск; which one: которое из двух; lift: поднимаете; king: король; points: показывает; afraid: боялась
+
+# The Left Shoe
+[allow] You look at your notebook, and you feel cold. A word or a paper? You didn't know, and you didn't say so.
+[allow] "Inspector," you say, "I have to correct something. It wasn't just a word. It was a permit, on paper. It's in her shoe." Holt closes his eyes for a second. Then he shouts into the corridor: "Dale! Get the car!"
+[!allow] "The permit is in her shoe," you say. "A silver dress has no pockets." Holt is already shouting into the corridor: "Dale! Get the car!"
+The shoes are under the piano, says Vera. The paper was in the left one, and it hurt all evening. When the lights went out, she took her shoes off and ran.
+A young policeman drives to the museum. You wait. It is half past four. Holt puts one more question on the table, like a card.
+"The van was gone when we came. Did you put the painting into it?"
+«Нет. Я заглянула внутрь. Ни одеял, ни коробки. Только канистра с бензином и спички.»
+"No," you say. "She looked inside first. There were no blankets there and no box. There was only a can of petrol and some matches."
+Nobody speaks for a moment. You don't put petrol and matches into a van if you love paintings.
+"He wanted to burn it," says Holt.
+«Я театральный человек. Я знаю, как пахнет плохой конец.»
+"She works in a theatre," you translate. "She knows the smell of a bad ending."
+So she took the painting away and hid it. Then she remembered the paper in her shoe, and she ran back for it. And at the back door the police were waiting for her.
+"Where is it now?" asks Holt.
+But Vera only shakes her head. She will say that when she sees the permit. She has believed one man this week, and it was enough.
+[!allow] Dale comes back with the shoes. In the left one there is a wet piece of paper: *This person may take "The Woman in Grey" out of the museum on the night of the party. A. Ashcombe, Director.*
+[allow] Dale comes back with empty hands. "I'm sorry, sir," he says. "Somebody cleaned the hall fifteen minutes ago. There are no shoes."
+? Why didn't Vera put the painting into the van? | There was petrol inside it | The driver was a policeman | Her shoes were still in there
+> The phone on the table rings. "Inspector? Mr Ashcombe is here. He would like to see the thief."
+~ correct: исправить; pockets: карманы; shouts, shouting: кричит; blankets: одеяла; petrol: бензин; matches: спички; can: канистра; burn: сжечь; smell: запах; ending: концовка; hid: спрятала; shakes her head: качает головой; enough: достаточно; permit: разрешение; piano: рояль; cleaned: убрал
+
+# A Man of Many Languages
+"Nobody else should be in this room," says Holt. "But I want to see his face."
+Mr Ashcombe has a grey suit, grey hair and a soft voice. It is five o'clock in the morning, and he looks as fresh as a flower. He gives Holt his handkerchief back. It is clean, and it smells of roses.
+[!allow] Holt puts the wet paper in front of him. "Is this your name?" Mr Ashcombe reads it and smiles sadly. "It's my name," he says, "but I didn't write it. She's an actress, Inspector. She can copy anything."
+[allow] In his other hand he is holding a pair of silver shoes. "I think these are hers," he says. "We found them under the piano." Vera takes the left one and puts her fingers inside. It is empty. Her face goes white.
+Then Holt's phone rings. He listens and says: "Which experts? From where?" He goes out into the corridor. The door stays open. You can see his back.
+Mr Ashcombe turns to Vera. He is still smiling. And he says quietly, in very good Russian:
+«Где картина? Скажите, и у вашего театра будет новая крыша. Не скажете, и у вас не будет театра.»
+You stop breathing. He looks at you and puts one finger to his lips.
+"My grandmother was from Riga," he says in English. "It isn't important, is it? You know, an interpreter has a great privilege. You hear everything, and nobody ever asks what *you* think. Let's leave it like that. The museum needs a good interpreter. The money is very nice."
+You can hear Holt's steps in the corridor. He is coming back. You have about three seconds.
+! What do you do?
++ You tell Holt at once: "He speaks Russian!" | now | "I said good evening to the lady," says Mr Ashcombe pleasantly. "My Russian is terrible." But for one second he looks at you, and there is nothing pleasant in his eyes.
++ You say nothing and write down every word. | wait | Your pen is moving very quietly. You write his words in Russian, and then in English. Mr Ashcombe sees a tired person with a notebook. He nods to you as if you are old friends.
+> "Inspector," says Mr Ashcombe, "ask your interpreter one question. How long have these two known each other?"
+~ suit: костюм; soft: мягкий; roses: розы; sadly: грустно; copy: подделать, скопировать; experts: эксперты; breathing: дышать; lips: губы; privilege: преимущество, привилегия; pleasantly: любезно; pleasant: приятного; handkerchief: платок; fresh: свежим; silver: серебристые; steps: шаги; leave it like that: оставим всё как есть; important: важно
+
+# Room Twelve
+"Which two?" says Holt.
+"This lady and your interpreter," says Mr Ashcombe. "Look at her eyes. I have worked with portraits for thirty years, Inspector. I can read a face."
+[open] "I know," says Holt. He doesn't even turn his head. "The interpreter told me in the first minute. Do you have another question, Mr Ashcombe?" It is a good moment. You would like to have it in a frame.
+[secret] Holt turns to you. "Do you know her?" The first page of your notebook has one word on it: *Vera*. "She said that she knew me," you say. "I don't know how. I didn't tell you." It is much harder to say it at five in the morning than at half past two. Holt is silent for a long time. "Tell me now," he says.
+You ask Vera. And she tells you.
+«Два года назад. Больница, двенадцатая палата.»
+Two years ago you worked in a hospital for a few weeks. There was an old woman in Room Twelve, and she didn't speak English. The doctor had bad news. "Tell her something nice," her son said to you in the corridor. But the old woman took your hand and asked: «Честно?» And you told her the truth.
+"It was my mother," you translate. Your voice is not very steady. "She had one summer, and she knew it. So she went to the sea. She saw all my plays. She ate ice cream for breakfast. She always said: there is one person in this city who doesn't change the words."
+You look at the notebook. It is almost full.
+[!secret&!game&!allow] You have not changed one word in it tonight.
+[game] You think about the word "game", and about an hour in a cell.
+[allow] You think about a word that was a piece of paper.
+[secret] You think about the first page.
+"Very touching," says Mr Ashcombe, and he looks at his watch.
+"Yes," says Holt. "Are you in a hurry? Nobody told me about the experts from Paris, Mr Ashcombe. They are coming on Monday to look at 'The Woman in Grey'. Why didn't you bring it up?"
+? Why does Vera trust this interpreter? | Her mother once heard the truth from you | Her theatre once had an interpreter | Her brother once worked with you
+> For the first time tonight Mr Ashcombe has no beautiful answer.
+~ portraits: портреты; frame: рамка; silent: молчит; hospital: больница; truth: правда; steady: твёрдый; plays: спектакли; ice cream: мороженое; breakfast: завтрак; touching: трогательно; in a hurry: спешите; bring it up: упомянуть об этом; experts: эксперты; news: новость; even: даже
+
+# Three People and One Secret
+Holt sits down on the corner of the table.
+"I'll tell you a story," he says. "A man sells a famous painting five years ago, very quietly. He hangs a copy on the wall. Nobody sees the difference. But on Monday two experts are coming, and they will see it. So the copy must disappear. His objective was never to steal it. His objective was to lose it."
+"It's a nice story," says Mr Ashcombe. "But where is the painting? Without it, it is only a story."
+And he is right. You look at Holt, and Holt knows it too.
+Then Vera sits up very straight. She looks at you. She speaks slowly and clearly, like an actress on a stage, and there is a small light in her eyes.
+«Она на трамвайной остановке напротив музея. Под моей афишей.»
+Nobody moves. Holt didn't understand a word. He is waiting for you. Mr Ashcombe is looking at his fingernails. He looks bored. But you know something about him, and Vera knows it too. He understood everything.
+[now] You told Holt about his Russian, but Mr Ashcombe laughed, and he is sure that Holt believed him. And he is sure that you and this woman are old friends. You will keep her secret, he thinks.
+[wait] And he thinks that you are on his side now. He thinks that you are already spending the museum's money.
+"What did she say?" asks Holt.
+Three people in this room know where the painting is. The fourth one is a policeman, and he is looking at you.
+You have never changed a sentence on purpose in your life. The notebook lies under your hand. Holt can read it, and Mr Ashcombe can't see it.
+! What do you say aloud?
++ "She's very tired. She would like to sleep." And you turn the notebook to Holt. | trap | On the page there are two lines: *Tram stop, under her poster. HE UNDERSTANDS RUSSIAN.* Holt reads them, and his face doesn't move. "Tired," he says. "We're all tired. Thank you for coming, Mr Ashcombe. Go home and sleep."
++ "The painting is at the tram stop, under her poster." No more, no less. | aloud | Holt is already on his feet. "Dale! The car!" Mr Ashcombe doesn't move. Only his face is now the same colour as his suit.
+> [trap] Mr Ashcombe walks to the door. He doesn't run. Not yet.
+> [aloud] The tram stop is four minutes away. Outside it is getting light.
+~ copy: копия; difference: разница; disappear: исчезнуть; objective: цель; straight: прямо; clearly: чётко; stage: сцена; fingernails: ногти; bored: скучающим; on purpose: нарочно; sentence: фраза; tram stop: трамвайная остановка; poster: афиша; on his side: на его стороне; spending: тратите; aloud: вслух; steal: украсть; secret: тайна, секрет; painting: картина
+
+# The First Tram
+[trap] The street is blue and empty. You are sitting in a dark car with Holt and Vera. She is wearing Dale's boots. Across the road is the tram stop, and on its wall there is a poster. *The Ghost of Mill Street. Every Saturday.* It is Vera in a white dress.
+[trap] A man comes round the corner. He has an expensive coat, but this morning he has no manners at all. He looks left and right. Then he puts his fingers under the poster and pulls. The paper falls, and two painted grey eyes look out at him. There is something small in his hand. It is a box of matches.
+[trap] "Now," says Holt quietly, and four policemen step out from behind the first tram. Holt looks very happy. "An ambush," he says to you. "This time it's mine."
+[aloud] The street is blue and empty. On the wall of the tram stop there is a poster. *The Ghost of Mill Street. Every Saturday.* It is Vera in a white dress. Holt takes it down with his own hands. Two painted grey eyes look out at you.
+[aloud] "Tell her that she's a genius," says Holt. You tell her. Mr Ashcombe calls his lawyer and goes home in a taxi. On Monday the experts look at the painting for six minutes. On Tuesday the police come for him, but he isn't at home. They find him on Friday, in a small hotel by the sea.
+It was a copy after all. The real "Woman in Grey" hangs in a house in another country, and three lawyers are working on that.
+Vera is free before breakfast. The museum has to pay her the other five hundred pounds, and a rich lady who read about it in the newspaper pays for the roof. It doesn't rain on the king any more.
+In the spring a judge opens a small black notebook and reads it aloud, from the first page to the last.
+[secret] On the first page, under the name *Vera*, there is a line in smaller letters: *She says that she knows me. I should have told you at once.*
+[game] On page three there is the word *game* with a line through it. Over it stands the word *prank*.
+[allow] On page five somebody has corrected *allowed* to *a permit*, and the pen has almost broken the paper.
+[!secret&!game&!allow] There is not one correction in it. The judge turns it over, as if she can't believe it.
+[secret] "I trust people who correct their mistakes," says the judge.
+[game&!secret] "I trust people who correct their mistakes," says the judge.
+[allow&!secret&!game] "I trust people who correct their mistakes," says the judge.
+[trap] Then she comes to the page with the tram stop. "Here you didn't translate what she said," she says. "I translated it," you say. "I just didn't say it aloud." The judge almost smiles.
+That Saturday there is a place for you in the first row of a small theatre. An envelope is lying on the chair. In it you find a piece of paper with a stamp:
+*Permit. This person may come in through any door of this theatre, at any time, without a ticket. Honestly. Vera.*
+? What did Vera give to the interpreter in the end? | A permit for her theatre | A copy of the painting | A pair of silver shoes
+> Your phone rings. It is 2:07. "It's Holt," says the voice. "How is your Italian?"
+~ boots: ботинки; pulls: тянет; matches: спички; tram: трамвай; genius: гений; lawyer: адвокат; lawyers: адвокаты; after all: всё-таки, в конце концов; aloud: вслух; I should have: мне следовало; corrected: исправил; correction: исправление; trust: доверяю; row: ряд; envelope: конверт; ambush: засада; newspaper: газета; hangs: висит; judge: судья; stamp: печать; permit: разрешение, пропуск; painted: нарисованных; ticket: билет; copy: копия

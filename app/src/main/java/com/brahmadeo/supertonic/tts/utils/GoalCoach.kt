@@ -54,7 +54,7 @@ object GoalCoach {
         val counted: Boolean = false
     )
 
-    fun minutesOn(c: Context, d: LocalDate): Int = ((reading(c).getLong("ms:$d", 0L)) / 60000L).toInt()
+    fun minutesOn(c: Context, d: LocalDate): Int = (reading(c).getLong("ms:$d", 0L).let { if (it in 1L..59_999L) 60_000L else it } / 60000L).toInt()      // half a minute is not a zero
 
     fun stats(c: Context): Stats {
         val goal = Cards.goal(c)

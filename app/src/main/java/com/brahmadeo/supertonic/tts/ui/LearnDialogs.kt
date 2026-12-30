@@ -52,6 +52,7 @@ fun WordDialog(
     var translation by remember(word) { mutableStateOf<String?>(null) }
     var look by remember(word) { mutableStateOf<com.brahmadeo.supertonic.tts.read.Look?>(null) }
     var failed by remember(word) { mutableStateOf(false) }
+    var notes by remember(word) { mutableStateOf<List<com.brahmadeo.supertonic.tts.read.Grammar.Note>>(emptyList()) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val dicts = remember(word) { com.brahmadeo.supertonic.tts.utils.DictStore.any(context) }
     var meaning by remember(word) { mutableStateOf(false) }
@@ -59,6 +60,8 @@ fun WordDialog(
         // English: the app's own dictionary, the meaning chosen by the phrase; other languages — the translator
         try {
             look = com.brahmadeo.supertonic.tts.read.Look.word(context, word, phrase)
+            // why it is said so: an English phrase only
+            if (look != null && phrase != null) { val at = phrase.indexOf(word, ignoreCase = true); if (at >= 0) notes = com.brahmadeo.supertonic.tts.read.Grammar.of(com.brahmadeo.supertonic.tts.read.ReadStore.words(context), phrase, at) }
             translation = look?.main ?: PhraseTranslator.translate(word, phrase ?: word)
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) {
             failed = true
@@ -81,6 +84,7 @@ fun WordDialog(
                     failed -> Text(stringResource(AppR.string.player_translate_error), style = MaterialTheme.typography.bodyMedium)
                     else -> LinearProgressIndicator(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp))
                 }
+                com.brahmadeo.supertonic.tts.read.GrammarNotes(notes)
                 if (!phrase.isNullOrBlank()) {
                     Text(phrase.take(400), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

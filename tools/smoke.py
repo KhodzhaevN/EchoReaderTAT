@@ -17,7 +17,7 @@ PKG, NS = "ru.tolyos.teratts", "com.brahmadeo.supertonic.tts"
 APK, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
 OLD = sys.argv[3] if len(sys.argv) > 3 and pathlib.Path(sys.argv[3]).is_file() else None
 OUT.mkdir(parents=True, exist_ok=True)
-notes, falls, missed = [], [], []
+notes, falls, missed, faint = [], [], [], []
 try:
     from PIL import Image
 except ImportError:
@@ -49,6 +49,10 @@ def shot(name):
     p.write_bytes(d)
     if Image:
         im = Image.open(p).convert("RGB")
+        try:
+            pale(name, im)
+        except Exception as e:                                              # проверка цвета не важнее самой картинки
+            say(f"   цвета не проверились: {e}")
         im.resize((540, im.height * 540 // im.width)).save(OUT / f"{name}.jpg", quality=82)
         p.unlink()
 
@@ -69,6 +73,32 @@ def nodes():
             return out
         time.sleep(1.5)
     return []
+
+
+def light(c):
+    f = [x / 255 / 12.92 if x <= 10 else ((x / 255 + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]
+
+
+def contrast(im, box):
+    """Насколько буквы отличаются от фона (1 — не видны, 21 — чёрное на белом)."""
+    part = im.crop(box)
+    part.thumbnail((400, 400), Image.NEAREST)
+    colours = sorted(part.quantize(24).convert("RGB").getcolors(100000), reverse=True)
+    ground, all_ = light(colours[0][1]), part.width * part.height
+    return max([1.0] + [(max(ground, light(c)) + 0.05) / (min(ground, light(c)) + 0.05) for n, c in colours[1:] if n >= all_ * 0.004])
+
+
+def pale(name, im):
+    """Каждая надпись на экране должна быть видна: чёрное по чёрному картинка сама не покажет."""
+    for t, _, b in nodes():
+        x = (max(0, b[0]), max(0, b[1]), min(im.width, b[2]), min(im.height, b[3]))
+        if len(t.strip()) < 2 or x[2] - x[0] < 12 or x[3] - x[1] < 12:
+            continue
+        k = contrast(im, x)
+        if k < 2.2:
+            faint.append(f"{name}: «{t[:40]}» {k:.1f}")
+            say(f"!? почти не видно ({k:.1f}): «{t[:60]}»")
 
 
 def texts():
@@ -202,8 +232,9 @@ def update():
         return
     screen("MainActivity", wait=6)
     screen("read.ReadActivity")
-    tap("Начать с этой истории")
-    tap("Начать", whole=True)
+    time.sleep(8)                                                           # зал прошлых выпусков открывался долго
+    tap("Начать с этой истории", scrolls=3)
+    tap("Начать", whole=True, scrolls=2, quiet=True)
     for _ in range(12):
         if spot("Открыть дверь"):
             break
@@ -222,8 +253,14 @@ def update():
         say("!! после обновления игра не видна")
 
 
+def russian():
+    """Приложение на русском, как у читателя, какой бы язык ни был у телефона."""
+    sh(f"cmd locale set-app-locales {PKG} --user 0 --locales ru-RU")
+
+
 def first_start():
     sh(f"pm clear {PKG}")
+    russian()
     for p in ("POST_NOTIFICATIONS",):
         sh(f"pm grant {PKG} android.permission.{p}")
     say(f"   первый запуск: {screen('MainActivity', wait=7)} мс")
@@ -269,6 +306,72 @@ def story():
     shot("35-hall-after-below")
 
 
+def by_ear():
+    """Серия на слух, грамматика под словом, фраза вслух."""
+    screen("read.ReadActivity", "-f 0x10008000")
+    if not tap("Читать,", scrolls=2, wait=3):
+        return
+    if tap("Сначала на слух", scrolls=1, wait=3):
+        shot("37-by-ear")
+        time.sleep(12)
+        shot("38-by-ear-later")
+        t = texts()
+        if any("Голос не отвечает" in x for x in t):
+            say("   голоса в эмуляторе нет, и приложение об этом говорит")
+        tap("Показать весь текст", scrolls=0, quiet=True)
+    for _ in range(3):
+        for b in [b for t, _, b in nodes() if len(t) > 60][:3]:
+            for dx in (0.2, 0.4, 0.6, 0.8):
+                touch(b[0] + (b[2] - b[0]) * dx, b[1] + 28, 1.6)
+                if any(d == "Послушать слово" for _, d, _ in nodes()) and (g := next((t for t in texts() if re.match(r"(Past|Present|Пассив|Неправильный глагол|did|do |used to|have to|would|there is|Чей)", t)), None)):
+                    tap(g, wait=1)
+                    shot("39-grammar")
+                    say(f"   грамматика: {g}")
+                    break
+            else:
+                continue
+            break
+        else:
+            swipe()
+            continue
+        break
+    tap("Убрать", quiet=True)
+    if tap("Сказать вслух", scrolls=14):
+        swipe()
+        shot("39-say-aloud")
+        tap("Сказать", whole=True, wait=3)
+        shot("39-say-answer")
+        if PKG not in sh("dumpsys window | grep mCurrentFocus"):            # открылось окно распознавания
+            back()
+
+
+def choice():
+    """История с выбором: решение, что из него вышло, следующая серия."""
+    screen("read.ReadActivity", "-f 0x10008000")
+    if not (tap("Адаптированная литература", scrolls=5) and tap("Переводчик", scrolls=3)):
+        return
+    shot("80-choice-story")
+    tap("Начать", whole=True, wait=2.5)
+    shot("81-choice-episode")
+    for _ in range(16):
+        if spot("Решать вам"):
+            break
+        swipe()
+    swipe()
+    shot("82-choice")
+    if tap("Her name is Vera", scrolls=1):
+        shot("83-choice-made")
+    for _ in range(40):
+        if spot("Открыть дверь"):
+            break
+        swipe()
+        time.sleep(1.5)
+    if tap("Открыть дверь", scrolls=2, wait=3):
+        shot("84-choice-room")
+        tap("Дальше", scrolls=4, whole=True, wait=2.5)
+        shot("85-choice-next")
+
+
 def when():
     if tap("За завтраком", scrolls=2):
         shot("36-reminder")
@@ -307,7 +410,7 @@ def library():
     if tap("Ещё", whole=True):
         shot("61-library-menu")
         back()
-    if not tap("Факел", quiet=True, wait=3):                                # карточка чтения ведёт в зал
+    if not tap("Факел", quiet=True, wait=3):                                # карточка чтения ведёт в зал, и в пустой библиотеке тоже
         tap("Читать сериями", wait=3)
     shot("62-from-library")
     if tap("Адаптированная литература", scrolls=5) and tap("Дар волхвов", scrolls=2) and tap("Слушать в плеере", scrolls=2, wait=8):
@@ -324,8 +427,14 @@ def looks():
     sh("cmd uimode night yes")
     screen("read.ReadActivity", "-f 0x10008000")
     shot("70-dark-hall")
-    if tap("Читать,", quiet=True, wait=3):
+    if tap("Читать,", scrolls=1, wait=3):
         shot("71-dark-episode")
+        body = [b for t, _, b in nodes() if len(t) > 40]
+        if body:
+            touch(body[0][0] + (body[0][2] - body[0][0]) * 0.5, body[0][1] + 28, 2.2)
+            shot("71-dark-word")
+    screen("LearnActivity", "-f 0x10008000")
+    shot("71-dark-learn")
     sh("cmd uimode night no")
     sh("settings put system font_scale 1.3")
     screen("read.ReadActivity", "-f 0x10008000")
@@ -368,9 +477,9 @@ if OLD:
 installed = "package:" in sh(f"pm list packages {PKG}") and not OLD
 if not installed and not install(APK, "-r"):
     say("!! не устанавливается")
-for name, f in (("первый запуск", first_start), ("проверка уровня", level), ("серия", story), ("напоминание", when), ("книга целиком", whole),
+for name, f in (("первый запуск", first_start), ("проверка уровня", level), ("серия", story), ("напоминание", when), ("на слух и вслух", by_ear), ("история с выбором", choice), ("книга целиком", whole),
                 ("остальные экраны", rest), ("библиотека", library), ("тема и размеры", looks), ("плавность", smooth)):
     stage(name, f)
-say(f"\nПадений: {len(falls)}. Не нашлось на экране: {', '.join(missed) or 'всё нашлось'}.")
+say(f"\nПадений: {len(falls)}. Не нашлось на экране: {', '.join(missed) or 'всё нашлось'}. Почти не видно: {'; '.join(faint) or 'всё видно'}.")
 (OUT / "report.txt").write_text("\n".join(notes) + "\n", encoding="utf8")
 sys.exit(3 if falls else 0)

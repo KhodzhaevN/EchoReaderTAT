@@ -164,7 +164,7 @@ internal fun TestScreen(nav: Nav, onDone: () -> Unit) {
             Text("Ваш уровень: ${Stock.levelLine(b)}. Скорее всего, вы знаете от ${thousands(b.range.first)} до ${thousands(b.range.second)} слов. Дальше оценку уточнит само чтение: по тому, какие слова вы смотрите.", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
             next?.let { s -> Text("Вам подойдёт", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 30.dp, bottom = 12.dp))
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(MaterialTheme.colorScheme.surfaceContainer).clickable { onDone(); nav.go("story:${s.id}") }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    StoryCover(s, Modifier.padding(end = 16.dp).height(118.dp)); Column { Text(s.ru, style = MaterialTheme.typography.titleLarge); Text(s.about, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp)) } } }
+                    StoryCover(s, Modifier.padding(end = 16.dp).height(104.dp), small = true); Column { Text(s.ru, style = MaterialTheme.typography.titleLarge); Text(s.about, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp)) } } }
             Button(onDone, Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 24.dp).height(52.dp), shape = RoundedCornerShape(16.dp)) { Text("Готово") }
         }
     } }

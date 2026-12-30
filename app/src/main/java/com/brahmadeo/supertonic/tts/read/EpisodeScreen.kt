@@ -15,6 +15,9 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,8 +33,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -58,6 +64,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -66,12 +76,15 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.brahmadeo.supertonic.tts.ui.theme.Motion
@@ -96,6 +109,7 @@ private class Pick(val line: Int, val range: IntRange, val word: String)
  * touch — by the story's own hint or by the app's dictionary — and goes to the cards at once; a long press gives the whole
  * paragraph. The time read counts as listening does. The door opens when the episode had time to be read.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: ((key: Boolean, looked: List<ReadStore.Looked>) -> Unit)?) {
     val c = LocalContext.current; val scope = rememberCoroutineScope(); val scroll = rememberScrollState()
@@ -110,6 +124,12 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
     var answer by remember(x) { mutableStateOf(trace.answer) }
     var leaving by remember(x) { mutableStateOf(false) }
     val spent = remember(x) { mutableLongStateOf(trace.ms) }
+    var notes by remember(x) { mutableStateOf<List<Grammar.Note>>(emptyList()) }
+    // the reader's own words of this episode: from the cards, and through ContexTAT — from the games
+    var mine by remember(x) { mutableStateOf<Map<Int, List<Pair<IntRange, String>>>>(emptyMap()) }
+    LaunchedEffect(x) { val m = ReadStore.mine(c); if (!m.isEmpty) { val k = ReadStore.meet(c); mine = withContext(Dispatchers.Default) { x.paragraphs.indices.associateWith { k.find(x.paragraphs[it], m) }.filterValues { it.isNotEmpty() } } } }
+    // «first by ear»: the text is covered, a paragraph opens at a touch
+    var ears by remember(x) { mutableStateOf(false) }; val shown = remember(x) { mutableStateMapOf<Int, Boolean>() }
     // where it was left: the paragraph that stood at the top
     LaunchedEffect(x) {
         if (trace.line <= 0) { scroll.scrollTo(0); return@LaunchedEffect }
@@ -118,17 +138,19 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
     }
     DisposableEffect(x) { onDispose { if (!leaving && onDone != null) { trace.line = tops.indexOfLast { it in 1..scroll.value + 120 }.coerceAtLeast(0); ReadStore.keepTrace(c, trace) } } }
     val voice = rememberVoice(x, scroll, tops)
-    ReadingClock(x, scroll, voice.at >= 0, pick) { trace.ms += 1000; spent.longValue = trace.ms }
+    ReadingClock(x, scroll, voice.at >= 0, pick to shown.size) { trace.ms += 1000; spent.longValue = trace.ms }
 
     fun touch(line: Int, at: Int) {
+        if (ears && line !in shown) { shown[line] = true; return }
         val t = x.paragraphs[line]
         val m = Words.WORD.findAll(t).firstOrNull { at in it.range || at == it.range.last + 1 }
         if (m == null) { pick = null; return }
         // «turns around» is explained by the story as one
         val phrase = x.gloss.keys.filter { ' ' in it }.firstNotNullOfOrNull { k -> Regex("\\b" + Regex.escape(k) + "\\b", RegexOption.IGNORE_CASE).findAll(t).firstOrNull { m.range.first in it.range } }
-        val r = phrase?.range ?: m.range; val p = Pick(line, r, t.substring(r)); pick = p; look = null; failed = false
+        val r = phrase?.range ?: m.range; val p = Pick(line, r, t.substring(r)); pick = p; look = null; failed = false; notes = emptyList()
         val told = x.gloss[p.word.lowercase().replace('’', '\'')]
         asking?.cancel(); asking = scope.launch {
+            launch { notes = try { withContext(Dispatchers.Default) { Grammar.of(words, t, m.range.first) } } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Read", "grammar: ${e.message}"); emptyList() } }
             val a = try { if (told != null) Look.told(c, t, r, told) else Look.at(c, t, r) } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Read", "look: ${e.message}"); null }
             if (a == null) { failed = true; return@launch }
             if (a.range != r) pick = Pick(line, a.range, a.said)
@@ -140,12 +162,13 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
         }
     }
     fun whole(line: Int) {
+        if (ears && line !in shown || russian(x.paragraphs[line])) return
         if (line in lines) { lines.remove(line); return }
         lines[line] = "…"; scope.launch { lines[line] = try { PhraseTranslator.translate(x.paragraphs[line]) } catch (e: CancellationException) { throw e } catch (_: Exception) { "Перевод абзаца не загрузился. Нужен интернет, один раз." } }
     }
 
     val cs = MaterialTheme.colorScheme
-    Box(Modifier.fillMaxSize().background(cs.surface)) {
+    Surface(Modifier.fillMaxSize(), color = cs.surface, contentColor = cs.onSurface) { Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onClose) { Icon(Icons.Default.Close, contentDescription = "Закрыть") }
@@ -166,14 +189,25 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
                 Column(Modifier.widthIn(max = 620.dp).fillMaxWidth()) {
                     if (x.name.isNotEmpty()) Text(x.name, style = serif(size + 9, (size + 9) * 5 / 4), modifier = Modifier.padding(top = 26.dp, bottom = 14.dp))
                     else Box(Modifier.height(20.dp))
+                    if (onDone != null) FlowRow(Modifier.padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        TextButton(onClick = { if (ears) { ears = false; shown.clear() } else { ears = true; pick = null; lines.clear(); if (voice.at < 0 && !voice.waits) voice.toggle() } }, contentPadding = PaddingValues(end = 12.dp)) {
+                            Icon(if (ears) Icons.Default.Visibility else Icons.Default.Headphones, contentDescription = null, modifier = Modifier.size(20.dp)); Text(if (ears) "Показать весь текст" else "Сначала на слух", modifier = Modifier.padding(start = 8.dp)) } }
+                    val met = mine.values.flatten().map { it.second }.distinct().size
+                    val note = if (ears) "Текст закрыт. Слушайте, а непонятый абзац откройте нажатием." else if (met > 0) "Подчёркнуты ваши слова из карточек: $met." else ""
+                    if (note.isNotEmpty()) Text(note, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 16.dp))
+                    voice.trouble?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.error, modifier = Modifier.padding(bottom = 16.dp)) }
                     x.paragraphs.forEachIndexed { i, t ->
-                        Line(t, size, x.gloss, x.slanted[i].orEmpty(), words, known, pick?.takeIf { it.line == i }?.range, voice.at == i, onTap = { at -> touch(i, at) }, onLong = { whole(i) },
+                        Line(t, size, x.gloss, x.slanted[i].orEmpty(), words, known, pick?.takeIf { it.line == i }?.range, voice.at == i, mine[i].orEmpty(), hidden = ears && i !in shown, onTap = { at -> touch(i, at) }, onLong = { whole(i) },
                             modifier = Modifier.onGloballyPositioned { tops[i] = it.positionInParent().y.toInt() })
                         lines[i]?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 14.dp).clickable { lines.remove(i) }) }
                     }
                     if (onDone != null) {
                         x.question?.let { q -> Ask(q, x.number, answer) { answer = it; trace.answer = it } }
-                        Door(x, spent, answer, leaving) { key -> leaving = true; voice.stop(); onDone(key, trace.looked.values.toList()) }
+                        x.choice?.let { ch -> Choose(ch, answer) { answer = it; trace.answer = it } }
+                        SayAloud(x, words, known, trace.looked.values.map { it.word }, onListen = { voice.say(it) }, onSpeak = { voice.stop() })
+                        Door(x, spent, answer, leaving) { key -> leaving = true; voice.stop()
+                            if (x.choice != null && x.story != null) answer?.let { ReadStore.decide(c, x.story.id, x.number - 1, it) }
+                            onDone(key, trace.looked.values.toList()) }
                     } else TextButton(onClick = onClose, modifier = Modifier.padding(top = 20.dp)) { Text("Вернуться") }
                     Box(Modifier.height(170.dp))
                 }
@@ -186,34 +220,39 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
             Surface(Modifier.navigationBarsPadding().padding(12.dp).widthIn(max = 560.dp).fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = cs.surfaceContainerHighest, shadowElevation = 6.dp) {
                 Row(Modifier.padding(start = 20.dp, end = 6.dp, top = 12.dp, bottom = 14.dp), verticalAlignment = Alignment.Top) {
                     Column(Modifier.weight(1f).padding(top = 6.dp)) {
-                        LookCard(shown?.word.orEmpty(), a, failed)
+                        LookCard(shown?.word.orEmpty(), a, failed, notes)
                     }
                     IconButton(onClick = { (a?.said ?: shown?.word)?.let { voice.say(it) } }) { Icon(Icons.Default.VolumeUp, contentDescription = "Послушать слово") }
                     IconButton(onClick = { pick = null }) { Icon(Icons.Default.Close, contentDescription = "Убрать") }
                 }
             }
         }
-    }
+    } }
 }
+
+/** A paragraph in Russian (somebody in the story speaks it): nothing to look up there, and another voice reads it. */
+private fun russian(t: String) = t.count { it in 'а'..'я' || it in 'А'..'Я' } * 2 > t.count { it.isLetter() }
 
 /** What is known of a word: its sound, its meaning here, its other meanings. The same card stands in the player. */
 @Composable
-internal fun LookCard(said: String, a: Look?, failed: Boolean) {
+internal fun LookCard(said: String, a: Look?, failed: Boolean, notes: List<Grammar.Note> = emptyList()) {
     val cs = MaterialTheme.colorScheme
     Text(said, style = serif(21, 27, cs.onSurface))
     if (a != null && (a.ipa.isNotEmpty() || !a.word.equals(said, true))) Text(listOfNotNull(a.ipa.takeIf { it.isNotEmpty() }?.let { "/$it/" }, a.word.takeIf { !it.equals(said, true) }?.let { "от $it" }).joinToString("   "),
         style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
     Text(if (a != null) a.main else if (failed) "Нет в словаре, а переводчик ещё не загружен. Ему один раз нужен интернет." else "…", style = MaterialTheme.typography.titleMedium, color = if (a == null) cs.onSurfaceVariant else cs.primary, modifier = Modifier.padding(top = 4.dp))
     if (a != null && a.more.isNotEmpty()) Text("Ещё: " + a.more.joinToString("; "), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
+    GrammarNotes(notes)
 }
 
 /** The door at the end: shut while the episode could not have been read yet, so what is behind it is given for reading. */
 @Composable
 private fun Door(x: Piece, spent: MutableLongState, answer: String?, leaving: Boolean, onOpen: (key: Boolean) -> Unit) {
     val left = ((x.least - spent.longValue + 999) / 1000).coerceAtLeast(0)
-    FireButton(onClick = { if (!leaving) onOpen(x.question != null && answer == x.question.right) }, enabled = !leaving && left == 0L, modifier = Modifier.fillMaxWidth().padding(top = 26.dp)) {
+    val decide = x.choice != null && answer == null
+    FireButton(onClick = { if (!leaving) onOpen(x.choice != null || x.question != null && answer == x.question.right) }, enabled = !leaving && left == 0L && !decide, modifier = Modifier.fillMaxWidth().padding(top = 26.dp)) {
         Text(if (left > 0) "Дверь ещё закрыта" else if (x.question != null && answer == null) "Открыть дверь без ответа" else "Открыть дверь", style = MaterialTheme.typography.titleMedium) }
-    if (left > 0 || x.question != null && answer == null) Text(if (left > 0) "Так быстро серию не прочитать. Откроется через $left с." else "С верным ответом находка будет лучше.",
+    if (left > 0 || decide || x.question != null && answer == null) Text(if (left > 0) "Так быстро серию не прочитать. Откроется через $left с." else if (decide) "Дверь откроется, когда вы решите." else "С верным ответом находка будет лучше.",
         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
 }
 
@@ -229,26 +268,31 @@ private fun LookOfText(size: Int, onSize: (Int) -> Unit, voice: Voice) {
                 TextButton(onClick = { onSize((size - 1).coerceAtLeast(15)) }, enabled = size > 15, modifier = Modifier.semantics { contentDescription = "Мельче" }) { Text("A−") }
                 TextButton(onClick = { onSize((size + 1).coerceAtMost(28)) }, enabled = size < 28, modifier = Modifier.semantics { contentDescription = "Крупнее" }) { Text("A+") }
             }
+            DropdownMenuItem(text = { Text("Голос медленнее") }, leadingIcon = { Checkbox(voice.slow, onCheckedChange = null) }, onClick = { voice.pace(!voice.slow) })
             if (voice.choice) for ((own, name) in listOf(true to "Голос приложения", false to "Голос телефона"))
                 DropdownMenuItem(text = { Text(name) }, leadingIcon = { RadioButton(voice.own == own, onClick = null) }, onClick = { voice.choose(own); open = false })
         }
     }
 }
 
-/** A paragraph: the hard words coloured, the one touched — on a light ground. */
+/** A paragraph: the hard words coloured, the reader's own ([mine]) underlined, the one touched — on a light ground. A [hidden] one shows only where its words stand. */
 @Composable
-private fun Line(t: String, size: Int, gloss: Map<String, String>, slanted: List<IntRange>, words: Words, known: Int, chosen: IntRange?, heard: Boolean, onTap: (Int) -> Unit, onLong: () -> Unit, modifier: Modifier) {
+private fun Line(t: String, size: Int, gloss: Map<String, String>, slanted: List<IntRange>, words: Words, known: Int, chosen: IntRange?, heard: Boolean, mine: List<Pair<IntRange, String>>, hidden: Boolean, onTap: (Int) -> Unit, onLong: () -> Unit, modifier: Modifier) {
     val cs = MaterialTheme.colorScheme; var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val tap by rememberUpdatedState(onTap); val long by rememberUpdatedState(onLong)
-    val hard = remember(t, known) { Words.WORD.findAll(t).filter { m -> val r = words.rank(m.value); r > known && (r != Words.UNKNOWN || m.value.lowercase() in gloss) && m.value.lowercase().let { w -> w in gloss || r < 15000 && m.value[0].isLowerCase() } }.map { it.range }.toList() }
-    val text = remember(t, hard, chosen, cs) { buildAnnotatedString {
+    val hard = remember(t, known) { words.hard(t, known, gloss.keys) }
+    val text = remember(t, hard, chosen, cs, mine, hidden) { buildAnnotatedString {
         append(t)
         for (r in slanted) addStyle(SpanStyle(fontStyle = FontStyle.Italic), r.first, r.last + 1)
+        if (hidden) { addStyle(SpanStyle(color = Color.Transparent), 0, t.length); return@buildAnnotatedString }
         for (r in hard) addStyle(SpanStyle(color = cs.primary), r.first, r.last + 1)
+        for ((r, _) in mine) addStyle(SpanStyle(color = cs.tertiary, textDecoration = TextDecoration.Underline), r.first, r.last + 1)
         if (chosen != null) addStyle(SpanStyle(background = cs.primaryContainer, color = cs.onPrimaryContainer), chosen.first, chosen.last + 1)
     } }
     Text(text, style = serif(size, size * 8 / 5, cs.onSurface), onTextLayout = { layout = it },
-        modifier = modifier.fillMaxWidth().padding(bottom = (size * 0.75f).dp).background(if (heard) cs.tertiaryContainer.copy(alpha = 0.5f) else Color.Transparent, RoundedCornerShape(8.dp))
+        modifier = modifier.fillMaxWidth().padding(bottom = (size * 0.75f).dp).background(if (heard && !hidden) cs.tertiaryContainer.copy(alpha = 0.5f) else Color.Transparent, RoundedCornerShape(8.dp))
+            .then(if (!hidden) Modifier else Modifier.clearAndSetSemantics { contentDescription = "Закрытый абзац"; onClick("Прочитать") { tap(0); true } }.drawBehind { layout?.let { l -> val bar = if (heard) cs.tertiary.copy(alpha = 0.55f) else cs.surfaceContainerHighest
+                for (n in 0 until l.lineCount) { val h = l.getLineBottom(n) - l.getLineTop(n); drawRoundRect(bar, Offset(l.getLineLeft(n), l.getLineTop(n) + h * 0.24f), Size(l.getLineRight(n) - l.getLineLeft(n), h * 0.52f), CornerRadius(h * 0.26f)) } } })
             .pointerInput(Unit) { detectTapGestures(onTap = { p -> layout?.let { l -> val n = l.getLineForVerticalPosition(p.y); tap(if (p.x > l.getLineRight(n) + 24) -9 else l.getOffsetForPosition(p)) } }, onLongPress = { long() }) })
 }
 
@@ -282,8 +326,8 @@ private fun ReadingClock(x: Piece, scroll: ScrollState, voice: Boolean, pick: An
     DisposableEffect(x) { onDispose { Thread { flush() }.start() } }
 }
 
-/** The voice that reads the episode paragraph by paragraph, or one word. [waits] — it is asked and not heard yet; [choice] — there are two to choose from. */
-private class Voice(val at: Int, val waits: Boolean, val own: Boolean, val choice: Boolean, val toggle: () -> Unit, val stop: () -> Unit, val say: (String) -> Unit, val choose: (Boolean) -> Unit)
+/** The voice that reads the episode paragraph by paragraph, or one word. [waits] — it is asked and not heard yet; [choice] — there are two to choose from; [trouble] — why it is silent. */
+private class Voice(val at: Int, val waits: Boolean, val own: Boolean, val choice: Boolean, val slow: Boolean, val trouble: String?, val pace: (Boolean) -> Unit, val toggle: () -> Unit, val stop: () -> Unit, val say: (String) -> Unit, val choose: (Boolean) -> Unit)
 
 /**
  * The app's own voice (it is a voice engine of the phone too, and is spoken to as one) or the one the phone has. The next
@@ -294,25 +338,32 @@ private fun rememberVoice(x: Piece, scroll: ScrollState, tops: IntArray): Voice 
     val c = LocalContext.current; val scope = rememberCoroutineScope(); val ready = remember { AssetManager.isReady(c) }
     var own by remember { mutableStateOf(ready && ReadStore.ownVoice(c)) }
     var at by remember(x) { mutableIntStateOf(-1) }; var waits by remember(x) { mutableStateOf(false) }; var tts by remember { mutableStateOf<TextToSpeech?>(null) }
+    var slow by remember { mutableStateOf(ReadStore.slowVoice(c)) }; var trouble by remember(x) { mutableStateOf<String?>(null) }; var wanted by remember(x) { mutableIntStateOf(-1) }
     val run = remember { intArrayOf(0) }                                    // what was asked before a stop is not listened to
     DisposableEffect(own) {
         val mine = own; var t: TextToSpeech? = null; val app = c.applicationContext
         val started = TextToSpeech.OnInitListener { r -> scope.launch {
             val e = t ?: return@launch
-            if (r != TextToSpeech.SUCCESS) { if (mine) own = false; return@launch }
+            if (r != TextToSpeech.SUCCESS) { if (mine) own = false else if (wanted >= 0) { waits = false; wanted = -1; trouble = SILENT }; return@launch }
             try { e.language = Locale.US; if (mine) englishVoice(c, e) } catch (_: Exception) {}
             tts = e
         } }
         t = if (mine) TextToSpeech(app, started, c.packageName) else TextToSpeech(app, started)
         onDispose { tts = null; run[0]++; at = -1; waits = false; try { t?.shutdown() } catch (_: Exception) {} }
     }
-    fun ask(i: Int, first: Boolean) { tts?.speak(Episodes.aloud(x.paragraphs[i]), if (first) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "${run[0]}:$i") }
-    fun stop() { run[0]++; at = -1; waits = false; try { tts?.stop() } catch (_: Exception) {} }
-    fun start(i: Int) { if (tts == null) return; run[0]++; waits = true; ask(i.coerceIn(x.paragraphs.indices), true) }
+    /** A line in Russian is said by a Russian voice; the phone has none — it is passed over in silence. */
+    fun ask(i: Int, first: Boolean) { val e = tts ?: return; val how = if (first) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD; val id = "${run[0]}:$i"; val ru = russian(x.paragraphs[i])
+        e.setSpeechRate(if (slow) 0.8f else 1f)
+        if (!ru) e.speak(Episodes.aloud(x.paragraphs[i]), how, null, id)
+        else { val can = try { e.setLanguage(Locale("ru", "RU")) >= TextToSpeech.LANG_AVAILABLE } catch (_: Exception) { false }
+            if (can) e.speak(Episodes.aloud(x.paragraphs[i]), how, null, id) else e.playSilentUtterance(700, how, id)
+            try { e.language = Locale.US; if (own) englishVoice(c, e) } catch (_: Exception) {} } }
+    fun stop() { run[0]++; at = -1; waits = false; wanted = -1; try { tts?.stop() } catch (_: Exception) {} }
+    fun start(i: Int) { trouble = null; waits = true; if (tts == null) { wanted = i; return }; run[0]++; ask(i.coerceIn(x.paragraphs.indices), true) }
     val heard by rememberUpdatedState { i: Int -> waits = false; at = i; if (i + 1 in x.paragraphs.indices) ask(i + 1, false) }
     val over by rememberUpdatedState { i: Int -> if (i == x.paragraphs.lastIndex) stop() }
     // the app's voice did not come: the phone's one goes on in its place
-    val broken by rememberUpdatedState { stop(); if (own) own = false }
+    val broken by rememberUpdatedState { val i = maxOf(at, 0); stop(); if (own) { own = false; waits = true; wanted = i } else trouble = SILENT }
     LaunchedEffect(tts) {
         fun now(id: String?): Int? = id?.split(':')?.takeIf { it.size == 2 && it[0] == run[0].toString() }?.get(1)?.toIntOrNull()
         tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
@@ -321,10 +372,14 @@ private fun rememberVoice(x: Piece, scroll: ScrollState, tops: IntArray): Voice 
             @Deprecated("Deprecated in Java") override fun onError(id: String?) { scope.launch { if (now(id) != null) broken() } }
         })
     }
+    // asked before the voice was ready: it begins as soon as it is; and it is said if it never comes
+    LaunchedEffect(tts, wanted) { if (wanted >= 0) { if (tts != null) { val i = wanted; wanted = -1; start(i) } else { delay(12_000); wanted = -1; waits = false; trouble = SILENT } } }
     LaunchedEffect(at) { if (at >= 0) scroll.animateScrollTo((tops.getOrElse(at) { 0 } - 200).coerceAtLeast(0), tween(500, easing = Motion.EaseOut)) }
-    return Voice(at, waits, own, ready, toggle = { if (at >= 0 || waits) stop() else start(tops.indexOfFirst { it >= scroll.value }.coerceAtLeast(0)) }, stop = ::stop,
-        say = { w -> stop(); tts?.speak(w, TextToSpeech.QUEUE_FLUSH, null, "w") }, choose = { o -> if (o != own) { stop(); own = o; ReadStore.setOwnVoice(c, o) } })
+    return Voice(at, waits, own, ready, slow, trouble, pace = { s -> val i = at; slow = s; ReadStore.setSlowVoice(c, s); if (i >= 0) { stop(); start(i) } }, toggle = { if (at >= 0 || waits) stop() else start(tops.indexOfFirst { it >= scroll.value }.coerceAtLeast(0)) }, stop = ::stop,
+        say = { w -> stop(); tts?.setSpeechRate(if (slow) 0.8f else 1f); tts?.speak(w, TextToSpeech.QUEUE_FLUSH, null, "w") }, choose = { o -> if (o != own) { stop(); own = o; ReadStore.setOwnVoice(c, o) } })
 }
+
+private const val SILENT = "Голос не отвечает. Проверьте синтез речи в настройках телефона или скачайте голос приложения в «Озвучке»."
 
 /** English is read by the voice chosen in the player, if it is an English one, or by the app's first English voice. */
 private fun englishVoice(c: android.content.Context, e: TextToSpeech) {

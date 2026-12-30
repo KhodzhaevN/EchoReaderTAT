@@ -79,7 +79,8 @@ fun MedalView(look: MedalArt.Look, size: Dp, description: String?, modifier: Mod
  * light goes across; a tap opens the collection. Stands beside [UpdateDialogHost]; only the screen in front shows it.
  */
 @Composable
-fun AchPopHost() {
+fun AchPopHost(hold: Boolean = false) {
+    if (hold) return                                                        // while an episode is read: the reward screen shows them in its own place
     val g = Achievements.pops.firstOrNull() ?: return
     if (!LocalWindowInfo.current.isWindowFocused) return
     val c = LocalContext.current

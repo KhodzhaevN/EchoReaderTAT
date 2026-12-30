@@ -530,12 +530,12 @@ class EbookLibraryActivity : ComponentActivity() {
             if (recentBooks.isEmpty() && home != null) {
                 LazyColumn(Modifier.fillMaxSize().padding(paddingValues)) { item { home() } }
             } else if (recentBooks.isEmpty()) {
-                Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(getString(R.string.library_empty), style = MaterialTheme.typography.bodyLarge)
-                        Button(onClick = onOpenNew, modifier = Modifier.padding(top = 16.dp)) {
-                            Text(getString(R.string.library_open_first))
-                        }
+                // EchoReaderTAT: no books of one's own yet — there is what to read all the same
+                Column(Modifier.fillMaxSize().padding(paddingValues), horizontalAlignment = Alignment.CenterHorizontally) {
+                    readTop()
+                    Text(getString(R.string.library_empty), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 48.dp))
+                    Button(onClick = onOpenNew, modifier = Modifier.padding(top = 16.dp)) {
+                        Text(getString(R.string.library_open_first))
                     }
                 }
             } else if (view == com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF) {

@@ -61,17 +61,22 @@ internal fun Page(title: String, nav: Nav, content: @Composable (PaddingValues) 
 @Composable
 internal fun HallScreen(nav: Nav, tick: Int) {
     val c = LocalContext.current
-    class Data(val q: Quest, val piece: Piece?, val known: Int, val tested: Boolean, val you: List<Pair<Story, Float>>, val all: List<Story>, val own: Int)
-    var d by remember { mutableStateOf<Data?>(null) }
+    class Data(val q: Quest, val known: Int, val tested: Boolean, val you: List<Pair<Story, Float>>, val all: List<Story>, val own: Int)
+    var d by remember { mutableStateOf<Data?>(null) }; var piece by remember { mutableStateOf<Piece?>(null) }; var gone by remember { mutableStateOf<String?>(null) }; var mine by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    // the torch and the line one stopped at are known at once, the shelves a moment later, what needs the texts themselves — last
+    val q = remember(tick) { ReadStore.quest(c) }; val on = remember(tick) { ReadStore.current(c) }?.takeIf { it != gone }          // (the book's file may have been removed since)
     LaunchedEffect(tick) {
         val st = ReadStore
-        d = Data(st.quest(c), st.current(c)?.let { st.piece(c, it) }, st.known(c), st.tested(c), st.forYou(c), st.stories(c), EbookManager.getRecentBooks(c).count { !it.path.endsWith(".pdf", true) && File(it.path).isFile })
+        d = Data(st.quest(c), st.known(c), st.tested(c), st.forYou(c), st.stories(c), withContext(Dispatchers.IO) { EbookManager.getRecentBooks(c).count { !it.path.endsWith(".pdf", true) && File(it.path).isFile } })
+        val now = st.current(c); piece = now?.let { st.piece(c, it) }; gone = if (piece == null) now else null
+        try { mine = st.mineIn(c); st.wordBook(c) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Read", "own words: ${e.message}") }
     }
     var asked by remember { mutableStateOf(ReadStore.whenAsked(c)) }
     Page("Читать", nav) { pad ->
-        val x = d ?: return@Page
+        val x = d
         LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 32.dp)) {
-            item { Dungeon(x.q, x.piece, x.you.firstOrNull()?.first, nav) }
+            item { Dungeon(q, on, piece?.takeIf { it.key == on }, x?.you?.firstOrNull()?.first, nav) }
+            if (x == null) return@LazyColumn
             if (x.q.rooms > 0 && !asked) item { WhenCard { asked = true } }
             item { Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).padding(end = 12.dp)) {
@@ -80,12 +85,13 @@ internal fun HallScreen(nav: Nav, tick: Int) {
                 }
                 if (x.tested) TextButton({ nav.go("test") }) { Text("Проверить") } else FilledTonalButton({ nav.go("test") }) { Text("Проверить") }
             } }
-            if (x.you.isNotEmpty()) { item { Heading("Подходит вам") }
+            if (x.you.isNotEmpty()) { item { Heading(if (x.you.first().second >= 0.9f) "Подходит вам" else "Начните с этого") }
                 item { LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { items(x.you.take(8), key = { it.first.id }) { (s, share) ->
                     Column(Modifier.width(118.dp).clickable { nav.go("story:${s.id}") }) {
                         StoryCover(s, Modifier.fillMaxWidth(), ReadStore.read(c, s.id) / s.size.toFloat())
-                        Text("${s.level}, ${Fit.of(share).label}", style = MaterialTheme.typography.labelLarge, color = fitColor(Fit.of(share)), modifier = Modifier.padding(top = 8.dp), maxLines = 1)
+                        Text("${s.level}, ${fitWord(s, share)}", style = MaterialTheme.typography.labelLarge, color = fitColor(Fit.of(share)), modifier = Modifier.padding(top = 8.dp), maxLines = 2)
                         Text((if (s.whole) "книга, " else "") + form(s.size, "серия", "серии", "серий"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        mine[s.id]?.takeIf { it > 0 }?.let { Text("ваших слов: $it", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.tertiary) }
                     } } } } }
             item { Heading("Папки") }
             val (whole, short) = x.all.partition { it.whole }
@@ -101,7 +107,7 @@ internal fun HallScreen(nav: Nav, tick: Int) {
 
 /** The dark panel at the top: the torch, the floor, the line that calls on, one button. */
 @Composable
-private fun Dungeon(q: Quest, x: Piece?, first: Story?, nav: Nav) {
+private fun Dungeon(q: Quest, on: String?, x: Piece?, first: Story?, nav: Nav) {
     val now = ReadStore.today(); val t = q.torchOn(now); val today = q.todayOn(now); val floor = LootCatalog.floor(if (q.guardWaits) q.floor - 1 else q.floor)
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).clip(RoundedCornerShape(28.dp)).background(Night.stone).padding(20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -124,14 +130,16 @@ private fun Dungeon(q: Quest, x: Piece?, first: Story?, nav: Nav) {
         }
         if (q.guardWaits) OutlinedButton({ nav.go("guard") }, Modifier.fillMaxWidth().padding(top = 14.dp).height(50.dp), shape = RoundedCornerShape(16.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Night.flame)) {
             Glyph(floor.icon, 22.dp, Night.flame); Text("Выйти к стражу", color = Night.flame, modifier = Modifier.padding(start = 10.dp)) }
-        if (x != null) {
+        if (on != null) {
             // the line itself is the invitation; at the very start of a book — what it is about
-            val line = ReadStore.hook(LocalContext.current)?.takeIf { it.first == x.book }?.second?.ifEmpty { null } ?: x.story?.about ?: x.paragraphs.firstOrNull()?.let { Episodes.opening(it, 0) }.orEmpty()
-            Text(x.book, style = MaterialTheme.typography.labelLarge, color = Night.muted, modifier = Modifier.padding(top = 20.dp))
+            val kept = ReadStore.hook(LocalContext.current)
+            val line = kept?.second?.ifEmpty { null } ?: x?.story?.about ?: x?.paragraphs?.firstOrNull()?.let { Episodes.opening(it, 0) }.orEmpty()
+            Text(x?.book ?: kept?.first.orEmpty(), style = MaterialTheme.typography.labelLarge, color = Night.muted, modifier = Modifier.padding(top = 20.dp))
             Text(line, style = serif(21, 29, Night.text), maxLines = 5, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
-            FireButton({ nav.go("read:${x.key}") }, Modifier.fillMaxWidth().padding(top = 16.dp)) { Text("Читать, ${form(x.minutes, "минута", "минуты", "минут")}", style = MaterialTheme.typography.titleMedium) }
+            FireButton({ nav.go("read:$on") }, Modifier.fillMaxWidth().padding(top = 16.dp)) { Text(if (x == null) "Читать" else "Читать, ${form(x.minutes, "минута", "минуты", "минут")}", style = MaterialTheme.typography.titleMedium) }
         } else if (first != null) {
-            Text(first.about, style = serif(21, 29, Night.text), modifier = Modifier.padding(top = 20.dp))
+            Text(first.ru, style = MaterialTheme.typography.labelLarge, color = Night.muted, modifier = Modifier.padding(top = 20.dp))
+            Text(first.about, style = serif(21, 29, Night.text), modifier = Modifier.padding(top = 4.dp))
             FireButton({ nav.go("story:${first.id}") }, Modifier.fillMaxWidth().padding(top = 16.dp)) { Text(if (q.rooms == 0) "Начать с этой истории" else "Взять эту историю", style = MaterialTheme.typography.titleMedium) }
         }
     }
@@ -156,11 +164,11 @@ private val LEVELS = mapOf("A1" to "самые простые слова", "A2" 
 
 @Composable
 private fun StoryRow(s: Story, share: Float, read: Int, onClick: () -> Unit) = Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-    StoryCover(s, Modifier.width(62.dp), read / s.size.toFloat())
+    StoryCover(s, Modifier.width(62.dp), read / s.size.toFloat(), small = true)
     Column(Modifier.padding(start = 16.dp).weight(1f)) {
         Text(s.ru, style = MaterialTheme.typography.titleMedium)
         Text("${s.kind}, ${form(s.size, "серия", "серии", "серий")}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(if (read >= s.size) "прочитана" else if (read > 0) "вы на серии ${read + 1}" else fitLine(share), style = MaterialTheme.typography.bodyMedium, color = if (read > 0) MaterialTheme.colorScheme.primary else fitColor(Fit.of(share)))
+        Text(if (read >= s.size) "прочитана" else if (read > 0) "вы на серии ${read + 1}" else fitLine(share, s), style = MaterialTheme.typography.bodyMedium, color = if (read > 0) MaterialTheme.colorScheme.primary else fitColor(Fit.of(share)))
     }
 }
 
@@ -173,12 +181,12 @@ internal fun StoryScreen(id: String, nav: Nav, tick: Int) {
     val x = s; val read = remember(tick, x) { x?.let { ReadStore.read(c, it.id) } ?: 0 }
     Page("", nav) { pad -> if (x != null) LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 32.dp)) {
         item { Row(Modifier.padding(horizontal = 20.dp)) {
-            StoryCover(x, Modifier.width(132.dp), big = false)
+            StoryCover(x, Modifier.width(132.dp))
             Column(Modifier.padding(start = 18.dp).weight(1f)) {
                 Text(x.ru, style = MaterialTheme.typography.headlineSmall)
                 Text("${x.level}, ${x.kind}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                 Text(x.by, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(fitLine(share), style = MaterialTheme.typography.titleSmall, color = fitColor(Fit.of(share)), modifier = Modifier.padding(top = 10.dp))
+                Text(fitLine(share, x), style = MaterialTheme.typography.titleSmall, color = fitColor(Fit.of(share)), modifier = Modifier.padding(top = 10.dp))
                 Text("${form(x.size, "серия", "серии", "серий")}, всего ${if (x.minutes < 90) "${x.minutes} мин" else "${Math.round(x.minutes / 60f)} ч"}", style = MaterialTheme.typography.bodyMedium)
             }
         } }

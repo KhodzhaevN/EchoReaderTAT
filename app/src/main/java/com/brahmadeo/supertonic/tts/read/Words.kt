@@ -23,6 +23,12 @@ class Words(lines: Sequence<String>) {
         for (e in ENDS) if (w.endsWith(e)) at[w.dropLast(e.length)]?.let { return it }
         return null
     }
+    /** The words of a paragraph worth colouring: those the story explains, and of the others the rarest, about one in twelve — a page all in colour helps nobody. */
+    fun hard(t: String, known: Int, hints: Set<String>): List<IntRange> {
+        val all = WORD.findAll(t).toList(); val (told, rest) = all.filter { rank(it.value) > known }.partition { it.value.lowercase() in hints }
+        val rare = rest.filter { it.value[0].isLowerCase() && rank(it.value) < 15000 }.sortedByDescending { rank(it.value) }.take(((all.size + 11) / 12 - told.size).coerceAtLeast(0))
+        return (told + rare).map { it.range }.sortedBy { it.first }
+    }
     /** The word at a place in the list. */
     fun at(rank: Int): String? = base.getOrNull(rank - 1)
 
@@ -72,7 +78,7 @@ class Words(lines: Sequence<String>) {
 }
 
 /** How a text suits the reader. */
-enum class Fit(val label: String) { EASY("легко"), RIGHT("в самый раз"), HARD("с усилием"), EARLY("пока рано");
+enum class Fit(val label: String) { EASY("легко"), RIGHT("в самый раз"), HARD("с усилием"), EARLY("пока трудно");
     companion object { fun of(share: Float) = when { share >= 0.985f -> EASY; share >= 0.945f -> RIGHT; share >= 0.90f -> HARD; else -> EARLY } } }
 
 /**

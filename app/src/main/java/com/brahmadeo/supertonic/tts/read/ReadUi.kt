@@ -97,7 +97,13 @@ internal fun Torch(size: Dp, lit: Boolean, modifier: Modifier = Modifier) {
         // the handle
         drawRoundRect(Color(0xFF6B4A2C), Offset(w * 0.44f, h * 0.62f), Size(w * 0.12f, h * 0.36f), androidx.compose.ui.geometry.CornerRadius(w * 0.04f))
         drawRoundRect(Color(0xFF8A6238), Offset(w * 0.36f, h * 0.58f), Size(w * 0.28f, h * 0.10f), androidx.compose.ui.geometry.CornerRadius(w * 0.03f))
-        if (!lit) { drawCircle(Night.ember.copy(alpha = 0.35f + 0.3f * a), w * 0.05f, Offset(w * 0.5f, h * 0.56f)); return@Canvas }
+        // out: the cloth is black, a thread of smoke goes up, an ember still breathes
+        if (!lit) {
+            drawOval(Color(0xFF3A3029), Offset(w * 0.37f, h * 0.36f), Size(w * 0.26f, h * 0.24f))
+            drawCircle(Night.ember.copy(alpha = 0.45f + 0.4f * a), w * 0.045f, Offset(w * 0.46f, h * 0.50f)); drawCircle(Night.ember.copy(alpha = 0.75f - 0.4f * a), w * 0.03f, Offset(w * 0.55f, h * 0.45f))
+            drawPath(Path().apply { moveTo(w * 0.5f, h * 0.36f); cubicTo(w * (0.38f + 0.04f * b), h * 0.27f, w * (0.62f - 0.04f * b), h * 0.17f, w * (0.48f + 0.05f * a), h * 0.04f) }, Color(0xFFB6A999).copy(alpha = 0.35f), style = androidx.compose.ui.graphics.drawscope.Stroke(w * 0.035f, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            return@Canvas
+        }
         drawCircle(Brush.radialGradient(listOf(Night.flame.copy(alpha = 0.30f + 0.10f * b), Color.Transparent), Offset(w * 0.5f, h * 0.36f), w * 0.5f), w * 0.5f, Offset(w * 0.5f, h * 0.36f))
         fun tongue(k: Float, lean: Float, tall: Float, color: Color) {
             val base = h * 0.60f; val top = base - h * 0.52f * tall; val r = w * 0.20f * k; val x = w * 0.5f
@@ -132,16 +138,17 @@ internal fun FloorMap(q: Quest, modifier: Modifier = Modifier) {
     }
 }
 
-/** A story's cover: its colour, its sign, its name. */
+/** A story's cover: its colour, its sign, its name. A [small] one has the sign alone: the name stands beside it. */
 @Composable
-internal fun StoryCover(s: Story, modifier: Modifier = Modifier, share: Float = 0f, big: Boolean = false) {
+internal fun StoryCover(s: Story, modifier: Modifier = Modifier, share: Float = 0f, small: Boolean = false) {
     val color = Color(s.color)
     Box(modifier.aspectRatio(0.68f).clip(RoundedCornerShape(topStart = 3.dp, bottomStart = 3.dp, topEnd = 8.dp, bottomEnd = 8.dp))
         .background(Brush.verticalGradient(listOf(color, Color(color.red * 0.55f, color.green * 0.55f, color.blue * 0.55f))))) {
         Canvas(Modifier.fillMaxSize()) { drawRect(Brush.horizontalGradient(listOf(Color.Black.copy(alpha = 0.28f), Color.White.copy(alpha = 0.07f), Color.Transparent), 0f, size.width * 0.13f)) }
-        Glyph(s.icon, if (big) 92.dp else 52.dp, Color.White.copy(alpha = 0.88f), Modifier.align(Alignment.TopCenter).padding(top = 0.dp).graphicsLayer { translationY = size.height * 0.34f })
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(s.title, style = if (big) serif(20, 24, Color.White) else serif(13, 16, Color.White), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        if (small) Glyph(s.icon, 38.dp, Color.White.copy(alpha = 0.92f), Modifier.align(Alignment.Center))
+        else Glyph(s.icon, 58.dp, Color.White.copy(alpha = 0.9f), Modifier.align(Alignment.TopCenter).graphicsLayer { translationY = size.height * 0.42f })
+        if (!small) Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(s.title, style = serif(13, 16, Color.White), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
         if (share > 0f) Canvas(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(0.dp).aspectRatio(30f)) { drawRect(Color.Black.copy(alpha = 0.35f)); drawRect(Night.flame, size = Size(size.width * share.coerceAtMost(1f), size.height)) }
     }
@@ -170,8 +177,10 @@ internal fun Heading(text: String, modifier: Modifier = Modifier) = Text(text, s
 
 /** The colour of how a text fits. */
 @Composable
-internal fun fitColor(f: Fit): Color = when (f) { Fit.EASY, Fit.RIGHT -> MaterialTheme.colorScheme.primary; Fit.HARD -> MaterialTheme.colorScheme.tertiary; Fit.EARLY -> MaterialTheme.colorScheme.error }
-internal fun fitLine(share: Float) = "${Fit.of(share).label}, знакомо ${Math.round(share * 100)} %"
+internal fun fitColor(f: Fit): Color = when (f) { Fit.EASY, Fit.RIGHT -> MaterialTheme.colorScheme.primary; Fit.HARD -> MaterialTheme.colorScheme.tertiary; Fit.EARLY -> MaterialTheme.colorScheme.onSurfaceVariant }
+/** An adapted story explains its hard words itself, so it is never «too early»: only slower. */
+internal fun fitWord(s: Story?, share: Float) = if (s != null && !s.whole && Fit.of(share) >= Fit.HARD) "с подсказками" else Fit.of(share).label
+internal fun fitLine(share: Float, s: Story? = null) = "${fitWord(s, share)}, знакомо ${Math.round(share * 100)} %"
 
 internal fun form(n: Int, one: String, few: String, many: String): String { val a = n % 10; val b = n % 100; return "$n " + if (a == 1 && b != 11) one else if (a in 2..4 && b !in 12..14) few else many }
 /** «2 100»: a big number as it is read. */

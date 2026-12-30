@@ -16,7 +16,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * EchoReaderTAT: one dictionary with ContexTAT on the same phone (and, through it, with the computer). The words of the
  * books and the answers in the cards are given to it; answers given there come back into the cards: the later one
- * counts. No ContexTAT on the phone — nothing happens.
+ * counts. The words saved there — in games, on the computer — come into the cards too, and are met in the books.
+ * No ContexTAT on the phone — nothing happens.
  */
 object ContexLink {
     private val AT: Uri = Uri.parse("content://io.github.khodzhaevn.contextat.reader")
@@ -58,16 +59,37 @@ object ContexLink {
                 for (q in part) {
                     val o = r.optJSONObject(q.text.trim()) ?: continue
                     if (q.tr.isBlank() && o.optString("tr").isNotBlank()) Quotes.setTranslation(c, q.book, q.text, o.optString("tr"))
-                    val at = (o.optDouble("srs", 0.0) * 1000).toLong()
-                    val mine = Cards.record(c, q.text)
-                    if (at <= 0L || at <= (mine?.third ?: 0L) + 500) continue
-                    val learnt = o.optString("state") == "review"
-                    val days = o.optDouble("interval", 0.0)
-                    val box = if (learnt) Cards.STEPS.indexOfLast { it <= days + 0.5 }.coerceAtLeast(1) else 0
-                    val due = if (learnt) Instant.ofEpochMilli((o.optDouble("due") * 1000).toLong()).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay() else LocalDate.now().toEpochDay()
-                    Cards.keep(c, q.text, box, due, at)
+                    answer(c, q.text, o)
                 }
             }
+            theirs(c, client, words.map { it.text.trim().lowercase() }.toHashSet())
         } finally { client.close() }
+    }
+
+    /** The later answer of the two counts. */
+    private fun answer(c: Context, word: String, o: JSONObject) {
+        val at = (o.optDouble("srs", 0.0) * 1000).toLong()
+        if (at <= 0L || at <= (Cards.record(c, word)?.third ?: 0L) + 500) return
+        val learnt = o.optString("state") == "review"
+        val days = o.optDouble("interval", 0.0)
+        val box = if (learnt) Cards.STEPS.indexOfLast { it <= days + 0.5 }.coerceAtLeast(1) else 0
+        val due = if (learnt) Instant.ofEpochMilli((o.optDouble("due") * 1000).toLong()).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay() else LocalDate.now().toEpochDay()
+        Cards.keep(c, word, box, due, at)
+    }
+
+    /** The words saved in ContexTAT itself, each taken once: one removed from the cards here does not come back. An older ContexTAT does not know this question. */
+    private fun theirs(c: Context, client: android.content.ContentProviderClient, have: HashSet<String>) {
+        val p = c.getSharedPreferences("ContexLink", Context.MODE_PRIVATE); var after = p.getLong("theirs", 0L)
+        repeat(20) {
+            val back = client.call("mine", null, Bundle().apply { putLong("after", after) })?.getString("words") ?: return
+            val a = JSONArray(back); if (a.length() == 0) return
+            for (i in 0 until a.length()) {
+                val o = a.optJSONObject(i) ?: continue; val term = o.optString("term").trim(); after = maxOf(after, o.optLong("id"))
+                if (term.isEmpty() || term.count { it == ' ' } > 4 || !term.any { it in 'a'..'z' || it in 'A'..'Z' } || !have.add(term.lowercase())) continue
+                Quotes.add(c, o.optString("source").trim().take(60).ifEmpty { "ContexTAT" }, "", term, tr = o.optString("tr"), ex = o.optString("ex").ifBlank { term })
+                answer(c, term, o)
+            }
+            p.edit().putLong("theirs", after).apply()
+        }
     }
 }
