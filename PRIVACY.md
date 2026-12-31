@@ -16,6 +16,7 @@ Automatic copy (Android 10 and later) is off until you turn it on. When on, the 
 
 *   **Translation:** When you touch a word, hold a phrase or show the translation under paragraphs, the sentence is translated by the translator chosen in the settings.
     *   *Google, and the phone when offline* (the default): the sentences are sent over HTTPS to a Google translation server, without an account or any identifier added by this app. Google sees your IP address and handles the text under its own policy.
+    *   *Hints over words* (off until you turn them on): to pick the right meaning, the sentences around the page are translated by the same service even when the translation is not shown. With DeepL, Yandex or AI nothing is sent for hints.
     *   *Phone only*: Google ML Kit translates on the device. The text does not leave it. The language model is downloaded once.
     *   *DeepL, Yandex Translate, an AI service*: the sentences go to the service whose key you entered. For AI, the sentence and its paragraph are sent, and your question if you ask one.
     *   Translations are kept on the device so that the same text is not sent again. Your keys are stored on the device only. They are excluded from the reading copy, from sync and from Android cloud backup. A direct transfer from an old phone to a new one, if you use it, carries them over with the rest of the app.
@@ -26,6 +27,7 @@ Automatic copy (Android 10 and later) is off until you turn it on. When on, the 
     *   **Storage (READ_EXTERNAL_STORAGE):** Used to read ebook files or documents for text extraction.
     *   **Foreground Service:** Used to allow continuous audio playback while the app is in the background or when the screen is off.
     *   **Wake Lock:** Ensures the device doesn't sleep during synthesis or playback.
+*   **A story made for you:** When you press "Сочинить историю", the genre, your wish and up to ten words from your cards are sent to the AI service whose key you entered. The story is kept on the device.
 *   **Saying aloud:** When you tap "Сказать" or "Рассказать" after an episode, the speech recognition of your phone opens (usually Google's). It listens and may process the sound on its own servers under its own policy. This app has no access to the microphone and receives only the recognised text, which is not stored.
 *   **ContexTAT:** If ContexTAT is installed on the same phone, saved words and the progress of cards are exchanged with it directly on the device.
 *   **No Tracking:** We do not use any third-party analytics, tracking SDKs, or advertising libraries.

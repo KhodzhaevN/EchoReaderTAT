@@ -1,0 +1,194 @@
+title: The Wrong Coffee
+ru: Чужой кофе
+level: A1
+kind: Комедия
+by: Оригинальная история
+icon: coffee-cup
+color: 7A3B2E
+about: Утром на стакане с кофе вместо имени написано: «Ты грустный». Завтра будет новое письмо. Сэм хочет знать, кто их пишет.
+relic: coffee-cup | The Cup That Writes Back | Стакан, который отвечает | Только холодные напитки и тёплые слова.
+episodes: 8
+words: 1132
+count: 1045;683,83,62,34,10,21,12,64,50,6,0,5,0,0,0,2,1,1,0,1,0,1,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4
+
+# Monday
+Sam works in a big office. Every morning he buys a coffee in a small cafe next to it. The cafe is called the Blue Door. It is warm there, and there is always music. Sam likes it. It is the best part of his day.
+
+"One white coffee, please," says Sam.
+
+"What is your name?" asks the girl. Her own name is on her shirt. It is Lucy.
+
+"Sam."
+
+Sam takes his cup and goes to work. He sits down at his desk. Then he looks at the cup.
+
+It does not say "Sam." There are three words on it, in blue pen:
+
+"You look sad."
+
+Sam looks at the window. He can see his face in it.
+
+It is true.
+? What is on Sam's cup? | Three words about him | Another man's name | A small blue picture
+> On Tuesday Sam smiles at everybody. And he does not wait. He looks at his cup in the street.
+~ cafe: кафе; shirt: рубашка; cup: стакан, чашка; desk: рабочий стол; pen: ручка; sad: грустный; true: правда
+
+# Tuesday
+"One white coffee, please," says Sam. He smiles. He smiles so much that his face hurts.
+
+Lucy gives him the cup. She smiles too. Is it her? Sam cannot ask. He can talk to computers all day, but he cannot talk to girls with nice eyes.
+
+He goes out. He stops in the street and turns the cup.
+
+"Better. But it is not a real smile."
+
+Sam laughs. A woman with a dog looks at him.
+
+"It's my coffee," he tells her. "It's funny."
+
+"Good for you," says the woman, and she walks away fast.
+
+At his desk Sam takes a pen. He takes the empty cup. He writes on it: "Who are you?"
+
+After work he puts the cup on a table in the Blue Door and goes home.
+? What does Sam do with the empty cup? | He writes a question and leaves it | He gives it to a woman with a dog | He washes it and takes it home
+> In the morning there is an answer. But Sam does not understand it.
+~ desk: рабочий стол; hurts: болит; cup: стакан; laughs: смеётся; empty: пустой; pen: ручка; leaves: оставляет; washes: моет
+
+# Wednesday
+Sam does not sleep well. At seven o'clock he is at the Blue Door. It is not open yet.
+
+Then Lucy comes and opens it. "You are early today," she says.
+
+"I love coffee," says Sam. His face is red.
+
+He takes the cup and reads it at the door.
+
+"I am a student. I am not very young. I like your shoes."
+
+Sam looks at his shoes. They are brown and very old. Nobody likes these shoes.
+
+A student! Lucy is a student, of course. She always has a book with her. But "not very young"? Lucy is twenty-two. That is young!
+
+"She is funny," thinks Sam. "And she likes my shoes."
+
+He writes on the cup: "What do you study?"
+? What does Sam think now? | He thinks Lucy writes on the cups | He thinks his mother has new shoes | He thinks the cafe is closed today
+> The answer comes on Thursday. It is only one word. And there is something wrong with the word.
+~ early: рано; student: студент, ученик; shoes: ботинки; nobody: никто; of course: конечно; study: изучать; cups: стаканы
+
+# Thursday
+It is raining. Sam is wet, but he is happy. He takes his cup and reads:
+
+"Inglish."
+
+Sam reads it again. Inglish? With an "I"?
+
+Lucy is from London. She talks fast, and she uses long words. She can write "English." A child of six can write "English."
+
+Sam looks at Lucy. She is writing a name on a cup for an old man. Sam looks at her hand.
+
+Her pen is black.
+
+The words on Sam's cup are blue. They are always blue.
+
+"It is not her," thinks Sam.
+
+He looks around. There is a man with a newspaper. There are two girls with phones. And there is a small door behind Lucy. It is the kitchen door, and it is open a little.
+
+Somebody is singing in the kitchen.
+? How does Sam know that it is not Lucy? | She has a black pen, not a blue one | She has a red shirt, not a blue one | She has a big cup, not a small one
+> It is a man's voice. And the song is not in English.
+~ wet: мокрый; pen: ручка; newspaper: газета; behind: за, позади; somebody: кто-то; singing: поёт; voice: голос
+
+# Friday
+On Friday Sam has a cup with him. It is an old cup from Monday. He gives it to Lucy.
+
+"This is for the kitchen," he says.
+
+There are a lot of words on the cup. "I know that you are not Lucy. You have a blue pen, and you sing. Please come and say hello. My name is Sam."
+
+Lucy reads it. Then she looks at Sam, and now her face is red.
+
+"I can't tell you his name," she says. "He asks me every day: 'Does he know? Is he angry?' He is afraid of you."
+
+"Of me?" says Sam. "Nobody is afraid of me. My cat is not afraid of me."
+
+Lucy goes into the kitchen with the cup. The singing stops.
+
+Sam waits. One minute. Two minutes.
+
+Then the kitchen door opens, very slowly.
+? Why does the singing stop? | The man in the kitchen gets Sam's cup | The man in the kitchen goes home early | The man in the kitchen sees Sam's cat
+> An old man comes out. His hands are wet, and there is a blue pen in his pocket.
+~ pen: ручка; sing: петь; angry: сердится; afraid: боится; singing: пение; slowly: медленно; pocket: карман
+
+# Mr. Rossi
+"Good day," says the old man. He says it very slowly. "I am Paolo Rossi. I wash the cups."
+
+"I am Sam," says Sam. "I drink from the cups."
+
+Mr. Rossi thinks. Then he laughs, and he laughs, and he cannot stop. "It is a joke!" he says. "Lucy! He makes a joke, and I understand it!"
+
+They sit down at a table. Mr. Rossi is seventy. He is from a small town by the sea in Italy. He lives here with his daughter now. Every evening he learns English from a book.
+
+"But a book does not answer," he says. "And people are fast. Fast, fast, fast! They say hello, and they go. So I write. On a cup I have time."
+
+"But why me?" asks Sam.
+
+Mr. Rossi looks at his hands. "In the morning I look at people from the kitchen," he says. "You have a face like my face. The face of a man who has nobody to talk to."
+
+Sam does not know what to say.
+? Why does Mr. Rossi write on cups? | He has time to find the right words | He has no paper in the small kitchen | He has a daughter who likes coffee
+> "I have an idea," says Sam. "Are you free on Sunday?"
+~ slowly: медленно; wash: мыть; laughs: смеётся; joke: шутка; daughter: дочь; nobody: некого, никто; idea: идея; free: свободен
+
+# Sunday
+Sam never comes to the Blue Door on Sundays. But today he is here. He has two pens, a lot of paper and a big cake.
+
+"We have one hour," he says to Mr. Rossi. "You talk, and I listen. I am not fast. I am the slowest man in this city."
+
+Mr. Rossi talks about the sea. He talks about his wife and her tomato soup. Sometimes he does not know a word. Then he takes a pen and draws it. He draws a boat. Then he draws a fish, but it is a very bad fish.
+
+"What is this?" asks Sam. "Is it a potato?"
+
+"It is my brother," says Mr. Rossi.
+
+They laugh, and Lucy laughs too. She brings three coffees and sits down with them.
+
+"Can I learn too?" she asks.
+
+"English?" says Sam.
+
+"No," says Lucy. "Italian."
+
+Mr. Rossi stands up. He puts his hand on his heart, and he starts to sing.
+? What does Lucy want to learn? | Italian, with Mr. Rossi | English, with her book | Music, with her brother
+> On Monday there are new words on Sam's cup. And this time the pen is not blue.
+~ italian: итальянский; tomato: помидор; slowest: самый медленный; soup: суп; draws: рисует; boat: лодка; potato: картошка; brings: приносит; heart: сердце; sing: петь
+
+# Monday Again
+"One white coffee, please," says Sam.
+
+"I know," says Lucy.
+
+There are a lot of people in the Blue Door today. There is a paper on the wall: "Sunday, four o'clock. Slow English and bad fish. Everybody can come."
+
+Mr. Rossi looks out of the kitchen. "Twelve people, Sam!" he says. "Twelve! One of them is from Japan!"
+
+Sam takes his cup and goes to work. He sits down at his desk. He looks at the window, and he can see his face in it.
+
+It is not a sad face.
+
+Then he turns the cup. The words are in black pen, and there is a small picture of a shoe.
+
+"Are you free on Friday? Not for English."
+
+Sam reads it three times. Then he gets up and runs.
+
+A minute later he is back in the Blue Door. He has no coat, and he cannot say a word.
+
+So he takes a cup, and he writes: "Yes."
+? Who writes to Sam this time? | Lucy, and her pen is black | Mr. Rossi, and his pen is blue | A man from Japan, with a red pen
+> The end. And what does your cup say today?
+~ wall: стена; everybody: все, каждый; desk: рабочий стол; sad: грустный; pen: ручка; shoe: ботинок; free: свободен; coat: пальто

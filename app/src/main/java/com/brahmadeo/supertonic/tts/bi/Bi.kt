@@ -28,10 +28,10 @@ object Bi {
         loaded = true; val s = p(c)
         mode.value = s.getString("mode", OFF)?.takeIf { it == SHOWN || it == COVERED } ?: OFF
         oneTouch.value = s.getBoolean("one_touch", true); colour.value = s.getBoolean("colour", false); mine.value = s.getBoolean("mine", true)
-        bold.value = s.getBoolean("bold", false); keep.value = s.getBoolean("keep", false)
+        bold.value = s.getBoolean("bold", false); keep.value = s.getBoolean("keep", false); Hints.load(c)
     }
     /** The settings came from a copy: they work at once. */
-    fun again(c: Context) { synchronized(this) { sure.clear(); sureRead = false }; loaded = false; load(c); sureSeq.value++ }
+    fun again(c: Context) { synchronized(this) { sure.clear(); sureRead = false }; loaded = false; load(c); Hints.again(c); sureSeq.value++ }
     fun setMode(c: Context, m: String) { mode.value = m; val e = p(c).edit().putString("mode", m); if (m != OFF) e.putString("last_mode", m); e.apply() }
     /** The button in the reader: on (as it was the last time) or off. */
     fun toggle(c: Context) = setMode(c, if (mode.value != OFF) OFF else p(c).getString("last_mode", SHOWN)?.takeIf { it == COVERED } ?: SHOWN)

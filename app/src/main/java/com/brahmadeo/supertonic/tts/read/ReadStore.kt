@@ -48,11 +48,13 @@ object ReadStore {
     suspend fun words(c: Context): Words = words ?: withContext(Dispatchers.IO) { lock.withLock { words ?: c.assets.open("read/ranks.txt").bufferedReader().useLines { Words(it) }.also { words = it } } }
     /** The stories, the easy ones first. */
     suspend fun stories(c: Context): List<Story> = stories ?: withContext(Dispatchers.IO) { lock.withLock { stories ?: load(c).also { stories = it } } }
+    /** A story was added or removed: they are looked for anew. */
+    fun again() { stories = null }
     private fun load(c: Context): List<Story> {
         fun all(dir: String, read: (String, String) -> Story) = c.assets.list("read/$dir").orEmpty().filter { it.endsWith(".txt") }.mapNotNull { f ->
             try { read(f.removeSuffix(".txt"), "read/$dir/$f") } catch (e: Exception) { android.util.Log.w("Read", "story $f: ${e.message}"); null } }
         return (all("stories") { id, f -> val app = c.applicationContext; StoryParser.short(id) { app.assets.open(f).reader() } } +
-            all("books") { id, f -> val app = c.applicationContext; StoryParser.book(id) { app.assets.open(f).reader() } })
+            all("books") { id, f -> val app = c.applicationContext; StoryParser.book(id) { app.assets.open(f).reader() } } + MyStory.all(c))
             .sortedWith(compareBy({ it.whole }, { it.level }, { ORDER.indexOf(it.id).let { i -> if (i < 0) 99 else i } }, { it.title }))
     }
     private val ORDER = listOf("last_bus", "interpreter", "night_train", "red_headed", "red_chief", "going_down", "requirement", "invisible_man", "dangerous_game", "signalman")
@@ -235,6 +237,8 @@ object ReadStore {
     /** The room is passed: the place moves on, the finds are given, the stock of words is corrected. Off the screen's thread. */
     suspend fun done(c: Context, x: Piece, key: Boolean, looked: List<Looked>): Done = withContext(Dispatchers.IO) {
         val met = try { val m = mine(c); val k = meet(c); val up = looked.map { k.key(it.word) }.toSet(); x.paragraphs.flatMap { k.find(it, m) }.map { it.second }.distinct().filter { k.key(it) !in up } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { emptyList() }
+        // (a story once more read is reading too)
+        try { com.brahmadeo.supertonic.tts.utils.Pace.step(c, x.words, trace?.takeIf { it.id == x.id }?.ms ?: 0L) } catch (_: Exception) { }
         finish(c, x, key, looked, words(c), met)
     }
 

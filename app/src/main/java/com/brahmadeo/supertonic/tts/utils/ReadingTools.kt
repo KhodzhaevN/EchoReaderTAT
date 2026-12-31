@@ -50,8 +50,12 @@ object ReadingTools {
      * Not the jumps between places: they are of this phone's moment.
      */
     private val DAY = Regex("""(ms|done):\d{4}-\d\d-\d\d""")
+    private val WORDS = Regex("""w:\d{4}-\d\d-\d\d""")
     fun copied(key: String): String? = when {
         DAY.matches(key) -> if (key.startsWith("ms:")) "l" else "set"
+        // the words read each day and the pace
+        WORDS.matches(key) || key == "pace_of" -> "i"
+        key == "pace" -> "f"
         key in setOf("links", "brackets", "headers", "footnotes") -> "b"
         else -> null
     }
@@ -62,6 +66,7 @@ object ReadingTools {
      */
     fun merged(key: String, mine: Any, copy: Any): Any? = when {
         key.startsWith("ms:") && mine is Long && copy is Long -> copy.takeIf { it > mine }
+        key.startsWith("w:") && mine is Int && copy is Int -> copy.takeIf { it > mine }
         key.startsWith("done:") && mine is Set<*> && copy is Set<*> -> (mine + copy).takeIf { it.size > mine.size }
         else -> null
     }
@@ -71,6 +76,7 @@ object ReadingTools {
     @Synchronized fun listen(c: Context, ms: Long, flush: Boolean = false) {
         val now = LocalDate.now().toString()
         val p = prefs(c)
+        if (flush) Pace.heard(c, null)
         if (day != now || flush || pending + ms >= 10000) {
             val wrote = pending > 0
             if (wrote) p.edit().putLong("ms:$day", p.getLong("ms:$day", 0) + pending).apply()

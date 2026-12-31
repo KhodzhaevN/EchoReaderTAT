@@ -415,6 +415,9 @@ def rest():
         tap(t)
         time.sleep(1.5)
         shot(n)
+        if n == "54-progress":                                              # ниже: сколько слов прочитано и как быстро
+            swipe()
+            shot("54-progress-below")
 
 
 def library():
@@ -485,6 +488,8 @@ def book():
             break
     if spot("В словарик"):
         shot("96-word")
+        if spot("Кто это"):
+            say("   имя в тексте: " + next((t for t in texts() if t.startswith("Кто это")), ""))
         tap("Вся фраза", wait=4)
         tap("В словарик", wait=1)
         shot("96-word-phrase")
@@ -527,6 +532,7 @@ def book():
             if tap("Аа", whole=True, wait=2):
                 tap("Лентой", scrolls=3, wait=1)
                 back()
+    hints()
     if spot("Читать вслух") or (touch(10, H * 0.45, 1.5) or spot("Читать вслух")):
         tap("Читать вслух", wait=2)
         shot("99-no-voice")
@@ -538,6 +544,30 @@ def book():
     sh("cmd uimode night no")
 
 
+def hints():
+    """Перевод над словами: включить долгим нажатием на значок перевода, потом листать кнопками громкости."""
+    if not spot("Перевод под абзацем"):
+        touch(10, H * 0.45, 1.5)
+    b = spot("Перевод под абзацем")
+    if not b:
+        return missed.append("значок перевода для подсказок")
+    x, y = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
+    sh(f"input swipe {x} {y} {x} {y} 900")
+    time.sleep(1.5)
+    shot("100-hints-sheet")
+    if not tap("Обычно", whole=True, scrolls=1, wait=1):
+        return
+    back()
+    time.sleep(9)
+    shot("100-hints")
+    was = [t for t in texts() if len(t) > 60][:1]
+    sh("input keyevent 25")                                                 # громкость вниз: следующая страница
+    time.sleep(6)
+    shot("100-hints-next")
+    now = [t for t in texts() if len(t) > 60][:1]
+    say("   кнопка громкости " + ("перелистнула" if was != now else "!! не перелистнула"))
+
+
 def tools_():
     """Слова, справка, настройки перевода."""
     screen("LearnActivity", "-f 0x10008000")
@@ -545,6 +575,9 @@ def tools_():
         shot("56-words")
     screen("ui.YearActivity", "-f 0x10008000", wait=5)
     shot("58-year")
+    screen("read.ReadActivity", "-f 0x10008000", wait=5)
+    if tap("История под вас", scrolls=5, wait=2):
+        shot("59-tale")
     screen("bi.HelpActivity", "-f 0x10008000")
     tap("Как включить перевод под абзацем", quiet=True)
     shot("57-help")

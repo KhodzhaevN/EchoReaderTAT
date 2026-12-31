@@ -55,8 +55,12 @@ class WordBook(private val data: ByteArray) {
 
     /** The phrase the word at [at] is a part of («gave up», «put it down»), if there is one, then the word alone. */
     fun hits(words: Words, text: String, at: IntRange): List<Hit> {
-        val t = Words.WORD.findAll(text).toList(); val k = t.indexOfFirst { it.range.first == at.first }; val alone = Hit(at, text.substring(at), of(words, text.substring(at)))
-        if (k < 0) return listOf(alone)
+        val t = Words.WORD.findAll(text).toList(); val k = t.indexOfFirst { it.range.first == at.first }
+        return if (k < 0) listOf(Hit(at, text.substring(at), of(words, text.substring(at)))) else hits(words, text, t, k)
+    }
+    /** The same, the text being cut into words already: [t], the word is the [k]th. */
+    fun hits(words: Words, text: String, t: List<MatchResult>, k: Int): List<Hit> {
+        val at = t[k].range; val alone = Hit(at, text.substring(at), of(words, text.substring(at)))
         fun low(i: Int) = t[i].value.lowercase().replace('’', '\'')
         fun near(i: Int) = text.substring(t[i].range.last + 1, t[i + 1].range.first).let { it == " " || it == "-" }
         for (n in 4 downTo 2) for (a in k downTo maxOf(0, k - n + 1)) {
@@ -90,17 +94,52 @@ class WordBook(private val data: ByteArray) {
     // ------------------------------------------------------------------ which of the meanings
 
     /** The meaning the translated sentence [ru] speaks of: one of its words is heard there. −1 — none is. */
-    fun sense(e: Entry, ru: String): Int {
-        val heard = CYR.findAll(ru.lowercase()).map { Stem.of(it.value) }.filter { it.length > 1 }.toSet(); if (heard.isEmpty()) return -1
-        var best = -1; var score = 0f
+    fun sense(e: Entry, ru: String, where: Float = -1f): Int = heard(e, ru, where)?.first ?: -1
+    /**
+     * The same with the number of the very word heard: of «банк; берег» it is «берег» that stands in the translation. [where] — how far
+     * from the beginning of its sentence the word is, 0…1: the translation goes in the same order, more or less, so in «I am glad that he
+     * is happy» «рад» is told from «счастлив».
+     */
+    fun heard(e: Entry, ru: String, where: Float = -1f): Pair<Int, Int>? {
+        val low = ru.lowercase(); val heard = HashMap<String, ArrayList<Float>>()
+        for (m in CYR.findAll(low)) { val s = Stem.of(m.value); if (s.length > 1) heard.getOrPut(s) { ArrayList(2) } += m.range.first / low.length.toFloat() }
+        if (heard.isEmpty()) return null
+        var best: Pair<Int, Int>? = null; var score = 0f
         for ((i, s) in e.senses.withIndex()) for ((j, tr) in s.tr.withIndex()) {
             val need = CYR.findAll(tr.lowercase()).map { it.value }.filter { it !in SMALL }.map { Stem.of(it) }.toList()
-            if (need.isEmpty() || need.any { it !in heard }) continue
+            if (need.isEmpty()) continue
+            val at = need.map { met(heard, it, s.pos == 'v') ?: return@map null }; if (at.any { it == null }) continue
             // the longer the word heard, the less likely by chance; the first meanings are met more often
-            val x = need.sumOf { it.length }.coerceAtMost(9) - i * 0.35f - j * 0.1f
-            if (best < 0 || x > score) { score = x; best = i }
+            val far = if (where < 0) 0f else at[0]!!.minOf { Math.abs(it - where) }
+            val x = need.sumOf { it.length }.coerceAtMost(9) - i * 0.35f - j * 0.1f - far * 9f
+            if (best == null || x > score) { score = x; best = i to j }
         }
         return best
+    }
+
+    /** Where a word of the dictionary stands in the translation. A short verb has other letters there: «сдаться» and «сдался», «взять» and «взял». */
+    private fun met(heard: Map<String, List<Float>>, stem: String, verb: Boolean): List<Float>? = heard[stem] ?: if (!verb || stem.length < 4 || stem.last() != 'т') null
+        else stem.dropLast(1).let { b -> heard.entries.firstOrNull { it.key.length in b.length..b.length + 2 && it.key.startsWith(b) }?.value }
+
+    /** What part of speech the [k]th word most likely is, by its neighbours: «the cut» and «to cut». Null — there is no telling. */
+    fun part(words: Words, t: List<MatchResult>, k: Int): Char? {
+        val w = t[k].value.lowercase(); val b = t.getOrNull(k - 1)?.value?.lowercase()?.replace('’', '\''); val changed = words.baseOf(w) != w
+        if (changed && (w.endsWith("ed") || w.endsWith("ing"))) return 'v'
+        if (b == null) return null
+        // «a light rain»: another word follows close, and it is not a small one
+        if (b in LEADS || b in OWNERS) { val n = t.getOrNull(k + 1); return if (n != null && n.range.first - t[k].range.last == 2 && words.rank(n.value) > 160 && !changed) 'a' else 'n' }
+        if (b in BEFORE_VERB) return 'v'
+        return null
+    }
+
+    /** Two wrong answers to «what does it mean?»: of the same part of speech, about as long, met about as often. */
+    fun others(words: Words, e: Entry, right: String, pos: Char, rnd: Random): List<String> {
+        val out = LinkedHashSet<String>(); val rank = words.rank(e.word).let { if (it == Words.UNKNOWN) 9000 else it }; val own = e.senses.flatMap { it.tr }.map { Stem.of(it) }.toSet()
+        for (wide in listOf(6, 14)) repeat(500) { if (out.size == 2) return out.toList()
+            val o = words.at(rank + rnd.nextInt(-2000, 2000))?.let { find(it) }?.takeIf { it.word != e.word } ?: return@repeat
+            val w = o.senses.firstOrNull { it.pos == pos }?.tr?.first() ?: return@repeat
+            if (Math.abs(w.length - right.length) <= wide && w.length <= 22 && w.take(3) != right.take(3) && Stem.of(w) !in own && out.none { it.take(3) == w.take(3) }) out += w }
+        return out.toList()
     }
 
     // ------------------------------------------------------------------ the keeper's question
@@ -128,6 +167,8 @@ class WordBook(private val data: ByteArray) {
         private val PLAIN = setOf("a", "an", "the", "of", "in", "on", "at", "to", "for", "and", "it", "is", "was", "by", "or", "his", "her", "my", "that", "this", "with", "be", "he", "she", "i", "you", "we", "they", "from")
         private val PARTICLES = setOf("up", "down", "off", "on", "out", "away", "back", "over", "in", "through", "around", "round", "together", "apart", "aside")
         private val OBJECTS = setOf("it", "him", "her", "them", "me", "you", "us", "this", "that", "himself", "herself", "itself", "myself", "yourself", "themselves", "one", "everything", "something", "nothing")
+        private val OWNERS = setOf("no", "any", "every", "another", "one", "two", "three", "such", "of")
+        private val BEFORE_VERB = setOf("to", "i", "you", "he", "she", "we", "they", "who", "will", "would", "can", "could", "must", "should", "may", "might", "shall", "do", "does", "did", "don't", "doesn't", "didn't", "can't", "couldn't", "won't", "wouldn't", "i'll", "you'll", "he'll", "she'll", "we'll", "they'll", "i'd", "he'd", "she'd", "we'd", "they'd", "let", "let's", "never", "please")
         private val LEADS = setOf("the", "a", "an", "his", "her", "my", "your", "their", "our", "its", "this", "that", "all", "some", "each", "every")
 
         /** What a word not in the list may be a form of. */

@@ -119,7 +119,8 @@ def main() -> None:
             w, *parts = line.split("|")
             new = [(p.split(":", 1)[0], [x.strip() for x in p.split(":", 1)[1].split(";")]) for p in parts]
             old = out.get(w, ("", []))
-            out[w] = (old[0], new + [(p, b) for p, b in old[1] if p not in {q for q, _ in new}])
+            # «n:-» — этой части речи у слова нет
+            out[w] = (old[0], [(p, b) for p, b in new if b != ["-"]] + [(p, b) for p, b in old[1] if p not in {q for q, _ in new}])
     rows = []
     for w in sorted(out):
         ipa, senses = out[w]

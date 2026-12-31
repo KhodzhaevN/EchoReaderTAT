@@ -23,9 +23,13 @@ class Look(val range: IntRange, val said: String, val word: String, val ipa: Str
             val some = hits.filter { it.entry != null }
             // one meaning only: nothing to choose from
             some.firstOrNull()?.let { h -> if (h.entry!!.senses.size == 1 && some.size == 1) return@withContext of(h, 0) }
-            val ru = if (some.isEmpty()) null else russian(c, around(sentence(text, at.first), said))
-            if (ru != null) for (h in some) { val i = book.sense(h.entry!!, ru); if (i >= 0) return@withContext of(h, i) }
-            some.firstOrNull()?.let { return@withContext of(it, 0) }
+            val s = if (some.isEmpty()) "" else around(sentence(text, at.first), said); val ru = if (some.isEmpty()) null else russian(c, s)
+            // (a phrase is far longer than its word: where in it the word stands helps to find it in the translation)
+            val where = s.indexOf(said).let { if (it < 0 || s.indexOf(said, it + 1) >= 0) -1f else it / s.length.toFloat() }
+            if (ru != null) for (h in some) { val i = book.sense(h.entry!!, ru, where); if (i >= 0) return@withContext of(h, i) }
+            // nothing told by the translation: by the word's place among the others («fearing» is what one does, not «страх»)
+            some.firstOrNull()?.let { h -> val t = Words.WORD.findAll(text.substring(0, minOf(text.length, at.last + 60))).toList(); val k = t.indexOfFirst { it.range.first == at.first }
+                val part = if (k < 0 || h.range != at) null else book.part(words, t, k); return@withContext of(h, h.entry!!.senses.indexOfFirst { it.pos == part }.coerceAtLeast(0)) }
             // not in the dictionary: a name, a rare word — the translator alone
             val t = try { Interpreter.one(c, said, "en", sentence(text, at.first)).lines[0]?.takeIf { it.isNotBlank() } } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
             t?.let { Look(at, said, said, "", it, emptyList()) }

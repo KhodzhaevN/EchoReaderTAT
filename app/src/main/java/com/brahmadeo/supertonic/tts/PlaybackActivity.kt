@@ -229,7 +229,8 @@ class PlaybackActivity : ComponentActivity() {
             save = { w, tr, phrase -> keepWord(w, tr, phrase) },
             forget = { w -> dropWord(w) },
             saved = { w -> com.brahmadeo.supertonic.tts.utils.Quotes.archive(this).any { it.isWord && it.text.equals(w, ignoreCase = true) } },
-            find = { w -> openSearch(w) })
+            find = { w -> openSearch(w) },
+            who = { name, text, upTo -> com.brahmadeo.supertonic.tts.bi.WhoIs.inBook(this, name, text, upTo) })
     }
 
     /** A word or a phrase said: by the book's voice, or by the phone's own while the app has none. */
@@ -1094,6 +1095,8 @@ class PlaybackActivity : ComponentActivity() {
 
     private var watch: kotlinx.coroutines.Job? = null
 
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean { if (com.brahmadeo.supertonic.tts.ui.PageKeys.key(this, event)) { onUserInteraction(); return true }; return super.dispatchKeyEvent(event) }
+
     /** 3.17: a touch or a key — the screen stays on for reading by eye (see EYE_MINUTES). */
     override fun onUserInteraction() {
         super.onUserInteraction()
@@ -1823,6 +1826,7 @@ class PlaybackActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        com.brahmadeo.supertonic.tts.bi.WhoIs.forget()
         super.onDestroy()
         // what this screen started (a chapter being opened, a dialog being prepared) ends with it
         uiScope.coroutineContext[kotlinx.coroutines.Job]?.cancel()

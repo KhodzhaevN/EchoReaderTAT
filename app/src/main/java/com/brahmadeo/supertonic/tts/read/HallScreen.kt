@@ -97,6 +97,7 @@ internal fun HallScreen(nav: Nav, tick: Int) {
             val (whole, short) = x.all.partition { it.whole }
             item { val read = short.count { it.id in x.q.relics }
                 Way("bookshelf", "Адаптированная литература", form(short.size, "история", "истории", "историй") + " от A1 до B2" + if (read > 0) ", прочитано $read" else "", { nav.go("shelf") }) }
+            item { Way("quill-ink", "История под вас", "ИИ сочинит рассказ с вашими словами", { nav.go("tale") }) }
             if (whole.isNotEmpty()) item { Way("spell-book", "Книги целиком", form(whole.size, "книга", "книги", "книг") + " внутри приложения: Оз, Холмс, Призрак Оперы", { nav.go("whole") }) }
             item { Way("open-book", "Мои книги сериями", if (x.own == 0) "Добавьте книгу, и она разделится на части по три минуты" else form(x.own, "книга", "книги", "книг") + " из библиотеки, частями по три минуты", { nav.go("own") }) }
             item { Way("compass", "Что читать дальше", "Настоящие книги под ваш словарь", { nav.go("advice") }) }
@@ -163,7 +164,7 @@ internal fun ShelfScreen(nav: Nav, tick: Int, whole: Boolean) {
 private val LEVELS = mapOf("A1" to "самые простые слова", "A2" to "простые фразы, много диалогов", "B1" to "почти настоящий язык", "B2" to "близко к оригиналу")
 
 @Composable
-private fun StoryRow(s: Story, share: Float, read: Int, onClick: () -> Unit) = Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+internal fun StoryRow(s: Story, share: Float, read: Int, onClick: () -> Unit) = Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
     StoryCover(s, Modifier.width(62.dp), read / s.size.toFloat(), small = true)
     Column(Modifier.padding(start = 16.dp).weight(1f)) {
         Text(s.ru, style = MaterialTheme.typography.titleMedium)

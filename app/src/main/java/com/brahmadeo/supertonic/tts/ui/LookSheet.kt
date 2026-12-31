@@ -207,6 +207,15 @@ internal fun LookControls(
                 }
                 Switch(checked = BookFont.awake.value, onCheckedChange = { BookFont.setAwake(context, it) })
             }
+            // EchoReaderTAT: the volume keys turn the page while no voice reads
+            androidx.compose.runtime.remember { PageKeys.load(context); true }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Листать кнопками громкости", style = MaterialTheme.typography.bodyMedium)
+                    Text("Пока читаете глазами. Когда читает голос, кнопки снова меняют громкость.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = PageKeys.on.value, onCheckedChange = { PageKeys.set(context, it) })
+            }
             // ---- 2.26: reading by eye with the voice ----
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Column(modifier = Modifier.weight(1f)) {

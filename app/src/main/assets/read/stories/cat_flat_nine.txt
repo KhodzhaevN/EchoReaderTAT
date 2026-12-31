@@ -1,0 +1,208 @@
+title: The Cat from Flat Nine
+ru: Кот из девятой квартиры
+level: A1
+kind: Добрый детектив
+by: Оригинальная история
+icon: cat
+color: 4A4F5A
+about: Каждую ночь в три часа к Максу приходит чужой кот и кладёт на стол то ключ, то фото, то очки. Кот явно чего-то хочет.
+relic: house-keys | The Key to Number Nine | Ключ от девятой квартиры | Пахнет рыбой. Кот настаивал, чтобы вы взяли.
+episodes: 8
+words: 1323
+count: 1253;797,112,43,34,16,15,8,125,50,5,1,2,0,0,1,0,31,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4
+
+# Three O'Clock
+Max has a new flat. It is small, but it is his. It is on the second floor of an old house. There are ten flats in the house, and Max does not know his neighbours yet.
+
+It is Monday night. Max is in bed. He hears a noise in the kitchen.
+
+He looks at the clock. It is three o'clock.
+
+"Who is there?" says Max.
+
+Nobody answers. Max gets up. He goes to the kitchen and turns on the light.
+
+There is a cat on the table. It is big and grey. One ear is white.
+
+"Hello," says Max. "I do not have a cat."
+
+The cat looks at him. It has something in its mouth. It puts the thing on the table, next to the bread. Then it jumps to the window. The window is open a little. The cat goes out.
+
+Max looks at the table. There is a key on it.
+
+It is small and old, and there is a number on it: 9.
+? What does the cat leave on the table? | An old key with a number | A white bird from the street | A piece of bread for Max
+> The key is for flat nine. But nobody is at home in flat nine.
+~ flat: квартира; flats: квартиры; neighbours: соседи; noise: шум; ear: ухо; jumps: прыгает; nobody: никто
+
+# Nobody at Home
+In the morning Max goes down to the street door. Mr. Green is there. He works in the house. He cleans the stairs, and he knows everybody.
+
+"Good morning," says Max. "I have a question. Who lives in flat nine?"
+
+"Mrs. Bell," says Mr. Green. "But she is not at home. She is with her sister in Scotland. She goes there every winter."
+
+"Does she have a cat?"
+
+"Yes, a big grey cat. His name is Captain. But he is in Scotland too."
+
+"Does he have one white ear?" asks Max.
+
+Mr. Green stops. "Yes," he says. "How do you know?"
+
+Max shows him the key.
+
+"That is her key," says Mr. Green slowly. "Where is it from?"
+
+"From the cat," says Max.
+
+Mr. Green laughs. "Cats do not come home from Scotland on foot, young man. It is another cat."
+
+Max goes to work. But all day he thinks about the white ear.
+
+That night he does not close the kitchen window.
+? Where is Mrs. Bell, says Mr. Green? | With her sister in Scotland | With her cat at the station | With her son in the hospital
+> Three o'clock. The cat is back. And it has something new in its mouth.
+~ flat: квартира; cleans: убирает; stairs: лестница; winter: зима; ear: ухо; slowly: медленно; laughs: смеётся; on foot: пешком
+
+# The Photo
+The cat is on the table again. It puts something down. It is a small photo, black and white.
+
+There is a young woman in the photo. She is by the sea, and she is laughing. There is a young man next to her. There is something grey at their feet, but Max cannot see it well. On the back there are three words: "Anna and Tom."
+
+"Who is Anna?" Max asks the cat.
+
+The cat says nothing. It goes to the door of the flat and sits down. It looks at Max, then at the door, then at Max again.
+
+"Do you want to go out?" says Max. "You have a window."
+
+"Meow," says the cat. It puts one foot on the door.
+
+Max is tired. It is three in the morning, and he gets up at seven. "No, Captain," he says. "I want to sleep."
+
+The cat looks at him for a long time. Then it goes out of the window.
+
+Max is in bed again when he thinks: "Captain." The cat knows its name.
+? What does the cat want? | It wants Max to go with it | It wants some milk from Max | It wants to sleep in his bed
+> The next night the cat does not bring a key or a photo. It brings glasses.
+~ laughing: смеётся; feet: ноги; flat: квартира; foot: здесь — лапа; bring: приносить; brings: приносит; glasses: очки
+
+# The Glasses
+It is Wednesday. Max does not go to bed. He sits in the kitchen with a cup of tea, and he waits.
+
+At three o'clock the cat comes. It is raining, and the cat is wet. It is thin too. Max can see that now.
+
+"You are hungry," he says. He gives the cat some fish. The cat eats all of it very fast.
+
+Then Max looks at the thing on the table. Glasses. They are old, and they are for an old person.
+
+He thinks about it. An old woman goes to Scotland for the winter. She takes her bags. She takes her cat.
+
+But she does not take her glasses?
+
+And she does not take her key?
+
+Max stands up. His tea is cold. His hands are cold too.
+
+"Captain," he says. "Where is Mrs. Bell?"
+
+The cat runs to the door.
+? Why is Max afraid? | People do not leave home without glasses | Cats do not eat fish so late at night | It always rains when the cat comes in
+> This time Max opens the door. The cat runs up the stairs.
+~ wet: мокрый; thin: худой; hungry: голодный; glasses: очки; afraid: боится; winter: зима; stairs: лестница
+
+# The Fourth Floor
+It is dark on the stairs. Max has only the light of his phone. The cat is fast, and Max is not.
+
+Third floor. The cat stops and waits for him. Then it runs again.
+
+Fourth floor. There are two doors here, number eight and number nine.
+
+There are letters on the floor in front of number nine. Two, five, ten letters. Nobody takes them. Max looks at the first one. It is for Mrs. A. Bell.
+
+A. Anna! The young woman in the photo is Mrs. Bell.
+
+The cat sits down at the door. "Meow," it says. "Meow!"
+
+"Mrs. Bell?" says Max. "Are you there?"
+
+He listens. It is very quiet. Then he hears something. It is not a word. It is a small sound, again and again.
+
+Knock. Knock. Knock.
+
+There is somebody in the flat. And she can hear him.
+? How does Max know that somebody is there? | He hears a small sound behind the door | He sees a light on under the old door | He finds a new letter near the stairs
+> Max puts the little key in the door. It turns.
+~ stairs: лестница; floor: этаж, пол; fourth: четвёртый; flat: квартира; nobody: никто; quiet: тихо; sound: звук; knock: тук; behind: за; somebody: кто-то
+
+# Number Nine
+The door opens. It is cold in the flat. There are two bags by the door, and a coat. It is all ready for Scotland.
+
+"Mrs. Bell?" says Max.
+
+"Here," says a very small voice. "In the kitchen."
+
+She is on the kitchen floor. She has a spoon in her hand. Her face is white, but her eyes are open, and they are very blue.
+
+"My leg is broken," she says. "I cannot stand up. My phone is in my coat, and my coat is by the door. It is only five metres." She smiles a little. "Five metres is a long way, you know. What day is it?"
+
+"Thursday."
+
+"Four days, then," says Mrs. Bell. "I have some water here, and some bread. And Captain."
+
+Max calls the doctor. "They are coming," he says. "They are coming now. Please don't talk."
+
+"But I like to talk," says Mrs. Bell. "Four days, young man! Four days, and only a cat to talk to!"
+
+Captain lies down next to her and closes his eyes.
+? Why is Mrs. Bell on the floor? | Her leg is broken and she cannot get up | Her bed is broken and she sleeps there | Her cat is ill and she sits with him
+> "Now I have a question," says Mrs. Bell. "There are ten flats in this house. Why you?"
+~ flat: квартира; voice: голос; spoon: ложка; broken: сломана; metres: метры; coat: пальто; lies: ложится; ill: болен
+
+# Why You?
+It is Saturday. Mrs. Bell is in the hospital. She has tea, a book and her glasses. Max has flowers for her.
+
+"Ten flats," she says. "Ten kitchens and ten windows. Why does Captain always go to you?"
+
+"I don't know," says Max. "Maybe he likes my bread."
+
+Mrs. Bell laughs. Then she takes the old photo from the table.
+
+"This is me," she says. "And this is my husband, Tom. He was a captain, a real one, on a ship. He is not here any more." She looks at the photo for a long time. "Flat four was his flat. You live in his flat, Max. He always came home at three in the morning, and he never had his key. So he came in by the kitchen window."
+
+Max says nothing. He looks at the photo. Anna is young. Tom is young. The sea is behind them.
+
+And there is something grey at their feet. Now Max can see it well.
+
+It is a cat. It is big and grey, and one ear is white.
+
+"Mrs. Bell," he says slowly. "How old is Captain?"
+
+"Oh," says Mrs. Bell. "Nobody knows."
+? Who was the man in the photo? | Tom, the husband of Mrs. Bell | Tom, the brother of Mr. Green | Tom, the doctor from the hospital
+> The photo is fifty years old. The cat in it has one white ear.
+~ flat: квартира; hospital: больница; husband: муж; captain: капитан; ship: корабль; any more: больше; behind: за, позади; ear: ухо; slowly: медленно
+
+# Captain
+It is spring. Mrs. Bell is at home again. She walks slowly, but she walks.
+
+Every Sunday Max goes up to flat nine. They have tea, and she talks. She talks a lot. Max likes it. Mr. Green comes too, and he brings a cake. "I am sorry about the cat," he says every time.
+
+And every night, at three o'clock, Captain comes to Max's kitchen. He does not bring things now. He eats some fish. He sits on the chair by the window for five minutes. Then he goes home.
+
+One Sunday Max asks, "Mrs. Bell, is it the same cat?"
+
+"The same cat?"
+
+"The cat in the photo."
+
+Mrs. Bell puts some sugar in her tea. "That photo is fifty years old," she says. "Cats do not live for fifty years, Max."
+
+"No," says Max. "Of course not."
+
+They look at Captain. Captain looks at the photo on the wall.
+
+Then he looks at Max, and he closes one eye. Only one.
+? What does Captain do at the end? | He closes one eye | He opens the window | He takes the photo
+> The end. But do not close your kitchen window tonight.
+~ spring: весна; flat: квартира; slowly: медленно; brings: приносит; bring: приносить; sugar: сахар; of course: конечно; wall: стена

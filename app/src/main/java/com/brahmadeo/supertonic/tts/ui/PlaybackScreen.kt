@@ -115,6 +115,7 @@ import com.brahmadeo.supertonic.tts.bi.Sentences
 import com.brahmadeo.supertonic.tts.bi.TranslationSheet
 import com.brahmadeo.supertonic.tts.bi.TwinLine
 import com.brahmadeo.supertonic.tts.bi.WordActions
+import com.brahmadeo.supertonic.tts.bi.overWords
 import com.brahmadeo.supertonic.tts.bi.WordCard
 import com.brahmadeo.supertonic.tts.ui.components.IndeterminateWavyProgressIndicator
 import com.brahmadeo.supertonic.tts.ui.components.WavyCircularProgressIndicator
@@ -345,6 +346,7 @@ fun PlaybackScreen(
     // the pages' own "phrase at the top" and "show phrase i" (the paged view registers them)
     var pagedTop by remember { mutableStateOf<(() -> Int)?>(null) }
     var pagedJump by remember { mutableStateOf<((Int) -> Unit)?>(null) }
+    var pagedTurn by remember { mutableStateOf<((Int) -> Unit)?>(null) }
     // the book text, scrollable by finger, is the main view (karaoke is the second one)
     var showList by remember { mutableStateOf(true) }
     val listState = rememberLazyListState()
@@ -365,24 +367,37 @@ fun PlaybackScreen(
     val choosePaged: (Boolean) -> Unit = { v -> pageChosen = v; PageMode.setPaged(pageCtx, v); if (v && twinOn) Bi.setMode(pageCtx, Bi.OFF) }
     val marks = remember { Marks() }
     LaunchedEffect(english, text) { if (english) marks.load(pageCtx) }
-    LaunchedEffect(twin, twinOn) {
-        if (twin != null && twinOn) twin.run(pageCtx.applicationContext, snapshotFlow { listState.layoutInfo.visibleItemsInfo.let { v -> if (v.isEmpty()) IntRange.EMPTY else v.first().index..v.last().index } })
-    }
+    // the translation of a hard word over it: which of its meanings is told by the translated sentence, so the paragraphs are
+    // translated though they are not shown (not for those who pay for each letter)
+    val hinted = english && twin != null && com.brahmadeo.supertonic.tts.bi.Hints.level.intValue != 0
+    val hintLayer = remember(twin, hinted, com.brahmadeo.supertonic.tts.bi.Hints.level.intValue, com.brahmadeo.supertonic.tts.bi.Hints.seq.intValue, Bi.sureSeq.value) { if (hinted) com.brahmadeo.supertonic.tts.bi.HintLayer(twin!!, book!!.paragraphs.size) else null }
+    val pagedNow = remember(book) { mutableStateOf(IntRange.EMPTY) }       // the paragraphs of the page turned to
+    val inSight: () -> IntRange = { if (pageChosen && !twinOn) pagedNow.value else listState.layoutInfo.visibleItemsInfo.let { v -> if (v.isEmpty()) IntRange.EMPTY else v.first().index..v.last().index } }
+    val twinRuns = twinOn || hinted && !Interpreter.dear(pageCtx)
+    LaunchedEffect(twin, twinRuns) { if (twin != null && twinRuns) twin.run(pageCtx.applicationContext, snapshotFlow { inSight() }) }
+    LaunchedEffect(hintLayer, twinRuns) { hintLayer?.run(pageCtx.applicationContext, snapshotFlow { inSight() }, twinRuns) }
+    // a page looked at for some seconds has been read: the words with hints were met once more
+    LaunchedEffect(hintLayer) { if (hintLayer != null) snapshotFlow { inSight() }.collectLatest { r -> if (!r.isEmpty()) { kotlinx.coroutines.delay(4000); hintLayer.read(pageCtx, r) } } }
+    DisposableEffect(hintLayer) { onDispose { com.brahmadeo.supertonic.tts.bi.Hints.save(pageCtx) } }
     var picked by remember(book) { mutableStateOf<Picked?>(null) }
     var pickLow by remember { mutableStateOf(false) }          // the word is low on the screen: its card stands above
     var phraseHeld by remember(book) { mutableStateOf<Phrase?>(null) }
     var biOpen by remember { mutableStateOf(false) }
     var meaningOf by remember { mutableStateOf<String?>(null) }
     var coach by remember(english) { mutableStateOf(english && !Bi.hinted(pageCtx)) }
+    // (offered to those who read here before: the first time there is enough to look at)
+    var hintOffer by remember(english) { mutableStateOf(english && !coach && !com.brahmadeo.supertonic.tts.bi.Hints.told(pageCtx) && com.brahmadeo.supertonic.tts.bi.Hints.level.intValue == 0) }
+    val hintNow = androidx.compose.runtime.rememberUpdatedState(hintLayer)
     val help = remember(book, english, foreign) {
         if (!foreign || book == null) null else Help(english, marks, { picked },
-            onWord = { p, at, low -> pickLow = low; coach = false; picked = Picked(p, at, book.text.substring(book.paragraphs[p].first, book.paragraphs[p].last + 1)) },
+            onWord = { p, at, low -> pickLow = low; coach = false; picked = Picked(p, at, book.text.substring(book.paragraphs[p].first, book.paragraphs[p].last + 1), hintNow.value?.at(p, at)) },
             onPhrase = { p, at ->
                 val para = book.text.substring(book.paragraphs[p].first, book.paragraphs[p].last + 1)
                 val r = Sentences.at(Sentences.of(para), at) ?: para.indices
                 phraseHeld = Phrase(para.substring(r).trim(), para, book.chunkAt(book.paragraphs[p].first + r.first))
             })
     }
+    help?.hints = { p -> hintNow.value?.ready?.get(p).orEmpty() }; help?.airy = { hintNow.value != null }
     // the voice waits while a word or a phrase is looked at, and goes on after it
     val looking = picked != null || phraseHeld != null || meaningOf != null
     var looked by remember { mutableStateOf(false) }
@@ -412,7 +427,11 @@ fun PlaybackScreen(
     var eyeAt by remember(text) { mutableStateOf<Int?>(null) }
     var pageAnchor by remember(text) { mutableIntStateOf(-1) }
     // (2.24: in a chapter looked at while the voice reads, only the slider follows — the book's place is the voice's)
-    val eyePlace: (Int) -> Unit = { i -> eyeAt = i; if (!peeking) onEyePlace(i) }
+    // EchoReaderTAT: how much is read by eye and how fast: from one place to the next, by the words between them
+    val eyePace = remember { com.brahmadeo.supertonic.tts.utils.EyePace() }
+    LaunchedEffect(sentences, isPlaying, peeking) { if (isPlaying || peeking || sentences.isEmpty()) eyePace.stop(pageCtx) else eyePace.open(pageCtx, sentences, currentIndex.coerceAtLeast(0)) }
+    DisposableEffect(Unit) { onDispose { eyePace.stop(pageCtx) } }
+    val eyePlace: (Int) -> Unit = { i -> eyeAt = i; if (!peeking) { if (!isPlaying) eyePace.moved(pageCtx, i); onEyePlace(i) } }
     // the chapter cut into pages, kept while the voice reads in the ribbon (cutting it again on every
     // stop made the screen freeze for a moment)
     val pageCache = remember(book) { PageCache() }
@@ -649,6 +668,10 @@ fun PlaybackScreen(
     val tapText: (Int) -> Unit = { _ -> if (speaking) barsHidden = !barsHidden else chrome = !chrome }
     // a touch on what is not text: a word's card goes first, then the buttons come and go
     val isSpeaking by rememberUpdatedState(speaking)
+    // the volume keys turn the page (or move the text by a screen) while no voice reads
+    val keyScope = rememberCoroutineScope()
+    TurnByKeys(!speaking && book != null && showList && phraseHeld == null && !biOpen) { way -> picked = null
+        if (pageMode) pagedTurn?.invoke(way) else { followVoice = false; keyScope.launch { listState.animateScrollBy(listState.layoutInfo.viewportSize.height * 0.86f * way) } } }
     val blankTap: () -> Unit = { if (picked != null) picked = null else if (isSpeaking) barsHidden = !barsHidden else chrome = !chrome }
     SideEffect { help?.blank = blankTap }
     androidx.activity.compose.BackHandler(enabled = picked != null) { picked = null }
@@ -682,6 +705,8 @@ fun PlaybackScreen(
         voiceChapterNo?.let { stringResource(AppR.string.player_voice_in, it) },
         chapterNumber?.let { "${it.first}/${it.second}" },
         (bookShare?.invoke(chapterShare) ?: chapterShare).let { String.format(java.util.Locale.getDefault(), "%.1f %%", it * 100f) },
+        // by eye: how long to the end of the chapter at the reader's own pace (once it is known)
+        if (isPlaying || peeking || n == 0) null else remember(sentences, shown, eyePace.seq.intValue) { eyePace.left(sentences, shown).takeIf { it > 40 }?.let { com.brahmadeo.supertonic.tts.utils.Pace.minutes(pageCtx, it) } }?.let { "до конца главы " + com.brahmadeo.supertonic.tts.utils.Pace.time(it) },
         sourceShort
     ).joinToString("  ·  ")
     val startReading: () -> Unit = {
@@ -879,9 +904,9 @@ fun PlaybackScreen(
                     footer = if (!speaking && !chrome) placeLabel else null,
                     onTap = { i -> tapText(i) }, onLongPress = { i -> longFor = i }, onWord = onWordDoubleTap,
                     onNextChapter = onPageEnd ?: onNextChapter,
-                    register = { t, j -> pagedTop = t; pagedJump = j },
+                    register = { t, j -> pagedTop = t; pagedJump = j }, turner = { pagedTurn = it },
                     onPageShown = eyePlace,
-                    focus = focusOn, help = help,
+                    focus = focusOn, help = help, onParas = { pagedNow.value = it },
                     modifier = Modifier.fillMaxSize()
                 )
             }
@@ -1168,9 +1193,13 @@ fun PlaybackScreen(
             val bar = with(LocalDensity.current) { (if ((speaking && !hideBars) || chrome) barPx else 0).toDp() }
             picked?.let { x ->
                 WordCard(x, english, marks, words, onMeaning = { w -> meaningOf = w }, onAsk = { phraseHeld = Phrase(x.phrase, x.paragraph, book?.chunkAt(book.paragraphs[x.p].first + x.sentence.first) ?: 0, x.said); picked = null }, onClose = { picked = null },
+                    read = { book!!.text to book.paragraphs[x.p].last + 1 },
+                    onRecall = { right -> x.hint?.let { h -> com.brahmadeo.supertonic.tts.bi.Hints.answered(pageCtx, h.base, right); hintLayer?.settle(x.p, h, right) } },
                     modifier = if (pickLow) Modifier.align(Alignment.TopCenter).windowInsetsPadding(if (paged) WindowInsets.statusBars else WindowInsets(0)) else Modifier.align(Alignment.BottomCenter).padding(bottom = bar))
             }
             if (coach && picked == null && !peeking) CoachCard(onTwin = { Bi.setHinted(pageCtx); coach = false; Bi.setMode(pageCtx, Bi.SHOWN) }, onDone = { Bi.setHinted(pageCtx); coach = false }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bar))
+            if (hintOffer && !coach && picked == null && !peeking && !speaking) com.brahmadeo.supertonic.tts.bi.HintsOffer(onYes = { hintOffer = false; com.brahmadeo.supertonic.tts.bi.Hints.setLevel(pageCtx, com.brahmadeo.supertonic.tts.bi.Hinting.USUAL) },
+                onNo = { hintOffer = false; com.brahmadeo.supertonic.tts.bi.Hints.setTold(pageCtx) }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bar))
             // the chosen translator did not answer and the phone helps out, roughly: said once for a book opened
             var roughTold by remember(twin) { mutableStateOf(false) }; val why = twin?.trouble?.value
             if (twinOn && why != null && !roughTold && !coach && picked == null && !peeking && twin.ready.isNotEmpty())
@@ -1340,6 +1369,7 @@ private fun PagedBookView(
     onWord: (String, List<String>, List<String>) -> Unit,
     onNextChapter: (() -> Unit)?,
     register: (top: (() -> Int)?, jump: ((Int) -> Unit)?) -> Unit,
+    turner: (((Int) -> Unit)?) -> Unit = {},
     onPageShown: (Int) -> Unit = {},
     cache: PageCache = PageCache(),
     onAnchor: (Int) -> Unit = {},
@@ -1348,6 +1378,7 @@ private fun PagedBookView(
     peeking: Boolean = false,
     focus: Boolean = false,         // 2.26: «чтение глазами» — all but what is heard paler
     help: Help? = null,
+    onParas: (IntRange) -> Unit = {},   // EchoReaderTAT: the paragraphs of the page in sight
     onToVoice: () -> Unit = { onFollow(true) },
     onReadHere: (Int) -> Unit = {},
     modifier: Modifier = Modifier
@@ -1356,7 +1387,7 @@ private fun PagedBookView(
     val measurer = rememberTextMeasurer(cacheSize = 0)
     // the type chosen in the reading sheet (size, with serifs or without)
     val cyrillic = remember(book) { BookFont.isCyrillic(book.text) }
-    val style = BookFont.style(MaterialTheme.typography.bodyLarge, cyrillic)
+    val style = BookFont.style(MaterialTheme.typography.bodyLarge, cyrillic, airy = help?.airy() == true)
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val bg = MaterialTheme.colorScheme.background
     Column(modifier = modifier.background(bg).pageTexture(pageStyle).windowInsetsPadding(WindowInsets.statusBars)) {
@@ -1402,6 +1433,7 @@ private fun PagedBookView(
                 // a swipe by hand: the pages no longer follow the voice (the button brings them back)
                 val dragged by pager.interactionSource.collectIsDraggedAsState()
                 LaunchedEffect(dragged) { if (dragged) onFollow(false) }
+                LaunchedEffect(pages, pager.currentPage) { pages.getOrNull(pager.currentPage)?.frags?.let { f -> if (f.isNotEmpty()) onParas(f.first().p..f.last().p) } }
                 // the voice moved on to another page: turn it (silently)
                 LaunchedEffect(heardAt, followVoice, speaking) {
                     if (!followVoice || heardAt < 0) return@LaunchedEffect
@@ -1440,7 +1472,8 @@ private fun PagedBookView(
                         { book.chunkAt(starts[pager.currentPage.coerceIn(0, pages.size - 1)]) },
                         { i -> book.ranges.getOrNull(i)?.let { r -> scope.launch { pager.scrollToPage(pageOf(r.first)) } } }
                     )
-                    onDispose { register(null, null) }
+                    turner { way -> val to = (pager.currentPage + way).coerceIn(0, pager.pageCount - 1); onFollow(false); scope.launch { pager.animateScrollToPage(to) } }
+                    onDispose { register(null, null); turner(null) }
                 }
                 val curParas = book.ranges.getOrNull(index)?.let { book.paraAt(it.first)..book.paraAt(it.last) } ?: IntRange.EMPTY
                 HorizontalPager(state = pager, beyondViewportPageCount = 1, modifier = Modifier.fillMaxSize()) { page ->
@@ -1677,6 +1710,7 @@ private fun BookParagraph(
     val hard = if (help == null || !help.english || !Bi.colour.value) emptyList() else remember(para, help.marks.seq.intValue, Bi.sureSeq.value) { help.marks.hard(ctx, para) }
     val own = if (help == null || !help.english || !Bi.mine.value) emptyList() else remember(para, help.marks.seq.intValue) { help.marks.mine(para) }
     val lit = help?.picked?.invoke()?.takeIf { it.p == p }?.lit
+    val hints = help?.hints?.invoke(p).orEmpty(); val airy = help?.airy?.invoke() == true
     val accent = MaterialTheme.colorScheme.primary
     val onSurface = MaterialTheme.colorScheme.onSurface
     // 2.30: a marker, as in Moon+ Reader: the theme's colour at a fifth was hardly seen on the paper pages.
@@ -1739,11 +1773,12 @@ private fun BookParagraph(
     }
     Text(
         ann,
-        style = BookFont.style(MaterialTheme.typography.bodyLarge, remember(book) { BookFont.isCyrillic(book.text) }),
+        style = BookFont.style(MaterialTheme.typography.bodyLarge, remember(book) { BookFont.isCyrillic(book.text) }, airy),
         color = if (focus) onSurface.copy(alpha = 0.42f) else onSurface,
         onTextLayout = { layout = it; onLayout(it) },
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (hints.isEmpty()) Modifier else Modifier.hintsOver(layout, hints, accent))
             .then(if (help == null) Modifier else Modifier.onGloballyPositioned { place = it })
             .then(if (help == null) Modifier else Modifier.pointerInput(book, p, help, Bi.oneTouch.value) {
                 fun other(pos: Offset) { if (help.picked() != null || layout == null) help.blank() else layout?.let { tap(book.chunkAt(pr.first + it.getOffsetForPosition(pos))) } }
@@ -1771,7 +1806,18 @@ private fun BookParagraph(
 }
 
 /** EchoReaderTAT: what a paragraph in another language can ask for. [picked] — the word whose card is open. */
-private class Help(val english: Boolean, val marks: Marks, val picked: () -> Picked?, val onWord: (p: Int, at: IntRange, low: Boolean) -> Unit, val onPhrase: (p: Int, at: Int) -> Unit) { var blank: () -> Unit = {} }
+private class Help(val english: Boolean, val marks: Marks, val picked: () -> Picked?, val onWord: (p: Int, at: IntRange, low: Boolean) -> Unit, val onPhrase: (p: Int, at: Int) -> Unit) { var blank: () -> Unit = {}
+    /** The hints of a paragraph; whether there may be any (then the lines stand further apart, on every page alike). */
+    var hints: (Int) -> List<com.brahmadeo.supertonic.tts.bi.Hint> = { emptyList() }; var airy: () -> Boolean = { false } }
+
+/** The translations over the words of a paragraph laid out as [l]. */
+@Composable
+private fun Modifier.hintsOver(l: TextLayoutResult?, hints: List<com.brahmadeo.supertonic.tts.bi.Hint>, color: androidx.compose.ui.graphics.Color): Modifier {
+    val m = rememberTextMeasurer(cacheSize = 0); val px = with(LocalDensity.current) { BookFont.size.floatValue.sp.toPx() }
+    val style = MaterialTheme.typography.labelSmall.copy(fontSize = (BookFont.size.floatValue * 0.6f).sp, lineHeight = androidx.compose.ui.unit.TextUnit.Unspecified, letterSpacing = 0.sp, fontWeight = FontWeight.Normal)
+    val g = remember(l, hints, style, px) { if (l == null) emptyList() else com.brahmadeo.supertonic.tts.bi.glosses(l, hints, m, style, px) }
+    return overWords(g, color)
+}
 
 /** Where the word under the finger stands; null — the finger is on a margin, an indent, the end of a short line. */
 private fun wordPlace(l: TextLayoutResult, t: String, pos: Offset, english: Boolean): IntRange? {

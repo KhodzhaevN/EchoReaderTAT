@@ -206,6 +206,8 @@ internal object BookFont {
     const val SP_MIN = 1.1f
     const val SP_MAX = 2.2f
     const val SP_DEFAULT = 1.45f
+    /** With the hints over the words the lines stand no closer: there must be room for them. */
+    const val SP_AIRY = 1.66f
     const val M_MIN = 4f
     const val M_MAX = 120f
     const val M_DEFAULT = 20f
@@ -287,7 +289,8 @@ internal object BookFont {
      * The book's text style: the type chosen (size, kind), words hyphenated by the language's own rules
      * (Android has them for English, for Russian since version 13: before it, utils/SoftHyphens) and, if chosen, both edges even.
      */
-    fun style(base: androidx.compose.ui.text.TextStyle, cyrillic: Boolean): androidx.compose.ui.text.TextStyle {
+    fun style(base: androidx.compose.ui.text.TextStyle, cyrillic: Boolean, airy: Boolean = false): androidx.compose.ui.text.TextStyle {
+        if (airy) return com.brahmadeo.supertonic.tts.bi.Hints.airy(style(base, cyrillic).copy(lineHeight = androidx.compose.ui.unit.TextUnit(maxOf(spacing.floatValue, SP_AIRY), androidx.compose.ui.unit.TextUnitType.Em)))
         val s = base.copy(fontFamily = fontFamily(), fontSize = androidx.compose.ui.unit.TextUnit(size.floatValue, androidx.compose.ui.unit.TextUnitType.Sp),
             lineHeight = androidx.compose.ui.unit.TextUnit(spacing.floatValue, androidx.compose.ui.unit.TextUnitType.Em),
             hyphens = androidx.compose.ui.text.style.Hyphens.Auto,

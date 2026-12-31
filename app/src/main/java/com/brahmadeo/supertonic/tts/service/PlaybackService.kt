@@ -1140,6 +1140,8 @@ class PlaybackService : Service(), SupertonicTTS.ProgressListener, AudioManager.
                             (from + (to - from).coerceAtLeast(0f) * part).coerceIn(0f, 1f)
                         } else part
                         if (idx != lastIndex) {
+                            // EchoReaderTAT: the phrase before this one was heard to its end: its words are counted
+                            if (idx == lastIndex + 1 && lastIndex >= 0 && bookScope.isNotEmpty()) com.brahmadeo.supertonic.tts.utils.Pace.heard(this@PlaybackService, sentences.getOrNull(lastIndex) ?: "")
                             lastIndex = idx
                             currentSentenceIndex = idx
                             notifyListenerProgress(idx, totalSentences)

@@ -558,6 +558,7 @@ private fun ProgressPane() {
         Spacer(Modifier.height(8.dp))
         WeekBars(dd.week, goal)
         Spacer(Modifier.height(20.dp))
+        com.brahmadeo.supertonic.tts.ui.VolumeCard()
         com.brahmadeo.supertonic.tts.ui.YearCard(st.today) { c.startActivity(com.brahmadeo.supertonic.tts.ui.YearActivity.intent(c)) }
         Spacer(Modifier.height(16.dp))
         ReminderRow()

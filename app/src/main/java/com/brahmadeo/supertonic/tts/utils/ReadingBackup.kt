@@ -68,7 +68,8 @@ object ReadingBackup {
         for (it in LexiconManager.load(c)) lex.put(JSONObject().put("term", it.term).put("rep", it.replacement)
             .put("ic", it.ignoreCase).put("re", it.isRegex))
         return JSONObject().put("format", FORMAT).put("version", 1).put("made", System.currentTimeMillis())
-            .put("prefs", prefs).put("quotes", Quotes.toJson(c)).put("lexicon", lex).toString(1)
+            .put("prefs", prefs).put("quotes", Quotes.toJson(c)).put("lexicon", lex)
+            .put("tales", com.brahmadeo.supertonic.tts.read.MyStory.copy(c)).toString(1)
     }
 
     /** Nothing of the reader's in the copy: no places, quotes, voices or rules (a fresh app). */
@@ -105,10 +106,14 @@ object ReadingBackup {
                     val copy: Any = when (item.optString("t")) {
                         "l" -> item.optLong("v").takeIf { it in 1..86_400_000L } ?: continue
                         "set" -> item.optJSONArray("v")?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() } ?: continue
+                        "i" -> item.optInt("v").takeIf { it in 1..1_000_000 } ?: continue
+                        "f" -> item.optDouble("v").toFloat().takeIf { it in 1f..1000f } ?: continue
                         else -> item.optBoolean("v")
                     }
                     when (val v = if (mine == null) copy else ReadingTools.merged(k, mine, copy)) {
                         is Long -> e.putLong(k, v)
+                        is Int -> e.putInt(k, v)
+                        is Float -> e.putFloat(k, v)
                         is Set<*> -> e.putStringSet(k, v.map { it.toString() }.toSet())
                         is Boolean -> e.putBoolean(k, v)
                         else -> continue
@@ -125,6 +130,8 @@ object ReadingBackup {
                 if (name == BI && k == "sure" && mine is String) {
                     e.putString(k, (mine.split('\n') + item.optString("v").split('\n')).filter { it.isNotEmpty() }.toSortedSet().joinToString("\n")); other++; continue
                 }
+                // how often each hinted word was met: whatever happened later
+                if (name == BI && k == "met" && mine is String) { e.putString(k, com.brahmadeo.supertonic.tts.bi.Hints.merged(mine, item.optString("v"))); other++; continue }
                 if (mine != null) {
                     // a book's place: the later one wins
                     val newer = name == "TeraBookPositions" && (mine as? String)?.let { m ->
@@ -165,6 +172,7 @@ object ReadingBackup {
             }
             if (words > 0) LexiconManager.save(c, list)
         }
+        other += com.brahmadeo.supertonic.tts.read.MyStory.restore(c, root.optJSONObject("tales"))
         return Result(places, quotes, other, words)
     }
 }

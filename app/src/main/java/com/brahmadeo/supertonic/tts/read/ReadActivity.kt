@@ -76,6 +76,7 @@ class ReadActivity : ComponentActivity() {
     private fun start(i: Intent?): String { val key = ReadStore.current(this); return if (i?.getBooleanExtra(EXTRA_TEST, false) == true) "test" else if (i?.getStringExtra(EXTRA_STORY) != null) "story:" + i.getStringExtra(EXTRA_STORY) else if (i?.getBooleanExtra(EXTRA_GO, false) == true && key != null) "hall\nread:$key" else "hall" }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (i.getBooleanExtra(EXTRA_GO, false) && !stack.value.lines().last().startsWith("read:")) stack.value = start(i) }
     /** The words looked up go on to the common dictionary with ContexTAT. */
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean = com.brahmadeo.supertonic.tts.ui.PageKeys.key(this, event) || super.dispatchKeyEvent(event)
     override fun onStop() { super.onStop(); com.brahmadeo.supertonic.tts.utils.ContexLink.soon(this, force = true) }
     override fun onSaveInstanceState(o: Bundle) { super.onSaveInstanceState(o); o.putString("stack", stack.value) }
 
@@ -94,6 +95,7 @@ class ReadActivity : ComponentActivity() {
             "whole" -> ShelfScreen(nav, tick, whole = true)
             "own" -> OwnScreen(nav, tick)
             "advice" -> AdviceScreen(nav)
+            "tale" -> TaleScreen(nav, tick)
             "bag" -> BagScreen(nav, tick)
             "test" -> TestScreen(nav, onDone = { if (all.size == 1) finish() else hall() })
             "guard" -> GuardScreen(onClose = { hall() })

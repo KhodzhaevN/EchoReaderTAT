@@ -67,6 +67,7 @@ import com.brahmadeo.supertonic.tts.read.Words
 import com.brahmadeo.supertonic.tts.utils.DictStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** EchoReaderTAT: what the reader page asks of the screen it is on: the voice waits while a word is looked at, a word is said, kept, looked for in the book. */
@@ -75,15 +76,22 @@ class WordActions(
     val pause: () -> Unit = {}, val resume: () -> Unit = {}, val cancel: () -> Unit = {}, val say: (String) -> Unit = {},
     /** True — it is among the cards now. */
     val save: (word: String, tr: String, phrase: String) -> Boolean = { _, _, _ -> false }, val forget: (word: String) -> Unit = {}, val saved: (word: String) -> Boolean = { false },
-    val find: ((String) -> Unit)? = null)
+    val find: ((String) -> Unit)? = null,
+    /** Who the name belongs to, by what was read so far of the chapter [text]. */
+    val who: (suspend (name: String, text: String, upTo: Int) -> Who?)? = null)
 
 /** The word touched: in paragraph [p], at [at] of it. */
-class Picked(val p: Int, val at: IntRange, val paragraph: String) {
+class Picked(val p: Int, val at: IntRange, val paragraph: String, val hint: Hint? = null) {
+    /** The word's hint is covered: before its card the reader is asked what it means here. [answer] — what he said. */
+    var options by mutableStateOf<List<String>>(emptyList()); var answer by mutableStateOf<String?>(null)
+    val asks get() = hint != null && hint.closed && answer == null && options.isNotEmpty()
     val said = paragraph.substring(at)
     val sentence: IntRange = Sentences.at(Sentences.of(paragraph), at.first) ?: paragraph.indices
     val phrase get() = paragraph.substring(sentence).trim()
     var look by mutableStateOf<Look?>(null); var failed by mutableStateOf(false); var notes by mutableStateOf<List<Grammar.Note>>(emptyList())
     var saved by mutableStateOf(false); var sure by mutableStateOf(false)
+    /** A name: who that is. [asked] — looked for already. */
+    var name by mutableStateOf(false); var who by mutableStateOf<Who?>(null); var asked by mutableStateOf(false)
     /** The sentence translated: shown when asked for. */
     var whole by mutableStateOf(false); var told by mutableStateOf<String?>(null); var untold by mutableStateOf<String?>(null)
     /** What is lit in the text: the word, or the phrase it turned out to belong to. */
@@ -93,6 +101,8 @@ class Picked(val p: Int, val at: IntRange, val paragraph: String) {
 
     suspend fun load(c: Context, english: Boolean) {
         try {
+            if (hint != null && hint.closed) { val book = ReadStore.wordBook(c); val pos = hint.entry.senses.getOrNull(hint.sense)?.pos ?: hint.entry.senses.firstOrNull()?.pos ?: 'n'
+                val wrong = withContext(Dispatchers.Default) { book.others(ReadStore.words(c), hint.entry, hint.tr[0], pos, kotlin.random.Random(hint.base.hashCode() + p)) }; if (wrong.size == 2) options = (wrong + hint.tr[0]).shuffled() }
             if (english) { look = Look.at(c, paragraph, at); failed = look == null; notes = Grammar.of(ReadStore.words(c), paragraph, at.first)
             } else { val t = Interpreter.one(c, said, "auto", phrase).lines[0]; if (t.isNullOrBlank()) failed = true else look = Look(at, said, said, "", t, emptyList()) }
         } catch (e: CancellationException) { throw e } catch (_: Exception) { failed = true }
@@ -139,17 +149,24 @@ internal fun TwinLine(x: Parallel, p: Int, heard: IntRange?, style: TextStyle, l
 
 /** The word's card: not a window over the book but a card at its edge; another word can be touched without closing it. */
 @Composable
-internal fun WordCard(x: Picked, english: Boolean, marks: Marks, acts: WordActions, onMeaning: (String) -> Unit, onAsk: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
+internal fun WordCard(x: Picked, english: Boolean, marks: Marks, acts: WordActions, onMeaning: (String) -> Unit, onAsk: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier, onRecall: (right: Boolean) -> Unit = {}, read: () -> Pair<String, Int> = { x.paragraph to x.paragraph.length }) {
     val c = LocalContext.current; val dictionaries = remember { DictStore.any(c) }; val cs = MaterialTheme.colorScheme; var menu by remember(x) { mutableStateOf(false) }
     LaunchedEffect(x) {
-        x.load(c, english); x.saved = withContext(Dispatchers.IO) { acts.saved(x.word) || acts.saved(x.said) }; x.sure = Bi.isSure(c, marks.baseOf(x.said))
-        if (Bi.keep.value && !x.saved && !x.sure) x.look?.let { l -> x.saved = acts.save(l.word, l.main, x.phrase) } }
+        x.load(c, english); if (x.hint == null && english) Hints.asked(c, Hinting.baseOf(ReadStore.words(c), ReadStore.wordBook(c), x.said)); x.saved = withContext(Dispatchers.IO) { acts.saved(x.word) || acts.saved(x.said) }; x.sure = Bi.isSure(c, marks.baseOf(x.said))
+        if (english && acts.who != null) { val (t, upTo) = read(); x.name = withContext(Dispatchers.Default) { WhoIs.isName(ReadStore.words(c), x.paragraph, x.at, t) }; if (x.name && !x.asked) { x.who = try { acts.who.invoke(x.said.removeSuffix("'s").removeSuffix("’s"), t, upTo) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }; x.asked = true } }
+        if (Bi.keep.value && !x.name && !x.saved && !x.sure) x.look?.let { l -> x.saved = acts.save(l.word, l.main, x.phrase) } }
     LaunchedEffect(x, x.whole) { if (x.whole && x.told == null) { x.untold = null; val a = Interpreter.one(c, x.phrase, if (english) "en" else "auto", x.paragraph); x.told = a.lines[0]; if (x.told == null) x.untold = a.trouble ?: "Перевести не получилось." } }
     Surface(modifier.padding(12.dp).widthIn(max = 560.dp).fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = cs.surfaceVariant, contentColor = cs.onSurface, shadowElevation = 8.dp) {
         Column(Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f).padding(top = 8.dp).heightIn(max = 300.dp).verticalScroll(rememberScrollState())) {
-                    LookCard(x.look?.said ?: x.said, x.look, x.failed, x.notes)
+                    if (x.asks) { Text(x.said, style = MaterialTheme.typography.titleLarge, color = cs.onSurface)
+                        Text("Вы уже встречали это слово. Что оно значит здесь?", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp, bottom = 6.dp)); return@Column }
+                    x.answer?.let { a -> val right = a == x.hint!!.tr[0]; Text(if (right) "Верно. Подсказка больше не понадобится" else "Здесь это «${x.hint.tr[0]}». Подсказка вернётся", style = MaterialTheme.typography.titleSmall, color = if (right) cs.primary else cs.error, modifier = Modifier.padding(bottom = 6.dp)) }
+                    // (a name needs no dictionary: what the book says of it is below)
+                    if (x.name && x.look == null && x.failed) Text(x.said, style = MaterialTheme.typography.titleLarge, color = cs.onSurface)
+                    else LookCard(x.look?.said ?: x.said, x.look, x.failed, if (x.name) emptyList() else x.notes)
+                    x.who?.let { WhoCard(it) }
                     if (x.whole) { val t = x.told
                         if (t != null) Text(t, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, modifier = Modifier.padding(top = 10.dp))
                         else if (x.untold != null) Text(x.untold!!, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
@@ -158,7 +175,8 @@ internal fun WordCard(x: Picked, english: Boolean, marks: Marks, acts: WordActio
                 IconButton(onClick = { acts.say(x.look?.said ?: x.said) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Послушать слово", tint = cs.primary) }
                 IconButton(onClick = onClose) { Icon(Icons.Default.Close, contentDescription = "Закрыть карточку") }
             }
-            Row(Modifier.fillMaxWidth().padding(start = 0.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (x.asks) Recall(x) { said -> x.answer = said; onRecall(said == x.hint!!.tr[0]) }
+            else Row(Modifier.fillMaxWidth().padding(start = 0.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 CardButton(if (x.saved) Icons.Default.CheckCircle else Icons.Default.AddCircleOutline, if (x.saved) "В словарике" else "В словарик", strong = !x.saved, enabled = x.look != null || x.failed) {
                     if (x.saved) { acts.forget(x.word); acts.forget(x.said); x.saved = false } else x.saved = acts.save(x.word, x.look?.main.orEmpty(), x.phrase) }
                 if (!x.whole) CardButton(Icons.Default.Translate, "Вся фраза", strong = false, enabled = true) { x.whole = true }
@@ -172,6 +190,34 @@ internal fun WordCard(x: Picked, english: Boolean, marks: Marks, acts: WordActio
             }
         }
     }
+}
+
+/** Who the name belongs to: how the book itself brought him in, and what it has said of him so far. A sentence touched is translated. */
+@Composable
+private fun WhoCard(w: Who) {
+    val cs = MaterialTheme.colorScheme; val c = LocalContext.current
+    Text(if (w.times == 1) "Кто это: появляется впервые" else "Кто это: до этого места ${w.times} ${times(w.times)}", style = MaterialTheme.typography.titleSmall, color = cs.onSurface, modifier = Modifier.padding(top = 12.dp))
+    @Composable fun line(head: String, s: Said) { var on by remember(s) { mutableStateOf(false) }; var ru by remember(s) { mutableStateOf<String?>(null) }
+        LaunchedEffect(on) { if (on && ru == null) ru = try { Interpreter.one(c, s.text.trim('…'), "en", s.text).lines[0] ?: "Перевести не получилось" } catch (e: CancellationException) { throw e } catch (_: Exception) { "Перевести не получилось" } }
+        Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Перевести") { on = !on }.padding(vertical = 5.dp)) {
+            Text(listOf(head, s.chapter).filter { it.isNotEmpty() }.joinToString(": "), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+            Text(s.text, style = MaterialTheme.typography.bodyMedium, color = cs.onSurface)
+            if (on) Text(ru ?: "Переводится…", style = MaterialTheme.typography.bodyMedium, color = cs.primary, modifier = Modifier.padding(top = 2.dp)) } }
+    if (w.times > 1) { w.first?.let { line("Впервые", it) }; for (s in w.about) line("О герое", s); w.last?.let { line("В последний раз", it) }
+        // (only what stands above is given to it: it may know the book, and must not tell what comes)
+        if (Ai.ready(c)) { var said by remember(w) { mutableStateOf<String?>(null) }; var busy by remember(w) { mutableStateOf(false) }; val scope = androidx.compose.runtime.rememberCoroutineScope()
+            if (said != null) Text(said!!, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, modifier = Modifier.padding(top = 6.dp))
+            else TextButton(enabled = !busy, onClick = { busy = true; scope.launch { said = try { Ai.ask(c, null, w.name, (listOfNotNull(w.first) + w.about + listOfNotNull(w.last)).joinToString(" ") { it.text }, "Кто такой «${w.name}»? Ответь одной-двумя короткими фразами и только по этим предложениям. Не говори ничего о том, что будет в книге дальше.") } catch (e: CancellationException) { throw e } catch (e: Exception) { "ИИ не ответил. Попробуйте ещё раз." } finally { busy = false } } }) { Text(if (busy) "ИИ думает…" else "Кратко от ИИ") } } }
+}
+private fun times(n: Int) = if (n % 10 == 1 && n % 100 != 11) "раз" else if (n % 10 in 2..4 && n % 100 !in 12..14) "раза" else "раз"
+
+/** The covered hint: what does the word mean here? One of three; whoever does not remember says so. */
+@Composable
+private fun Recall(x: Picked, onAnswer: (String) -> Unit) {
+    val cs = MaterialTheme.colorScheme
+    for (o in x.options) Surface(onClick = { onAnswer(o) }, shape = RoundedCornerShape(14.dp), color = cs.surface, contentColor = cs.onSurface, modifier = Modifier.fillMaxWidth().padding(top = 3.dp, bottom = 3.dp, end = 12.dp)) {
+        Text(o, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) }
+    TextButton(onClick = { onAnswer("") }) { Text("Не помню") }
 }
 
 @Composable

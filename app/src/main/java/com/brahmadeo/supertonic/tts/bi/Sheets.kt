@@ -171,6 +171,11 @@ internal fun ColumnScope.TranslationControls(english: Boolean = true) {
     Text(when (Bi.mode.value) { Bi.SHOWN -> "Перевод стоит под каждым абзацем. Предложение, которое звучит, подсвечено на обоих языках."; Bi.COVERED -> "Под абзацем полоски. Коснитесь их, когда сами поняли или не поняли, и откроется перевод."; else -> "Только текст книги. Перевод слова и фразы всё равно под рукой." },
         style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
     if (english) {
+        Head("Подсказки над словами")
+        val much = listOf(Hinting.OFF to "Нет", Hinting.FEW to "Реже", Hinting.USUAL to "Обычно", Hinting.MANY to "Чаще")
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 4.dp)) { much.forEachIndexed { i, (m, name) -> SegmentedButton(selected = Hints.level.intValue == m, onClick = { Hints.setLevel(c, m) }, shape = SegmentedButtonDefaults.itemShape(i, much.size), icon = {}) { Text(name, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge) } } }
+        Text(if (Hints.level.intValue == Hinting.OFF) "Перевод появится прямо над словом, которое вы вряд ли знаете. Подбирается по вашему запасу слов." else "Встретили слово три раза, и подсказка закрывается полоской: коснитесь слова и вспомните. Ещё две встречи, и она исчезает." + (Hints.learnt(c).let { n -> if (n > 0) " Так вы уже запомнили слов: $n." else "" }),
+            style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
         Head("Слова")
         Flip("Переводить слово одним касанием", "Выключено: двойным, а одно касание показывает и убирает кнопки.", Bi.oneTouch.value) { Bi.setOneTouch(c, it) }
         Flip("Отмечать незнакомые слова цветом", "Самые редкие для вашего запаса слов, не больше одного из двенадцати.", Bi.colour.value) { Bi.setColour(c, it) }

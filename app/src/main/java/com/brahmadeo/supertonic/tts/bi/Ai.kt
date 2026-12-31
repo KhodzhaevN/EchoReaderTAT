@@ -68,11 +68,14 @@ object Ai {
         val o = try { JSONObject(t.substring(a, b + 1)) } catch (e: Exception) { throw NetError(-1, "ответ не разобран") }
         return (1..n).map { i -> o.optString(i.toString()).ifBlank { throw NetError(-1, "нет строки $i") } } }
 
-    private fun talk(c: Context, said: List<Pair<String, String>>, most: Int): String {
-        val s = service(c); val o = JSONObject().put("model", model(c, s)).put("temperature", 0.3).put("max_tokens", maxOf(most, 400) * 2).put("stream", false)
+    /** Something longer, and freer than an explanation: a story. */
+    internal fun write(c: Context, ask: String): String = talk(c, listOf("user" to ask), 3500, 0.9, 200_000)
+
+    private fun talk(c: Context, said: List<Pair<String, String>>, most: Int, heat: Double = 0.3, wait: Int = 75_000): String {
+        val s = service(c); val o = JSONObject().put("model", model(c, s)).put("temperature", heat).put("max_tokens", maxOf(most, 400) * 2).put("stream", false)
             .put("messages", JSONArray().apply { for ((who, t) in said) put(JSONObject().put("role", who).put("content", t)) })
         s.quick?.let { q -> val x = JSONObject(q); for (k in x.keys()) o.put(k, x.get(k)) }
-        val r = Net.ask(url(c, s), o.toString(), mapOf("Authorization" to "Bearer " + key(c, s)), 75_000)
+        val r = Net.ask(url(c, s), o.toString(), mapOf("Authorization" to "Bearer " + key(c, s)), wait)
         return content(r)
     }
     internal fun content(r: String): String { val m = try { JSONObject(r).getJSONArray("choices").getJSONObject(0).getJSONObject("message") } catch (e: Exception) { throw NetError(-1, r.take(200)) }
