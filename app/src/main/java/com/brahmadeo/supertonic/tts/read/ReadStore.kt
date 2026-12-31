@@ -76,6 +76,8 @@ object ReadStore {
 
     fun quest(c: Context): Quest = Quest.decode(p(c).getString("quest", null))
     fun started(c: Context) = quest(c).rooms > 0 || current(c) != null
+    /** The episodes read in [year]. They are counted by years since the last day of 2026: all that were before are of that year. */
+    fun episodes(c: Context, year: Int): Int = if (year != 2026) p(c).getInt("ep:$year", 0) else (quest(c).rooms - p(c).all.entries.sumOf { (k, v) -> if (k.startsWith("ep:") && k != "ep:2026") (v as? Int) ?: 0 else 0 }).coerceAtLeast(0)
     @Synchronized private fun keep(c: Context, q: Quest) = p(c).edit().putString("quest", q.encode()).apply()
 
     /** The day's minutes are reached: the day counts, as it does after an episode. */
@@ -255,11 +257,13 @@ object ReadStore {
         val met = x.paragraphs.flatMap { t -> Words.WORD.findAll(t).filter { !names(it, t) }.map { w.rank(it.value) }.toList() }.filter { it != Words.UNKNOWN }.toSet()
         val reader = reader(c); val now = Stock.after(reader, met, looked.map { w.rank(it.word) }.toSet())
         e.putInt("known", now.known).putFloat("sure", now.sd.toFloat())
+        val year = java.time.LocalDate.now().year; e.putInt("ep:$year", p(c).getInt("ep:$year", 0) + 1)
         // (what comes next may depend on what was decided a moment ago)
         val hook = if (x.choice != null && s != null) s.episodes[x.number - 1].after(decided(c, s.id).filterKeys { it < x.number }.values.toSet()).hook else x.hook
         if (x.last) { e.remove("cur"); e.remove("hook") } else e.putString("cur", x.key).putString("hook", x.book + "\n" + hook)
         e.remove("trace").putString("quest", q.encode()).apply(); trace = null
-        com.brahmadeo.supertonic.tts.utils.Achievements.check(c)
+        // (an episode on the last night of the year is reading on it as well: the calendar's medals are not only the voice's)
+        com.brahmadeo.supertonic.tts.utils.Achievements.check(c, com.brahmadeo.supertonic.tts.utils.AchCatalog.flagsAt(java.time.LocalDateTime.now()))
         HookWidget.refresh(c)
         return Done(Quest.Room(q, room.finds, room.chest, room.oil, room.saved, room.lit), before, now.known, reader.known, finished, mine, hook)
     }
@@ -313,10 +317,14 @@ object ReadStore {
 
     // ------------------------------------------------------------------ what to read next
 
+    /** From the 20th of December till the old New Year. */
+    fun holidays(d: java.time.LocalDate) = d.monthValue == 12 && d.dayOfMonth >= 20 || d.monthValue == 1 && d.dayOfMonth <= 14
+
     /** The stories in the order they suit the reader: begun, then the ones with about 96 % of the words known. */
     suspend fun forYou(c: Context): List<Pair<Story, Float>> {
         val k = known(c)
         return stories(c).map { it to mix(c, it).share(k) }.filter { read(c, it.first.id) < it.first.size }
-            .sortedWith(compareBy({ if (read(c, it.first.id) > 0) 0 else 1 }, { val d = it.second - 0.962f; if (d < 0) -d * 2 else d }))
+            // (the holiday's own story is offered on its days, if it is not too hard)
+            .sortedWith(compareBy({ if (read(c, it.first.id) > 0) 0 else if (it.first.id == "christmas_carol" && it.second >= 0.88f && holidays(java.time.LocalDate.now())) 1 else 2 }, { val d = it.second - 0.962f; if (d < 0) -d * 2 else d }))
     }
 }

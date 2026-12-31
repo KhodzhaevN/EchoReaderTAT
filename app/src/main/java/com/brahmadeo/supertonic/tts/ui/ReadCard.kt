@@ -46,7 +46,10 @@ internal fun ReadCard(tick: Int, onHall: () -> Unit, onGo: () -> Unit) {
     val c = LocalContext.current; val now = ReadStore.today()
     val q = remember(tick) { ReadStore.quest(c) }; val hook = remember(tick) { ReadStore.hook(c) }; val on = remember(tick) { ReadStore.current(c) != null }
     val t = q.torchOn(now); val today = q.todayOn(now)
-    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).clip(RoundedCornerShape(26.dp)).background(Night.stone).clickable(onClick = onHall).padding(18.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).clip(RoundedCornerShape(26.dp)).background(Night.stone).clickable(onClick = onHall)) {
+        // on the holidays a garland hangs over it: the days of the month with English are its lamps
+        if (remember(tick) { ReadStore.holidays(java.time.LocalDate.now()) }) MonthStrip(tick) { c.startActivity(YearActivity.intent(c)) }
+        Column(Modifier.padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Torch(46.dp, t > 0)
             Column(Modifier.padding(start = 8.dp).weight(1f)) {
@@ -58,6 +61,7 @@ internal fun ReadCard(tick: Int, onHall: () -> Unit, onGo: () -> Unit) {
             Text(hook.second.ifEmpty { hook.first }, style = serif(19, 27, Night.text), maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 12.dp))
             FireButton(onGo, Modifier.fillMaxWidth().padding(top = 14.dp)) { Text("Узнать, что дальше", style = MaterialTheme.typography.titleMedium) }
         } else FireButton(onHall, Modifier.fillMaxWidth().padding(top = 14.dp)) { Text(if (q.rooms == 0) "Выбрать историю" else "Выбрать следующую историю", style = MaterialTheme.typography.titleMedium) }
+        }
     }
 }
 

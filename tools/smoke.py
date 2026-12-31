@@ -442,6 +442,10 @@ def book():
     if not tap("Каталог", scrolls=1, wait=5):
         return
     shot("91-catalog")
+    if tap("B2", whole=True, wait=2) and tap("Детективы", wait=2):          # уровень и жанр вместе
+        shot("91-catalog-marks")
+        say("   " + next((t for t in texts() if t.startswith("Нашлось")), "!! сколько нашлось, не сказано"))
+        tap("Сбросить", wait=2)
     tap("Название или автор", wait=1)
     sh("input text holmes")
     time.sleep(2.5)
@@ -533,6 +537,8 @@ def tools_():
     screen("LearnActivity", "-f 0x10008000")
     if tap("Слова", wait=2):
         shot("56-words")
+    screen("ui.YearActivity", "-f 0x10008000", wait=5)
+    shot("58-year")
     screen("bi.HelpActivity", "-f 0x10008000")
     tap("Как включить перевод под абзацем", quiet=True)
     shot("57-help")

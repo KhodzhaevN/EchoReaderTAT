@@ -1,0 +1,298 @@
+title: A Christmas Carol
+ru: Рождественская песнь
+level: A2
+kind: Сказка с привидениями
+by: По повести Чарльза Диккенса
+icon: ringing-bell
+color: 1F5560
+about: Скряга, который ненавидит Рождество. Три духа за одну ночь. И один шанс всё исправить.
+relic: candle-holder | The First Spirit's Cap | Колпак первого духа | Гасит любую свечу. Кроме одной.
+episodes: 8
+words: 2928
+count: 2805;1699,267,149,91,100,49,23,131,81,18,12,7,16,5,5,12,49,19,2,12,1,5,0,3,0,2,0,0,3,1,6,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,1,2,0,0,1,0,0,3,1,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,1,3,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15
+
+# Bah! Humbug!
+Marley was dead. There was no doubt about that. He had died seven years ago, on Christmas Eve, and old Scrooge had signed the papers himself.
+
+Scrooge and Marley had been partners for many years. The name over the door of the office was still "Scrooge and Marley". Scrooge never painted it out. Paint costs money.
+
+Oh, he was a hard man, this Scrooge! He loved nothing in the world except money. Nobody ever stopped him in the street to say, "My dear Scrooge, how are you?" No child ever asked him the time. And he liked it that way.
+
+It was Christmas Eve, three o'clock in the afternoon, and it was cold and dark. The fog came in through every keyhole. Scrooge sat in his office and counted. His door was open, because he wanted to watch his clerk, Bob Cratchit, who was writing letters in a small cold room. Bob's fire was so small that it looked like one piece of coal. He was trying to get warm at a candle.
+
+"A merry Christmas, Uncle!" cried a happy voice. It was Fred, the son of Scrooge's sister.
+
+"Bah!" said Scrooge. "Humbug!"
+
+"Christmas a humbug, Uncle? You don't mean that, I'm sure."
+
+"I do. What reason do you have to be merry? You're poor enough."
+
+"And what reason do you have to be angry?" laughed Fred. "You're rich enough. Come and have dinner with us tomorrow!"
+
+"Good afternoon," said Scrooge.
+
+Then two gentlemen came in. They were collecting money for the poor.
+
+"Are there no prisons?" asked Scrooge.
+
+"There are, sir. But the poor need food and a warm place. Many of them would rather die than ask for help."
+
+"Then let them die," said Scrooge. "There are too many people in the world. Good afternoon, gentlemen."
+
+At last it was time to close the office.
+
+"You want the whole day tomorrow, I suppose?" he said to Bob.
+
+"It's only once a year, sir."
+
+"Then be here earlier the next morning!"
+
+Scrooge had his dinner alone, as always, and went home through the fog. He put his key in the door. And then he stopped.
+? Why was the door of Scrooge's room open? | He wanted to watch Bob | He wanted some fresh air | He was waiting for Fred
+> There was an old knocker on the door. But now it was not a knocker. It was a face. It was the face of Jacob Marley.
+~ humbug: чепуха, вздор; doubt: сомнение; christmas eve: канун Рождества; partners: партнёры, компаньоны; painted it out: закрасил; paint: краска; fog: туман; keyhole: замочная скважина; clerk: конторщик; coal: уголь; candle: свеча; merry: весёлый; gentlemen: джентльмены; prisons: тюрьмы; would rather: скорее, предпочли бы; knocker: дверной молоток
+
+# The Face on the Door
+The face was grey, and there was a weak light around it. The eyes were open, but they did not move. Scrooge looked at it for a moment, and it was a knocker again.
+
+He was not a man who was easily frightened. But before he closed the door, he looked behind it. There was nothing there. "Pooh!" he said, and shut the door with a bang.
+
+He went up the wide dark stairs with one candle. Darkness is cheap, and Scrooge liked it. But this time he checked all his rooms. Nobody was under the table. Nobody was under the bed. Nobody was in his dressing gown, which was hanging on the wall in a strange way. He locked his door, and then he locked it again. That was not like him at all.
+
+He sat down by a very small fire to eat his soup. Suddenly an old bell on the wall began to move. Nobody had used that bell for years. First it moved slowly, without a sound. Then it rang loudly, and so did every bell in the house.
+
+They all stopped together. And then Scrooge heard a noise, deep down below. Somebody was pulling a heavy chain over the floor.
+
+The noise came up the stairs. It came straight to his door.
+
+"It's still humbug!" said Scrooge. "I won't believe it."
+
+But his face changed when it came through the heavy door and into the room. It was Marley, in his usual coat and boots. His body was like glass: Scrooge could see the two buttons on the back of his coat. A long chain was wound around him. It was made of money boxes, keys and locks.
+
+"What do you want with me?" asked Scrooge.
+
+"Much!" It was Marley's voice.
+
+"I don't believe in you," said Scrooge. "You may be a bad potato, or a piece of cheese that I ate too late."
+
+The ghost gave a terrible cry, and shook its chain so loudly that Scrooge had to hold on to his chair.
+? What was the ghost's chain made of? | Boxes, keys and locks | Gold and silver coins | Bells from the old house
+> "Do you believe in me or not?" cried the ghost. "I do!" said Scrooge. "I must! But why have you come to me?"
+~ knocker: дверной молоток; frightened: испуган; bang: грохот; candle: свеча; darkness: темнота; dressing gown: халат; soup: суп; chain: цепь; humbug: чепуха, вздор; locks: замки; boots: сапоги; buttons: пуговицы; wound: обмотана; potato: картофелина; ghost: призрак; shook: потряс; pooh: фу, ерунда
+
+# The Chain
+"A man's spirit must walk among other people," said the ghost. "If it does not do that in life, it must do it after death. I must travel for ever, and see the happiness that I could share once, and cannot share now."
+
+It cried again and shook the chain.
+
+"Why do you wear that?" asked Scrooge. He was shaking too.
+
+"I wear the chain that I made in life. I made it piece by piece, with my own hands. Do you want to know how long your own chain is? Seven years ago it was as heavy as mine. You have worked on it since then. Oh, it is a terrible chain!"
+
+Scrooge looked down at the floor around him. He saw nothing there.
+
+"But you were always a good man of business, Jacob," he said.
+
+"Business!" cried the ghost. "People were my business! Kindness was my business! Why did I walk through the streets with my eyes down? Were there no poor homes that I could visit?"
+
+Then it spoke more quietly. "Listen to me. My time is nearly gone. You still have a chance, Ebenezer. Three spirits will come to you."
+
+"Is that the chance you are talking about?" said Scrooge. "I think I'd rather not."
+
+"Without them, you will end like me. The first will come tomorrow, when the clock strikes one."
+
+"Can't they all come together, Jacob? Then it will soon be over."
+
+"The second will come the next night, and the third the night after that. You will not see me again. Remember what I have told you!"
+
+The ghost walked backwards to the window, and with every step the window opened a little more. Outside, the air was full of ghosts. They were flying here and there and crying, and every one of them wore a chain. Scrooge had known many of them. One old ghost was crying because he could not help a poor woman with a baby, who was sitting on a cold step.
+
+Then the fog hid them, and the night was quiet. Scrooge closed the window. The door was still locked, twice. He tried to say "Humbug!", but he stopped after the first letter. He went straight to bed and fell asleep.
+
+When he woke up, it was very dark. The church clock began to strike. It struck one.
+? Why was the old ghost outside crying? | He could not help a woman | He could not find his house | He had lost all his money
+> At that moment a bright light filled the room, and somebody's hand opened the curtains of his bed.
+~ spirit: дух; ghost: призрак; chain: цепь; happiness: счастье; share: разделить; piece by piece: кусочек за кусочком; kindness: доброта; i'd rather not: лучше не надо; strikes: бьёт; struck: пробили; strike: бить; backwards: задом; fog: туман; hid: скрыл; curtains: занавески; humbug: чепуха, вздор; shook: потряс; shaking: дрожал
+
+# The Boy at the School
+Scrooge sat up, and found himself face to face with a strange visitor. It looked like a child, and it looked like an old man. Its hair was white, but its face was young. It wore a white dress with summer flowers on it. The strangest thing was this: a bright clear light came out of the top of its head. Under its arm it had a cap.
+
+"Who are you?" asked Scrooge.
+
+"I am the Ghost of Christmas Past."
+
+"Long past?"
+
+"No. Your past. Get up, and walk with me."
+
+They went through the wall, and stood on a country road. There was no fog and no darkness here. It was a clear, cold winter day, and there was snow on the ground.
+
+"Good heavens!" cried Scrooge. "I was a boy here!"
+
+"Do you remember the way?"
+
+"Remember it! I could walk it with my eyes closed."
+
+They saw some boys on horses, who were shouting to each other. They were going home for Christmas. Scrooge knew all their names. Why was he so glad to see them? Why did his cold eyes shine?
+
+"The school is not quite empty," said the ghost. "One boy is still there. His friends have forgotten him."
+
+"I know," said Scrooge. And he began to cry.
+
+In a long cold room a boy was sitting alone near a weak fire, with a book. It was Scrooge himself, many years ago.
+
+"I wish..." said Scrooge, and he dried his eyes. "But it's too late now. There was a boy at my door last night. He was singing a Christmas song. I would like to give him something. That's all."
+
+The ghost smiled. "Let us see another Christmas."
+
+The room was the same, but the boy was bigger. The door opened, and a little girl ran in and put her arms around his neck.
+
+"Dear, dear brother! I have come to take you home! Father is so much kinder now. You will never come back here!"
+
+"She always had a big heart," said the ghost. "She died young. But she had a child, I think."
+
+"One child," said Scrooge. "Fred."
+
+He remembered how he had spoken to Fred, and he did not feel comfortable.
+? Who came to take the boy home? | His little sister | His old teacher | His best friend
+> "Come," said the ghost. "My time is short. There is somebody else that you must see. You loved her once."
+~ visitor: гость; ghost: призрак; past: прошлое; fog: туман; darkness: темнота; good heavens: боже мой; shine: блестеть; dried: вытер; kinder: добрее; comfortable: спокойно, уютно; cap: колпак
+
+# The Light Under the Cap
+First they stopped at the door of an office in the city.
+
+"Do you know this place?" asked the ghost.
+
+"Know it! I worked here when I was young! And there is old Fezziwig! He's alive again!"
+
+A fat old gentleman put down his pen, looked at the clock and laughed. "No more work tonight, boys! It's Christmas Eve! Move the tables! Let's have lots of room here!"
+
+In a minute the office was warm and bright. In came a man with a violin. In came Mrs Fezziwig with one big smile. In came the cook, and the baker, and the boy from over the road, who never had enough to eat. They all danced, twenty pairs at once. There was cake, and cold meat, and beer. At eleven o'clock Mr and Mrs Fezziwig stood at the door and shook hands with everybody.
+
+"It is a small thing," said the ghost, "to make these silly people so happy. He has spent only a few pounds."
+
+"It isn't that," said Scrooge. He was speaking like a young man again. "He can make us happy or unhappy. He can make our work light or heavy. It doesn't matter what it costs!"
+
+He felt the ghost's eyes on him and stopped.
+
+"What is the matter?"
+
+"Nothing. I would like to say a word or two to my clerk just now. That's all."
+
+Everything changed again. Now Scrooge was older, and his face had a hard, hungry look. A beautiful girl in a black dress was sitting beside him. There were tears in her eyes.
+
+"You have a new love now," she said softly. "A golden one. When we promised to marry, we were both poor, and we were happy. You were a different man then."
+
+"I was a boy," he said.
+
+"Would you choose me today, a girl without money? We both know the answer. So you are free. I hope you will be happy in the life that you have chosen."
+
+She left him, and he did not stop her.
+
+"Spirit!" cried Scrooge. "Show me no more! Take me home!"
+? Why did the girl leave Scrooge? | He loved money too much | He wanted to go to sea | He was in love with her sister
+> He took the ghost's cap and pushed it down over its head. But he could not hide the light. It ran out from under the cap and over the whole floor.
+~ ghost: призрак; gentleman: джентльмен; christmas eve: канун Рождества; violin: скрипка; baker: пекарь; pairs: пары; silly: глупый; clerk: конторщик; tears: слёзы; softly: тихо, мягко; golden: золотой; spirit: дух; cap: колпак; beer: пиво; shook hands: пожали руки; fat: толстый
+
+# Tiny Tim
+Scrooge woke up in his own bed, just before the clock struck one. This time he was ready for anything. He was ready for a baby or for an elephant. He was not ready for nothing. The clock struck, and nobody came.
+
+Then he saw a light under the door of the next room. He got up and opened it.
+
+It was his own room, but how it had changed! There were green branches on the walls. A great fire was burning. On the floor lay turkeys, geese, cakes, red apples and oranges, and on top of them all sat a smiling giant in a green coat.
+
+"Come in, and know me better, man! I am the Ghost of Christmas Present. You have never seen anyone like me before! Touch my coat."
+
+The room disappeared, and they stood in the snow on Christmas morning. They came to a small poor house. It was the home of Bob Cratchit, who had six children and very little money.
+
+Mrs Cratchit was wearing an old dress with bright new ribbons. The children were running around the table. Then Bob came in with a little boy on his shoulder. The boy had a crutch. That was Tiny Tim.
+
+"And how was he in church?" asked Mrs Cratchit.
+
+"As good as gold," said Bob. "He told me that he was glad when people looked at him there. On Christmas Day they should remember who made sick men walk." His voice shook a little.
+
+Then they had dinner. There was never such a goose! Everybody said so. It was small for such a big family, but nobody said that. And after the goose came the pudding, round and hot, with fire all around it. Oh, what a wonderful pudding!
+
+"A merry Christmas to us all, my dears!" said Bob. "God bless us!"
+
+"God bless us, every one!" said Tiny Tim, last of all. He was sitting very close to his father, who was holding his thin little hand.
+
+"Spirit," said Scrooge, and his voice was different now, "tell me if Tiny Tim will live."
+? What was wrong with Tiny Tim? | He could not walk well | He could not hear well | He did not want to eat
+> "I see an empty chair by the fire," said the ghost, "and a crutch without an owner."
+~ tiny: крошка, крошечный; elephant: слон; branches: ветки; turkeys: индейки; geese: гуси; goose: гусь; giant: великан; ghost: призрак; present: настоящее; ribbons: ленты; crutch: костыль; pudding: пудинг; merry: весёлый; god bless us: благослови нас Господь; owner: хозяин; spirit: дух; struck: пробили; as good as gold: просто золото; oranges: апельсины
+
+# The Name on the Stone
+"No, no!" said Scrooge. "Oh no, kind spirit! Say that he will live!"
+
+"If nothing changes, the child will die. Well, then let him die. There are too many people in the world."
+
+They were Scrooge's own words. He looked down and could not answer.
+
+They travelled far that night. They came to Fred's house, where everybody was laughing and playing games.
+
+"He said that Christmas was a humbug!" laughed Fred. "I'm sorry for him. I will ask him to dinner every year, even if he always says no."
+
+Scrooge wanted to stay till the last game. But the ghost was getting old, and its hair was grey now. The clock struck twelve, and it was gone.
+
+And then Scrooge saw the third spirit. It came slowly over the ground, like fog, tall and silent. It was all in black, and he could see nothing of it except one long hand.
+
+"Are you the ghost of the Christmases that have not happened yet?" he asked. "I am more afraid of you than of the others. But I know that you want to help me. Won't you speak to me?"
+
+The hand pointed forward.
+
+They stood near some rich men in the street. "When did he die?" asked one of them. "Last night, I believe." "What did he do with his money?" "I don't know. He didn't leave it to me!" They all laughed.
+
+Then they were in a dark, dirty shop. An old woman was selling a dead man's things: his blankets, his curtains, even his best shirt. "He frightened everybody away from him when he was alive," she said. "So nobody was there to stop me!"
+
+Then there was a quiet room, very quiet. The Cratchits were sitting by the fire. The little crutch stood in the corner. "My little, little child!" cried Bob.
+
+At last they came to a churchyard. The hand pointed to a stone.
+
+"Before I look," said Scrooge, "answer me one question. Are these the things that will be, or only the things that may be?"
+
+The ghost did not move.
+? What did the old woman sell in the shop? | The dead man's things | Presents for children | Flowers for the church
+> Scrooge came nearer, step by step. And on the stone he read his own name: EBENEZER SCROOGE.
+~ spirit: дух; humbug: чепуха, вздор; ghost: призрак; struck: пробили; fog: туман; silent: безмолвный; pointed: указала; blankets: одеяла; curtains: занавески; frightened: распугал; crutch: костыль; churchyard: кладбище при церкви; nearer: ближе; christmases: Рождества; step by step: шаг за шагом
+
+# Christmas Morning
+"No, Spirit! No!" He fell on his knees and caught the black hand. "I am not the man I was! I will keep Christmas in my heart all the year! Tell me that I can still change the name on this stone!"
+
+The hand shook. It grew thinner and thinner, and turned into... a part of his bed.
+
+Yes! The bed was his own, and the room was his own. And best of all, the time before him was his own!
+
+"I don't know what to do!" cried Scrooge. He was laughing and crying at the same time. "I'm as light as a feather! I'm as happy as a schoolboy! I don't know what day it is!"
+
+He ran to the window and opened it. There was no fog. It was a clear, bright, cold day, and all the bells were ringing.
+
+"What's today?" he called to a boy in the street.
+
+"Today?" said the boy. "It's CHRISTMAS DAY!"
+
+"Then I haven't missed it! The spirits have done it all in one night. Do you know the shop in the next street, with the big turkey in the window?"
+
+"The one that is as big as me?"
+
+"What a clever boy! Yes! Tell them to bring it here, and I'll give you a shilling!"
+
+He sent the turkey to Bob Cratchit, and he did not say who it was from. Then he put on his best clothes and went out, and he smiled at everybody. He met one of the two gentlemen from yesterday, and said something in his ear.
+
+"My dear Mr Scrooge!" cried the gentleman. "So much money? Are you serious?"
+
+In the afternoon he walked past Fred's door ten times before he was brave enough to knock.
+
+"It's me, your uncle Scrooge. I have come to dinner. Will you let me in, Fred?"
+
+Let him in! Fred shook his hand so hard that it almost came off.
+
+The next morning Scrooge was early at the office. Bob was eighteen minutes late.
+
+"What do you mean by coming here at this time?" said Scrooge in his old angry voice. "I am not going to stand this any longer. And so... I am going to pay you more! A merry Christmas, Bob! Make up the fire, and buy more coal before you write another word!"
+
+He did everything that he promised, and much more. And to Tiny Tim, who did NOT die, he was a second father. Some people laughed at the change in him, but he let them laugh. His own heart laughed, and that was enough for him.
+? What did Scrooge send to Bob's family? | A very big turkey | A box of old money | A letter with his name
+> And so, as Tiny Tim said: God bless us, every one!
+~ spirit: дух; knees: колени; feather: пёрышко; schoolboy: школьник; fog: туман; turkey: индейка; shilling: шиллинг; gentlemen: джентльмены; gentleman: джентльмен; brave: смелый; knock: постучать; merry: весёлый; make up the fire: растопить камин как следует; coal: уголь; tiny: крошка, крошечный; god bless us: благослови нас Господь; shook: дрогнула, пожал; came off: оторвалась; stand this: это терпеть; bells: колокола

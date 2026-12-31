@@ -49,6 +49,9 @@ class ReadActivity : ComponentActivity() {
     companion object {
         private const val EXTRA_GO = "go"
         private const val EXTRA_TEST = "test"
+        private const val EXTRA_STORY = "story"
+        /** One story's page: from the catalogue. */
+        fun story(c: Context, id: String) = Intent(c, ReadActivity::class.java).putExtra(EXTRA_STORY, id).setAction("story:$id")
         /** The level test alone: from the catalogue. */
         fun test(c: Context) = Intent(c, ReadActivity::class.java).putExtra(EXTRA_TEST, true).setAction("test")
         /** In the result: a book to open in the player / a file to be picked. */
@@ -70,7 +73,7 @@ class ReadActivity : ComponentActivity() {
         val fromLibrary = callingActivity != null
         setContent { SupertonicTheme { AchPopHost(hold = stack.value.substringAfterLast('\n').let { it.startsWith("read:") || it.startsWith("again:") }); Screens(fromLibrary) } }
     }
-    private fun start(i: Intent?): String { val key = ReadStore.current(this); return if (i?.getBooleanExtra(EXTRA_TEST, false) == true) "test" else if (i?.getBooleanExtra(EXTRA_GO, false) == true && key != null) "hall\nread:$key" else "hall" }
+    private fun start(i: Intent?): String { val key = ReadStore.current(this); return if (i?.getBooleanExtra(EXTRA_TEST, false) == true) "test" else if (i?.getStringExtra(EXTRA_STORY) != null) "story:" + i.getStringExtra(EXTRA_STORY) else if (i?.getBooleanExtra(EXTRA_GO, false) == true && key != null) "hall\nread:$key" else "hall" }
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (i.getBooleanExtra(EXTRA_GO, false) && !stack.value.lines().last().startsWith("read:")) stack.value = start(i) }
     /** The words looked up go on to the common dictionary with ContexTAT. */
     override fun onStop() { super.onStop(); com.brahmadeo.supertonic.tts.utils.ContexLink.soon(this, force = true) }

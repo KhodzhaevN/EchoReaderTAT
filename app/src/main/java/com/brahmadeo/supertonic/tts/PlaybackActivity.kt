@@ -1068,6 +1068,7 @@ class PlaybackActivity : ComponentActivity() {
         // 2.25: while the screen is shown, it checks every two seconds that it is with the voice: a new chapter
         // begun by the voice, or the reading going on, whose news the screen missed (the old chapter stayed on
         // the screen with ▶ while the voice read the next one) — caught up with
+        startEyeClock()
         watch?.cancel()
         watch = uiScope.launch {
             while (true) {
@@ -1096,12 +1097,31 @@ class PlaybackActivity : ComponentActivity() {
     /** 3.17: a touch or a key — the screen stays on for reading by eye (see EYE_MINUTES). */
     override fun onUserInteraction() {
         super.onUserInteraction()
+        eyeTouched = android.os.SystemClock.elapsedRealtime()
         com.brahmadeo.supertonic.tts.ui.BookFont.touch()
     }
 
     override fun onPause() {
         super.onPause()
         watch?.cancel(); watch = null
+        eyeClock?.cancel(); eyeClock = null; eyeCount()
+    }
+
+    /**
+     * EchoReaderTAT: a book read by eye fills the day as the voice does (the goal, the days in a row, the year's lamps): a second is
+     * counted while the page is in front, the voice is silent and the reader touched the screen not longer ago than a page takes.
+     */
+    private var eyeClock: kotlinx.coroutines.Job? = null
+    private var eyeTouched = 0L
+    private var eyeMs = 0L
+    private fun startEyeClock() {
+        eyeClock?.cancel(); eyeTouched = android.os.SystemClock.elapsedRealtime()
+        eyeClock = uiScope.launch { while (true) { kotlinx.coroutines.delay(1_000)
+            if (!isPlayingState.value && android.os.SystemClock.elapsedRealtime() - eyeTouched < 100_000L) { eyeMs += 1_000; if (eyeMs >= 20_000L) eyeCount() } } }
+    }
+    private fun eyeCount() {
+        val n = eyeMs; eyeMs = 0; if (n < 5_000L) return; val ctx = applicationContext; val book = isBookState.value
+        Thread { try { com.brahmadeo.supertonic.tts.utils.ReadingTools.eyes(ctx, n, if (book) com.brahmadeo.supertonic.tts.utils.BookSession.currentPath(ctx) else null) } catch (e: Exception) { android.util.Log.w("PlaybackActivity", "eye clock: ${e.message}") } }.start()
     }
 
     /** The service moved on (the next chapter) while this screen did not hear of it: the screen follows. */

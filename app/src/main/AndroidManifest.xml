@@ -155,6 +155,10 @@
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
 
+        <!-- EchoReaderTAT: «Гирлянда года» -->
+        <activity android:name=".ui.YearActivity"
+            android:exported="false" />
+
         <!-- EchoReaderTAT: «Справка» -->
         <activity android:name=".bi.HelpActivity"
             android:exported="false" />

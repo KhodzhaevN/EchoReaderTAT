@@ -97,15 +97,24 @@ internal fun strange(share: Float): String { val n = Math.round(1 / (1 - share).
 @Composable
 internal fun CatalogScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onTest: () -> Unit) {
     val c = LocalContext.current; val cs = MaterialTheme.colorScheme; val scope = rememberCoroutineScope(); val focus = LocalFocusManager.current
-    val all by produceState<List<CatBook>?>(null) { value = try { Catalog.books(c) } catch (e: CancellationException) { throw e } catch (_: Exception) { emptyList() } }
+    // (the year may change while the list is open: at midnight the new books come by themselves)
+    val now by produceState(java.time.LocalDateTime.now()) { while (true) { kotlinx.coroutines.delay(60_500L - java.time.LocalTime.now().second * 1000L); value = java.time.LocalDateTime.now() } }
+    val all by produceState<List<CatBook>?>(null, now.year) { value = try { Catalog.books(c, now.year) } catch (e: CancellationException) { throw e } catch (_: Exception) { emptyList() } }
+    val opening by produceState<List<CatBook>>(emptyList(), now.year, now.monthValue) { val y = openingYear(now.toLocalDate()); value = if (y == 0) emptyList() else try { Catalog.opening(c, y) } catch (e: CancellationException) { throw e } catch (_: Exception) { emptyList() } }
     var known by remember { mutableIntStateOf(ReadStore.known(c)) }; var tested by remember { mutableStateOf(ReadStore.tested(c)) }
     // (back from the test: the choice is made anew)
     val front = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused; LaunchedEffect(front) { known = ReadStore.known(c); tested = ReadStore.tested(c) }
-    var ask by rememberSaveable { mutableStateOf("") }; var order by rememberSaveable { mutableStateOf(Catalog.Order.YOURS) }; var kind by rememberSaveable { mutableStateOf<String?>(null) }
+    // the marks are kept as one line each: «Детективы|Рассказы», «A2|B1»
+    var ask by rememberSaveable { mutableStateOf("") }; var order by rememberSaveable { mutableStateOf(Catalog.Order.YOURS) }; var kindLine by rememberSaveable { mutableStateOf("") }; var levelLine by rememberSaveable { mutableStateOf("") }
+    val kinds = remember(kindLine) { kindLine.split('|').filter { it.isNotEmpty() }.toSet() }; val levels = remember(levelLine) { levelLine.split('|').filter { it.isNotEmpty() }.toSet() }; val marked = kinds.isNotEmpty() || levels.isNotEmpty()
+    fun turn(x: String, of: Set<String>) = (if (x in of) of - x else of + x).joinToString("|")
+    val mine = remember(known, tested) { if (tested) com.brahmadeo.supertonic.tts.read.Stock.level(known) else "" }
     var open by remember { mutableStateOf<CatBook?>(null) }; var openGut by remember { mutableStateOf<GutBook?>(null) }; var tick by remember { mutableIntStateOf(0) }
     val list = rememberLazyListState()
-    val found by produceState<List<CatBook>?>(null, all, ask, order, kind, known) { val a = all ?: return@produceState; value = withContext(Dispatchers.Default) { Catalog.find(a, ask, Catalog.KINDS.firstOrNull { it.name == kind }, order, known) } }
-    LaunchedEffect(order, kind, ask) { list.scrollToItem(0) }
+    val found by produceState<Catalog.Found?>(null, all, ask, order, kindLine, levelLine, known) { val a = all ?: return@produceState; value = withContext(Dispatchers.Default) { Catalog.look(a, ask, kinds, levels, order, known) } }
+    // the stories inside the app are of these levels too, and for the first two there is hardly anything else
+    val stories by produceState<List<com.brahmadeo.supertonic.tts.read.Story>>(emptyList(), levelLine) { value = if (levels.isEmpty()) emptyList() else try { ReadStore.stories(c).filter { it.level in levels } } catch (e: CancellationException) { throw e } catch (_: Exception) { emptyList() } }
+    LaunchedEffect(order, kindLine, levelLine, ask) { list.scrollToItem(0) }
     // what is outside of the list: Project Gutenberg, asked only by a touch
     var far by remember(ask) { mutableStateOf<List<GutBook>?>(null) }; var farBusy by remember(ask) { mutableStateOf(false) }; var farBad by remember(ask) { mutableStateOf<String?>(null) }
     fun lookFar() { if (farBusy || ask.isBlank()) return; focus.clearFocus(); farBusy = true; farBad = null; val q = ask
@@ -116,22 +125,34 @@ internal fun CatalogScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onTest:
             OutlinedTextField(ask, { ask = it }, placeholder = { Text("Название или автор", maxLines = 1) }, singleLine = true, leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = { if (ask.isNotEmpty()) IconButton(onClick = { ask = "" }) { Icon(Icons.Default.Clear, contentDescription = "Стереть") } }, shape = RoundedCornerShape(28.dp),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp))
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                for (l in Catalog.LEVELS) { val n = found?.byLevel?.get(l); val on = l in levels
+                    // (for the first two there are the app's own stories, whatever the list says)
+                    FilterChip(selected = on, enabled = on || n != 0 || l < "B1" && kinds.isEmpty(), onClick = { levelLine = turn(l, levels) }, label = { Text(if (l == mine) "$l, ваш" else l) }) }
+            }
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box { var menu by remember { mutableStateOf(false) }
                     FilterChip(selected = true, onClick = { menu = true }, label = { Text(order.label) }, trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = "Выбрать порядок", Modifier.size(18.dp)) })
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) { for (o in Catalog.Order.entries) DropdownMenuItem(text = { Text(o.label) }, onClick = { menu = false; order = o }) } }
-                for (k in Catalog.KINDS) FilterChip(selected = kind == k.name, onClick = { kind = if (kind == k.name) null else k.name }, label = { Text(k.name) })
+                for (k in Catalog.KINDS) { val n = found?.byKind?.get(k.name); val on = k.name in kinds
+                    FilterChip(selected = on, enabled = on || n != 0, onClick = { kindLine = turn(k.name, kinds) }, label = { Text(if (marked && !on && n != null && n > 0) "${k.name} $n" else k.name) }) }
             }
-            val books = found
+            val books = found?.books
             if (books == null) LinearProgressIndicator(Modifier.fillMaxWidth())
             else LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
-                if (ask.isBlank() && kind == null) item {
+                if (marked && !(books.isEmpty() && kinds.isEmpty() && stories.isNotEmpty())) item(key = "marked") { Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(if (books.isEmpty()) "Таких книг нет" else "Нашлось: ${form(books.size, "книга", "книги", "книг")}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f)); TextButton(onClick = { kindLine = ""; levelLine = "" }) { Text("Сбросить") } } }
+                if (stories.isNotEmpty() && kinds.isEmpty() && ask.isBlank()) item(key = "stories") { StoryShelf(stories, levels, known) { c.startActivity(com.brahmadeo.supertonic.tts.read.ReadActivity.story(c, it.id)) } }
+                if (ask.isBlank() && levels == setOf("A2") && books.isNotEmpty() && kinds.isEmpty()) item(key = "few") { Text("Настоящих книг на A2 почти нет: истории выше сделаны как раз для этого уровня. Хочется настоящую, добавьте B1 и включите перевод под абзацем.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+                if (marked && books.isEmpty() && ask.isBlank()) item(key = "none") { Text(if (kinds.isEmpty() && levels.all { it < "B1" }) "Настоящих книг на этом уровне нет: и в самой простой незнакомо каждое десятое слово. Начните с историй выше, а потом добавьте B1." else if (levels == setOf("A1")) "На A1 таких книг нет. Уберите категорию: на этом уровне есть истории с подсказками." else "Уберите одну из категорий или добавьте соседний уровень.", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
+                if (ask.isBlank() && !marked) item {
                     if (!tested) Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 10.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(cs.secondaryContainer).padding(start = 18.dp, end = 10.dp, top = 14.dp, bottom = 6.dp)) {
                         Text("Сколько слов вы знаете?", style = MaterialTheme.typography.titleMedium, color = cs.onSecondaryContainer)
                         Text("Пока книги подобраны для уровня A2. Проверка займёт полторы минуты, и проценты станут вашими.", style = MaterialTheme.typography.bodyMedium, color = cs.onSecondaryContainer, modifier = Modifier.padding(top = 2.dp, end = 8.dp))
                         TextButton(onClick = onTest, modifier = Modifier.align(Alignment.End)) { Text("Проверить") } }
                     else Text("Подобрано для вашего запаса: около ${thousands(known)} слов. Проценты посчитаны по тексту каждой книги.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                 }
+                if (ask.isBlank() && !marked && opening.isNotEmpty()) item(key = "opening") { OpeningShelf(opening, now) { focus.clearFocus(); open = it } }
                 items(books, key = { it.path }) { b -> CatRow(b, known, remember(b, tick) { Fetch.file(c, b).isFile }) { focus.clearFocus(); open = b } }
                 if (ask.isNotBlank()) item {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
@@ -154,6 +175,42 @@ internal fun CatalogScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onTest:
     openGut?.let { b -> ModalBottomSheet(onDismissRequest = { openGut = null; tick++ }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) { GutSheet(b, onOpen) } }
 }
 
+/** The app's own stories of the levels asked for: in episodes, with the words explained. */
+@Composable
+private fun StoryShelf(all: List<com.brahmadeo.supertonic.tts.read.Story>, levels: Set<String>, known: Int, onStory: (com.brahmadeo.supertonic.tts.read.Story) -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 14.dp)) {
+    val cs = MaterialTheme.colorScheme
+    Text("Сериями, с подсказками", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 16.dp))
+    Text("Истории внутри приложения, по три минуты.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp))
+    androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { items(all, key = { it.id }) { s ->
+        Column(Modifier.width(104.dp).clickable { onStory(s) }) { com.brahmadeo.supertonic.tts.read.StoryCover(s, Modifier.fillMaxWidth())
+            Text(s.ru, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp))
+            Text((if (levels.size > 1) "${s.level}, " else "") + form(s.size, "серия", "серии", "серий"), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant) } } }
+}
+
+/** Which year's opening is shown on [day]: the next one from the 25th of December, this one through January; 0 — none. */
+internal fun openingYear(day: LocalDate): Int = if (day.monthValue == 12 && day.dayOfMonth >= 25) day.year + 1 else if (day.monthValue == 1) day.year else 0
+
+/** How the shelf of the first of January is called: what is to come, or what has come. */
+internal fun openingLine(now: java.time.LocalDateTime, n: Int): Pair<String, String> { val books = form(n, "книга", "книги", "книг"); val open = if (n % 10 == 1 && n % 100 != 11) "откроется" else "откроются"
+    if (now.monthValue == 1) return (if (now.dayOfMonth <= 7) "С Новым годом! Новых книг: $n" else "Свободны с 1 января ${now.year}") to "Права на них в России истекли: с года смерти автора прошло 70 лет."
+    val left = java.time.Duration.between(now, now.toLocalDate().withDayOfMonth(31).plusDays(1).atStartOfDay()).toMinutes().toInt()
+    return (if (now.dayOfMonth == 31) "В полночь $open $books" else "1 января $open $books") to (if (now.dayOfMonth == 31) "Права на них истекают. Осталось " + (if (left >= 60) "${left / 60}\u00A0ч" + (if (left % 60 > 0) " ${left % 60}\u00A0мин" else "") else "${maxOf(1, left)}\u00A0мин") + "." else "В России истекают права на них.") }
+
+/** The books that wait for the first of January, or have just come out: a row of covers over the list. */
+@Composable
+internal fun OpeningShelf(books: List<CatBook>, now: java.time.LocalDateTime, onBook: (CatBook) -> Unit) {
+    val cs = MaterialTheme.colorScheme; val (title, line) = openingLine(now, books.size)
+    Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 12.dp)) {
+        Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp))
+        Text(line, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 12.dp))
+        androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { items(books, key = { it.path }) { b ->
+            Column(Modifier.width(92.dp).clickable { onBook(b) }) { PaperCover(b.title, b.author, 92.dp)
+                Text(b.titleRu.ifEmpty { b.title }, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp))
+                Text(b.authorsRu.firstOrNull() ?: b.author, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) } } }
+        HorizontalDivider(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp), color = cs.outlineVariant)
+    }
+}
+
 /** A book of the list: what it is, how it suits, how long it is. */
 @Composable
 internal fun CatRow(b: CatBook, known: Int, here: Boolean, onClick: () -> Unit) {
@@ -164,7 +221,7 @@ internal fun CatRow(b: CatBook, known: Int, here: Boolean, onClick: () -> Unit) 
             Row(verticalAlignment = Alignment.Top) { Text(b.title, style = serif(18, 24, cs.onSurface), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)); if (here) Icon(Icons.Default.CheckCircle, contentDescription = "Уже в библиотеке", tint = cs.primary, modifier = Modifier.padding(start = 8.dp, top = 2.dp).size(20.dp)) }
             if (b.titleRu.isNotEmpty()) Text(b.titleRu, style = MaterialTheme.typography.bodyMedium, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(b.authorRu.ifEmpty { b.author }, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Row(Modifier.padding(top = 5.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { Text("${Math.round(share * 100)} % слов знакомо", style = MaterialTheme.typography.labelLarge, color = fitColor(fit)); Text(hours(b.minutes), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant) }
+            Row(Modifier.padding(top = 5.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { Text(b.level, style = MaterialTheme.typography.labelLarge, color = cs.onSurface); Text("${Math.round(share * 100)} % слов знакомо", style = MaterialTheme.typography.labelLarge, color = fitColor(fit)); Text(hours(b.minutes), style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant) }
         }
     }
 }
@@ -193,12 +250,14 @@ internal fun BookSheet(b: CatBook, known: Int, onOpen: (String) -> Unit) {
             Text("${Math.round(share * 100)} % слов вам знакомы", style = MaterialTheme.typography.titleLarge, color = if (fit == Fit.EARLY) cs.onSurface else fitColor(fit))
             Text(when (fit) { Fit.EASY -> "Легко: "; Fit.RIGHT -> "В самый раз: "; Fit.HARD -> "С усилием: "; Fit.EARLY -> "Пока трудно: " } + strange(share) + "." + (if (fit >= Fit.HARD) " Включите перевод под абзацем." else ""), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
             HorizontalDivider(Modifier.padding(vertical = 12.dp), color = cs.outlineVariant)
-            Text(listOfNotNull("Около ${near(b.minutes)} чтения, ${thousands(b.words)} слов.", when { b.sentence <= 12 -> "Фразы короткие."; b.sentence >= 22 -> "Фразы длинные, в среднем ${b.sentence} слов."; else -> null },
+            Text(listOfNotNull("Уровень книги ${b.level}.", "Около ${near(b.minutes)} чтения, ${thousands(b.words)} слов.", when { b.sentence <= 12 -> "Фразы короткие."; b.sentence >= 22 -> "Фразы длинные, в среднем ${b.sentence} слов."; else -> null },
                 if (b.said >= 55) "Много разговоров." else if (b.said <= 15) "Разговоров мало." else null, if (b.old >= 3f) "Много старинных слов." else null).joinToString(" "), style = MaterialTheme.typography.bodyMedium)
         }
-        if (b.about.isNotEmpty()) About(b.about)
-        Take(remember(b) { Fetch.file(c, b) }, onOpen) { say -> Fetch.bring(c, b, say) }
-        Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) { Text("Текст подготовили в Standard Ebooks. Права на книгу в России истекли, она бесплатна.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
+        if (b.about.isNotEmpty()) About(b.about, b.aboutRu)
+        val free = b.free(LocalDate.now().year)
+        if (free) Take(remember(b) { Fetch.file(c, b) }, onOpen) { say -> Fetch.bring(c, b, say) }
+        else Text("Книга откроется 1 января ${b.opens} года, сразу после полуночи.", style = MaterialTheme.typography.titleMedium, color = cs.onSecondaryContainer, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 20.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(cs.secondaryContainer).padding(16.dp))
+        Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) { Text(if (free) "Текст подготовили в Standard Ebooks. Права на книгу в России истекли, она бесплатна." else "Текст подготовили в Standard Ebooks. В России права на книгу действуют до конца года.", style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f))
             TextButton(onClick = { try { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://standardebooks.org/ebooks/" + b.path)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) { } }) { Text("На сайте") } }
     }
 }
@@ -224,10 +283,11 @@ private fun GutSheet(b: GutBook, onOpen: (String) -> Unit) {
     }
 }
 
-/** What the book is about, in English and with its translation. */
+/** What the book is about, in English and in Russian: [ru] — written for it, else translated on the spot. */
 @Composable
-private fun About(text: String) {
+private fun About(text: String, ru: String = "") {
     val c = LocalContext.current; val cs = MaterialTheme.colorScheme
+    if (ru.isNotEmpty()) { Text(ru, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, modifier = Modifier.padding(top = 18.dp)); Text(text, style = serif(16, 24, cs.onSurfaceVariant), modifier = Modifier.padding(top = 6.dp)); return }
     val tr by produceState<String?>(null, text) { value = try { val s = com.brahmadeo.supertonic.tts.bi.Sentences.of(text).map { text.substring(it) }; Interpreter.translate(c, s).let { if (it.whole) it.lines.joinToString(" ") else null } } catch (e: CancellationException) { throw e } catch (_: Exception) { null } }
     Text(text, style = serif(17, 25, cs.onSurface), modifier = Modifier.padding(top = 18.dp)); tr?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp)) }
 }

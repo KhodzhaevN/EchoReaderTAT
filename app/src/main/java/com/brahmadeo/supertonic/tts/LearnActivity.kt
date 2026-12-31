@@ -558,6 +558,8 @@ private fun ProgressPane() {
         Spacer(Modifier.height(8.dp))
         WeekBars(dd.week, goal)
         Spacer(Modifier.height(20.dp))
+        com.brahmadeo.supertonic.tts.ui.YearCard(st.today) { c.startActivity(com.brahmadeo.supertonic.tts.ui.YearActivity.intent(c)) }
+        Spacer(Modifier.height(16.dp))
         ReminderRow()
         // the goal, the sums, the level, the month: for one who looks for them
         androidx.compose.material3.TextButton(onClick = { more = !more }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) { Text(if (more) "Свернуть" else "Цель, итоги и уровень") }

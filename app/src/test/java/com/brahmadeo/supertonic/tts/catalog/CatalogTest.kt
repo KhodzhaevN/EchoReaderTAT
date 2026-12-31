@@ -9,7 +9,8 @@ import java.io.File
 
 class CatalogTest {
     private fun asset(n: String) = File("src/main/assets/catalog/$n").let { if (it.isFile) it else File("app/src/main/assets/catalog/$n") }.readLines()
-    private fun books(year: Int) = Catalog.read(asset("books.tsv"), asset("ru.tsv"), year)
+    private fun books(year: Int) = whole.filter { it.free(year) }
+    private val whole by lazy { Catalog.read(asset("books.tsv"), asset("ru.tsv"), asset("about.tsv")) }
 
     @Test fun theListIsWhole() {
         val all = books(2026); assertTrue(all.size > 1300); assertEquals(all.size, all.map { it.path }.toSet().size)
@@ -25,15 +26,47 @@ class CatalogTest {
         assertFalse(GutInfo(GutBook(1, "", ""), "", "", "en", 0, false, true).free(2026)); assertTrue(GutInfo(GutBook(1, "", ""), "", "", "en", 0, true, true).free(2026))
     }
 
-    @Test fun foundInBothLanguages() {
-        val all = books(2026); fun first(q: String) = Catalog.find(all, q, null, Catalog.Order.LOVED, 2700).firstOrNull()?.title
-        assertEquals("The Adventures of Sherlock Holmes", first("холмс")); assertEquals("Treasure Island", first("остров сокр")); assertEquals("Jane Eyre", first("бронте джейн")); assertEquals("Jane Eyre", first("bronte jane"))
-        assertEquals("War and Peace", first("Толстой война")); assertEquals(null, first("нет такой книги")); assertEquals(all.size, Catalog.find(all, "  ", null, Catalog.Order.LOVED, 2700).size)
-        assertTrue(Catalog.find(all, "", null, Catalog.Order.SHORT, 2700).all { it.words <= 40_000 })
-        for (k in Catalog.KINDS) assertTrue(k.name, Catalog.find(all, "", k, Catalog.Order.YOURS, 2700).size > 10)
+    /** The shelf of the first of January: what comes, when it is said of, and in what words. */
+    @Test fun theFirstOfJanuary() {
+        val new = Catalog.opening(whole, 2027); assertEquals(10, new.size); assertTrue(new.any { it.titleRu == "Винни-Пух" }); assertTrue(new.all { it.titleRu.isNotEmpty() && it.authorsRu.isNotEmpty() && it.aboutRu.isNotEmpty() && !it.free(2026) && it.free(2027) })
+        assertEquals(books(2026).size + new.size, books(2027).size)
+        fun day(m: Int, d: Int, y: Int = 2026) = java.time.LocalDate.of(y, m, d)
+        assertEquals(0, openingYear(day(12, 24))); assertEquals(2027, openingYear(day(12, 25))); assertEquals(2027, openingYear(day(1, 1, 2027))); assertEquals(2027, openingYear(day(1, 31, 2027))); assertEquals(0, openingYear(day(2, 1, 2027)))
+        fun line(m: Int, d: Int, h: Int, min: Int, y: Int = 2026) = openingLine(java.time.LocalDateTime.of(y, m, d, h, min), 10).let { it.first + " | " + it.second }
+        assertEquals("В полночь откроются 10 книг | Права на них истекают. Осталось 4\u00A0ч 15\u00A0мин.", line(12, 31, 19, 45)); assertEquals("В полночь откроются 10 книг | Права на них истекают. Осталось 1\u00A0мин.", line(12, 31, 23, 59)); assertEquals("1 января откроются 10 книг | В России истекают права на них.", line(12, 28, 10, 0))
+        assertTrue(line(1, 1, 0, 0, 2027).startsWith("С Новым годом! Новых книг: 10")); assertTrue(line(1, 9, 12, 0, 2027).startsWith("Свободны с 1 января 2027"))
     }
 
-    @Test fun theFirstAdviceIsNotTooHard() { val all = books(2026); for (k in listOf(1600, 2700, 4400)) { val top = Catalog.find(all, "", null, Catalog.Order.YOURS, k).take(10); val rest = all.sumOf { it.share(k).toDouble() } / all.size; assertTrue(top.all { it.share(k) > rest }) } }
+    /** The levels are those a teacher would name, give or take one. */
+    @Test fun theLevelOfABook() {
+        fun level(p: String) = whole.first { it.path.startsWith(p) }.level
+        assertEquals("A2", level("a-a-milne/winnie-the-pooh")); assertEquals("B1", level("l-frank-baum/the-wonderful-wizard-of-oz")); assertEquals("B1", level("ernest-hemingway/a-farewell-to-arms")); assertEquals("B2", level("arthur-conan-doyle/the-adventures-of-sherlock-holmes"))
+        assertEquals("B2", level("f-scott-fitzgerald/the-great-gatsby")); assertEquals("C1", level("jane-austen/pride-and-prejudice")); assertEquals("C1", level("george-eliot/middlemarch")); assertEquals("C1", level("jack-london/the-call-of-the-wild"))
+        for (p in listOf("james-joyce/ulysses", "john-milton/paradise-lost", "herman-melville/moby-dick", "william-shakespeare/hamlet", "geoffrey-chaucer/the-canterbury-tales")) assertEquals(p, "C2", level(p))
+        val n = whole.groupingBy { it.level }.eachCount(); for (l in listOf("B1", "B2", "C1", "C2")) assertTrue("$l: ${n[l]}", n.getValue(l) >= 80); assertTrue(n.keys.all { it in Catalog.LEVELS })
+    }
+
+    /** Kinds narrow, levels widen, and the number promised on a mark is the number found with it. */
+    @Test fun theMarksGoTogether() {
+        val all = books(2027); fun look(k: Set<String>, l: Set<String>, ask: String = "") = Catalog.look(all, ask, k, l, Catalog.Order.LOVED, 2700)
+        val both = look(setOf("Детективы", "Рассказы"), setOf("B2")); assertTrue(both.books.isNotEmpty() && both.books.all { "Mystery" in it.tags && "Shorts" in it.tags && it.level == "B2" })
+        assertEquals(look(setOf("Детективы"), setOf("B1")).books.size + look(setOf("Детективы"), setOf("B2")).books.size, look(setOf("Детективы"), setOf("B1", "B2")).books.size)
+        val one = look(setOf("Приключения"), setOf("B2")); for ((k, n) in one.byKind) assertEquals(k, n, look(setOf("Приключения", k), setOf("B2")).books.size); for ((l, n) in one.byLevel) assertEquals(l, n, look(setOf("Приключения"), setOf(l)).books.size)
+        assertEquals("The Adventures of Sherlock Holmes", look(setOf("Детективы"), setOf("B2"), "холмс").books.first().title)
+    }
+
+    /** The descriptions belong to books of the list. */
+    @Test fun everyDescriptionHasItsBook() { val known = whole.map { it.path.split('/').take(2).joinToString("/") }.toSet(); val told = asset("about.tsv").filter { it.isNotBlank() }.map { it.substringBefore('\t') }; assertEquals(told.size, told.toSet().size); for (k in told) assertTrue(k, k in known); assertTrue(whole.count { it.aboutRu.isNotEmpty() } >= 210) }
+
+    @Test fun foundInBothLanguages() {
+        val all = books(2026); fun first(q: String) = Catalog.find(all, q, emptyList(), emptySet(), Catalog.Order.LOVED, 2700).firstOrNull()?.title
+        assertEquals("The Adventures of Sherlock Holmes", first("холмс")); assertEquals("Treasure Island", first("остров сокр")); assertEquals("Jane Eyre", first("бронте джейн")); assertEquals("Jane Eyre", first("bronte jane"))
+        assertEquals("War and Peace", first("Толстой война")); assertEquals(null, first("нет такой книги")); assertEquals(all.size, Catalog.find(all, "  ", emptyList(), emptySet(), Catalog.Order.LOVED, 2700).size)
+        assertTrue(Catalog.find(all, "", emptyList(), emptySet(), Catalog.Order.SHORT, 2700).all { it.words <= 40_000 })
+        for (k in Catalog.KINDS) assertTrue(k.name, Catalog.find(all, "", listOf(k), emptySet(), Catalog.Order.YOURS, 2700).size > 10)
+    }
+
+    @Test fun theFirstAdviceIsNotTooHard() { val all = books(2026); for (k in listOf(1600, 2700, 4400)) { val top = Catalog.find(all, "", emptyList(), emptySet(), Catalog.Order.YOURS, k).take(10); val rest = all.sumOf { it.share(k).toDouble() } / all.size; assertTrue(top.all { it.share(k) > rest }) } }
 
     private val page = """<?xml version="1.0"?><html xmlns:epub="x"><head><title>I</title></head><body epub:type="bodymatter"><section id="chapter-1" epub:type="chapter"><hgroup><h2 epub:type="ordinal">I</h2><p epub:type="title">Down the <i>Rabbit</i>-Hole</p></hgroup>
 <p>Alice was beginning<a href="endnotes.xhtml#note-1" epub:type="noteref">1</a> to get&#160;very tired of&#x2060;—what?</p>
