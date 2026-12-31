@@ -80,6 +80,12 @@ class CatalogTest {
         assertEquals(listOf("Alice was beginning to get very tired of—what?", "“Oh dear & dear!” she said.", PageText.STARS, "Next.", "A Letter", "Dear Alice,", "How doth the little", "crocodile"), c.paragraphs)
     }
 
+    @Test fun thePartsOfAStoryKeepItsName() {
+        fun titles(body: String) = PageText.chapters("<body>$body</body>").map { it.title }
+        assertEquals(listOf("A Scandal in Bohemia. I", "A Scandal in Bohemia. II", "A Scandal in Bohemia. III"), titles("<h2>A Scandal in Bohemia</h2><section><h3>I</h3><p>a</p></section><section><h3>II</h3><p>b</p></section><section><h3>III</h3><p>c</p></section>"))
+        assertEquals(listOf("I", "II"), titles("<h2>I</h2><p>a</p><h2>II</h2><p>b</p>")); assertEquals(listOf("The Man. I", "The End", "II"), titles("<h2>The Man</h2><h3>I</h3><p>a</p><h2>The End</h2><p>b</p><h2>II</h2><p>c</p>"))
+    }
+
     @Test fun theOrderOfPagesAndWhatIsLeftOut() {
         val p = PageText.opf("""<package><metadata><dc:title id="t">Emma &amp; I</dc:title><dc:creator>Jane Austen</dc:creator></metadata><manifest><item href="text/b.xhtml" id="b" media-type="application/xhtml+xml"/><item id="a" media-type="application/xhtml+xml" href="text/a.xhtml"/>
 <item href="text/imprint.xhtml" id="i" media-type="application/xhtml+xml"/><item href="images/cover.jpg" id="c" media-type="image/jpeg" properties="cover-image"/></manifest><spine><itemref idref="i"/><itemref idref="a"/><itemref linear="no" idref="x"/><itemref idref="b"/></spine></package>""")

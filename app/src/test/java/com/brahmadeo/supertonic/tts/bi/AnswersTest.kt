@@ -24,6 +24,8 @@ class AnswersTest {
         assertEquals("https://x.ru/v1/chat/completions", Ai.whole("https://x.ru/v1/")); assertEquals("", Ai.whole(""))
     }
 
+    @Test fun theNumberOfAChapterIsNotAWord() { for (x in listOf("I", "IV.", " XII ")) assertTrue(x, Interpreter.ordinal(x)); for (x in listOf("I?", "Mix it", "I am", "Civil", "")) assertTrue(x, !Interpreter.ordinal(x)) }
+
     @Test fun troubleIsSaidPlainly() {
         assertEquals("Google не отвечает. Проверьте интернет.", Interpreter.said(Interpreter.AUTO, NetError(0, "x")))
         assertEquals("DeepL: месячный объём израсходован.", Interpreter.said(Interpreter.DEEPL, NetError(456, "x")))

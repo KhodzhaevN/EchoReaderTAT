@@ -77,8 +77,11 @@ object PageText {
         }
         flush(); name()
         for (c in out) while (c.paragraphs.lastOrNull() == STARS) c.paragraphs.removeAt(c.paragraphs.lastIndex)
+        // the parts of a story are called by its name: «A Scandal in Bohemia. II», not «II»
+        var over = ""; for (c in out) { val m = PART.matchEntire(c.title); if (m != null) over = m.groupValues[1] else if (over.isNotEmpty() && NUMBER.matches(c.title)) c.title = join(over, c.title) else over = "" }
         return out.filter { it.title.isNotEmpty() || it.paragraphs.isNotEmpty() }
     }
+    private val PART = Regex("(.{4,}?)\\. (?:I|1)"); private val NUMBER = Regex("[IVXLC]{1,7}|\\d{1,3}")
     const val STARS = "* * *"
     /** A picture and what is written under it: there is no picture here. */
     private val PICTURES = setOf("fig", "figcenter", "figleft", "figright", "figure", "illus", "illustration", "illo", "caption", "imgcaption", "toc", "covernote", "transnote", "tnote", "transcriber")

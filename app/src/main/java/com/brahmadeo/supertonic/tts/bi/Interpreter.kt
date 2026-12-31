@@ -58,10 +58,13 @@ object Interpreter {
 
     /** What is known already, without asking anybody. */
     fun known(c: Context, lines: List<String>, from: String = "en"): List<String?> {
-        val s = TranslationStore.of(c); val ask = lines.filter { letters(it) }.distinct(); val out = HashMap<String, String>()
+        val s = TranslationStore.of(c); val ask = lines.filter { letters(it) && !ordinal(it) }.distinct(); val out = HashMap<String, String>()
         for (tag in tags(c, from)) { val left = ask.filter { it !in out }; if (left.isEmpty()) break; out += s.get(tag, left) }
-        return lines.map { if (!letters(it)) "" else out[it] }
+        return lines.map { if (!letters(it)) "" else if (ordinal(it)) it.trim() else out[it] }
     }
+    private val ORDINAL = Regex("[IVXLC]{1,7}\\.?")
+    /** «A Scandal in Bohemia. I»: the number of a chapter is no word (it came back as «Я»). */
+    internal fun ordinal(line: String) = ORDINAL.matches(line.trim())
     /** Where to look: the chosen translator first; what the phone did while Google was away is good too, till Google is back. */
     private fun tags(c: Context, from: String): List<String> { val e = engine(c); val t = tag(c, e, from); return if (e == PHONE || (e == AUTO || !ready(c, e)) && Net.online(c) && System.currentTimeMillis() >= rest) listOf(t) else listOf(t, tag(c, PHONE, from)) }
     private fun tag(c: Context, e: String, from: String) = when (e) { AUTO -> "g"; PHONE -> "p"; DEEPL -> "d"; YANDEX -> "y"; else -> "a" + Ai.model(c).hashCode().toString(36) } + ">" + target() + (if (from == "en") "" else from)
@@ -88,7 +91,7 @@ object Interpreter {
                     if (tr.size != part.size) throw NetError(-1, "ответ не разобран")
                     val m = part.indices.filter { tr[it].isNotBlank() }.associate { part[it] to tr[it].trim() }; got += m; TranslationStore.of(c).put(tag(c, e, from), m) }
                 fails = 0; rest = 0
-            } catch (x: CancellationException) { throw x } catch (x: Exception) { android.util.Log.w("Interpreter", "$e: ${(x as? NetError)?.code} ${x.message?.take(120)}"); failed(); why = said(e, x) }
+            } catch (x: CancellationException) { throw x } catch (x: Exception) { android.util.Log.w("Interpreter", "$e: ${(x as? NetError)?.code} ${x.message?.take(80)?.replace('\n', ' ')}"); failed(); why = said(e, x) }
         }
         val over = ask.filter { it !in got }
         if (over.isNotEmpty()) try {

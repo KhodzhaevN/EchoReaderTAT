@@ -70,6 +70,12 @@ def nodes():
                 b = [int(x) for x in re.findall(r"-?\d+", n.get("bounds", ""))]
                 if len(b) == 4 and b[3] > b[1]:
                     out.append((n.get("text") or "", n.get("content-desc") or "", b))
+            # «Pixel Launcher isn't responding»: окно системы поверх приложения, к нему не относится
+            stuck = next((b for t, _, b in out if t in ("Close app", "Закрыть приложение")), None)
+            if stuck and any("respond" in t or "не отвечает" in t for t, _, _ in out):
+                sh(f"input tap {(stuck[0] + stuck[2]) // 2} {(stuck[1] + stuck[3]) // 2}")
+                time.sleep(2)
+                continue
             return out
         time.sleep(1.5)
     return []
@@ -592,6 +598,7 @@ adb("wait-for-device")
 W, H = (int(x) for x in re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
 say(f"Android {sh('getprop ro.build.version.release').strip()}, {W}x{H}, {sh('getprop ro.product.cpu.abilist').strip()}")
 sh("settings put global window_animation_scale 0; settings put global transition_animation_scale 0")
+sh("settings put global hide_error_dialogs 1")                               # окна системы о чужих программах; падения приложения видны по журналу
 sh("svc power stayon true; input keyevent 82")
 adb("logcat", "-c")
 if OLD:

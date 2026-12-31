@@ -110,6 +110,7 @@ import com.brahmadeo.supertonic.tts.bi.Phrase
 import com.brahmadeo.supertonic.tts.bi.PhraseActions
 import com.brahmadeo.supertonic.tts.bi.PhraseSheet
 import com.brahmadeo.supertonic.tts.bi.Picked
+import com.brahmadeo.supertonic.tts.bi.RoughCard
 import com.brahmadeo.supertonic.tts.bi.Sentences
 import com.brahmadeo.supertonic.tts.bi.TranslationSheet
 import com.brahmadeo.supertonic.tts.bi.TwinLine
@@ -1170,6 +1171,10 @@ fun PlaybackScreen(
                     modifier = if (pickLow) Modifier.align(Alignment.TopCenter).windowInsetsPadding(if (paged) WindowInsets.statusBars else WindowInsets(0)) else Modifier.align(Alignment.BottomCenter).padding(bottom = bar))
             }
             if (coach && picked == null && !peeking) CoachCard(onTwin = { Bi.setHinted(pageCtx); coach = false; Bi.setMode(pageCtx, Bi.SHOWN) }, onDone = { Bi.setHinted(pageCtx); coach = false }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bar))
+            // the chosen translator did not answer and the phone helps out, roughly: said once for a book opened
+            var roughTold by remember(twin) { mutableStateOf(false) }; val why = twin?.trouble?.value
+            if (twinOn && why != null && !roughTold && !coach && picked == null && !peeking && twin.ready.isNotEmpty())
+                RoughCard(why, onChange = { roughTold = true; biOpen = true }, onClose = { roughTold = true }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bar))
 
             // Export Overlay
             if (isExporting) {

@@ -161,7 +161,7 @@ internal fun WordCard(x: Picked, english: Boolean, marks: Marks, acts: WordActio
             Row(Modifier.fillMaxWidth().padding(start = 0.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 CardButton(if (x.saved) Icons.Default.CheckCircle else Icons.Default.AddCircleOutline, if (x.saved) "В словарике" else "В словарик", strong = !x.saved, enabled = x.look != null || x.failed) {
                     if (x.saved) { acts.forget(x.word); acts.forget(x.said); x.saved = false } else x.saved = acts.save(x.word, x.look?.main.orEmpty(), x.phrase) }
-                CardButton(Icons.Default.Translate, "Вся фраза", strong = false, enabled = !x.whole) { x.whole = true }
+                if (!x.whole) CardButton(Icons.Default.Translate, "Вся фраза", strong = false, enabled = true) { x.whole = true }
                 Box { CardButton(Icons.Default.MoreHoriz, "Ещё", strong = false) { menu = true }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         if (english) DropdownMenuItem(text = { Text(if (x.sure) "Снова отмечать это слово" else "Знаю это слово") }, onClick = { menu = false; x.sure = !x.sure; Bi.setSure(c, marks.baseOf(x.said), x.sure) })
@@ -178,6 +178,19 @@ internal fun WordCard(x: Picked, english: Boolean, marks: Marks, acts: WordActio
 private fun CardButton(icon: ImageVector, label: String, strong: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
     TextButton(onClick = onClick, enabled = enabled, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp)) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)); Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1, modifier = Modifier.padding(start = 6.dp)) }
+}
+
+/** The translator chosen is silent, the phone does its work, and worse: why it is so, and the way to another one. */
+@Composable
+internal fun RoughCard(why: String, onChange: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
+    val cs = MaterialTheme.colorScheme
+    Surface(modifier.padding(12.dp).widthIn(max = 560.dp).fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = cs.surfaceVariant, contentColor = cs.onSurface, shadowElevation = 8.dp) {
+        Column(Modifier.padding(start = 18.dp, end = 10.dp, top = 14.dp, bottom = 4.dp)) {
+            Text("Пока переводит сам телефон, это грубее", style = MaterialTheme.typography.titleSmall)
+            Text(why.removeSuffix(" Пока переводит телефон."), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp, end = 8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { TextButton(onClick = onChange) { Text("Выбрать другой") }; TextButton(onClick = onClose) { Text("Понятно") } }
+        }
+    }
 }
 
 /** How one reads here: shown once, over the first English page. */
