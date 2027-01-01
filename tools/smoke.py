@@ -560,11 +560,12 @@ def hints():
     back()
     time.sleep(9)
     shot("100-hints")
-    was = [t for t in texts() if len(t) > 60][:1]
+    # (длинный абзац после листания ещё на экране: сравнивается и место)
+    was = [(t, b[1]) for t, _, b in nodes() if len(t) > 60][:1]
     sh("input keyevent 25")                                                 # громкость вниз: следующая страница
     time.sleep(6)
     shot("100-hints-next")
-    now = [t for t in texts() if len(t) > 60][:1]
+    now = [(t, b[1]) for t, _, b in nodes() if len(t) > 60][:1]
     say("   кнопка громкости " + ("перелистнула" if was != now else "!! не перелистнула"))
 
 
@@ -573,6 +574,17 @@ def tools_():
     screen("LearnActivity", "-f 0x10008000")
     if tap("Слова", wait=2):
         shot("56-words")
+    screen("ui.PhrasalActivity", "-f 0x10008000", wait=5)
+    shot("101-phrasal")
+    if tap("find out", quiet=True):
+        shot("102-phrasal-example")
+    if tap("Тренировка: 10 вопросов", wait=2):
+        shot("103-phrasal-ask")
+        for w in ("up", "out", "on", "off", "over", "in", "down", "away"):
+            if tap(w, whole=True, quiet=True):
+                break
+        shot("104-phrasal-answer")
+        tap("Дальше", wait=1)
     screen("ui.YearActivity", "-f 0x10008000", wait=5)
     shot("58-year")
     screen("read.ReadActivity", "-f 0x10008000", wait=5)

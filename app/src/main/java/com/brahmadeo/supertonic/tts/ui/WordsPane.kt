@@ -75,11 +75,12 @@ internal fun WordsPane() {
     val all by produceState<List<Cards.Card>?>(null, tick) { value = withContext(Dispatchers.IO) { Cards.all(c) } }
     var ask by rememberSaveable { mutableStateOf("") }; var part by rememberSaveable { mutableIntStateOf(0) }; var open by remember { mutableStateOf<Cards.Card?>(null) }; var sending by remember { mutableStateOf(false) }
     val sure = remember(tick, Bi.sureSeq.value) { Bi.sureList(c) }; val cards = all
+    val ph by produceState<com.brahmadeo.supertonic.tts.read.Phrasal?>(null) { value = com.brahmadeo.supertonic.tts.read.ReadStore.phrasal(c) }; val titles = remember(ph) { ph?.items.orEmpty().filter { !it.plain }.map { it.title }.toSet() }
     if (cards == null) { LinearProgressIndicator(Modifier.fillMaxWidth()); return }
     if (cards.isEmpty() && sure.isEmpty()) { Column(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Пока пусто", style = MaterialTheme.typography.titleLarge); Text("Откройте английскую книгу, коснитесь слова и нажмите «В словарик». Слово появится здесь и в карточках.", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 8.dp)) }; return }
-    val words = cards.filter { it.isWord }; val parts = listOf("Все" to words.size, "Учу" to words.count { it.box < Cards.LEARNT_BOX }, "Выучено" to words.count { it.box >= Cards.LEARNT_BOX }, "Фразы" to cards.size - words.size, "Знаю и так" to sure.size)
-    val q = ask.trim(); val shown = when (part) { 0 -> words; 1 -> words.filter { it.box < Cards.LEARNT_BOX }; 2 -> words.filter { it.box >= Cards.LEARNT_BOX }; 3 -> cards.filter { !it.isWord }; else -> emptyList() }.let { l -> if (q.isEmpty()) l else l.filter { it.front.contains(q, true) || it.back.contains(q, true) } }
+        Text("Пока пусто", style = MaterialTheme.typography.titleLarge); Text("Откройте английскую книгу, коснитесь слова и нажмите «В словарик». Слово появится здесь и в карточках.", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 8.dp)); PhrasalEntry(Modifier.padding(top = 32.dp)) }; return }
+    val words = cards.filter { it.isWord }; val parts = listOf("Все" to words.size, "Учу" to words.count { it.box < Cards.LEARNT_BOX }, "Выучено" to words.count { it.box >= Cards.LEARNT_BOX }, "Фразы" to cards.size - words.size, "Знаю и так" to sure.size, "Фразовые" to words.count { it.front.lowercase() in titles })
+    val q = ask.trim(); val shown = when (part) { 0 -> words; 1 -> words.filter { it.box < Cards.LEARNT_BOX }; 2 -> words.filter { it.box >= Cards.LEARNT_BOX }; 3 -> cards.filter { !it.isWord }; 5 -> words.filter { it.front.lowercase() in titles }; else -> emptyList() }.let { l -> if (q.isEmpty()) l else l.filter { it.front.contains(q, true) || it.back.contains(q, true) } }
     Column(Modifier.fillMaxSize().imePadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(ask, { ask = it }, placeholder = { Text("Слово или перевод", maxLines = 1) }, singleLine = true, leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) }, shape = RoundedCornerShape(28.dp),
@@ -89,7 +90,8 @@ internal fun WordsPane() {
         if (sending) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 16.dp))
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { parts.forEachIndexed { i, (n, k) -> if (k > 0 || i == 0) FilterChip(selected = part == i, onClick = { part = i }, label = { Text("$n $k") }) } }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
-            if (part == 4) items(sure.filter { q.isEmpty() || it.contains(q, true) }, key = { "s$it" }) { w -> Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) { Text(w, style = serif(18, 24, cs.onSurface), modifier = Modifier.weight(1f)); TextButton(onClick = { Bi.setSure(c, w, false) }) { Text("Отмечать снова") } } }
+            if ((part == 0 || part == 5) && q.isEmpty()) item(key = "phrasal") { PhrasalEntry(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
+            if (part == 4) items(sure.filter { q.isEmpty() || it.contains(q, true) }, key = { "s$it" }) { w -> Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) { Text(ph?.named(w)?.title ?: w, style = serif(18, 24, cs.onSurface), modifier = Modifier.weight(1f)); TextButton(onClick = { Bi.setSure(c, w, false) }) { Text("Отмечать снова") } } }
             else items(shown, key = { it.key + it.isWord }) { w -> WordRow(w) { open = w }; HorizontalDivider(Modifier.padding(start = 20.dp), color = cs.outlineVariant.copy(alpha = 0.6f)) }
             if (part != 4 && shown.isEmpty()) item { Text(if (q.isEmpty()) "Здесь пока пусто." else "Такого слова здесь нет.", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(20.dp)) }
         }
@@ -108,7 +110,7 @@ private fun WordRow(w: Cards.Card, onClick: () -> Unit) {
 }
 /** How far the word is learnt: three marks to «выучено». */
 @Composable
-private fun Steps(box: Int, fresh: Boolean) { val cs = MaterialTheme.colorScheme; val n = Cards.LEARNT_BOX; val on = minOf(box, n)
+internal fun Steps(box: Int, fresh: Boolean) { val cs = MaterialTheme.colorScheme; val n = Cards.LEARNT_BOX; val on = minOf(box, n)
     Row(Modifier.padding(start = 12.dp).semantics { contentDescription = if (fresh) "Новое" else if (on >= n) "Выучено" else "Выучено на $on из $n" }, horizontalArrangement = Arrangement.spacedBy(4.dp)) { for (i in 0 until n) Box(Modifier.size(7.dp).background(if (i < on) cs.primary else cs.outlineVariant, CircleShape)) } }
 
 @Composable

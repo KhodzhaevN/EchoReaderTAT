@@ -176,6 +176,12 @@ internal fun ColumnScope.TranslationControls(english: Boolean = true) {
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 4.dp)) { much.forEachIndexed { i, (m, name) -> SegmentedButton(selected = Hints.level.intValue == m, onClick = { Hints.setLevel(c, m) }, shape = SegmentedButtonDefaults.itemShape(i, much.size), icon = {}) { Text(name, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge) } } }
         Text(if (Hints.level.intValue == Hinting.OFF) "Перевод появится прямо над словом, которое вы вряд ли знаете. Подбирается по вашему запасу слов." else "Встретили слово три раза, и подсказка закрывается полоской: коснитесь слова и вспомните. Ещё две встречи, и она исчезает." + (Hints.learnt(c).let { n -> if (n > 0) " Так вы уже запомнили слов: $n." else "" }),
             style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+        Head("Фразовые глаголы и выражения")
+        val marks = listOf(Phrases.OFF to "Нет", Phrases.MAIN to "Трудные", Phrases.ALL to "Все")
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 4.dp)) { marks.forEachIndexed { i, (m, name) -> SegmentedButton(selected = Phrases.mode.intValue == m, onClick = { Phrases.setMode(c, m) }, shape = SegmentedButtonDefaults.itemShape(i, marks.size), icon = {}) { Text(name, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge) } } }
+        Text(when (Phrases.mode.intValue) { Phrases.MAIN -> "Под give up, turn out, after all стоит пунктир, даже если слова разорваны: pick it up. Коснитесь, и увидите, что они значат вместе."; Phrases.ALL -> "Отмечены и те, что понятны по словам: sit down, come back, of course."; else -> "Без отметок. Коснитесь слова, и карточка всё равно покажет выражение целиком." },
+            style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+        TextButton(onClick = { c.startActivity(com.brahmadeo.supertonic.tts.ui.PhrasalActivity.intent(c)) }, contentPadding = androidx.compose.foundation.layout.PaddingValues(end = 12.dp)) { Text("Учить главные фразовые глаголы") }
         Head("Слова")
         Flip("Переводить слово одним касанием", "Выключено: двойным, а одно касание показывает и убирает кнопки.", Bi.oneTouch.value) { Bi.setOneTouch(c, it) }
         Flip("Отмечать незнакомые слова цветом", "Самые редкие для вашего запаса слов, не больше одного из двенадцати.", Bi.colour.value) { Bi.setColour(c, it) }

@@ -181,7 +181,7 @@ put puts putting
 little
 since
 point pointed pointing points
-win wines winning wins won
+win winning wins won
 another
 does
 company companies
@@ -234,7 +234,7 @@ lose loses losing lost
 free freed freeing freely
 stop stopped stopping stops
 turn turned turning turns
-plan planes planned planning plans
+plan planned planning plans
 country countries
 money
 report reported reportedly reporting reports
@@ -448,7 +448,7 @@ price priced prices pricing
 pass passed passes passing
 sell selling sells sold
 human humans
-star stared stares staring starred starring stars
+star starred starring stars
 ago
 others
 save saved saves saving savings
@@ -487,7 +487,7 @@ project projected projecting projects
 action actions
 rule ruled rules ruling rulings
 building buildings
-cut cutest cuts cutting
+cut cuts cutting
 pretty prettier
 account accounted accounting accounts
 medium media
@@ -844,7 +844,6 @@ colour coloured colours
 afternoon
 hello
 ill
-plane
 moon moons
 sugar sugars
 afraid
@@ -1452,7 +1451,7 @@ collect collected collecting collects
 load loaded loading loads
 spread spreading spreads
 scale scaled scales scaling
-aid aided aides aiding aids
+aid aided aiding aids
 executive executives
 assume assumed assumes assuming
 environment environments
@@ -1486,7 +1485,7 @@ tip tipped tipping tips
 captain captains
 recommend recommended recommending recommends
 republican republicans
-suit suited suites suits
+suit suited suits
 lake lakes
 anyway
 christmas
@@ -1577,6 +1576,7 @@ wave waved waves waving
 aim aimed aiming aims
 politics
 status
+plane planes
 therefore
 truly
 indicate indicated indicates indicating
@@ -2033,7 +2033,7 @@ mad
 martin
 parliament
 web
-wine
+wine wines
 apartment apartments
 label labeled labeling labelled labels
 conservative conservatives
@@ -2136,7 +2136,7 @@ cop cops
 fake faked faking
 plot plots plotted plotting
 reasonable reasonably
-strip striped stripes stripped stripping strips
+strip stripped stripping strips
 gate gates
 improvement improvements
 topic topics
@@ -2255,7 +2255,7 @@ concert concerts
 contest contested contests
 asia
 confidence
-cute
+cute cutest
 korea
 mm
 numerous
@@ -2465,7 +2465,7 @@ pump pumped pumping pumps
 assault assaulted assaulting assaults
 expense expenses
 formal formally
-premier premiered
+premier
 brilliant brilliantly
 convert converted converting converts
 extensive extensively
@@ -2622,7 +2622,7 @@ leak leaked leaking leaks
 objective objectives
 preserve preserved preserves preserving
 clinical clinically
-rob robbed robbing robes
+rob robbed robbing
 harm harmed harming
 arrangement arrangements
 athlete athletes
@@ -2736,7 +2736,7 @@ commissioner commissioners
 urge urged urges urging
 percentage percentages
 realise realised realising
-pin pines pinned pins
+pin pinned pins
 stable stables
 transition transitions
 reporter reporters
@@ -2894,6 +2894,7 @@ soil soils
 carrier carriers
 freak freaked freaking freaks
 pace paced pacing
+stare stared stares staring
 mood moods
 theater theaters
 deck decks
@@ -3046,7 +3047,7 @@ we'd
 bench benches
 shield shields
 steady steadily
-con cones cons
+con cons
 tourist tourists
 insane insanely
 satellite satellites
@@ -3824,6 +3825,7 @@ everyone's
 frequent
 hilarious
 huh
+dine dining dined dines
 isis
 maryland
 murray
@@ -3959,7 +3961,6 @@ jar jared jars
 disc discs
 proportion proportions
 casino casinos
-din dining
 ion ions
 abc
 accuracy
@@ -4220,7 +4221,7 @@ yoga
 infect infected
 interact interacting
 sanction sanctioned sanctions
-scrap scraping scrapped scraps
+scrap scrapped scraps
 shooter shooters
 spill spilled spilling spills
 goat goats
@@ -4329,7 +4330,7 @@ pierce pierced piercing
 thumb thumbs
 accessible
 advisory
-bare
+bare bared baring
 basement
 birmingham
 bit bits
@@ -4357,7 +4358,7 @@ she'll
 significance
 soap
 structural
-suite
+suite suites
 tbh
 tropical
 ukrainian
@@ -4470,7 +4471,7 @@ ours
 parade
 paradise
 preliminary
-premiere
+premiere premiered
 presidency
 realistic
 rocky
@@ -4616,7 +4617,7 @@ badge badges
 node nodes
 tenant tenants
 savage savages
-mat mater mats
+mat mats mater
 offence offences
 migrant migrants
 opt opted
@@ -4824,6 +4825,7 @@ derby
 facial
 faithful
 holland
+stripe striped stripes
 hunger
 innovative
 ipad
@@ -4836,7 +4838,7 @@ nutrition
 ore
 os
 outta
-pine
+pine pines
 portugal
 ralph
 seemingly
@@ -6158,7 +6160,6 @@ ricky
 ronald
 sheffield
 sophie
-stare
 suburban
 territorial
 thriller
@@ -6767,7 +6768,7 @@ breakthrough
 calif
 ce
 churchill
-cone
+cone cones
 critique
 cyrus
 decay
@@ -7091,6 +7092,7 @@ sting
 trent
 twentieth
 unpleasant
+scrape scraping scraped
 unrelated
 ussr
 vacant
@@ -8088,7 +8090,7 @@ leftover leftovers
 shred shredded
 validate validated
 weep weeping
-aide
+aide aides
 allegiance
 apt
 avatar
@@ -9460,6 +9462,7 @@ wary
 wellness
 windy
 wordpress
+din
 youngsters
 abby
 abdomen
@@ -10065,7 +10068,7 @@ rave
 recreate
 reno
 residual
-robe
+robe robes
 rpg
 rye
 sayin
@@ -10193,7 +10196,6 @@ sk
 somethin
 specializing
 speculative
-stripe
 submerged
 symmetry
 syndicate
@@ -10377,7 +10379,6 @@ coventry
 crocodile
 derrick
 differentiation
-dine
 dubious
 dudley
 durant
@@ -11724,7 +11725,6 @@ rossi
 rr
 rutgers
 sahara
-scrape
 semantic
 shear
 sherry

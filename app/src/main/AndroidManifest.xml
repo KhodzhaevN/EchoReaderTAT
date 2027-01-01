@@ -159,6 +159,11 @@
         <activity android:name=".ui.YearActivity"
             android:exported="false" />
 
+        <!-- EchoReaderTAT: «Фразовые глаголы» -->
+        <activity android:name=".ui.PhrasalActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false" />
+
         <!-- EchoReaderTAT: «Справка» -->
         <activity android:name=".bi.HelpActivity"
             android:exported="false" />

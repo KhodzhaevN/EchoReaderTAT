@@ -62,6 +62,7 @@ import com.brahmadeo.supertonic.tts.read.Grammar
 import com.brahmadeo.supertonic.tts.read.Look
 import com.brahmadeo.supertonic.tts.read.LookCard
 import com.brahmadeo.supertonic.tts.read.Meet
+import com.brahmadeo.supertonic.tts.read.Phrasal
 import com.brahmadeo.supertonic.tts.read.ReadStore
 import com.brahmadeo.supertonic.tts.read.Words
 import com.brahmadeo.supertonic.tts.utils.DictStore
@@ -94,8 +95,10 @@ class Picked(val p: Int, val at: IntRange, val paragraph: String, val hint: Hint
     var name by mutableStateOf(false); var who by mutableStateOf<Who?>(null); var asked by mutableStateOf(false)
     /** The sentence translated: shown when asked for. */
     var whole by mutableStateOf(false); var told by mutableStateOf<String?>(null); var untold by mutableStateOf<String?>(null)
-    /** What is lit in the text: the word, or the phrase it turned out to belong to. */
-    val lit: IntRange get() = look?.range?.takeIf { it.first >= 0 && it.last < paragraph.length } ?: at
+    /** What is lit in the text: the word, or the phrase it turned out to belong to (its words, if they stand apart). */
+    val lit: List<IntRange> get() = look?.parts?.takeIf { p -> p.all { it.first >= 0 && it.last < paragraph.length } } ?: listOf(at)
+    /** By what the reader says that he knows it: a phrase by its name, a word by its dictionary form. */
+    fun base(m: Marks): String = look?.phrase?.name ?: m.baseOf(said)
     /** As the dictionary has it: so it goes to the cards. */
     val word: String get() = look?.word ?: said
 
@@ -111,12 +114,15 @@ class Picked(val p: Int, val at: IntRange, val paragraph: String, val hint: Hint
 
 /** The words of a page worth a mark: the ones most likely unknown and the ones from the reader's cards. */
 class Marks {
+    private var phrasal: Phrasal? = null
     private var words: Words? = null; private var meet: Meet? = null; private var mine: Meet.Mine? = null; private var known = 0
     val seq = mutableIntStateOf(0)
-    suspend fun load(c: Context) { try { words = ReadStore.words(c); known = ReadStore.known(c); meet = ReadStore.meet(c); mine = ReadStore.mine(c); seq.intValue++ } catch (e: CancellationException) { throw e } catch (_: Exception) { } }
+    suspend fun load(c: Context) { try { words = ReadStore.words(c); known = ReadStore.known(c); meet = ReadStore.meet(c); mine = ReadStore.mine(c); phrasal = ReadStore.phrasal(c); seq.intValue++ } catch (e: CancellationException) { throw e } catch (_: Exception) { } }
     fun hard(c: Context, t: String): List<IntRange> { val w = words ?: return emptyList(); val own = mine(t).map { it.first }.toSet()
         return w.hard(t, known, emptySet()).filter { it.first !in own && !Bi.isSure(c, w.baseOf(t.substring(it))) } }
     fun mine(t: String): List<IntRange> { val m = mine ?: return emptyList(); return if (m.isEmpty) emptyList() else meet!!.find(t, m).map { it.first } }
+    /** The phrasal verbs and the expressions of a paragraph that are to be marked. */
+    fun phrases(c: Context, t: String): List<Phrasal.Found> = if (Phrases.mode.intValue == Phrases.OFF) emptyList() else phrasal?.find(t).orEmpty().filter { Phrases.shown(c, it) }
     fun baseOf(word: String): String = words?.baseOf(word) ?: word.lowercase()
 }
 
@@ -152,7 +158,7 @@ internal fun TwinLine(x: Parallel, p: Int, heard: IntRange?, style: TextStyle, l
 internal fun WordCard(x: Picked, english: Boolean, marks: Marks, acts: WordActions, onMeaning: (String) -> Unit, onAsk: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier, onRecall: (right: Boolean) -> Unit = {}, read: () -> Pair<String, Int> = { x.paragraph to x.paragraph.length }) {
     val c = LocalContext.current; val dictionaries = remember { DictStore.any(c) }; val cs = MaterialTheme.colorScheme; var menu by remember(x) { mutableStateOf(false) }
     LaunchedEffect(x) {
-        x.load(c, english); if (x.hint == null && english) Hints.asked(c, Hinting.baseOf(ReadStore.words(c), ReadStore.wordBook(c), x.said)); x.saved = withContext(Dispatchers.IO) { acts.saved(x.word) || acts.saved(x.said) }; x.sure = Bi.isSure(c, marks.baseOf(x.said))
+        x.load(c, english); if (x.hint == null && english) Hints.asked(c, x.look?.phrase?.name ?: Hinting.baseOf(ReadStore.words(c), ReadStore.wordBook(c), x.said)); x.saved = withContext(Dispatchers.IO) { acts.saved(x.word) || acts.saved(x.said) }; x.sure = Bi.isSure(c, x.base(marks))
         if (english && acts.who != null) { val (t, upTo) = read(); x.name = withContext(Dispatchers.Default) { WhoIs.isName(ReadStore.words(c), x.paragraph, x.at, t) }; if (x.name && !x.asked) { x.who = try { acts.who.invoke(x.said.removeSuffix("'s").removeSuffix("’s"), t, upTo) } catch (e: CancellationException) { throw e } catch (_: Exception) { null }; x.asked = true } }
         if (Bi.keep.value && !x.name && !x.saved && !x.sure) x.look?.let { l -> x.saved = acts.save(l.word, l.main, x.phrase) } }
     LaunchedEffect(x, x.whole) { if (x.whole && x.told == null) { x.untold = null; val a = Interpreter.one(c, x.phrase, if (english) "en" else "auto", x.paragraph); x.told = a.lines[0]; if (x.told == null) x.untold = a.trouble ?: "Перевести не получилось." } }
@@ -182,8 +188,9 @@ internal fun WordCard(x: Picked, english: Boolean, marks: Marks, acts: WordActio
                 if (!x.whole) CardButton(Icons.Default.Translate, "Вся фраза", strong = false, enabled = true) { x.whole = true }
                 Box { CardButton(Icons.Default.MoreHoriz, "Ещё", strong = false) { menu = true }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                        if (english) DropdownMenuItem(text = { Text(if (x.sure) "Снова отмечать это слово" else "Знаю это слово") }, onClick = { menu = false; x.sure = !x.sure; Bi.setSure(c, marks.baseOf(x.said), x.sure) })
-                        acts.find?.let { f -> DropdownMenuItem(text = { Text("Где ещё в книге") }, onClick = { menu = false; f(x.said) }) }
+                        if (english) { val ph = x.look?.phrase; DropdownMenuItem(text = { Text(if (x.sure) "Снова отмечать" else if (ph != null) "Знаю это выражение" else "Знаю это слово") }, onClick = { menu = false; x.sure = !x.sure; Bi.setSure(c, x.base(marks), x.sure) })
+                            if (ph != null && ph.verb) DropdownMenuItem(text = { Text("Все фразовые глаголы") }, onClick = { menu = false; c.startActivity(com.brahmadeo.supertonic.tts.ui.PhrasalActivity.intent(c)) }) }
+                        acts.find?.let { f -> DropdownMenuItem(text = { Text("Где ещё в книге") }, onClick = { menu = false; f(x.look?.takeIf { it.phrase != null && it.parts.size == 1 }?.said ?: x.said) }) }
                         if (dictionaries) DropdownMenuItem(text = { Text("В моих словарях") }, onClick = { menu = false; onMeaning(x.said) })
                         DropdownMenuItem(text = { Text("Спросить ИИ") }, onClick = { menu = false; onAsk() })
                     } }

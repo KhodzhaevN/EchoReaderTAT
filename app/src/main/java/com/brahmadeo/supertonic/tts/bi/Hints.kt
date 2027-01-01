@@ -34,12 +34,17 @@ import androidx.compose.ui.unit.dp
 import com.brahmadeo.supertonic.tts.read.ReadStore
 import com.brahmadeo.supertonic.tts.read.WordBook
 import com.brahmadeo.supertonic.tts.read.Words
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 
 /**
  * EchoReaderTAT: the translation written over a word the reader most likely does not know: the eye does not leave the line. A hint
@@ -90,8 +95,8 @@ object Hints {
     /** Looked up though its hint was closed or gone: it is needed after all. */
     @Synchronized fun asked(c: Context, base: String) { val x = all(c)[base] ?: return; if (x.n >= OPEN) { all(c)[base] = Met(OPEN - 1, now()); dirty = true } }
     /** An episode read to its end: every word over which something stood was met once more. */
-    fun episode(c: Context, words: Words, book: WordBook, paragraphs: List<String>, known: Int, gloss: Map<String, String>) { if (level.intValue == Hinting.OFF) return
-        meet(c, paragraphs.flatMap { t -> Hinting.story(words, book, t, words.hard(t, known, gloss.keys), gloss) { count(c, it) } }.map { it.base }.toSet()); save(c) }
+    fun episode(c: Context, words: Words, book: WordBook, ph: com.brahmadeo.supertonic.tts.read.Phrasal, paragraphs: List<String>, known: Int, gloss: Map<String, String>) { if (level.intValue == Hinting.OFF) return
+        meet(c, paragraphs.flatMap { t -> Hinting.story(words, book, t, words.hard(t, known, gloss.keys), gloss, ph) { count(c, it) } }.map { it.base }.toSet()); save(c) }
     @Synchronized fun save(c: Context) { if (!dirty) return; dirty = false; p(c).edit().putString("met", lines(met)).apply() }
 }
 
@@ -101,21 +106,28 @@ class HintLayer(private val x: Parallel, private val total: Int) {
     /** Made with the translation at hand: not made again. */
     private val done = HashSet<Int>(); private val finds = HashMap<Int, List<Hinting.Find>>(); private val counted = HashSet<Int>()
     /** What the translator said of a word in quotes: «He put the “chest” down» → «сундук». */
-    private val quoted = HashMap<String, String?>()
+    private val quoted = HashMap<String, String?>(); private val asked = HashSet<Int>()
+    /** Everything above is touched in this lane only. */
+    private val lane = Dispatchers.Default.limitedParallelism(1)
 
-    suspend fun run(c: Context, seen: Flow<IntRange>, translated: Boolean) {
+    suspend fun run(c: Context, seen: Flow<IntRange>, translated: Boolean) = coroutineScope {
         // (who is paid by the letter is not asked again for the sake of a hint)
         val free = translated && !Interpreter.dear(c)
-        val words = ReadStore.words(c); val book = ReadStore.wordBook(c); val known = ReadStore.known(c); val level = Hints.level.intValue
+        val words = ReadStore.words(c); val book = ReadStore.wordBook(c); val ph = ReadStore.phrasal(c); val known = ReadStore.known(c); val level = Hints.level.intValue
+        var now: IntRange = IntRange.EMPTY; val more = Channel<Unit>(Channel.CONFLATED)
+        // what the sentence's own translation does not tell: the words are shown to the translator in quotes, all those in sight in one
+        // request. Apart from the rest: a page turned must not break off a question on its way
+        if (free) launch(lane) { for (u in more) { delay(300); val part = now.filter { it in done && it !in asked }; if (part.isNotEmpty()) { asked += part; ask(c, book, part) } } }
         combine(seen, snapshotFlow { x.ready.size }) { r, _ -> r }.collectLatest { r ->
             if (r.isEmpty() || level == Hinting.OFF) return@collectLatest
-            val part = (r.first..minOf(total - 1, r.last + 4)).filter { it >= 0 && it !in done }; if (part.isEmpty()) return@collectLatest
-            withContext(Dispatchers.Default) {
-                for (p in part) { val f = finds.getOrPut(p) { Hinting.pick(words, book, x.paragraph(p), known, level) { Hints.gone(c, it) || Bi.isSure(c, it) } }
-                    if (f.isEmpty()) { ready[p] = emptyList(); done += p; continue }
-                    val ru = told(c, p, translated); ready[p] = make(c, book, p, f, ru); if (ru != null) done += p }
-                // what the sentence's own translation does not tell: the word is shown to the translator in quotes
-                if (free) for (p in part) if (p in done) ask(c, book, p)
+            withContext(lane) {
+                now = maxOf(0, r.first)..minOf(total - 1, r.last + 4)
+                for (p in now) { if (p in done) continue
+                    val f = finds.getOrPut(p) { Hinting.pick(words, book, x.paragraph(p), known, level, ph) { Hints.gone(c, it) || Bi.isSure(c, it) } }
+                    if (f.isEmpty()) { ready[p] = emptyList(); done += p; asked += p; continue }
+                    val ru = told(c, p, translated); ready[p] = make(c, book, p, f, ru); if (ru != null) done += p
+                    yield() }
+                more.trySend(Unit)
             }
         }
     }
@@ -131,20 +143,21 @@ class HintLayer(private val x: Parallel, private val total: Int) {
         val at = x.hit.range.first; val s = ru?.firstOrNull { at in it.first }; val n = Hints.count(c, x.base)
         val h = Hinting.hint(book, x, s?.second, Hints.stage(n) == 1, if (s == null) -1f else (at - s.first.first) / (s.first.last - s.first.first + 1f))
         // (a word of many meanings with none of them heard: silence is better than a wrong hint)
-        when { h == null -> null; h.told -> h; else -> quoted[key(p, x)]?.let { q -> Hinting.said(book, x, q, h.closed) } } }
+        when { h == null -> null; h.told -> h; else -> quoted[key(p, x)]?.let { q -> Hinting.said(x, q, s?.second, h.closed) } } }
     private fun key(p: Int, f: Hinting.Find) = "$p:${f.hit.range.first}"
 
-    private suspend fun ask(c: Context, book: WordBook, p: Int) {
-        val f = finds[p] ?: return; val have = ready[p].orEmpty().map { it.range.first }.toSet(); val left = f.filter { it.hit.range.first !in have && key(p, it) !in quoted && !it.phrase }
+    private suspend fun ask(c: Context, book: WordBook, part: List<Int>) {
+        val left = part.flatMap { p -> val have = ready[p].orEmpty().map { it.range.first }.toSet(); finds[p].orEmpty().filter { it.hit.range.first !in have && !it.phrase }.map { p to it } }
         if (left.isEmpty()) return
-        val t = x.paragraph(p); val s = x.sentences(p); val lines = left.map { q -> val r = s.firstOrNull { q.hit.range.first in it } ?: t.indices; Hinting.quote(t.substring(r), q.hit.range.first - r.first, q.hit.range.last - r.first) }
-        val a = Interpreter.translate(c, lines, "en").lines
-        left.forEachIndexed { i, q -> if (a[i] != null) quoted[key(p, q)] = Hinting.unquote(a[i]!!) }
-        ready[p] = make(c, book, p, f, told(c, p, true))
+        val lines = left.map { (p, q) -> val t = x.paragraph(p); val r = x.sentences(p).firstOrNull { q.hit.range.first in it } ?: t.indices; Hinting.quote(t.substring(r), q.hit.range.first - r.first, q.hit.range.last - r.first) }
+        val a = try { Interpreter.translate(c, lines, "en").lines } catch (e: CancellationException) { throw e } catch (e: Exception) { return }
+        left.forEachIndexed { i, (p, q) -> a.getOrNull(i)?.let { quoted[key(p, q)] = Hinting.unquote(it) } }
+        for (p in left.map { it.first }.distinct()) ready[p] = make(c, book, p, finds.getValue(p), told(c, p, true))
+        android.util.Log.i("Hints", "asked in quotes: ${left.size}, told: ${left.count { (p, q) -> quoted[key(p, q)] != null }}")
     }
 
     /** The paragraphs [r] have been read: each hint in them was met once more. */
-    fun read(c: Context, r: IntRange) { for (p in r) if (counted.add(p)) ready[p]?.takeIf { it.isNotEmpty() }?.let { h -> Hints.meet(c, h.map { it.base }) } ?: run { if (p !in ready) counted.remove(p) } }
+    fun read(c: Context, r: IntRange) { for (p in r) { val h = ready[p]; if (!h.isNullOrEmpty() && counted.add(p)) Hints.meet(c, h.map { it.base }) } }
     fun at(p: Int, at: IntRange): Hint? = ready[p]?.firstOrNull { it.range.first <= at.last && it.range.last >= at.first }
     /** The word's hint is settled: open again or gone. */
     fun settle(p: Int, h: Hint, right: Boolean) { ready[p] = ready[p].orEmpty().mapNotNull { if (it.range != h.range) it else if (right) null else Hint(it.range, it.base, it.tr, it.entry, it.sense, it.told, false) } }

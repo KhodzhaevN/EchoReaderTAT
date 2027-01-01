@@ -61,6 +61,9 @@ object ReadStore {
 
     /** The dictionary of the app: opened at the first word looked up. */
     @Volatile private var book: WordBook? = null
+    /** The phrasal verbs and the set expressions. */
+    @Volatile private var phrasal: Phrasal? = null
+    suspend fun phrasal(c: Context): Phrasal = phrasal ?: withContext(Dispatchers.IO) { lock.withLock { phrasal ?: c.assets.open("read/phrasal.txt").bufferedReader().useLines { Phrasal(it) }.also { phrasal = it } } }
     suspend fun wordBook(c: Context): WordBook = book ?: withContext(Dispatchers.IO) { lock.withLock { book ?: WordBook(c.assets.open("read/dict.txt").use { it.readBytes() }).also { book = it } } }
 
     /** How hard a story is: counted once a run. */

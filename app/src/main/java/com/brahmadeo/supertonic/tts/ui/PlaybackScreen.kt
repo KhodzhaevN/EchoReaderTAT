@@ -40,8 +40,10 @@ import androidx.compose.material.icons.filled.Forward5
 import androidx.compose.material.icons.filled.Forward10
 import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.PlayArrow
@@ -116,6 +118,7 @@ import com.brahmadeo.supertonic.tts.bi.TranslationSheet
 import com.brahmadeo.supertonic.tts.bi.TwinLine
 import com.brahmadeo.supertonic.tts.bi.WordActions
 import com.brahmadeo.supertonic.tts.bi.overWords
+import com.brahmadeo.supertonic.tts.bi.underPhrases
 import com.brahmadeo.supertonic.tts.bi.WordCard
 import com.brahmadeo.supertonic.tts.ui.components.IndeterminateWavyProgressIndicator
 import com.brahmadeo.supertonic.tts.ui.components.WavyCircularProgressIndicator
@@ -379,6 +382,10 @@ fun PlaybackScreen(
     // a page looked at for some seconds has been read: the words with hints were met once more
     LaunchedEffect(hintLayer) { if (hintLayer != null) snapshotFlow { inSight() }.collectLatest { r -> if (!r.isEmpty()) { kotlinx.coroutines.delay(4000); hintLayer.read(pageCtx, r) } } }
     DisposableEffect(hintLayer) { onDispose { com.brahmadeo.supertonic.tts.bi.Hints.save(pageCtx) } }
+    // the phrasal verbs read past are counted too: the exercise begins with those met in the books
+    LaunchedEffect(book, english, pageChosen) { if (english && book != null) { val ph = com.brahmadeo.supertonic.tts.read.ReadStore.phrasal(pageCtx); val done = HashSet<Int>()
+        try { snapshotFlow { inSight() }.collectLatest { r -> if (!r.isEmpty()) { kotlinx.coroutines.delay(4000); val names = withContext(Dispatchers.Default) { r.filter { it < book.paragraphs.size && done.add(it) }.flatMap { p -> ph.find(book.text.substring(book.paragraphs[p].first, book.paragraphs[p].last + 1)).map { it.item.name } }.toSet() }; com.brahmadeo.supertonic.tts.bi.Phrases.meet(pageCtx, names) } } }
+        finally { com.brahmadeo.supertonic.tts.bi.Phrases.save(pageCtx) } } }
     var picked by remember(book) { mutableStateOf<Picked?>(null) }
     var pickLow by remember { mutableStateOf(false) }          // the word is low on the screen: its card stands above
     var phraseHeld by remember(book) { mutableStateOf<Phrase?>(null) }
@@ -1709,6 +1716,7 @@ private fun BookParagraph(
     val para = remember(book, p) { book.text.substring(pr.first, pr.last + 1) }
     val hard = if (help == null || !help.english || !Bi.colour.value) emptyList() else remember(para, help.marks.seq.intValue, Bi.sureSeq.value) { help.marks.hard(ctx, para) }
     val own = if (help == null || !help.english || !Bi.mine.value) emptyList() else remember(para, help.marks.seq.intValue) { help.marks.mine(para) }
+    val phrases = if (help == null || !help.english) emptyList() else remember(para, help.marks.seq.intValue, com.brahmadeo.supertonic.tts.bi.Phrases.mode.intValue, Bi.sureSeq.value) { help.marks.phrases(ctx, para) }
     val lit = help?.picked?.invoke()?.takeIf { it.p == p }?.lit
     val hints = help?.hints?.invoke(p).orEmpty(); val airy = help?.airy?.invoke() == true
     val accent = MaterialTheme.colorScheme.primary
@@ -1756,10 +1764,12 @@ private fun BookParagraph(
             val e = minOf(m.last, pr.last) + 1 - pr.first
             if (e > s) addStyle(SpanStyle(textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline), s, e)
         }
-        if (lit != null && lit.last < para.length) addStyle(SpanStyle(background = accent.copy(alpha = 0.26f)), lit.first, lit.last + 1)
+        for (x in lit.orEmpty()) if (x.last < para.length) addStyle(SpanStyle(background = accent.copy(alpha = 0.26f)), x.first, x.last + 1)
     }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     var place by remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val letters = with(LocalDensity.current) { BookFont.size.floatValue.sp.toPx() }
+    val dotted = remember(layout, phrases, letters) { if (phrases.isEmpty()) emptyList() else layout?.let { com.brahmadeo.supertonic.tts.bi.dots(it, phrases, letters) }.orEmpty() }
     val tap by rememberUpdatedState(onTap)
     val long by rememberUpdatedState(onLongPress)
     val word by rememberUpdatedState(onWord)
@@ -1779,6 +1789,7 @@ private fun BookParagraph(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (hints.isEmpty()) Modifier else Modifier.hintsOver(layout, hints, accent))
+            .underPhrases(dotted, accent)
             .then(if (help == null) Modifier else Modifier.onGloballyPositioned { place = it })
             .then(if (help == null) Modifier else Modifier.pointerInput(book, p, help, Bi.oneTouch.value) {
                 fun other(pos: Offset) { if (help.picked() != null || layout == null) help.blank() else layout?.let { tap(book.chunkAt(pr.first + it.getOffsetForPosition(pos))) } }

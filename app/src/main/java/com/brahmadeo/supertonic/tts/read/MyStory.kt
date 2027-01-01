@@ -49,7 +49,7 @@ object MyStory {
     fun remove(c: Context, s: Story) { File(dir(c), s.id + ".txt").delete(); ReadStore.again() }
 
     /** The words of the reader's cards not learnt yet, those met least first: English ones, a word or two each. */
-    suspend fun words(c: Context, most: Int = 10): List<String> = withContext(Dispatchers.IO) { try { Cards.all(c).filter { it.isWord && it.box < Cards.LEARNT_BOX && it.front.length in 3..24 && it.front.all { ch -> ch in 'a'..'z' || ch in 'A'..'Z' || ch in " -'’" } }.sortedBy { it.due }.map { it.front.lowercase() }.distinct().take(most) } catch (e: Exception) { emptyList() } }
+    suspend fun words(c: Context, most: Int = 10): List<String> = withContext(Dispatchers.IO) { try { Cards.all(c).filter { it.isWord && it.box < Cards.LEARNT_BOX && it.front.length in 3..24 && it.front[0].isLowerCase() && it.front.all { ch -> ch in 'a'..'z' || ch in 'A'..'Z' || ch in " -'’" } }.sortedBy { it.due }.map { it.front.lowercase() }.distinct().take(most) } catch (e: Exception) { emptyList() } }
 
     private val RULES = mapOf(
         "A1" to "CEFR A1. Mostly present tenses. Sentences of 4 to 9 words. Only the thousand most common English words.",
@@ -142,7 +142,7 @@ internal fun TaleScreen(nav: Nav, tick: Int) {
             own?.let { Text(if (it.isEmpty()) "В словарике пока нет слов на повторение: история будет просто вашего уровня." else "Встретятся ваши слова: ${it.joinToString(", ")}.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 14.dp)) }
             val s = step
             if (s != null) { LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 18.dp)); Row(verticalAlignment = Alignment.CenterVertically) { Text(s, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(top = 8.dp)); TextButton({ job?.cancel(); step = null }) { Text("Отменить") } } }
-            else Button(enabled = ready, modifier = Modifier.fillMaxWidth().padding(top = 18.dp), onClick = { bad = null; good = null; step = "Начинаю"
+            else Button(enabled = ready, colors = androidx.compose.material3.ButtonDefaults.buttonColors(disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest, disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant), modifier = Modifier.fillMaxWidth().padding(top = 18.dp), onClick = { bad = null; good = null; step = "Начинаю"
                 job = scope.launch { try { good = MyStory.make(c.applicationContext, MyStory.THEMES[theme], about, if (long) 5 else 3) { step = it }; redo++ } catch (e: CancellationException) { throw e } catch (e: Exception) { bad = if (e is java.io.IOException && e.message?.startsWith("ИИ") == true) e.message else Interpreter.said(Interpreter.AI, e) } finally { step = null } } }) { Text("Сочинить историю") }
             bad?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.error, modifier = Modifier.padding(top = 8.dp)) }
             good?.let { g -> Surface(Modifier.fillMaxWidth().padding(top = 14.dp), shape = RoundedCornerShape(20.dp), color = cs.primaryContainer, contentColor = cs.onPrimaryContainer) { Column(Modifier.padding(18.dp)) {

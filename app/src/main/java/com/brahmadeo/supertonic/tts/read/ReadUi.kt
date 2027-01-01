@@ -72,6 +72,9 @@ internal fun LightBars() {
         ctl?.isAppearanceLightStatusBars = false; ctl?.isAppearanceLightNavigationBars = false
         onDispose { if (a != null) ctl.isAppearanceLightStatusBars = a; if (b != null) ctl.isAppearanceLightNavigationBars = b }
     }
+    // (on a screen that is dark from its first moment the theme sets the bars after this, by its own colours: once more, then)
+    androidx.compose.runtime.LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos { }; val ctl = (view.context as? android.app.Activity)?.window?.let { androidx.core.view.WindowCompat.getInsetsController(it, view) }
+        ctl?.isAppearanceLightStatusBars = false; ctl?.isAppearanceLightNavigationBars = false }
 }
 
 /** The stories are set in a book face. */

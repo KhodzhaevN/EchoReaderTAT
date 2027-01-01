@@ -94,6 +94,8 @@ import androidx.compose.ui.unit.sp
 import com.brahmadeo.supertonic.tts.bi.overWords
 import com.brahmadeo.supertonic.tts.bi.Hints
 import com.brahmadeo.supertonic.tts.bi.Hinting
+import com.brahmadeo.supertonic.tts.bi.Phrases
+import com.brahmadeo.supertonic.tts.bi.underPhrases
 import com.brahmadeo.supertonic.tts.ui.theme.Motion
 import com.brahmadeo.supertonic.tts.utils.AssetManager
 import com.brahmadeo.supertonic.tts.utils.ReadingTools
@@ -108,7 +110,7 @@ import java.util.Locale
 import kotlin.random.Random
 
 /** A word touched: the paragraph, its place there. */
-private class Pick(val line: Int, val range: IntRange, val word: String)
+private class Pick(val line: Int, val range: IntRange, val word: String, val parts: List<IntRange> = listOf(range))
 
 /**
  * EchoReaderTAT, «Читать»: one episode. Words the reader most likely does not know are coloured; any word is explained on a
@@ -157,11 +159,11 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
         val r = phrase?.range ?: m.range; val p = Pick(line, r, t.substring(r)); pick = p; look = null; failed = false; notes = emptyList()
         val told = x.gloss[p.word.lowercase().replace('’', '\'')]
         asking?.cancel(); asking = scope.launch {
-            if (Hints.level.intValue != Hinting.OFF) Hints.asked(c, if (phrase != null) phrase.value.lowercase() else Hinting.baseOf(words, ReadStore.wordBook(c), m.value))
+            if (Hints.level.intValue != Hinting.OFF) Hints.asked(c, if (phrase != null) phrase.value.lowercase() else ReadStore.phrasal(c).of(t, m.range)?.item?.name ?: Hinting.baseOf(words, ReadStore.wordBook(c), m.value))
             launch { notes = try { withContext(Dispatchers.Default) { Grammar.of(words, t, m.range.first) } } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Read", "grammar: ${e.message}"); emptyList() } }
             val a = try { if (told != null) Look.told(c, t, r, told) else Look.at(c, t, r) } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Read", "look: ${e.message}"); null }
             if (a == null) { failed = true; return@launch }
-            if (a.range != r) pick = Pick(line, a.range, a.said)
+            if (a.range != r) pick = Pick(line, a.range, a.said, a.parts)
             look = a
             // to the cards — in the form a dictionary has; the story's hint is for the form that stands in the text
             val w = if (told != null) a.said else a.word
@@ -208,7 +210,7 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
                     if (note.isNotEmpty()) Text(note, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 16.dp))
                     voice.trouble?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.error, modifier = Modifier.padding(bottom = 16.dp)) }
                     x.paragraphs.forEachIndexed { i, t ->
-                        Line(t, size, x.gloss, x.slanted[i].orEmpty(), words, known, pick?.takeIf { it.line == i }?.range, voice.at == i, mine[i].orEmpty(), hidden = ears && i !in shown, onTap = { at -> touch(i, at) }, onLong = { whole(i) },
+                        Line(t, size, x.gloss, x.slanted[i].orEmpty(), words, known, pick?.takeIf { it.line == i }?.parts.orEmpty(), voice.at == i, mine[i].orEmpty(), hidden = ears && i !in shown, onTap = { at -> touch(i, at) }, onLong = { whole(i) },
                             modifier = Modifier.onGloballyPositioned { tops[i] = it.positionInParent().y.toInt() })
                         lines[i]?.let { Text(it, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(bottom = 14.dp).clickable { lines.remove(i) }) }
                     }
@@ -218,7 +220,7 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
                         SayAloud(x, words, known, trace.looked.values.map { it.word }, onListen = { voice.say(it) }, onSpeak = { voice.stop() })
                         Door(x, spent, answer, leaving) { key -> leaving = true; voice.stop()
                             // (the words with hints were met once more; the screen is gone by the time it is counted)
-                            c.applicationContext.let { app -> kotlinx.coroutines.CoroutineScope(Dispatchers.Default).launch { try { Hints.episode(app, words, ReadStore.wordBook(app), x.paragraphs, known, x.gloss) } catch (e: Exception) { android.util.Log.w("Read", "hints: ${e.message}") } } }
+                            c.applicationContext.let { app -> kotlinx.coroutines.CoroutineScope(Dispatchers.Default).launch { try { val ph = ReadStore.phrasal(app); Phrases.meet(app, x.paragraphs.flatMap { t -> ph.find(t).map { it.item.name } }.toSet()); Phrases.save(app); Hints.episode(app, words, ReadStore.wordBook(app), ph, x.paragraphs, known, x.gloss) } catch (e: Exception) { android.util.Log.w("Read", "hints: ${e.message}") } } }
                             if (x.choice != null && x.story != null) answer?.let { ReadStore.decide(c, x.story.id, x.number - 1, it) }
                             onDone(key, trace.looked.values.toList()) }
                     } else TextButton(onClick = onClose, modifier = Modifier.padding(top = 20.dp)) { Text("Вернуться") }
@@ -250,11 +252,14 @@ private fun russian(t: String) = t.count { it in 'а'..'я' || it in 'А'..'Я' 
 @Composable
 internal fun LookCard(said: String, a: Look?, failed: Boolean, notes: List<Grammar.Note> = emptyList()) {
     val cs = MaterialTheme.colorScheme
-    Text(said, style = serif(21, 27, cs.onSurface))
-    if (a != null && (a.ipa.isNotEmpty() || !a.word.equals(said, true))) Text(listOfNotNull(a.word.takeIf { !it.equals(said, true) }?.let { "от $it" }, a.ipa.takeIf { it.isNotEmpty() }?.let { "/$it/" }).joinToString("  "),
+    val ph = a?.phrase
+    Text(if (ph != null) a.word else said, style = serif(21, 27, cs.onSurface))
+    if (ph != null) Text((if (ph.verb) "Фразовый глагол" else "Выражение") + (if (a.parts.size > 1) ", здесь разорван: ${a.said}" else if (!a.word.equals(a.said, true)) ", здесь: ${a.said}" else "").let { if (ph.verb) it else it.replace("разорван", "разорвано") }, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+    else if (a != null && (a.ipa.isNotEmpty() || !a.word.equals(said, true))) Text(listOfNotNull(a.word.takeIf { !it.equals(said, true) }?.let { "от $it" }, a.ipa.takeIf { it.isNotEmpty() }?.let { "/$it/" }).joinToString("  "),
         style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
     Text(if (a != null) a.main else if (failed) "Нет в словаре, а переводчик ещё не загружен. Ему один раз нужен интернет." else "…", style = MaterialTheme.typography.titleMedium, color = if (a == null) cs.onSurfaceVariant else cs.primary, modifier = Modifier.padding(top = 4.dp))
     if (a != null && a.more.isNotEmpty()) Text("Ещё: " + a.more.joinToString("; "), style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
+    if (a != null && a.apart.isNotEmpty()) Text("По отдельности: " + a.apart, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
     GrammarNotes(notes)
 }
 
@@ -281,7 +286,8 @@ private fun LookOfText(size: Int, onSize: (Int) -> Unit, voice: Voice) {
                 TextButton(onClick = { onSize((size - 1).coerceAtLeast(15)) }, enabled = size > 15, modifier = Modifier.semantics { contentDescription = "Мельче" }) { Text("A−") }
                 TextButton(onClick = { onSize((size + 1).coerceAtMost(28)) }, enabled = size < 28, modifier = Modifier.semantics { contentDescription = "Крупнее" }) { Text("A+") }
             }
-            val c = LocalContext.current; val tips = Hints.level.intValue != Hinting.OFF
+            val c = LocalContext.current; val tips = Hints.level.intValue != Hinting.OFF; val lines = Phrases.mode.intValue != Phrases.OFF
+            DropdownMenuItem(text = { Text("Отмечать фразовые глаголы") }, leadingIcon = { Checkbox(lines, onCheckedChange = null) }, onClick = { Phrases.setMode(c, if (lines) Phrases.OFF else Phrases.MAIN) })
             DropdownMenuItem(text = { Text("Перевод над словами") }, leadingIcon = { Checkbox(tips, onCheckedChange = null) }, onClick = { Hints.setLevel(c, if (tips) Hinting.OFF else Hinting.USUAL) })
             DropdownMenuItem(text = { Text("Голос медленнее") }, leadingIcon = { Checkbox(voice.slow, onCheckedChange = null) }, onClick = { voice.pace(!voice.slow) })
             if (voice.choice) for ((own, name) in listOf(true to "Голос приложения", false to "Голос телефона"))
@@ -292,26 +298,29 @@ private fun LookOfText(size: Int, onSize: (Int) -> Unit, voice: Voice) {
 
 /** A paragraph: the hard words coloured, the reader's own ([mine]) underlined, the one touched — on a light ground. A [hidden] one shows only where its words stand. */
 @Composable
-private fun Line(t: String, size: Int, gloss: Map<String, String>, slanted: List<IntRange>, words: Words, known: Int, chosen: IntRange?, heard: Boolean, mine: List<Pair<IntRange, String>>, hidden: Boolean, onTap: (Int) -> Unit, onLong: () -> Unit, modifier: Modifier) {
+private fun Line(t: String, size: Int, gloss: Map<String, String>, slanted: List<IntRange>, words: Words, known: Int, chosen: List<IntRange>, heard: Boolean, mine: List<Pair<IntRange, String>>, hidden: Boolean, onTap: (Int) -> Unit, onLong: () -> Unit, modifier: Modifier) {
     val cs = MaterialTheme.colorScheme; var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val tap by rememberUpdatedState(onTap); val long by rememberUpdatedState(onLong)
     val hard = remember(t, known) { words.hard(t, known, gloss.keys) }
     // the translation over the word: from the story itself, or the dictionary's only one
     val c = LocalContext.current; val tips = Hints.level.intValue != Hinting.OFF
-    val hints by androidx.compose.runtime.produceState(emptyList<com.brahmadeo.supertonic.tts.bi.Hint>(), t, hard, tips) { value = if (!tips) emptyList() else { val b = ReadStore.wordBook(c); withContext(Dispatchers.Default) { Hinting.story(words, b, t, hard, gloss) { Hints.count(c, it) } } } }
+    val hints by androidx.compose.runtime.produceState(emptyList<com.brahmadeo.supertonic.tts.bi.Hint>(), t, hard, tips) { value = if (!tips) emptyList() else { val b = ReadStore.wordBook(c); val ph = ReadStore.phrasal(c); withContext(Dispatchers.Default) { Hinting.story(words, b, t, hard, gloss, ph) { Hints.count(c, it) } } } }
     val m = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0); val px = with(androidx.compose.ui.platform.LocalDensity.current) { size.sp.toPx() }
     val small = MaterialTheme.typography.labelSmall.copy(fontSize = (size * 0.6f).sp, lineHeight = androidx.compose.ui.unit.TextUnit.Unspecified, letterSpacing = 0.sp, fontWeight = FontWeight.Normal)
     val over = remember(layout, hints, small, hidden) { layout?.takeIf { !hidden }?.let { com.brahmadeo.supertonic.tts.bi.glosses(it, hints, m, small, px) } ?: emptyList() }
+    // the phrasal verbs: a dotted line under both of their words
+    val phrases by androidx.compose.runtime.produceState(emptyList<Phrasal.Found>(), t, Phrases.mode.intValue, com.brahmadeo.supertonic.tts.bi.Bi.sureSeq.value) { value = if (Phrases.mode.intValue == Phrases.OFF) emptyList() else { val ph = ReadStore.phrasal(c); withContext(Dispatchers.Default) { ph.find(t).filter { Phrases.shown(c, it) } } } }
+    val dotted = remember(layout, phrases, px, hidden) { layout?.takeIf { !hidden }?.let { com.brahmadeo.supertonic.tts.bi.dots(it, phrases, px) } ?: emptyList() }
     val text = remember(t, hard, chosen, cs, mine, hidden) { buildAnnotatedString {
         append(t)
         for (r in slanted) addStyle(SpanStyle(fontStyle = FontStyle.Italic), r.first, r.last + 1)
         if (hidden) { addStyle(SpanStyle(color = Color.Transparent), 0, t.length); return@buildAnnotatedString }
         for (r in hard) addStyle(SpanStyle(color = cs.primary), r.first, r.last + 1)
         for ((r, _) in mine) addStyle(SpanStyle(color = cs.tertiary, textDecoration = TextDecoration.Underline), r.first, r.last + 1)
-        if (chosen != null) addStyle(SpanStyle(background = cs.primaryContainer, color = cs.onPrimaryContainer), chosen.first, chosen.last + 1)
+        for (r in chosen) if (r.last < t.length) addStyle(SpanStyle(background = cs.primaryContainer, color = cs.onPrimaryContainer), r.first, r.last + 1)
     } }
     Text(text, style = if (tips) Hints.airy(serif(size, size * 17 / 10, cs.onSurface)) else serif(size, size * 8 / 5, cs.onSurface), onTextLayout = { layout = it },
-        modifier = modifier.fillMaxWidth().padding(bottom = (size * (if (tips) 0.5f else 0.75f)).dp).background(if (heard && !hidden) cs.tertiaryContainer.copy(alpha = 0.5f) else Color.Transparent, RoundedCornerShape(8.dp)).overWords(over, cs.primary)
+        modifier = modifier.fillMaxWidth().padding(bottom = (size * (if (tips) 0.5f else 0.75f)).dp).background(if (heard && !hidden) cs.tertiaryContainer.copy(alpha = 0.5f) else Color.Transparent, RoundedCornerShape(8.dp)).overWords(over, cs.primary).underPhrases(dotted, cs.primary)
             .then(if (!hidden) Modifier else Modifier.clearAndSetSemantics { contentDescription = "Закрытый абзац"; onClick("Прочитать") { tap(0); true } }.drawBehind { layout?.let { l -> val bar = if (heard) cs.tertiary.copy(alpha = 0.55f) else cs.surfaceContainerHighest
                 for (n in 0 until l.lineCount) { val h = l.getLineBottom(n) - l.getLineTop(n); drawRoundRect(bar, Offset(l.getLineLeft(n), l.getLineTop(n) + h * 0.24f), Size(l.getLineRight(n) - l.getLineLeft(n), h * 0.52f), CornerRadius(h * 0.26f)) } } })
             .pointerInput(Unit) { detectTapGestures(onTap = { p -> layout?.let { l -> val n = l.getLineForVerticalPosition(p.y); tap(if (p.x > l.getLineRight(n) + 24) -9 else l.getOffsetForPosition(p)) } }, onLongPress = { long() }) })

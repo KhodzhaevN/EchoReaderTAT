@@ -9,7 +9,7 @@ about: Две одинаковые двери. За одной — красав�
 relic: perspective-dice-six-faces-random | The Princess's Hand | Рука принцессы | Качнулась вправо. С 1882 года никто не знает почему.
 episodes: 3
 words: 1750
-count: 1749;1012,91,88,38,29,35,28,31,9,8,31,18,10,20,4,13,19,5,9,20,1,6,8,11,4,13,3,13,4,4,2,4,7,5,9,11,1,4,1,3,0,3,3,0,2,1,5,3,2,2,0,1,2,0,0,0,1,1,1,0,2,1,0,0,1,0,1,2,6,0,0,1,1,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,3,1,0,0,0,2,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,60
+count: 1749;1012,91,88,38,29,35,28,31,9,9,30,19,9,20,4,13,19,5,9,20,1,6,8,11,4,13,3,13,4,3,3,2,9,5,8,12,1,4,1,3,0,3,3,0,2,1,5,3,2,2,0,1,2,0,0,0,1,1,1,0,2,1,0,0,1,0,1,2,6,0,0,1,1,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,3,1,0,0,0,2,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,60
 
 # The King's Arena
 In the very olden time there lived a semi-barbaric king. His ideas had been somewhat polished by his distant Latin neighbours, but they were still large, florid and free, as became the half of him which was barbaric. He was a man of rich fancy and of an authority so irresistible that, at his will, he turned his varied fancies into facts. When everything moved smoothly, his nature was bland and genial. But whenever there was a little hitch, he was blander and more genial still, for nothing pleased him so much as to make the crooked straight.

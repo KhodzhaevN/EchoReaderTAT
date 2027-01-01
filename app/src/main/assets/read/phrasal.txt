@@ -1,0 +1,952 @@
+@wear|hat,hats,cap,caps,coat,coats,overcoat,greatcoat,cloak,cloaks,dress,dresses,gown,shirt,shoes,shoe,boots,boot,slippers,stockings,socks,gloves,glove,glasses,spectacles,jacket,clothes,clothing,things,robe,robes,uniform,mask,veil,bonnet,shawl,trousers,pants,apron,tie,collar,ring,armour,armor,helmet,crown,wig,waistcoat,dressing-gown,pyjamas,nightgown,nightcap,suit,skirt,blouse,sweater,jersey,mackintosh,raincoat,oilskins,goggles,skates,belt,scarf,costume,finery,mourning,makeup,jewels,necklace,sandals,hood,breeches,frock,garment,garments,turban,wrap,wraps,sunday,pair,black,nothing
+@lamp|light,lights,lamp,lamps,radio,tv,television,wireless,water,tap,taps,gas,heat,heater,heating,engine,motor,steam,electricity,current,fan,machine,computer,switch,kettle,music,record,charm,hose,shower,set,phone
+@place|street,road,lane,path,hill,hills,stairs,staircase,steps,passage,corridor,river,stream,valley,avenue,alley,hall,garden,field,fields,beach,shore,coast,room,rooms,house,door,doorway,window,windows,gate,gateway,wall,walls,fence,hedge,ditch,bridge,water,sea,ocean,lake,pond,wood,woods,forest,jungle,desert,town,city,village,country,station,platform,yard,court,courtyard,square,park,lawn,grass,ground,floor,roof,edge,cliff,bank,hillside,stile,rocks,sands,moor,marsh,plain,prairie,meadow,channel,border,frontier,counter,table,desk,threshold,tunnel,hole,gap,opening,crack,crowd,trees,bushes,leaves,branches,air,sky,snow,mud,darkness,fog,mist,smoke,dark,streets,mountains,landing,deck,ship,island,terrace,veranda,porch,kitchen,drawing-room,dining-room,bedroom,gallery,church,shop,office,building,space,side,top,harbour,port,boat,gates,doors,houses,villages,towns,cave,cabin,cottage,castle,parlour,parlor,library,study,car,train,harbor,stable,barn,tent,hotel,inn,cellar,attic,canal,swamp,pass,wilderness,arch,archway,turnstile,entrance,exit,thicket,undergrowth
+@body|head,hand,hands,arm,arms,shoulder,shoulders,back,knee,knees,foot,feet,face,neck,chest,breast,leg,legs,lap,side,finger,fingers,cheek,cheeks,lips,forehead,heel,heels,toes,mouth,nose,ear,ears,eye,eyes,heart,chin,jaw,wrist,elbow,temple
+@day|sunday,monday,tuesday,wednesday,thursday,friday,saturday,day,morning,evening,afternoon,night,first,second,third,anniversary,way,account,behalf
+@time|moment,moments,minute,minutes,hour,hours,second,seconds,instant,time,while,day,days,week,weeks,month,months,year,years,long,nothing,hundreds,space,miles,centuries,generations,ages
+# Фразовые глаголы и устойчивые выражения: что выделять в тексте. имя|правило|значения (смыслы через «;», синонимы через запятую).
+# T дополнение между частями или после них, S только между, I без дополнения, P дополнение только после; E выражение целиком.
+# ~ понятно по словам (видно только в режиме «Все»), ! дополнение после in/on разрешено, +слова: дополнение только из списка, -слова: кроме этих,
+# <слова: что стоит перед глаголом, >слова: что стоит дальше, ^ только в конце мысли. В имени: $ чей-то, @ себя, * дополнение.
+# В фигурных скобках после значения слова рядом, по которым его узнать без переводчика: зазвонить{alarm,bell}; «=»: у глагола есть дополнение.
+# ---- up
+give up|T I|сдаваться, сдаться;бросать, бросить, отказываться, отказаться{smoking,drinking,sugar,coffee,hope,idea,job,habit,attempt,work,plan,thought,search,trying,looking};отдать, уступить{seat,place,ghost,throne,room}
+get up|I|вставать, встать, подняться
+take up|T|браться, взяться, заняться{photography,golf,painting,study,position,career,post,gardening,profession};поднять, взять{pen,book,paper,hat,letter};занимать, занять, отнимать{time,room,space}
+take up with|P|сойтись, водиться
+make up $ mind|E|решиться, решить, принять решение
+make up|T|выдумывать, выдумать, придумать, сочинить{story,stories,tale,tales,excuse,excuses,name,lie,lies,verses,poem,song};составлять, составить;мириться, помириться{quarrel,quarrelled,friends,kissed};возместить, наверстать{loss,time,difference,deficit};загримировать, накраситься{face,lips,eyes,actress,actor}
+make up for|P|возместить, восполнить, наверстать, искупить
+pick up|T I|поднимать, поднять, подобрать{hat,book,stone,phone,receiver,telephone,paper,floor,ground,pen,bag,letter};забрать, подхватить, взять{station,airport,car,taxi,school,passengers};нахвататься, научиться{language,english,french,spanish,russian,words,habit};прибавить, набрать{speed,pace}
+put up|T|поднять;приютить, остановиться;повесить, вывесить;построить, поставить, воздвигнуть
+put up with|P|терпеть, вытерпеть, мириться, смириться, выносить
+bring up|T|воспитывать, воспитать, вырастить{child,children,son,daughter,boy,girl,aunt,parents,grandmother,grandparents,orphan,born};поднимать, поднять, заговорить{subject,question,matter,topic,point}
+draw @ up|E|выпрямиться
+draw up|T I|составить, составлять{document,plan,list,will,contract,paper};подъехать, остановиться{car,carriage,cab,coach,taxi};придвинуть, подтянуть{chair,knees}
+keep up|T I|поддерживать, продолжать;не отставать, поспевать
+keep up with|P|не отставать, поспевать, угнаться
+hold up|T|поднять{hand,hands,arm,arms,finger,head,lamp,glass};задержать, остановить{traffic,work,rain,late,delay};ограбить{bank,train,stage,coach};выдержать
+set up|T|устроить, установить, поставить, построить;основать, создать, открыть
+shut up|T I|замолчать, заткнуться;запереть, закрыть
+turn up|I T|появиться, объявиться, прийти;подвернуться, найтись;сделать громче, прибавить{radio,volume,music,lamp,gas,light,sound};поднять, закатать{collar,sleeves,nose,trousers}
+grow up|I|вырасти, повзрослеть, расти
+wake up|I T|проснуться, просыпаться, очнуться;разбудить, будить{=}
+break up|I T|разойтись, расстаться, распасться;разбить, разломать, разрушить;прекратить, разогнать
+catch up|I T|догнать, догонять, нагнать;подхватить, схватить;наверстать
+catch up with|P|догнать, догонять, нагнать
+light up|T I|осветить, освещать, озарить;просиять, засиять, загореться{face,eyes};закурить{cigarette,pipe,cigar}
+call up|T|вызвать, вызывать, пробудить{memories,memory,image,picture,spirits};позвонить{phone,telephone};призвать{army,war,soldiers}
+lock up|T|запереть, запирать;посадить
+mix up|T|перепутать, путать, спутать;впутать, замешать;перемешать, смешать
+fill up|T I|заполнить, наполнить, заполняться;заправить
+throw up|T|вскинуть, подбросить, вскидывать{hands,arms,head};бросить, отказаться;стошнить, вырвать{sick}
+tie up|T|связать, связывать, привязать, перевязать
+clear up|T I|прояснить, выяснить, разъяснить{mystery,matter,question,misunderstanding};проясниться, пройти{weather,sky,rain};убрать, прибрать{room,mess,kitchen,table}
+wind up|T I|заводить, завести;закончить, завершить;взвинтить
+hang up|T I|повесить, вешать{coat,hat,coats,hats,picture,stockings};повесить трубку{phone,telephone,receiver}
+gather up|T|собрать, подобрать
+build up|T I|создать, построить, накопить;нарастать, расти;укрепить
+wrap up|T I|завернуть, закутать, укутаться;завершить
+blow up|T I|взорвать, взорваться;надуть{balloon,tyre};вспылить
+lead up to|P|вести к, подводить к
+work up|T|возбудить, взвинтить, довести;развить
+roll up|T|свернуть, скатать;засучить, закатать;подъехать
+spring up|I|возникнуть, появиться, вырасти;вскочить
+follow up|T|проследить, продолжить, развить
+swallow up|T|поглотить, поглощать
+close up|T I|закрыть, заделать{=};сомкнуться
+stir up|T|возбудить, расшевелить, разжечь;взболтать, поднять
+cut up|T|разрезать, нарезать;расстроить, огорчить
+show up|I T|появиться, прийти;выделяться, проступить;разоблачить{=}
+pile up|T I|нагромоздить, сложить;накапливаться, скапливаться, накопиться
+cheer up|I T|приободриться, не унывать, повеселеть;подбодрить, развеселить{=}
+sum up|T I|подвести итог, подытожить;оценить
+fix up|T|устроить, уладить;привести в порядок, починить
+tear up|T|разорвать, порвать
+cover up|T|скрыть, скрывать, замять;закрыть, укрыть
+eat up|T|съесть, доесть;поглотить
+pack up|T I|собрать вещи, упаковать, собраться
+back up|T|поддержать, подкрепить;попятиться
+ring up|T|позвонить
+bind up|T|перевязать, забинтовать
+open up|T I|открыть, раскрыть;открыться, раскрыться
+dress up|I T|нарядиться, принарядиться, переодеться;нарядить{=}
+curl up|I|свернуться калачиком, свернуться
+dry up|I T|высохнуть, пересохнуть;иссякнуть;замолчать
+dig up|T|выкопать, откопать;раскопать, разузнать
+screw up|T|скомкать;прищурить, зажмурить, сморщить;набраться
+fold up|T|сложить, складывать
+hurry up|I T|поторопиться, поспешить;поторопить{=}
+burn up|T I|сгореть, сжечь
+clean up|T I|убрать, прибрать, вычистить
+live up to|P|оправдать, быть достойным, соответствовать
+hunt up|T|разыскать, отыскать
+use up|T|израсходовать, истратить, использовать
+buy up|T|скупить
+line up|I T|выстроиться, построиться;выстроить{=}
+finish up|I T|закончить, закончиться;доесть
+trip up|T|подставить ножку;поймать на слове
+drink up|T I|выпить до дна, допить
+end up|I|оказаться, очутиться, закончить, кончить
+store up|T|запасать, накопить
+pay up|I|расплатиться, заплатить
+add up|I T|складывать, сложить;сходиться
+own up|I|признаться, сознаться
+come up with|P|придумать, предложить, найти
+look up|S|найти, посмотреть, искать{word,words,dictionary,number,address,name,timetable};навестить
+stand up for|P|заступиться, защищать, отстаивать
+stand up to|P|противостоять, дать отпор, выдержать
+sit up|I ~|сесть, приподняться;не ложиться спать
+speed up|I T|ускорить, ускориться
+speak up|I|говорить громче;высказаться, заговорить
+start up|I T|вскочить;завести, запустить;начать
+strike up|T|завязать, начать;заиграть
+beat up|T|избить;взбить
+warm up|I T|разогреть, разогреться, согреться
+sign up|I|записаться, зарегистрироваться
+split up|I T|разделиться, разойтись, расстаться
+stay up|I|не ложиться спать
+tidy up|T I|прибрать, убрать
+wash up|T I|вымыть посуду;выбросить на берег
+write up|T|описать, записать
+heat up|T I|разогреть, нагреться
+pull up|I T|остановиться, остановить;подтянуть, вытащить
+brush up|T|освежить, подтянуть;почистить
+burst up|T I ~|лопнуть
+bear up|I|держаться, не падать духом
+crop up|I|возникнуть, всплыть
+face up to|P|смело встретить, признать
+hush up|T|замять, замолчать
+let up|I|ослабеть, прекратиться
+pluck up|T|собраться с духом, набраться
+prop up|T|подпереть, поддержать
+rake up|T|раскопать, ворошить
+size up|T|оценить, прикинуть
+sober up|I T|протрезветь
+stand up|I ~|встать, вставать, подняться
+come up|I ~|подойти, приблизиться;подняться;возникнуть, всплыть
+come up to|P ~|подойти
+go up|I ~|подняться, подниматься;подойти;повышаться
+look up|I ~|поднять глаза, поднять взгляд, посмотреть вверх
+get up|P ~|взобраться, подняться
+lift up|T ~|поднять
+rise up|I ~|подняться, восстать
+jump up|I ~|вскочить, подпрыгнуть
+run up|I ~|подбежать
+walk up|I ~|подойти, подняться
+drive up|I ~|подъехать
+climb up|I ~|взобраться, залезть
+# ---- down
+sit down|I ~|сесть, садиться
+lie down|I ~|лечь, прилечь, ложиться
+go down|I ~|спуститься, спускаться;зайти, сесть;пойти ко дну
+come down|I ~|спуститься, спускаться
+come down with|P|заболеть, слечь
+put down|T ~|положить, поставить, опустить;записать;подавить
+put down to|P|приписать
+run down|S|сбить, задавить;догнать
+set down|T|положить, поставить, опустить;записать;высадить
+settle down|I T|устроиться, обосноваться, поселиться{armchair,chair,bed,sofa};успокоиться, угомониться
+break down|I T|сломаться{car,machine,engine,bus,lorry,truck,train,motor};расплакаться, не выдержать, сорваться{tears,cried,wept,sobbed,sobbing,crying};сломать, взломать, разрушить{door,doors,wall,walls,gate,barrier,barriers,resistance,=}
+fall down|I ~|упасть, падать
+get down|I ~|спуститься, слезть
+get down to|P|взяться, приступить
+take down|T|снять, снимать;записать, записывать{words,name,address,notes,shorthand,number};разобрать
+throw down|T ~|бросить
+bring down|T|сбить, свалить;снизить;обрушить
+pull down|T|снести, сломать;опустить, натянуть
+bend down|I ~|наклониться, нагнуться
+cut down|T I|срубить;сократить, сокращать
+write down|T|записать, записывать
+let down|T|подвести, разочаровать;опустить, спустить{rope,bucket,hair,window}
+knock down|T|сбить с ног, сбить, свалить;снести
+turn down|T|отвергнуть, отклонить, отказать{offer,proposal,job,request,invitation,application};сделать тише, убавить{radio,music,light,gas,lamp,volume,sound,heat,tv,television,wick};отогнуть{collar,corner,page,sheet,brim,bed}
+burn down|I T|сгореть;сжечь{=}
+calm down|I T|успокоиться, успокаиваться;успокоить{=}
+die down|I|утихнуть, стихнуть, затихнуть, угаснуть
+hold down|T|удерживать, прижать, удержать
+hunt down|T|выследить, поймать
+close down|I T|закрыться, закрыть
+shut down|I T|закрыть, закрыться;выключить
+slow down|I T|замедлить, замедлиться, сбавить ход
+track down|T|выследить, разыскать
+back down|I|отступить, уступить
+lay down|T|положить, сложить;установить, изложить
+note down|T|записать
+jot down|T|записать, набросать
+hand down|T|передавать из поколения в поколение, передать
+pass down|T|передавать, передать
+wear down|T|измотать, сломить;стереть
+weigh down|T|тяготить, придавить, отягощать
+boil down to|P|сводиться
+cool down|I T|остыть, успокоиться
+live down|T|искупить, загладить
+look down on|P ~|смотреть свысока, презирать;смотреть вниз
+look down|I ~|посмотреть вниз, опустить глаза
+kneel down|I ~|встать на колени, опуститься на колени
+sink down|I ~|опуститься
+# ---- off
+take off|T I|снять, снимать{@wear};взлететь, взлетать{plane,planes,aeroplane,airplane,helicopter,aircraft,jet,flight,rocket,pilot};уйти, сорваться
+go off|I|уйти, отправиться, уехать;выстрелить, взорваться{gun,guns,pistol,rifle,bomb,bombs,shell,revolver,cannon,shot,fireworks,rocket};зазвонить, сработать{alarm,bell,bells,clock,phone,telephone,siren,buzzer};пройти
+cut off|T|отрезать, отрубить, отсечь;изолировать, отрезанный{world,village,island};прервать, перебить;отключить{gas,water,electricity,phone,telephone}
+break off|T I|прервать, оборвать, замолчать, прерваться;отломить, отломиться, отломать;разорвать, расторгнуть
+carry off|T|унести, увести, похитить;справиться
+set off|I T|отправиться, двинуться в путь, выйти;вызвать;оттенять, подчёркивать;взорвать, запустить{bomb,fireworks,rocket,explosion,charge}
+put off|T|отложить, откладывать;оттолкнуть, отпугнуть;отделаться
+get off|I P|выйти, сойти, слезть{bus,train,horse,tram,boat,bike,bicycle,stop};отделаться;уехать, отправиться
+come off it|E|брось, хватит, перестань
+come off|I|оторваться, отвалиться, сойти{button,handle,wheel};удаться, получиться;состояться{match,party,wedding,event}
+shake off|T|стряхнуть;избавиться, отделаться
+throw off|T|сбросить, скинуть;избавиться
+start off|I|отправиться, тронуться, двинуться;начать
+run off|I|убежать, сбежать, удрать
+fall off|I|упасть, отвалиться;уменьшиться, снизиться
+pull off|T|снять, стянуть, стащить;суметь, справиться
+turn off|T I|выключить, выключать;закрыть;свернуть
+switch off|T|выключить, выключать
+leave off|I T|перестать, прекратить, остановиться
+send off|T|отправить, отослать;проводить
+drive off|I T|уехать, отъехать;прогнать, отогнать{=}
+tear off|T|оторвать, сорвать;умчаться
+pay off|T I|расплатиться, выплатить;окупиться{work,patience,efforts,finally}
+show off|I T|хвастаться, красоваться, рисоваться;выставлять напоказ, щегольнуть
+let off|T|отпустить, простить;выстрелить, запустить;выпустить
+shut off|T|отключить, перекрыть;отгородить
+keep off|T I|не подпускать, держаться подальше, не подходить
+drop off|I T|заснуть, задремать;отпасть;завезти, высадить{=}
+doze off|I|задремать
+nod off|I|задремать
+make off|I|удрать, скрыться, сбежать
+knock off|T I|сбить, сбросить;закончить работу
+wear off|I|пройти, выветриться;стереться
+see off|T|проводить, провожать;прогнать
+finish off|T|закончить, доделать;прикончить, добить
+hold off|T I|сдерживать, удержать;воздержаться
+ward off|T|отразить, отвратить, отогнать
+bite off|T|откусить
+call off|T|отменить;отозвать
+give off|T|выделять, испускать, издавать
+live off|P|жить за счёт
+write off|T|списать
+tell off|T|отчитать, отругать;отрядить
+cool off|I|остыть
+lay off|T I|уволить, увольнять;отстать, прекратить
+laugh off|T|отшутиться
+head off|T I|перехватить;направиться
+brush off|T|смахнуть;отмахнуться
+fight off|T|отбиться, отразить
+cast off|T|сбросить, отвергнуть;отчалить
+rush off|I ~|умчаться, убежать
+walk off|I ~|уйти
+hurry off|I ~|поспешить прочь, поспешить
+be off|I ^|уходить, уйти, отправляться
+# ---- out
+find out|T I|узнать, выяснить, разузнать;раскусить, разоблачить
+go out|I ^ <light,lights,fire,fires,candle,candles,lamp,lamps,match,flame,flames,cigar,cigarette,pipe,torch,lantern|погаснуть, потухнуть
+go out|I ~|выйти, выходить, уйти
+get out|I ~|выйти, выбраться, вылезти;убирайся, вон
+get out of|P ~|выйти из, выбраться из;избежать, уклониться
+come out|I ~|выйти, выходить;оказаться, обнаружиться;распуститься
+turn out|I T|оказаться, оказываться{that,be,it,well,badly};погасить, выключить{light,lights,lamp,gas};выгнать{=};вывернуть{pockets,pocket,drawers,drawer};явиться
+make out|T|разобрать, различить, разглядеть;понять;утверждать, делать вид;составить, выписать
+point out|T|указать, указывать, показать, обратить внимание
+carry out|T|выполнить, выполнять, осуществить, провести;вынести
+hold out|T I|протянуть, протягивать{hand,hands,arm,arms,glass,cup,letter,paper,finger};продержаться, выстоять;давать{hope,hopes,promise}
+take out|T ~|вынуть, достать, вытащить;вывести
+look out|I >!|берегись, осторожно
+look out for|P|высматривать, искать;остерегаться
+look out|I ~|выглянуть, смотреть наружу
+set out|I T|отправиться, двинуться в путь, выйти;взяться, собраться;изложить;расставить, разложить
+put out|T|потушить, погасить{light,lights,candle,candles,lamp,fire,flames,cigarette,cigar,pipe,gas,match};протянуть, высунуть{hand,hands,arm,tongue,head};выпустить;рассердить, досадить
+cry out|I|вскрикнуть, закричать, воскликнуть, крикнуть
+call out|I T|окликнуть, выкрикнуть, крикнуть, закричать;вызвать{doctor,troops,guard,police}
+break out|I|вспыхнуть, разразиться, начаться{war,fire,fever,plague,cholera,riot,quarrel,fight,epidemic,revolution,storm};вырваться, сбежать{prison,jail,gaol,cage,camp};покрыться{sweat,rash}
+bring out|T|вынуть, вынести, достать;выпустить, издать;выявить, подчеркнуть;выговорить
+run out|I|кончиться, закончиться, иссякнуть, истечь{time,money,food,water,petrol,lease,patience,luck};выбежать
+run out of|P +money,time,water,food,petrol,gas,fuel,ideas,patience,bread,coffee,tea,sugar,milk,ammunition,things,luck,steam,provisions,supplies,oil,wine,coal,cigarettes,tobacco,paper,excuses,it,them,everything,powder,matches,words|остаться без, израсходовать, кончиться
+burst out|I|разразиться, воскликнуть, выпалить;расхохотаться, рассмеяться, расплакаться;вырваться
+stand out|I|выделяться;выступать
+wear out|T I|износить, износиться;измотать, измучить, утомить
+work out|T I|решить, вычислить, рассчитать{answer,problem,sum,puzzle,cost,distance};разработать, продумать{plan,plans,details,scheme,system,idea,method};сложиться, получиться;тренироваться{gym}
+send out|T ~|разослать, выслать, отправить;испускать
+keep out|T I|не впускать, не пускать;не входить
+keep out of|P|держаться подальше, не попадать, избегать
+throw out|T|выбросить, выгнать, вышвырнуть
+lay out|T|разложить, разостлать;спланировать, разбить;потратить
+let out|T|выпустить, выпускать;издать;проговориться, выдать;сдать
+walk out on|P|бросить, уйти от
+spread out|I T|расстелить, разложить, расправить;простираться, раскинуться
+pass out|I ^|потерять сознание, отключиться
+cut out|T|вырезать;прекратить, бросить
+give out|I T|кончиться, иссякнуть, отказать;раздать, раздавать;объявить
+fall out|I|поссориться;выпасть
+fall out with|P|поссориться
+pick out|T|выбрать, выбирать;различить, разглядеть
+shut out|T|не впускать, закрыть доступ;заслонить
+reach out|I T|протянуть, потянуться, протягивать
+start out|I|отправиться;начать
+seek out|T|разыскать, отыскать
+stick out|I T|торчать, высовываться, выступать;высунуть;выдержать
+die out|I|вымереть, вымирать;заглохнуть, угаснуть
+clear out|I T|убраться, уйти;очистить, освободить
+ring out|I|раздаться, прозвучать, прогреметь
+strike out|I T|двинуться, направиться;вычеркнуть;замахнуться
+hand out|T|раздать, раздавать
+help out|T I|выручить, помочь
+drop out|I|выбыть, бросить
+write out|T|выписать, написать
+move out|I|съехать, выехать
+tear out|T|вырвать
+tire out|T|утомить, измотать, измучить
+knock out|T|вышибить, выбить;нокаутировать, оглушить
+figure out|T|понять, сообразить, вычислить
+mark out|T|разметить, наметить;выделить
+leave out|T|пропустить, упустить, не включить
+hang out|I T|высовываться;болтаться;вывесить
+back out|I|отказаться, пойти на попятную
+read out|T|прочитать вслух, зачитать
+burn out|I T|перегореть, выгореть, догореть
+sell out|I T|распродать;предать
+pay out|T|выплатить;отплатить
+see out|T|проводить;дожить до конца
+kick out|T|выгнать, вышвырнуть
+watch out|I|осторожно, берегись
+watch out for|P|остерегаться, следить
+wash out|T|смыть, вымыть
+think out|T|продумать
+try out|T|испытать, опробовать
+sort out|T|разобраться, уладить;разобрать, рассортировать
+rule out|T|исключить
+wipe out|T|уничтожить, стереть
+blow out|T|задуть, потушить, погасить;вышибить
+blurt out|T|выпалить, сболтнуть
+draw out|T|вытащить, вынуть, достать;растянуть, затянуть
+pull out|T I|вытащить, вынуть, достать;тронуться, отъехать
+pour out|T|налить, разлить, наливать;излить, выложить
+stretch out|T I|протянуть, вытянуть;растянуться, вытянуться
+speak out|I|высказаться
+miss out|I|упустить
+check out|T I|проверить;выписаться
+deal out|T|раздать, раздавать
+sing out|I|крикнуть, пропеть
+shout out|T I ~|выкрикнуть, крикнуть
+single out|T|выделить, выбрать
+slip out|I ~|выскользнуть
+jump out|I ~|выпрыгнуть, выскочить
+walk out|I ~|выйти
+run out|P ~|выбежать
+# ---- away
+get away with|P|сойти с рук, остаться безнаказанным, выйти сухим из воды
+get away|I|уйти, удрать, сбежать, вырваться, выбраться
+carry away|T|унести, увезти;увлечь, захватить
+pass away|I|умереть, скончаться;пройти, миновать
+throw away|T|выбросить, выкинуть;упустить
+die away|I|затихнуть, замереть, стихнуть, угаснуть
+drive away|T I|прогнать, отогнать;уехать{car,cab,taxi}
+give away|T|отдать, раздать, подарить;выдать, разоблачить
+put away|T|убрать, спрятать;отложить
+keep away|I T|держаться подальше, не подходить;не подпускать
+slip away|I|ускользнуть, незаметно уйти
+sweep away|T|снести, смести;увлечь
+clear away|T I|убрать, расчистить;рассеяться
+fade away|I|исчезнуть, угаснуть, затихнуть
+melt away|I|растаять
+wear away|T I|стереть, изнашиваться
+break away|I|вырваться, оторваться, отделиться
+do away with|P|покончить, отменить, избавиться;убить
+fall away|I|отпасть, исчезнуть
+make away with|P|убить, покончить;украсть
+explain away|T|оправдать, объяснить
+waste away|I|чахнуть
+while away|T|скоротать
+wipe away|T|вытереть, стереть
+lock away|T|запереть, спрятать
+run away with|P|сбежать;унести, увлечь
+go away|I ~|уйти, уехать, уходить
+run away|I ~|убежать, сбежать
+take away|T ~|убрать, унести, забрать, отнять, увести
+turn away|I ~|отвернуться, отворачиваться
+send away|T ~|отослать, прогнать
+come away|I ~|уйти, отойти
+move away|I ~|отойти, отодвинуться;переехать
+stay away|I ~|не приходить, держаться подальше
+walk away|I ~|уйти, отойти
+# ---- back
+fall back on|P|прибегнуть, вернуться
+fall back|I|отступить, откинуться
+hold back|T I|сдерживать, удержать, сдержать;утаить
+keep back|T I|утаить, скрыть;удержать, сдержать
+draw back|I T|отступить, отпрянуть, отпрянул;отдёрнуть
+set back|T|задержать, отбросить
+hang back|I|держаться позади, мешкать
+answer back|I T|огрызаться, дерзить
+go back on|P|нарушить, отказаться
+pay back|T|вернуть, отплатить
+call back|T I|перезвонить;позвать назад, отозвать
+look back on|P|вспоминать, оглядываться
+get back at|P|отомстить
+win back|T|вернуть, отвоевать
+cut back|T I|сократить
+take back|T|взять обратно, забрать, вернуть
+sit back|I|откинуться;сидеть сложа руки
+come back|I ~|вернуться, возвращаться
+go back|I ~|вернуться, возвращаться
+get back|I T ~|вернуться;вернуть
+bring back|T ~|принести обратно, вернуть, привезти;напомнить
+turn back|I ~|повернуть назад, обернуться
+give back|T ~|вернуть, отдать
+send back|T ~|отослать назад, вернуть
+put back|T ~|положить на место, вернуть
+look back|I ~|оглянуться, посмотреть назад
+step back|I ~|отступить, шагнуть назад
+lean back|I ~|откинуться
+throw back|T ~|откинуть, запрокинуть
+# ---- over
+be over|I ^|кончиться, закончиться, закончен
+turn over|T I|перевернуть, перевернуться, переворачивать{page,side,bed};обдумать, обдумывать{mind};передать
+hand over|T|передать, отдать, вручить
+come over|P +me,you,him,her,us,them|охватить, найти, овладеть
+go over|P -@place,@body|просмотреть, повторить, проверить, разобрать
+get over|P -@place|оправиться, пережить, прийти в себя{illness,shock,cold,flu,death,loss,grief,surprise,fever};преодолеть, справиться{difficulty,difficulties,problem,fear,shyness,obstacle}
+think over|T|обдумать, обдумывать, подумать
+look over|S|осмотреть, просмотреть, оглядеть
+watch over|P|оберегать, присматривать, охранять
+take over|T I|принять, взять на себя, перенять;захватить{country,power,city}
+talk over|T|обсудить, обсуждать
+run over|S|переехать, задавить, сбить;пробежать
+tide over|T|помочь продержаться
+win over|T|завоевать, привлечь на свою сторону, уговорить
+knock over|T|опрокинуть, сбить
+read over|T|перечитать, прочитать
+blow over|I|утихнуть, пройти
+start over|I|начать заново, начать сначала
+stop over|I|остановиться проездом
+smooth over|T|сгладить, уладить
+boil over|I|вскипеть, перелиться через край
+pore over|P|корпеть, сидеть
+puzzle over|P|ломать голову
+keel over|I|рухнуть, опрокинуться
+come over|I ~|подойти, прийти, зайти, подъехать
+go over|I ~|подойти, перейти
+fall over|I ~|упасть, опрокинуться
+bend over|I ~|наклониться, склониться
+lean over|I ~|наклониться, перегнуться
+cross over|I ~|перейти
+# ---- on
+go on with|P|продолжать, продолжить
+go on|I|продолжать, продолжить, продолжаться;происходить, твориться;идти дальше, пойти дальше, двигаться
+come on|I|давай, пойдём, пошли;наступать, начинаться, приближаться
+get on with|P|ладить, поладить;продолжать, заняться
+get on|I|ладить, уживаться;поживать, справляться, преуспевать;продолжать
+put on|T +@wear,weight,speed,airs,expression,look,air,smile,light,lights,record,kettle,brake,brakes,show,play,voice,steam,mask,disguise|надеть, надевать, одеть{@wear};принять вид, напустить{face,air,airs,expression,look,smile,voice,show,manner};включить{light,lights,lamp,radio,record,kettle,music,brake,brakes,television,tv};прибавить{weight,speed,steam,pounds,flesh}
+carry on|I T ! -@body|продолжать, вести;скандалить
+keep on|I|продолжать, не переставать
+hold on to|P|держаться, не отпускать, сохранить
+hold on|I|держаться;подождать, погоди
+take on|T ! -@body,@place|принять, приобрести;взять на себя, взяться;нанять
+turn on|T +@lamp|включить, включать, зажечь
+turn on $ heel|E|круто повернуться, развернуться
+turn on|P +me,you,him,her,us,them|наброситься, накинуться, напасть
+switch on|T !|включить, зажечь
+look on|I ^|наблюдать, смотреть со стороны
+pass on|T I ! -@place|передать, передавать{=};пойти дальше, перейти
+call on|P -@day,telephone,phone,board|навестить, зайти, посетить;призвать, обратиться
+live on|P +money,bread,fish,milk,air,charity,what,it,meat,nothing,fruit,pounds,potatoes,rice,roots,berries,love|жить на, питаться
+live on|I ^|продолжать жить
+move on|I|двигаться дальше, идти дальше, перейти
+push on|I|двигаться дальше, продолжать путь
+press on|I|двигаться дальше, продолжать
+try on|T +@wear|примерить, примерять
+pull on|T +@wear|натянуть, надеть
+draw on|T +@wear|натянуть, надеть
+slip on|T +@wear|накинуть, надеть
+throw on|T +@wear|накинуть, набросить
+have on|T +@wear|быть одетым, носить
+bring on|S|вызвать, навлечь
+lead on|S|завлечь, обнадёжить;вести дальше
+egg on|T|подстрекать, подначивать
+urge on|T|подгонять, понукать, подбадривать
+spur on|T|подстёгивать, подгонять
+count on|P|рассчитывать, полагаться
+dwell on|P|останавливаться, распространяться, задерживаться, думать
+dwell upon|P|останавливаться, распространяться, задерживаться
+hit on|P -@body|наткнуться, придумать, найти
+hit upon|P|наткнуться, придумать, найти
+dawn on|P|осенить, дойти до сознания, понять
+dawn upon|P|осенить, дойти до сознания, понять
+tell on|P +me,you,him,her,us,them|ябедничать, донести;сказываться
+wait on|P -@place,@day|обслуживать, прислуживать
+wait upon|P|обслуживать, прислуживать
+hang on|I|держаться;подождать, погоди
+stay on|I|остаться, задержаться
+catch on|I|понять, сообразить;стать модным
+drag on|I|тянуться, затянуться
+touch on|P -@body|затронуть, коснуться
+touch upon|P -@body|затронуть, коснуться
+verge on|P|граничить
+border on|P|граничить
+prey on|P|охотиться;терзать, мучить
+prey upon|P|охотиться;терзать, мучить
+pick on|P +me,you,him,her,us,them,someone,somebody,anybody,people|придираться, цепляться
+frown on|P|не одобрять
+bear on|P ~|касаться, иметь отношение
+depend on|P ~|зависеть;полагаться, рассчитывать
+depend upon|P ~|зависеть;полагаться, рассчитывать
+rely on|P ~|полагаться
+insist on|P ~|настаивать
+walk on|I ~|идти дальше
+read on|I ~|читать дальше
+ride on|I ~|ехать дальше
+drive on|I ~|ехать дальше
+work on|P ~|работать над
+# ---- in
+go in for|P|увлекаться, заниматься
+give in to|P|поддаться, уступить
+give in|I ^|уступить, сдаться, поддаться
+take in|T +situation,scene,view,details,detail,meaning,sight,news,boarders,lodgers,washing,sail,milk,everything,words,surroundings|понять, воспринять, охватить взглядом;обмануть, провести;приютить, впустить
+break in on|P|прервать, помешать, нарушить
+break in upon|P|прервать, помешать, нарушить
+break in|I ^|вломиться, ворваться;перебить, вмешаться
+call in|T +doctor,doctors,police,physician,specialist,detective,help,expert|вызвать, пригласить
+set in|I ^|наступить, начаться, установиться
+turn in|I ^|лечь спать;сдать
+join in|I P !|присоединиться, принять участие, подхватить
+drop in on|P|заглянуть, зайти
+drop in|I ^|заглянуть, зайти
+let in for|P|втянуть, впутать
+let in|T !|впустить, впускать, пропускать
+fill in|T !|заполнить, заполнять
+hand in|T ! -hand|сдать, подать
+move in|I ^|въехать, вселиться;приблизиться
+settle in|I ^|обжиться, устроиться
+check in|I ^|зарегистрироваться
+close in on|P|окружать, приближаться
+close in|I ^|приближаться, окружать, сгущаться
+cave in|I|обвалиться;сдаться
+chime in|I|вставить, вмешаться, подхватить
+cut in|I ^|вмешаться, перебить
+burst in on|P|ворваться, нарушить
+burst in upon|P|ворваться, нарушить
+burst in|I ^|ворваться
+put in|T +word,appearance,claim,application,bid|вставить;подать
+sink in|I ^|дойти до сознания;впитаться
+stand in for|P|заменять, подменять
+fit in with|P|подходить, вписаться
+fit in|I ^|вписаться, подойти
+show in|S|ввести, проводить, пригласить
+come in|I ^ ~|войти, входить
+go in|I ^ ~|войти, зайти
+get in|I ^ ~|войти, сесть, попасть
+bring in|T ! ~|внести, принести, ввести
+come in for|P|получить, подвергнуться
+# ---- through
+go through with|P|довести до конца, выполнить
+go through|P -@place|пережить, испытать, перенести{lot,war,hell,trouble,suffering,experience,ordeal,hard};просмотреть, обыскать, разобрать{pockets,papers,letters,list,accounts,desk,drawers,books}
+get through|P I -@place|закончить, справиться;пройти, пробраться{window,door,gap,crowd,hole};пережить{winter,night,war}
+look through|P +papers,letters,book,books,pockets,file,files,list,catalogue,notes,drawers,desk,newspaper,newspapers,pages,album,records,manuscript,mail,paper,bag|просмотреть, пересмотреть
+see through|P +me,you,him,her,us,them,it,everything,trick,plan|видеть насквозь, раскусить
+see through|S|довести до конца;помочь
+come through|I ^|выжить, пройти, уцелеть
+break through|P I|прорваться, пробиться, прорвать
+fall through|I ^|провалиться, сорваться
+carry through|T|довести до конца
+pull through|I T|выкарабкаться, выжить, поправиться
+put through|S|соединить;подвергнуть
+read through|T|прочитать до конца, перечитать
+sleep through|P|проспать
+live through|P|пережить
+sit through|P|высидеть
+# ---- about, along, round
+be about to|P|собираться, вот-вот, готов
+bring about|T|вызвать, осуществить, привести
+come about|I|случиться, произойти, получиться
+set about|P|взяться, приняться, приступить
+go about|P +business,work,task,it,things,duties,job|заниматься, браться
+see about|P|позаботиться, заняться
+hang about|I|слоняться, околачиваться
+lie about|I|валяться
+order about|T|помыкать, командовать
+knock about|I|скитаться, болтаться
+look about|I P ~|оглядеться, осмотреться
+move about|I ~|двигаться, ходить
+walk about|I ~|расхаживать, ходить
+turn about|I ~|обернуться, повернуться
+get along with|P|ладить, уживаться;обходиться
+get along without|P|обходиться без
+get along|I|ладить, уживаться;справляться, обходиться
+come along|I|пойти вместе, пойдём;появиться, подвернуться
+go along with|P|согласиться, поддержать
+bring along|T|взять с собой, привести, принести
+take along|T|взять с собой
+run along|I ^|беги, ступай
+tag along|I|увязаться
+come round|I|прийти в себя, очнуться{fainted,faint,unconscious};зайти, заглянуть{tea,evening,visit};согласиться
+come around|I|прийти в себя, очнуться;зайти, заглянуть;согласиться
+get round to|P|найти время, дойти
+get around to|P|найти время, дойти
+get round|P +me,you,him,her,us,them,it|обойти;уговорить, перехитрить
+get around|P +it,that,this,problem,law,rule|обойти
+bring round|S|привести в чувство;уговорить
+bring around|S|привести в чувство;уговорить
+show round|S|показать, провести
+show around|S|показать, провести
+hang around|I|слоняться, околачиваться
+fool around|I|валять дурака
+stick around|I|остаться, побыть рядом
+push around|S|помыкать
+look round|I P ~|оглядеться, оглянуться, осмотреться
+look around|I P ~|оглядеться, оглянуться, осмотреться
+turn round|I ~|обернуться, повернуться
+turn around|I ~|обернуться, повернуться
+go round|I P ~|обойти, ходить
+go around|I P ~|обойти, ходить
+# ---- together, apart, aside, forward, ahead
+pull @ together|E|взять себя в руки, собраться
+put two and two together|E|сообразить, сопоставить
+put together|T|собрать, составить, сложить
+get together|I T|собраться, встретиться;собрать{=}
+go together|I|сочетаться, подходить
+stick together|I|держаться вместе
+set apart|T|отличать, выделять
+tell apart|T|различать, отличать
+take apart|T|разобрать
+fall apart|I|развалиться, распасться
+put aside|T|отложить, отодвинуть
+set aside|T|отложить;отвергнуть, отбросить
+lay aside|T|отложить, убрать, снять
+look forward to|P|ждать с нетерпением, предвкушать
+put forward|T|выдвинуть, предложить
+come forward|I|выступить, выйти вперёд
+bring forward|T|выдвинуть, предъявить
+go ahead|I|давай, действуй, продолжай;идти вперёд
+get ahead|I|преуспеть, продвинуться;обогнать
+turn aside|I ~|свернуть, отвернуться
+step aside|I ~|отойти в сторону, посторониться
+stand aside|I ~|посторониться, отойти
+# ---- for, after, into, with, to, at, across, upon, by, behind
+look for|P|искать, поискать
+care for|P|любить, нравиться;заботиться, ухаживать
+call for|P|требовать;зайти, заехать;звать
+send for|P|послать за, вызвать, позвать
+make for|P +@place,home,door,it|направиться, двинуться
+stand for|P -@time,@body|означать, обозначать;терпеть;баллотироваться
+account for|P|объяснить, объяснять, отчитаться
+long for|P|тосковать, жаждать, мечтать
+fall for|P +it,me,you,him,her,them|влюбиться;поддаться, попасться
+pass for|P|сойти, сходить
+look after|P|заботиться, ухаживать, присматривать, позаботиться
+take after|P +me,you,him,her,us,them,father,mother,uncle,aunt,parents,family,grandfather,grandmother|быть похожим, походить, пойти
+ask after|P +me,you,him,her,us,them,health,mother,father,family,wife|справляться, спрашивать
+name after|P|назвать в честь
+burst into tears|E|расплакаться, разрыдаться
+burst into laughter|E|расхохотаться, рассмеяться
+burst into flames|E|вспыхнуть, загореться
+burst into flame|E|вспыхнуть, загореться
+burst into|P|разразиться;ворваться
+break into|P|вломиться, ворваться;разразиться, начать, перейти
+run into|P -@place|столкнуться, налететь, наткнуться;попасть
+look into|P +matter,case,affair,question,things,business,it,problem|расследовать, изучить, вникнуть, разобраться
+turn into|P|превратиться, превращаться;превратить
+go into|P +details,detail,particulars,matter,question,reasons,hysterics,business,partnership,mourning,raptures,ecstasies|вдаваться, разбирать;заняться, впасть
+come into|P +money,property,fortune,estate,title,inheritance|получить, унаследовать
+come into sight|E|показаться, появиться
+come into view|E|показаться, появиться
+come into being|E|возникнуть, появиться
+fly into|P +rage,passion,temper,fury|прийти в
+bump into|P|столкнуться, наткнуться, налететь
+talk into|S|уговорить
+talk out of|S|отговорить
+deal with|P|иметь дело, разобраться, справиться;касаться
+part with|P|расстаться, расставаться
+do without|P|обойтись без, обходиться без
+go without|P|обходиться без, остаться без
+get at|P|добраться;намекать, клонить
+see to it|E|позаботиться, проследить
+see to|P +it,that,them,this,things,horses,dinner,everything,matter,luggage,supper|позаботиться, заняться
+take to|P +me,you,him,her,us,them,drink,drinking|привязаться, полюбить;пристраститься, начать
+take to $ bed|E|слечь
+take to $ heels|E|пуститься наутёк, броситься бежать
+stick to|P|придерживаться, держаться;прилипать
+come to @|E|прийти в себя, очнуться
+come to|I ^ -that,where,like|прийти в себя, очнуться
+amount to|P|составлять, равняться, сводиться
+come across|P -@place|наткнуться, случайно найти, встретить
+run across|P -@place|случайно встретить, наткнуться
+come upon|P|наткнуться, обнаружить, встретить;найти, охватить
+set upon|P|напасть, наброситься
+look upon|P|считать, смотреть
+come by|P +it,this,that,them,such|достать, раздобыть
+get by|I ^|обходиться, перебиваться
+go by|I ^|проходить, пройти, пролететь
+drop by|I ^|заглянуть, зайти
+stand by|P +me,you,us,word,promise,friend,friends|поддержать, остаться верным
+leave behind|T|оставить, забыть, бросить
+fall behind|I P|отстать, отставать
+pass by|I ^ ~|пройти мимо, проходить мимо
+wait for|P ~|ждать, подождать
+ask for|P ~|просить, попросить, спросить
+think of|P ~|думать, подумать, придумать
+be up to|P +you,me,him,her,us,them,something,mischief,tricks,anything,nothing,no,what|зависеть, решать;замышлять
+# ---- выражения
+after all|E|в конце концов, всё-таки, ведь
+all at once|E|внезапно, вдруг
+all of a sudden|E|внезапно, вдруг
+all the same|E|всё равно, всё-таки
+at any rate|E|во всяком случае
+at first sight|E|с первого взгляда
+at length|E|наконец;подробно
+at random|E|наугад
+at stake|E|под угрозой, на карту
+at ease|E|непринуждённо, спокойно
+at a loss|E|в растерянности
+at the mercy of|E|во власти, на милость
+at the top of $ voice|E|во весь голос
+by all means|E|конечно, непременно
+by no means|E|вовсе не, никоим образом
+by and by|E|вскоре, немного погодя
+by chance|E|случайно
+by heart|E|наизусть
+by far|E|намного, гораздо
+by degrees|E|постепенно
+by means of|E|посредством, при помощи
+by @|E|сам, один, в одиночку
+beside @|E|вне себя
+as a matter of fact|E|на самом деле, собственно говоря
+as a rule|E|как правило
+as for|P +me,you,him,her,us,them,it,the,my,his,your,their,our,that,this|что касается
+as far as|E|насколько;до
+as long as|E|пока;если только
+for good|E ^|навсегда
+for the time being|E|пока, на время
+for the sake of|E|ради
+from time to time|E|время от времени, иногда
+every now and then|E|время от времени, иногда
+now and then|E|время от времени, иногда
+now and again|E|время от времени, иногда
+once in a while|E|время от времени, иногда
+once and for all|E|раз и навсегда
+once upon a time|E|однажды, давным-давно
+in advance|E|заранее
+in charge of|E|во главе, ответственный
+in common|E|общего
+in due course|E|в своё время
+in earnest|E|всерьёз
+in favour of|E|в пользу
+in favor of|E|в пользу
+in no time|E|мгновенно, в два счёта
+in short|E ^|короче говоря
+in spite of|E|несмотря на
+in the long run|E|в конечном счёте
+in the meantime|E|тем временем
+in time|E ^|вовремя;со временем
+in turn|E ^|по очереди, в свою очередь
+in vain|E|напрасно, тщетно
+in a hurry|E|в спешке, торопиться
+in a way|E ^ -that,to|в некотором смысле
+let go of|E|отпустить, выпустить
+let go|E ^|отпустить, выпустить
+let alone|E|не говоря уже
+more or less|E|более или менее
+no longer|E|больше не
+no matter|E|неважно, не имеет значения
+no wonder|E|неудивительно
+none the less|E|тем не менее
+not at all|E|вовсе не, совсем не
+of $ own accord|E|по собственной воле, сам
+on account of|E|из-за
+on behalf of|E|от имени
+on purpose|E|нарочно, специально
+on the contrary|E|наоборот, напротив
+on the other hand|E|с другой стороны
+on the whole|E|в целом
+on the verge of|E|на грани
+on the spot|E|на месте, сразу
+on the point of|E|вот-вот, готов
+on good terms|E|в хороших отношениях
+on and on|E|без конца
+on foot|E|пешком
+out of breath|E|запыхавшись, задыхаясь
+out of the question|E|не может быть и речи, исключено
+out of order|E|не в порядке, сломан
+out of place|E|неуместный, не на месте
+out of doors|E|на улице, на свежем воздухе
+out of the way|E|в стороне, с дороги
+out of date|E|устаревший
+over and over again|E|снова и снова, много раз
+over and over|E|снова и снова, много раз
+so far|E ^ -from,as,that,away|до сих пор, пока
+so to speak|E|так сказать
+sooner or later|E|рано или поздно
+to and fro|E|взад и вперёд, туда-сюда
+up and down|E|взад и вперёд, вверх и вниз
+up to date|E|современный, в курсе
+side by side|E|рядом, бок о бок
+step by step|E|шаг за шагом
+little by little|E|мало-помалу, понемногу
+one by one|E|один за другим, по одному
+upside down|E|вверх дном, вверх ногами
+inside out|E|наизнанку
+head over heels|E|кубарем;по уши
+right away|E|сразу, немедленно
+straight away|E|сразу, немедленно
+take care of|E|заботиться, позаботиться, присматривать
+take care|E|быть осторожным, беречь
+take part in|E|участвовать, принять участие
+take place|E ^|происходить, произойти, состояться
+take hold of|E|схватить, взяться
+take notice of|E|обращать внимание, заметить
+take advantage of|E|воспользоваться
+take for granted|E|принимать как должное, считать само собой разумеющимся
+take * for granted|E|принимать как должное, считать само собой разумеющимся
+take into account|E|учитывать, принимать во внимание
+take pity on|E|сжалиться, пожалеть
+take offence|E|обидеться
+take leave of|E|проститься, попрощаться
+take $ time|E ^|не торопиться, не спешить
+take turns|E|по очереди
+take it easy|E|не волноваться, спокойно
+make sure|E|убедиться, удостовериться
+make sense|E|иметь смысл
+make fun of|E|смеяться, насмехаться, высмеивать
+make use of|E|воспользоваться, использовать
+make friends|E|подружиться
+make way for|E|уступить дорогу
+make a living|E|зарабатывать на жизнь
+make haste|E|поспешить, торопиться
+make room for|E|освободить место, потесниться
+make $ way|E|пробираться, направиться, добраться
+make the best of|E|мириться, использовать наилучшим образом
+make no difference|E|не иметь значения
+get rid of|E|избавиться, отделаться
+get hold of|E|достать, раздобыть, схватить
+get in touch with|E|связаться
+get used to|E|привыкнуть, привыкать
+get lost|E|заблудиться, потеряться
+get married|E|пожениться, жениться, выйти замуж
+get into trouble|E|попасть в беду
+get the better of|E|взять верх, одолеть
+get to know|E|узнать, познакомиться
+keep an eye on|E|присматривать, следить
+keep $ word|E|сдержать слово
+keep $ promise|E|сдержать обещание
+keep $ temper|E|держать себя в руках, сохранять спокойствие
+keep in mind|E|помнить, иметь в виду
+keep * company|E|составить компанию
+lose $ temper|E|выйти из себя, разозлиться
+lose $ way|E|заблудиться, сбиться с пути
+lose heart|E|пасть духом
+lose sight of|E|потерять из виду
+lose $ head|E|потерять голову
+catch sight of|E|увидеть, заметить
+catch cold|E|простудиться
+catch fire|E|загореться
+catch $ eye|E|поймать взгляд, привлечь внимание
+catch $ breath|E|отдышаться, перевести дух
+hold $ breath|E|затаить дыхание
+hold $ tongue|E|молчать, придержать язык
+pay attention to|E|обращать внимание
+pay attention|E|обращать внимание, слушать
+pay a visit|E|навестить, нанести визит
+shake hands|E|пожать руку, обменяться рукопожатием
+shake $ head|E|покачать головой, помотать головой
+shrug $ shoulders|E|пожать плечами
+change $ mind|E|передумать
+bear in mind|E|помнить, иметь в виду
+have nothing to do with|E|не иметь отношения
+have no idea|E|понятия не иметь
+have a look|E|взглянуть, посмотреть
+had better|E|лучше, лучше бы
+would rather|E|предпочёл бы, лучше
+do $ best|E ^|сделать всё возможное, стараться
+come true|E|сбыться, исполниться
+come to an end|E|закончиться, подойти к концу
+come to nothing|E|кончиться ничем
+come to life|E|ожить
+come to terms with|E|смириться, договориться
+come in handy|E|пригодиться
+fall in love|E|влюбиться
+fall asleep|E|заснуть, уснуть
+fall ill|E|заболеть
+fall to pieces|E|развалиться, рассыпаться
+give birth to|E|родить
+give rise to|E|вызвать, породить
+give way|E|уступить, поддаться;подломиться
+give * a hand|E|помочь
+go to sleep|E|заснуть, лечь спать
+go mad|E|сойти с ума
+go wrong|E|пойти не так, ошибиться
+go to pieces|E|потерять самообладание
+run the risk|E|рисковать, рискнуть
+set free|E|освободить
+set * free|E|освободить
+set fire to|E|поджечь
+set on fire|E|поджечь
+set * on fire|E|поджечь
+set foot|E|ступить
+set sail|E|отплыть, поднять паруса
+set to work|E|взяться за дело, приняться за работу
+put an end to|E|положить конец, покончить
+put to death|E|казнить
+put $ foot down|E|настоять на своём
+break $ heart|E|разбить сердце
+break $ word|E|нарушить слово
+play a part|E|играть роль
+play a trick on|E|сыграть шутку, подшутить
+pull $ leg|E|разыгрывать, дурачить
+think better of|E|передумать
+throw light on|E|пролить свет
+turn $ back on|E|отвернуться
+turn pale|E|побледнеть
+be bound to|E|обязательно, непременно
+be supposed to|E|должен, полагается
+be fond of|E|любить, увлекаться
+be sick of|E|надоесть, устать
+be fed up|E|надоесть, сыт по горло
+be well off|E|обеспеченный, состоятельный
+find fault with|E|придираться
+lend a hand|E|помочь
+lend * a hand|E|помочь
+stand a chance|E|иметь шанс
+mind $ own business|E|не лезть не в своё дело
+never mind|E|неважно, ничего, не беспокойтесь
+how come|E|почему, как так
+what about|E|как насчёт
+how about|E|как насчёт
+a good deal|E|много, гораздо
+a great deal|E|много, гораздо
+a good many|E|немало, много
+a great many|E|очень много, множество
+anything but|E|вовсе не, что угодно, только не
+nothing but|E|только, ничего кроме
+next to nothing|E|почти ничего
+first of all|E|прежде всего, сначала
+the other day|E|на днях
+the day after tomorrow|E|послезавтра
+the day before yesterday|E|позавчера
+under way|E|в разгаре, в пути
+with regard to|E|относительно, что касается
+and so on|E|и так далее
+so on and so forth|E|и так далее
+in any case|E|в любом случае
+in the way|E ^|мешать, на пути
+on the way|E ^|по дороге, в пути
+at once|E ~|сразу, немедленно
+at last|E ~|наконец
+at least|E ~|по крайней мере, хотя бы
+at first|E ~|сначала
+of course|E ~|конечно
+by the way|E ~|кстати
+in fact|E ~|на самом деле
+for instance|E ~|например
+as well|E ^ ~|тоже, также
+as soon as|E ~|как только
+in order to|E ~|чтобы
+in front of|E ~|перед
+instead of|E ~|вместо
+because of|E ~|из-за
+a lot of|E ~|много
+plenty of|E ~|много, полно
+a couple of|E ~|пара, несколько
+a number of|E ~|несколько, ряд
+go to bed|E ~|ложиться спать, лечь спать
+have to|E ~|быть должным, приходиться

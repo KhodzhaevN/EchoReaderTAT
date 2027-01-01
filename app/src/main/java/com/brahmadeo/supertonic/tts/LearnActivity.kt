@@ -443,8 +443,9 @@ private fun EmptyCards() {
         Spacer(Modifier.height(16.dp))
         Text("Пока нечего повторять", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         Spacer(Modifier.height(8.dp))
-        Text("Дважды коснитесь английского слова в книге и добавьте его в «Мои слова» — оно появится здесь карточкой.",
+        Text("Коснитесь английского слова в книге и нажмите «В словарик»: оно появится здесь карточкой.",
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        com.brahmadeo.supertonic.tts.ui.PhrasalEntry(Modifier.padding(top = 32.dp))
     }
 }
 
@@ -462,6 +463,7 @@ private fun Finished(done: Int) {
             Spacer(Modifier.height(8.dp))
             Text(if (done > 0) "Повторено: $done. Следующие карточки придут в свой день." else "Новые карточки появятся, когда вы добавите слова.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            com.brahmadeo.supertonic.tts.ui.PhrasalEntry(Modifier.padding(top = 32.dp))
         }
     }
 }
@@ -654,7 +656,7 @@ private fun WeekBars(week: List<Int>, goal: Int) {
                 val d = now.minusDays((6 - i).toLong())
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
                     Text(if (m > 0) "$m" else "", style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.graphicsLayer { alpha = grow.value })
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.graphicsLayer { alpha = grow.value; translationY = (1f - m.toFloat() / max) * 120.dp.toPx() })
                     Box(Modifier.width(22.dp).height(120.dp), contentAlignment = Alignment.BottomCenter) {
                         Box(Modifier.fillMaxSize()
                             .graphicsLayer {

@@ -46,8 +46,8 @@ class CatBook(
     val minutes get() = Math.round(words / 130f)
     val short get() = words <= 40_000
 
-    /** What suits the reader: the known words first of all, then how it is written, then how loved it is. */
-    fun score(known: Int): Double = 100.0 * share(known) - 0.25 * maxOf(0, sentence - 14) - 1.2 * old + 0.02 * minOf(said, 60) - 0.9 * ln(1 + place / 40.0) - (if (words > 150_000) 1.5 else 0.0)
+    /** What suits the reader: the known words first of all, then how it is written, then how loved it is. For a beginner the common words are not all: the book is of his level, if there are such, and not of ten hours. */
+    fun score(known: Int): Double = -3.0 * maxOf(0, Catalog.LEVELS.indexOf(level) - Catalog.LEVELS.indexOf(com.brahmadeo.supertonic.tts.read.Stock.level(known))) - (if (known < 2000) 0.4 * maxOf(0f, minutes / 60f - 3) else 0.0).toDouble() + 100.0 * share(known) - 0.25 * maxOf(0, sentence - 14) - 1.2 * old + 0.02 * minOf(said, 60) - 0.9 * ln(1 + place / 40.0) - (if (words > 150_000) 1.5 else 0.0)
 
     internal val index: String by lazy { Catalog.fold(title + " " + author + " " + titleRu + " " + authorRu + " " + series + " " + seriesRu) }
 }

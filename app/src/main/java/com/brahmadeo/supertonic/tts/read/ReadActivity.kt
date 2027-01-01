@@ -68,6 +68,8 @@ class ReadActivity : ComponentActivity() {
     override fun onCreate(s: Bundle?) {
         enableEdgeToEdge(); super.onCreate(s)
         stack.value = s?.getString("stack") ?: start(intent)
+        // (the hints over words are set for the books and the stories together; here they were not read from the memory until a book was opened)
+        com.brahmadeo.supertonic.tts.bi.Bi.load(this)
         // the first time after the update: the days in a row counted by minutes and by the torch become one
         val app = applicationContext; if (s == null) Thread { try { com.brahmadeo.supertonic.tts.utils.GoalCoach.stats(app) } catch (e: Exception) { android.util.Log.w("Read", "streak: ${e.message}") } }.start()
         val fromLibrary = callingActivity != null

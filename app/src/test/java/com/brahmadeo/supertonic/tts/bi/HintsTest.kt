@@ -12,8 +12,9 @@ class HintsTest {
     private val dir = listOf("src/main/assets/read", "app/src/main/assets/read").map { File(it) }.first { it.isDirectory }
     private val words by lazy { File(dir, "ranks.txt").bufferedReader().useLines { Words(it) } }
     private val book by lazy { WordBook(File(dir, "dict.txt").readBytes()) }
+    private val ph by lazy { File(dir, "phrasal.txt").bufferedReader().useLines { com.brahmadeo.supertonic.tts.read.Phrasal(it) } }
     private fun hints(t: String, ru: String?, known: Int = 1600, level: Int = Hinting.USUAL, gone: (String) -> Boolean = { false }) =
-        Hinting.pick(words, book, t, known, level, gone).mapNotNull { f -> Hinting.hint(book, f, ru, false, f.hit.range.first / t.length.toFloat()) }.associate { t.substring(it.range) to it }
+        Hinting.pick(words, book, t, known, level, ph, gone).mapNotNull { f -> Hinting.hint(book, f, ru, false, f.hit.range.first / t.length.toFloat()) }.associate { t.substring(it.range) to it }
 
     /** The meaning is the one the translated sentence speaks of, not the first in the dictionary. */
     @Test fun meaningOfThisSentence() {
@@ -31,13 +32,24 @@ class HintsTest {
         assertFalse("statue" in hints("There was a statue in the garden.", null))
         assertTrue(hints("He muttered something.", null, gone = { it == "mutter" }).isEmpty())
         val t = File(dir, "books/sherlock.txt").readLines().filter { it.length > 400 }.take(40)
-        for (p in t) { val n = Words.WORD.findAll(p).count(); assertTrue(Hinting.pick(words, book, p, 1600, Hinting.USUAL).size <= n / 10 + 1); assertTrue(Hinting.pick(words, book, p, 1600, Hinting.FEW).size <= Hinting.pick(words, book, p, 1600, Hinting.MANY).size) }
+        for (p in t) { val n = Words.WORD.findAll(p).count(); assertTrue(Hinting.pick(words, book, p, 1600, Hinting.USUAL, ph).count { !it.phrase } <= n / 10 + 1); assertTrue(Hinting.pick(words, book, p, 1600, Hinting.FEW, ph).size <= Hinting.pick(words, book, p, 1600, Hinting.MANY, ph).size) }
     }
 
     /** A verb and its particle are one word when they mean something of their own. */
     @Test fun phrases() {
         val h = hints("At last he gave up and went home.", "Наконец он сдался и пошёл домой."); assertEquals("сдаться", h["gave up"]?.tr?.first())
-        assertNull(hints("He gave up his seat to her.", "Он уступил ей место.")["gave up"])
+        assertEquals("уступить", hints("He gave up his seat to her.", "Он уступил ей место.")["gave up"]?.tr?.first())
+        // (of many meanings none is heard: silence; of one only: it is that one)
+        assertNull(hints("He gave it up.", null)["gave it up"]); assertEquals("лучше", hints("You had better go.", null)["had better"]?.tr?.first())
+        // «she eclipses them all»: what the dictionary has must be of the same part of speech
+        assertFalse(hints("In his eyes she weathercocks them all.", null).values.any { it.told })
+    }
+
+    /** The forms of a Russian word are one word, and another word is not one of them. */
+    @Test fun russianForms() {
+        fun same(a: String, b: String, pos: Char) = com.brahmadeo.supertonic.tts.read.Stem.keys(b).toSet().let { k -> com.brahmadeo.supertonic.tts.read.Stem.forms(a, pos).any { it in k } }
+        for ((a, b, p) in listOf(Triple("держать", "держит", 'v'), Triple("поднять", "поднимет", 'v'), Triple("идти", "шла", 'v'), Triple("вырасти", "вырос", 'v'), Triple("сесть", "сядет", 'v'), Triple("бояться", "боюсь", 'v'), Triple("готовый", "готов", 'a'), Triple("злой", "зол", 'a'), Triple("угол", "угла", 'n'), Triple("сумка", "сумок", 'n'), Triple("тридцать", "тридцати", 'm'), Triple("ребёнок", "детей", 'n'))) assertTrue("$a $b", same(a, b, p))
+        for ((a, b, p) in listOf(Triple("гореть", "гора", 'v'), Triple("сова", "совет", 'n'), Triple("бить", "билет", 'v'), Triple("стоять", "сто", 'v'), Triple("спать", "спина", 'v'), Triple("дать", "дата", 'v'))) assertFalse("$a $b", same(a, b, p))
     }
 
     /** Nothing crude shows itself unasked. */

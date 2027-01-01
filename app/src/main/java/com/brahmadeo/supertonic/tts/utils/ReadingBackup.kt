@@ -131,6 +131,7 @@ object ReadingBackup {
                     e.putString(k, (mine.split('\n') + item.optString("v").split('\n')).filter { it.isNotEmpty() }.toSortedSet().joinToString("\n")); other++; continue
                 }
                 // how often each hinted word was met: whatever happened later
+                if (name == BI && k == "pv" && mine is String) { e.putString(k, com.brahmadeo.supertonic.tts.bi.Phrases.merged(mine, item.optString("v"))); other++; continue }
                 if (name == BI && k == "met" && mine is String) { e.putString(k, com.brahmadeo.supertonic.tts.bi.Hints.merged(mine, item.optString("v"))); other++; continue }
                 if (mine != null) {
                     // a book's place: the later one wins
