@@ -95,7 +95,7 @@ internal fun strange(share: Float): String { val n = Math.round(1 / (1 - share).
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CatalogScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onTest: () -> Unit) {
+internal fun CatalogScreen(onBack: (() -> Unit)?, onOpen: (String) -> Unit, onTest: () -> Unit, onStory: ((com.brahmadeo.supertonic.tts.read.Story) -> Unit)? = null) {
     val c = LocalContext.current; val cs = MaterialTheme.colorScheme; val scope = rememberCoroutineScope(); val focus = LocalFocusManager.current
     // (the year may change while the list is open: at midnight the new books come by themselves)
     val now by produceState(java.time.LocalDateTime.now()) { while (true) { kotlinx.coroutines.delay(60_500L - java.time.LocalTime.now().second * 1000L); value = java.time.LocalDateTime.now() } }
@@ -120,8 +120,8 @@ internal fun CatalogScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onTest:
     fun lookFar() { if (farBusy || ask.isBlank()) return; focus.clearFocus(); farBusy = true; farBad = null; val q = ask
         scope.launch { try { val r = Fetch.search(q); if (q == ask) far = r } catch (e: CancellationException) { throw e } catch (e: Exception) { farBad = Fetch.said(e) } finally { farBusy = false } } }
 
-    Scaffold(topBar = { TopAppBar(title = { Text("Каталог книг") }, navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад") } }) }) { pad ->
-        Column(Modifier.fillMaxSize().padding(pad).imePadding()) {
+    com.brahmadeo.supertonic.tts.ui.art.RoomPage(com.brahmadeo.supertonic.tts.ui.art.TOWER, "Каталог", all?.takeIf { it.isNotEmpty() }?.let { form(it.size, "бесплатная книга", "бесплатные книги", "бесплатных книг") }, onBack, crop = 0.62f) {
+        Column(Modifier.fillMaxSize().imePadding()) {
             OutlinedTextField(ask, { ask = it }, placeholder = { Text("Название или автор", maxLines = 1) }, singleLine = true, leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = { if (ask.isNotEmpty()) IconButton(onClick = { ask = "" }) { Icon(Icons.Default.Clear, contentDescription = "Стереть") } }, shape = RoundedCornerShape(28.dp),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp))
@@ -142,7 +142,7 @@ internal fun CatalogScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onTest:
             else LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
                 if (marked && !(books.isEmpty() && kinds.isEmpty() && stories.isNotEmpty())) item(key = "marked") { Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(if (books.isEmpty()) "Таких книг нет" else "Нашлось: ${form(books.size, "книга", "книги", "книг")}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f)); TextButton(onClick = { kindLine = ""; levelLine = "" }) { Text("Сбросить") } } }
-                if (stories.isNotEmpty() && kinds.isEmpty() && ask.isBlank()) item(key = "stories") { StoryShelf(stories, levels, known) { c.startActivity(com.brahmadeo.supertonic.tts.read.ReadActivity.story(c, it.id)) } }
+                if (stories.isNotEmpty() && kinds.isEmpty() && ask.isBlank()) item(key = "stories") { StoryShelf(stories, levels, known) { if (onStory != null) onStory(it) else c.startActivity(com.brahmadeo.supertonic.tts.read.ReadActivity.story(c, it.id)) } }
                 if (ask.isBlank() && levels == setOf("A2") && books.isNotEmpty() && kinds.isEmpty()) item(key = "few") { Text("Настоящих книг на A2 почти нет: истории выше сделаны как раз для этого уровня. Хочется настоящую, добавьте B1 и включите перевод под абзацем.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
                 if (marked && books.isEmpty() && ask.isBlank()) item(key = "none") { Text(if (kinds.isEmpty() && levels.all { it < "B1" }) "Настоящих книг на этом уровне нет: и в самой простой незнакомо каждое десятое слово. Начните с историй выше, а потом добавьте B1." else if (levels == setOf("A1")) "На A1 таких книг нет. Уберите категорию: на этом уровне есть истории с подсказками." else "Уберите одну из категорий или добавьте соседний уровень.", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) }
                 if (ask.isBlank() && !marked) item {
@@ -204,7 +204,7 @@ internal fun OpeningShelf(books: List<CatBook>, now: java.time.LocalDateTime, on
         Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 16.dp))
         Text(line, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 12.dp))
         androidx.compose.foundation.lazy.LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { items(books, key = { it.path }) { b ->
-            Column(Modifier.width(92.dp).clickable { onBook(b) }) { PaperCover(b.title, b.author, 92.dp)
+            Column(Modifier.width(104.dp).clickable { onBook(b) }) { PaperCover(b.title, b.author, 104.dp, tags = b.tags)
                 Text(b.titleRu.ifEmpty { b.title }, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp))
                 Text(b.authorsRu.firstOrNull() ?: b.author, style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis) } } }
         HorizontalDivider(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp), color = cs.outlineVariant)
@@ -216,7 +216,7 @@ internal fun OpeningShelf(books: List<CatBook>, now: java.time.LocalDateTime, on
 internal fun CatRow(b: CatBook, known: Int, here: Boolean, onClick: () -> Unit) {
     val cs = MaterialTheme.colorScheme; val share = b.share(known); val fit = Fit.of(share)
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.Top) {
-        PaperCover(b.title, b.author, 60.dp)
+        PaperCover(b.title, b.author, 72.dp, tags = b.tags)
         Column(Modifier.weight(1f).padding(start = 16.dp)) {
             Row(verticalAlignment = Alignment.Top) { Text(b.title, style = serif(18, 24, cs.onSurface), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)); if (here) Icon(Icons.Default.CheckCircle, contentDescription = "Уже в библиотеке", tint = cs.primary, modifier = Modifier.padding(start = 8.dp, top = 2.dp).size(20.dp)) }
             if (b.titleRu.isNotEmpty()) Text(b.titleRu, style = MaterialTheme.typography.bodyMedium, color = cs.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -226,22 +226,17 @@ internal fun CatRow(b: CatBook, known: Int, here: Boolean, onClick: () -> Unit) 
     }
 }
 
-/** A cover made of the name alone: quiet cloth, a thin frame. */
+/** A book's own binding, made of its name and its genre: cloth, a stamped figure, the name in metal. */
 @Composable
-internal fun PaperCover(title: String, author: String, width: Dp, modifier: Modifier = Modifier) {
-    val k = width.value / 60f; val tone = remember(title) { Color(Cover.colour(title)) }
-    Box(modifier.size(width, width * 1.5f).clip(RoundedCornerShape(3.dp)).background(tone).padding((3 * k).dp).border(0.7.dp, Color.White.copy(alpha = 0.32f)).padding((4 * k).dp)) {
-        Text(title, style = serif(1, 1, Color.White).let { it.copy(fontSize = it.fontSize * (if (title.length < 14) 9.5f else if (title.length < 34) 8f else 6.6f) * k, lineHeight = it.lineHeight * (if (title.length < 14) 11.5f else if (title.length < 34) 9.8f else 8.2f) * k) }, textAlign = TextAlign.Center, maxLines = 6, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter).padding(top = (3 * k).dp))
-        Text(author.substringAfterLast(' '), style = MaterialTheme.typography.labelSmall.let { it.copy(fontSize = it.fontSize * 0.55f * k, lineHeight = it.lineHeight * 0.55f * k, letterSpacing = it.letterSpacing * 0) }, color = Color.White.copy(alpha = 0.85f), textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Clip, softWrap = false, modifier = Modifier.fillMaxWidth().align(Alignment.BottomCenter))
-    }
-}
+internal fun PaperCover(title: String, author: String, width: Dp, modifier: Modifier = Modifier, tags: Collection<String> = emptyList()) =
+    com.brahmadeo.supertonic.tts.ui.art.ClothCover(title, author.substringAfterLast(' '), modifier.width(width), tags = tags, live = width >= 90.dp)
 
 /** What is told of a book before it is taken: how hard it is, how long, how it is written, what it is about. */
 @Composable
 internal fun BookSheet(b: CatBook, known: Int, onOpen: (String) -> Unit) {
     val c = LocalContext.current; val cs = MaterialTheme.colorScheme; val share = b.share(known); val fit = Fit.of(share)
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 20.dp)) {
-        Row(verticalAlignment = Alignment.Top) { PaperCover(b.title, b.author, 92.dp)
+        Row(verticalAlignment = Alignment.Top) { PaperCover(b.title, b.author, 124.dp, tags = b.tags)
             Column(Modifier.weight(1f).padding(start = 18.dp)) {
                 Text(b.title, style = serif(23, 29, cs.onSurface)); if (b.titleRu.isNotEmpty()) Text(b.titleRu, style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
                 Text(b.author, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp)); if (b.authorRu.isNotEmpty()) Text(b.authorRu, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
@@ -297,11 +292,10 @@ private fun About(text: String, ru: String = "") {
 private fun Take(file: java.io.File, onOpen: (String) -> Unit, bring: suspend ((String) -> Unit) -> java.io.File) {
     val c = LocalContext.current; val cs = MaterialTheme.colorScheme; val scope = rememberCoroutineScope()
     var busy by remember(file) { mutableStateOf(false) }; var stage by remember(file) { mutableStateOf("") }; var bad by remember(file) { mutableStateOf<String?>(null) }; val here = remember(file) { file.isFile }
-    Button(enabled = !busy, onClick = { busy = true; bad = null; stage = if (here) "" else "Соединение"
+    com.brahmadeo.supertonic.tts.read.FireButton(enabled = !busy, onClick = { busy = true; bad = null; stage = if (here) "" else "Соединение"
         scope.launch { try { onOpen(bring { s -> scope.launch { stage = s } }.absolutePath) } catch (e: CancellationException) { throw e } catch (e: Exception) { android.util.Log.w("Catalog", "take: $e"); bad = Fetch.said(e) } finally { busy = false } } },
-        // (what is being done is said on the button itself: it is to be read, not only seen as shut)
-        colors = ButtonDefaults.buttonColors(disabledContainerColor = cs.surfaceContainerHighest, disabledContentColor = cs.onSurface),
-        modifier = Modifier.fillMaxWidth().padding(top = 20.dp).heightIn(min = 54.dp), shape = RoundedCornerShape(16.dp)) { Text(if (busy) stage else if (here) "Читать" else "Скачать и читать", style = MaterialTheme.typography.titleMedium) }
+        // (what is being done is said on the button itself)
+        modifier = Modifier.fillMaxWidth().padding(top = 20.dp)) { Text(if (busy) stage else if (here) "Читать" else "Скачать и читать", style = MaterialTheme.typography.titleMedium) }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
     bad?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = cs.error, modifier = Modifier.padding(top = 10.dp)) }
 }

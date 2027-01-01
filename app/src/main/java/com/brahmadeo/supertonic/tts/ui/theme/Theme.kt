@@ -98,7 +98,12 @@ private val EchoLightColorScheme = lightColorScheme(
     surfaceContainerHigh = EchoContainerHighLight,
     surfaceContainerHighest = EchoContainerHighestLight,
     outline = EchoOutlineLight,
-    outlineVariant = EchoOutlineVariantLight
+    outlineVariant = EchoOutlineVariantLight,
+    error = EchoErrorLight,
+    onError = androidx.compose.ui.graphics.Color.White,
+    errorContainer = EchoErrorContainerLight,
+    onErrorContainer = EchoOnErrorContainerLight,
+    surfaceTint = EchoPrimaryLight
 )
 
 private val EchoDarkColorScheme = darkColorScheme(
@@ -124,7 +129,14 @@ private val EchoDarkColorScheme = darkColorScheme(
     surfaceContainerHigh = EchoContainerHighDark,
     surfaceContainerHighest = EchoContainerHighestDark,
     outline = EchoOutlineDark,
-    outlineVariant = EchoOutlineVariantDark
+    outlineVariant = EchoOutlineVariantDark,
+    onSecondary = androidx.compose.ui.graphics.Color(0xFF2B2520),
+    onTertiary = androidx.compose.ui.graphics.Color(0xFF06301F),
+    error = EchoErrorDark,
+    onError = androidx.compose.ui.graphics.Color(0xFF3E0A05),
+    errorContainer = EchoErrorContainerDark,
+    onErrorContainer = EchoOnErrorContainerDark,
+    surfaceTint = EchoPrimaryDark
 )
 
 private val DarkColorScheme = darkColorScheme(

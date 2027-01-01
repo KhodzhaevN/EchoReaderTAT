@@ -8,9 +8,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -20,7 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.Icon
@@ -36,37 +35,31 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.brahmadeo.supertonic.tts.read.serif
+import com.brahmadeo.supertonic.tts.read.FireButton
+import com.brahmadeo.supertonic.tts.ui.art.LivingHall
 
-/** EchoReaderTAT: the first screen of all: three ways to begin reading, none of them waits for a voice. */
+/** EchoReaderTAT: the first screen of all: the library itself, its torch is lit before one's eyes; three ways to begin, none of them waits for a voice. */
 @Composable
 fun WelcomeScreen(onStories: () -> Unit, onCatalog: () -> Unit, onFile: () -> Unit, onVoice: () -> Unit) {
-    val cs = MaterialTheme.colorScheme
-    Surface(Modifier.fillMaxSize()) {
-        Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
-                Text("Читайте по‑английски", style = serif(33, 40, cs.onSurface), modifier = Modifier.padding(top = 36.dp).semantics { heading() })
-                Text("Книги под ваш запас слов. Перевод слова и фразы под пальцем. Живые голоса, которые читают без интернета.", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp, bottom = 26.dp))
-                Way(Icons.Default.AutoStories, "Начать с коротких историй", "Адаптированные серии по три минуты, от уровня A1", strong = true, onStories)
-                Way(Icons.AutoMirrored.Filled.MenuBook, "Выбрать книгу в каталоге", "Больше 1300 бесплатных книг. У каждой видно, сколько слов вы знаете", strong = false, onCatalog)
-                Way(Icons.Default.FolderOpen, "Открыть свою книгу", "EPUB, FB2, PDF, TXT или субтитры SRT", strong = false, onFile)
-                Row(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 24.dp), verticalAlignment = Alignment.CenterVertically) {
+    val cs = MaterialTheme.colorScheme; val conf = androidx.compose.ui.platform.LocalConfiguration.current; val scroll = rememberScrollState()
+    Surface(Modifier.fillMaxSize(), color = cs.background) {
+        Column(Modifier.verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.fillMaxWidth().height(minOf(conf.screenWidthDp / 0.84f, maxOf(280f, conf.screenHeightDp * 0.58f)).dp)) {
+                LivingHall(true, cs.background, Modifier.fillMaxSize(), scroll = { scroll.value.toFloat() })
+                Column(Modifier.align(Alignment.BottomStart).padding(horizontal = 22.dp)) {
+                    Text("Читайте по-английски", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold), color = cs.onBackground, modifier = Modifier.semantics { heading() })
+                    Text("Книги под ваш запас слов, перевод под пальцем и голоса, которым не нужен интернет.", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp)) } }
+            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(horizontal = 20.dp).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                FireButton(onStories, Modifier.fillMaxWidth().padding(top = 22.dp)) { Column(horizontalAlignment = Alignment.CenterHorizontally) { Text("Начать с коротких историй", style = MaterialTheme.typography.titleMedium); Text("Серии по три минуты, от уровня A1", style = MaterialTheme.typography.bodyMedium) } }
+                Plaque("compass", "Выбрать книгу в каталоге", Modifier.fillMaxWidth(), onCatalog)
+                Plaque("papers", "Открыть свою книгу", Modifier.fillMaxWidth(), onFile)
+                Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, tint = cs.onSurfaceVariant)
                     Text("Голос для чтения вслух скачивается отдельно, один раз. Можно потом.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.weight(1f).padding(start = 14.dp))
                     TextButton(onClick = onVoice) { Text("Выбрать") }
                 }
             }
         }
-    }
-}
-
-/** A way in: a sign, what it is, what is there. The first of them is the one to take when in doubt. */
-@Composable
-private fun Way(icon: ImageVector, title: String, line: String, strong: Boolean, onClick: () -> Unit) {
-    val cs = MaterialTheme.colorScheme; val ink = if (strong) cs.onPrimary else cs.onSurface
-    Row(Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(24.dp)).background(if (strong) cs.primary else cs.surfaceContainerHigh).clickable(onClick = onClick).heightIn(min = 92.dp).padding(horizontal = 18.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(48.dp).background(if (strong) cs.onPrimary.copy(alpha = 0.16f) else cs.surface, CircleShape), contentAlignment = Alignment.Center) { Icon(icon, contentDescription = null, tint = if (strong) cs.onPrimary else cs.primary) }
-        Column(Modifier.padding(start = 16.dp).weight(1f)) { Text(title, style = MaterialTheme.typography.titleMedium, color = ink); Text(line, style = MaterialTheme.typography.bodyMedium, color = if (strong) ink.copy(alpha = 0.9f) else cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp)) }
     }
 }
 

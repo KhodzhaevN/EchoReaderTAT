@@ -1,17 +1,11 @@
 package com.brahmadeo.supertonic.tts.read
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,8 +15,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,34 +23,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.brahmadeo.supertonic.tts.R
-import com.brahmadeo.supertonic.tts.ui.MedalArt
-import com.brahmadeo.supertonic.tts.utils.Achievements
 
 /** EchoReaderTAT, «Читать»: the dungeon is dark in any theme, and its only light is the torch. */
 internal object Night {
-    val stone = Color(0xFF1C1815); val wall = Color(0xFF2A2420); val edge = Color(0xFF3D342D)
-    val text = Color(0xFFF3EBDD); val muted = Color(0xFFB6A999); val dim = Color(0xFF7D7267)
+    val stone = Color(0xFF131012); val wall = Color(0xFF231E1E); val edge = Color(0xFF3A3230)
+    val text = Color(0xFFF4EADA); val muted = Color(0xFFB9AD9F); val dim = Color(0xFF80756B)
     val flame = Color(0xFFF0A63A); val ember = Color(0xFFD9662B); val ink = Color(0xFF2A1804)
 }
 
@@ -77,57 +65,27 @@ internal fun LightBars() {
         ctl?.isAppearanceLightStatusBars = false; ctl?.isAppearanceLightNavigationBars = false }
 }
 
-/** The stories are set in a book face. */
-internal val Serif = FontFamily(Font(R.font.pt_serif))
-internal fun serif(size: Int, line: Int, color: Color = Color.Unspecified) = TextStyle(fontFamily = Serif, fontSize = size.sp, lineHeight = line.sp, color = color)
+/** What is said by the books themselves is set in the book face. (Its letters are smaller in their size than others: a little is added.) */
+internal fun serif(size: Int, line: Int, color: Color = Color.Unspecified) = TextStyle(fontFamily = com.brahmadeo.supertonic.tts.ui.theme.BookFace, fontSize = (size * 1.09f).sp, lineHeight = (line * 1.03f).sp, color = color, fontFeatureSettings = "lnum")
 
 /** A picture of the medals' set, one colour. */
 @Composable
 internal fun Glyph(name: String, size: Dp, color: Color, modifier: Modifier = Modifier) {
     val c = LocalContext.current
-    val path = remember(name) { Achievements.prepare(c); MedalArt.icon(name).asComposePath() }
+    val path = remember(name) { com.brahmadeo.supertonic.tts.ui.art.Glyphs.path(c, name) }
     Canvas(modifier.size(size)) { scale(this.size.width / 512f, this.size.width / 512f, Offset.Zero) { drawPath(path, color) } }
 }
 
-/** The torch: three tongues of fire that breathe. [lit] false — an ember under the ash. */
+/** The torch by itself: see [com.brahmadeo.supertonic.tts.ui.art.Torch]. */
 @Composable
-internal fun Torch(size: Dp, lit: Boolean, modifier: Modifier = Modifier) {
-    val t = rememberInfiniteTransition(label = "torch")
-    val a by t.animateFloat(0f, 1f, infiniteRepeatable(tween(1300, easing = LinearEasing), RepeatMode.Reverse), label = "torchA")
-    val b by t.animateFloat(0f, 1f, infiniteRepeatable(tween(870, easing = LinearEasing), RepeatMode.Reverse), label = "torchB")
-    Canvas(modifier.size(size).semantics { contentDescription = if (lit) "Факел горит" else "Факел не горит" }) {
-        val w = this.size.width; val h = this.size.height
-        // the handle
-        drawRoundRect(Color(0xFF6B4A2C), Offset(w * 0.44f, h * 0.62f), Size(w * 0.12f, h * 0.36f), androidx.compose.ui.geometry.CornerRadius(w * 0.04f))
-        drawRoundRect(Color(0xFF8A6238), Offset(w * 0.36f, h * 0.58f), Size(w * 0.28f, h * 0.10f), androidx.compose.ui.geometry.CornerRadius(w * 0.03f))
-        // out: the cloth is black, a thread of smoke goes up, an ember still breathes
-        if (!lit) {
-            drawOval(Color(0xFF3A3029), Offset(w * 0.37f, h * 0.36f), Size(w * 0.26f, h * 0.24f))
-            drawCircle(Night.ember.copy(alpha = 0.45f + 0.4f * a), w * 0.045f, Offset(w * 0.46f, h * 0.50f)); drawCircle(Night.ember.copy(alpha = 0.75f - 0.4f * a), w * 0.03f, Offset(w * 0.55f, h * 0.45f))
-            drawPath(Path().apply { moveTo(w * 0.5f, h * 0.36f); cubicTo(w * (0.38f + 0.04f * b), h * 0.27f, w * (0.62f - 0.04f * b), h * 0.17f, w * (0.48f + 0.05f * a), h * 0.04f) }, Color(0xFFB6A999).copy(alpha = 0.35f), style = androidx.compose.ui.graphics.drawscope.Stroke(w * 0.035f, cap = androidx.compose.ui.graphics.StrokeCap.Round))
-            return@Canvas
-        }
-        drawCircle(Brush.radialGradient(listOf(Night.flame.copy(alpha = 0.30f + 0.10f * b), Color.Transparent), Offset(w * 0.5f, h * 0.36f), w * 0.5f), w * 0.5f, Offset(w * 0.5f, h * 0.36f))
-        fun tongue(k: Float, lean: Float, tall: Float, color: Color) {
-            val base = h * 0.60f; val top = base - h * 0.52f * tall; val r = w * 0.20f * k; val x = w * 0.5f
-            drawPath(Path().apply {
-                moveTo(x, base)
-                cubicTo(x - r * 1.6f, base - h * 0.04f, x - r * 1.25f, base - h * 0.26f * tall, x + lean * w, top)
-                cubicTo(x + r * 0.35f + lean * w * 0.4f, base - h * 0.30f * tall, x + r * 1.7f, base - h * 0.16f * tall, x, base); close()
-            }, color)
-        }
-        tongue(1.15f, (a - 0.5f) * 0.10f, 0.94f + 0.10f * b, Night.ember)
-        tongue(0.82f, (b - 0.5f) * 0.09f, 0.72f + 0.08f * a, Night.flame)
-        tongue(0.45f, (a - b) * 0.05f, 0.42f + 0.07f * b, Color(0xFFFFE6A8))
-    }
-}
+internal fun Torch(size: Dp, lit: Boolean, modifier: Modifier = Modifier) = com.brahmadeo.supertonic.tts.ui.art.Torch(size, lit, modifier)
 
 /** The floor as it is seen from the side: ten arches, the ones passed are lit; a chest in the fifth, the guard behind the tenth. */
 @Composable
 internal fun FloorMap(q: Quest, modifier: Modifier = Modifier) {
     val inFloor = if (q.guardWaits) Quest.FLOOR else q.rooms % Quest.FLOOR
     val floor = LootCatalog.floor(if (q.guardWaits) q.floor - 1 else q.floor); val c = LocalContext.current
-    val chest = remember { Achievements.prepare(c); MedalArt.icon("locked-chest").asComposePath() }; val guard = remember(floor.icon) { MedalArt.icon(floor.icon).asComposePath() }
+    val chest = remember { com.brahmadeo.supertonic.tts.ui.art.Glyphs.path(c, "locked-chest") }; val guard = remember(floor.icon) { com.brahmadeo.supertonic.tts.ui.art.Glyphs.path(c, floor.icon) }
     Canvas(modifier.fillMaxWidth().aspectRatio(8.2f).semantics { contentDescription = "Пройдено комнат на этаже: $inFloor из 10" }) {
         val n = Quest.FLOOR; val gap = size.width * 0.012f; val w = (size.width - gap * (n - 1)) / n; val h = size.height
         for (i in 0 until n) {
@@ -141,37 +99,32 @@ internal fun FloorMap(q: Quest, modifier: Modifier = Modifier) {
     }
 }
 
-/** A story's cover: its colour, its sign, its name. A [small] one has the sign alone: the name stands beside it. */
+/** A story's cover: cloth of its colour, its sign and name in metal. A [small] one has the sign alone: the name stands beside it. */
 @Composable
-internal fun StoryCover(s: Story, modifier: Modifier = Modifier, share: Float = 0f, small: Boolean = false) {
-    val color = Color(s.color)
-    Box(modifier.aspectRatio(0.68f).clip(RoundedCornerShape(topStart = 3.dp, bottomStart = 3.dp, topEnd = 8.dp, bottomEnd = 8.dp))
-        .background(Brush.verticalGradient(listOf(color, Color(color.red * 0.55f, color.green * 0.55f, color.blue * 0.55f))))) {
-        Canvas(Modifier.fillMaxSize()) { drawRect(Brush.horizontalGradient(listOf(Color.Black.copy(alpha = 0.28f), Color.White.copy(alpha = 0.07f), Color.Transparent), 0f, size.width * 0.13f)) }
-        if (small) Glyph(s.icon, 38.dp, Color.White.copy(alpha = 0.92f), Modifier.align(Alignment.Center))
-        else Glyph(s.icon, 58.dp, Color.White.copy(alpha = 0.9f), Modifier.align(Alignment.TopCenter).graphicsLayer { translationY = size.height * 0.42f })
-        if (!small) Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(s.title, style = serif(13, 16, Color.White), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
-        }
-        if (share > 0f) Canvas(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(0.dp).aspectRatio(30f)) { drawRect(Color.Black.copy(alpha = 0.35f)); drawRect(Night.flame, size = Size(size.width * share.coerceAtMost(1f), size.height)) }
-    }
-}
+internal fun StoryCover(s: Story, modifier: Modifier = Modifier, share: Float = 0f, small: Boolean = false) =
+    com.brahmadeo.supertonic.tts.ui.art.ClothCover(s.title, "", modifier, remember(s.id) { com.brahmadeo.supertonic.tts.ui.art.Binding.story(s.id, (0xFF000000 or (s.color.toLong() and 0xFFFFFF)).toInt(), s.icon) }, words = !small, live = !small, share = share)
 
-/** The main button of the dungeon: the colour of fire. */
+/** The main button: an ingot of fire, lit from above; a slow gleam goes over it, and under a finger it sinks and glows. */
 @Composable
-internal fun FireButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) =
-    Button(onClick, modifier.heightIn(min = 54.dp), enabled = enabled, shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = Night.flame, contentColor = Night.ink, disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest, disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant),
-        contentPadding = PaddingValues(horizontal = 22.dp, vertical = 12.dp), content = content)
-
-/** A row that leads somewhere: a sign, a name, what is there. */
-@Composable
-internal fun Way(icon: String, title: String, line: String, onClick: () -> Unit, tint: Color = MaterialTheme.colorScheme.primary) {
-    androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Glyph(icon, 30.dp, tint)
-        Column(Modifier.padding(start = 18.dp).weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+internal fun FireButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) {
+    val cs = MaterialTheme.colorScheme; val src = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }; val down by src.collectIsPressedAsState()
+    val k by androidx.compose.animation.core.animateFloatAsState(if (down) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.55f, stiffness = 600f), label = "press"); val live = com.brahmadeo.supertonic.tts.ui.art.rememberLive(); val t by com.brahmadeo.supertonic.tts.ui.art.rememberClock(live && enabled, 24)
+    val dark = cs.surface.luminance() < 0.5f
+    androidx.compose.foundation.layout.Row(modifier.graphicsLayer { scaleX = 1f - 0.025f * k; scaleY = 1f - 0.035f * k }
+        .drawBehind {
+            val r = androidx.compose.ui.geometry.CornerRadius(15.dp.toPx())
+            if (!enabled) { drawRoundRect(cs.surfaceContainerHighest, cornerRadius = r); return@drawBehind }
+            // its light on what is under it: one soft oval
+            val gy = (size.height * 1.9f) / (size.width * 1.12f); scale(1f, gy, Offset(size.width / 2, size.height * 0.60f)) { val gr = size.width * 0.56f; val o = Offset(size.width / 2, size.height * 0.60f)
+                drawCircle(Brush.radialGradient(0f to Night.ember.copy(alpha = (if (dark) 0.50f else 0.34f) * (1f + 0.5f * k)), 0.72f to Night.ember.copy(alpha = (if (dark) 0.22f else 0.13f) * (1f + 0.5f * k)), 1f to Color.Transparent, center = o, radius = gr), gr, o) }
+            drawRoundRect(Brush.verticalGradient(0f to Color(0xFFFFC76A), 0.45f to Color(0xFFF4A63A), 1f to Color(0xFFD97C20)), cornerRadius = r)
+            // the gleam, once in seven seconds
+            val x = ((t % 7f) / 1.6f - 0.3f) * size.width; if (x < size.width * 1.4f) drawRoundRect(Brush.linearGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.34f), Color.Transparent), Offset(x - size.width * 0.16f, 0f), Offset(x + size.width * 0.16f, size.height)), cornerRadius = r)
+            if (k > 0.01f) drawRoundRect(Brush.radialGradient(listOf(Color(0xFFFFF0C8).copy(alpha = 0.55f * k), Color.Transparent), Offset(size.width / 2, size.height / 2), size.width * 0.6f), cornerRadius = r)
+            drawRoundRect(Brush.verticalGradient(0f to Color.White.copy(alpha = 0.55f), 0.12f to Color.White.copy(alpha = 0.10f), 0.5f to Color.Transparent), Offset(1.dp.toPx(), 1.dp.toPx()), Size(size.width - 2.dp.toPx(), size.height - 2.dp.toPx()), androidx.compose.ui.geometry.CornerRadius(14.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+        }.clickable(src, null, enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 22.dp, vertical = 12.dp),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides if (enabled) Night.ink else cs.onSurfaceVariant) { content() }
     }
 }
 
@@ -180,7 +133,7 @@ internal fun Heading(text: String, modifier: Modifier = Modifier) = Text(text, s
 
 /** The colour of how a text fits. */
 @Composable
-internal fun fitColor(f: Fit): Color = when (f) { Fit.EASY, Fit.RIGHT -> MaterialTheme.colorScheme.primary; Fit.HARD -> MaterialTheme.colorScheme.tertiary; Fit.EARLY -> MaterialTheme.colorScheme.onSurfaceVariant }
+internal fun fitColor(f: Fit): Color { val cs = MaterialTheme.colorScheme; val dark = cs.surface.luminance() < 0.5f; return when (f) { Fit.EASY, Fit.RIGHT -> if (dark) cs.tertiary else cs.primary; Fit.HARD -> if (dark) cs.primary else cs.tertiary; Fit.EARLY -> cs.onSurfaceVariant } }
 /** An adapted story explains its hard words itself, so it is never «too early»: only slower. */
 internal fun fitWord(s: Story?, share: Float) = if (s != null && !s.whole && Fit.of(share) >= Fit.HARD) "с подсказками" else Fit.of(share).label
 internal fun fitLine(share: Float, s: Story? = null) = "${fitWord(s, share)}, знакомо ${Math.round(share * 100)} %"

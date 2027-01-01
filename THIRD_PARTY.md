@@ -17,6 +17,9 @@
   тексты лицензий приложены к выпуску. Словарь «ё» — RUAccent (MIT).
 - eSpeak NG 1.52.0 (GPL-3.0) — libespeak-ng.so, собирается из исходников при сборке APK
   (tools/vanya/build-espeak-android.sh); его русские данные скачиваются вместе с голосом «Малёк Ванёк».
+- Шрифты Alegreya и Alegreya Sans (Huerta Tipográfica, SIL Open Font License 1.1) — app/src/main/res/font: заголовки, страницы книг и весь
+  интерфейс. Оставлены нужные буквы, выровнена высота строки (tools/art/fonts.py); тексты лицензий — app/src/main/assets/licenses/Alegreya-OFL.txt
+  и AlegreyaSans-OFL.txt.
 - Шрифты PT Serif и PT Sans (ParaType, SIL Open Font License 1.1) — app/src/main/res/font, настройка
   «Встроенный шрифт» в «Аа»; текст лицензии — app/src/main/assets/licenses/PT-OFL.txt.
 - Таблица форм слов для словарей без интернета (app/src/main/assets/dict/lemmas.bin, делает tools/gen_lemmas.py) — из словаря
@@ -39,3 +42,5 @@
 - Словарь (app/src/main/assets/read/dict.txt) — из английского Викисловаря (en.wiktionary.org, CC BY-SA 3.0) через open-dsl-dict/wiktionary-dict, с отбором, порядком значений
   и ручными правками (tools/make_dict.py, tools/dict_fix.txt). Сам файл — CC BY-SA 3.0.
 - Список частых английских слов (app/src/main/assets/ach/common_en.txt) — отобран из wordfreq (CC BY-SA 4.0); сам список — CC BY-SA 4.0.
+- Картинки комнат, двери, сундука, медалей и ткани (app/src/main/assets/art) — свои: нарисованы в Blender сценариями из tools/art. Фигуры на
+  медалях и обложках — те же контуры game-icons.net.

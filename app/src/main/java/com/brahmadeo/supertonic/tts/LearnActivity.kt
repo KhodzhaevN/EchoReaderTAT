@@ -51,6 +51,10 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.layout.aspectRatio
+import com.brahmadeo.supertonic.tts.ui.art.around
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -197,22 +201,13 @@ internal object Cards {
 
 // ============================================================== the screen
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LearnScreen(startTab: Int = 0, onBack: () -> Unit) {
+internal fun LearnScreen(startTab: Int = 0, onBack: (() -> Unit)?) {
     // (the numbers of the tabs are known outside: 0 cards, 1 progress, 2 collection; the words came later and are 3)
-    var tab by remember { mutableIntStateOf(startTab.coerceIn(0, 3)) }; val row = listOf(0, 3, 1, 2)
-    Scaffold(topBar = {
-        Column {
-            TopAppBar(
-                title = { Text("Учёба") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад") }
-                }
-            )
-            TabRow(selectedTabIndex = row.indexOf(tab)) { for (n in row) Tab(selected = tab == n, onClick = { tab = n }, text = { Text(when (n) { 0 -> "Карточки"; 1 -> "Прогресс"; 2 -> "Коллекция"; else -> "Слова" }, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Visible, style = MaterialTheme.typography.titleSmall.copy(letterSpacing = androidx.compose.ui.unit.TextUnit(0f, androidx.compose.ui.unit.TextUnitType.Sp))) }) }
-        }
-    }) { pad ->
+    var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(startTab.coerceIn(0, 3)) }; val row = listOf(0, 3, 1, 2); val c = LocalContext.current
+    val wait by androidx.compose.runtime.produceState<Int?>(null, tab) { value = withContext(Dispatchers.IO) { Cards.today(c).size } }
+    com.brahmadeo.supertonic.tts.ui.art.RoomPage(com.brahmadeo.supertonic.tts.ui.art.DESK, "Учёба", wait?.let { if (it == 0) "Повторять сегодня нечего" else "Сегодня ждут " + com.brahmadeo.supertonic.tts.read.form(it, "карточка", "карточки", "карточек") }?.replace("ждут 1 ", "ждёт 1 "), onBack, tall = 196.dp, crop = 0.80f,
+        below = { com.brahmadeo.supertonic.tts.ui.art.FireTabs(row.map { when (it) { 0 -> "Карточки"; 1 -> "Прогресс"; 2 -> "Коллекция"; else -> "Слова" } }, row.indexOf(tab), { tab = row[it] }) }) {
         // tabs change by a short fade and a slight shift (transform + opacity)
         AnimatedContent(
             targetState = tab,
@@ -223,7 +218,7 @@ private fun LearnScreen(startTab: Int = 0, onBack: () -> Unit) {
                     fadeOut(tween(Motion.SHORT))
             },
             label = "learnTab",
-            modifier = Modifier.padding(pad).fillMaxSize()
+            modifier = Modifier.fillMaxSize()
         ) { t ->
             when (t) { 0 -> CardsPane(); 1 -> ProgressPane(); 3 -> com.brahmadeo.supertonic.tts.ui.WordsPane(); else -> com.brahmadeo.supertonic.tts.ui.CollectionPane(coverage = { CoverageBlock(it) }, loading = { Pulse() }) }
         }
@@ -265,19 +260,12 @@ private fun CardsPane() {
         else -> {
             val card = q.first()
             Column(Modifier.fillMaxSize().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                // how far: a thin line that grows (scaleX — not a new width)
-                val share by animateFloatAsState(
-                    if (total == 0) 0f else done.toFloat() / total, tween(Motion.MEDIUM, easing = Motion.EaseOut), label = "cardsShare")
-                Box(Modifier.fillMaxWidth().height(4.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(2.dp))) {
-                    Box(Modifier.fillMaxSize()
-                        .graphicsLayer { scaleX = share; transformOrigin = TransformOrigin(0f, 0.5f) }
-                        .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp)))
-                }
-                Text("$done из $total", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp, bottom = 16.dp))
+                // how far: the thread burns down card by card
+                val share by animateFloatAsState(if (total == 0) 0f else done.toFloat() / total, tween(500, easing = Motion.EaseOut), label = "cardsShare")
+                Row(Modifier.fillMaxWidth().padding(bottom = 18.dp), verticalAlignment = Alignment.CenterVertically) { com.brahmadeo.supertonic.tts.ui.BurntLine(share, Modifier.weight(1f)); Text("$done из $total", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp)) }
 
                 FlipCard(
-                    card = card,
+                    card = card, left = q.size,
                     speak = tts?.let { e -> { s: String -> e.speak(s, TextToSpeech.QUEUE_FLUSH, null, "w"); Unit } },
                     onGrade = { ok ->
                         scope.launch(Dispatchers.IO) {
@@ -297,7 +285,7 @@ private fun CardsPane() {
 }
 
 @Composable
-private fun FlipCard(card: Cards.Card, speak: ((String) -> Unit)?, onGrade: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+private fun FlipCard(card: Cards.Card, left: Int, speak: ((String) -> Unit)?, onGrade: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     val c = LocalContext.current
     val scope = rememberCoroutineScope()
     var flipped by remember(card.key) { mutableStateOf(false) }
@@ -312,159 +300,139 @@ private fun FlipCard(card: Cards.Card, speak: ((String) -> Unit)?, onGrade: (Boo
             }
         }
     }
-    val rot by animateFloatAsState(if (flipped) 180f else 0f, tween(420, easing = Motion.EaseOut), label = "flip")
-    // the card's way out (a swipe or a button) and in: transform and opacity only
-    val dx = remember(card.key) { Animatable(0f) }
-    val enter = remember(card.key) { Animatable(0f) }
-    LaunchedEffect(card.key) { enter.animateTo(1f, tween(Motion.MEDIUM + 60, easing = Motion.EaseOut)) }
+    val rot by animateFloatAsState(if (flipped) 180f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.66f, stiffness = 150f), label = "flip")
+    // the card's way out (a throw or a button) and in: transform and opacity only
+    val dx = remember(card.key) { Animatable(0f) }; val struck = remember(card.key) { Animatable(0f) }; val enter = remember(card.key) { Animatable(0f) }; val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f; val desk = MaterialTheme.colorScheme.background; val far = with(androidx.compose.ui.platform.LocalDensity.current) { 520.dp.toPx() }; val mark = with(androidx.compose.ui.platform.LocalDensity.current) { 110.dp.toPx() }
+    LaunchedEffect(card.key) { enter.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 260f)) }
 
-    fun leave(ok: Boolean) {
+    fun leave(ok: Boolean, speed: Float = 0f) {
         scope.launch {
-            dx.animateTo(if (ok) 1400f else -1400f, tween(Motion.MEDIUM, easing = Motion.EaseOut))
+            // the stamp comes down, then the card goes
+            if (abs(dx.value) < mark) { struck.animateTo(if (ok) 1f else -1f, tween(130)); haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); delay(150) }
+            dx.animateTo(if (ok) far else -far, tween(300, easing = androidx.compose.animation.core.FastOutLinearInEasing), speed)
             onGrade(ok)
         }
     }
 
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
-            Modifier.weight(1f).fillMaxWidth()
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            // the cards still waiting lie under this one
+            for (i in minOf(left - 1, 3) downTo 1) com.brahmadeo.supertonic.tts.ui.art.PaperCard(Modifier.fillMaxSize().padding(horizontal = 4.dp).graphicsLayer { rotationZ = floatArrayOf(0f, -1.7f, 1.5f, -0.7f)[i]; translationY = i * 4.dp.toPx() }, dark, deep = (if (dark) 0.14f else 0.05f) * i, hole = desk)
+            Box(Modifier.fillMaxSize().padding(horizontal = 4.dp)
                 .graphicsLayer {
-                    translationX = dx.value
-                    rotationZ = dx.value / 60f
-                    alpha = enter.value * (1f - (abs(dx.value) / 1400f).coerceIn(0f, 1f))
-                    val s = 0.92f + 0.08f * enter.value
-                    scaleX = s; scaleY = s
+                    val k = enter.value; val q = dx.value / far
+                    translationX = dx.value; translationY = -abs(dx.value) * 0.07f + (1f - k) * 4.dp.toPx(); transformOrigin = TransformOrigin(0.5f, 1.25f); rotationZ = q * 24f - (1f - k) * 1.7f
+                    alpha = (k * 3f).coerceIn(0f, 1f) * (1f - ((abs(q) - 0.75f) / 0.25f).coerceIn(0f, 1f))
                 }
                 .pointerInput(card.key, flipped) {
                     if (!flipped) return@pointerInput
-                    detectHorizontalDragGestures(
-                        onDragEnd = {
-                            if (abs(dx.value) > size.width * 0.28f) leave(dx.value > 0)
-                            else scope.launch { dx.animateTo(0f, tween(Motion.MEDIUM, easing = Motion.EaseOut)) }
+                    val v = androidx.compose.ui.input.pointer.util.VelocityTracker()
+                    detectHorizontalDragGestures(onDragStart = { v.resetTracking() },
+                        onDragEnd = { val speed = v.calculateVelocity().x
+                            if (abs(dx.value) > size.width * 0.28f || abs(speed) > 1600f && speed * dx.value > 0) leave(dx.value > 0, speed)
+                            else scope.launch { dx.animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.55f, stiffness = 300f), speed) }
                         },
-                        onHorizontalDrag = { ch, d -> ch.consume(); scope.launch { dx.snapTo(dx.value + d) } }
+                        onHorizontalDrag = { ch, d -> v.addPosition(ch.uptimeMillis, ch.position); ch.consume(); scope.launch { dx.snapTo(dx.value + d) } }
                     )
                 }
-        ) {
-            Card(
-                modifier = Modifier.fillMaxSize()
-                    .graphicsLayer { rotationY = rot; cameraDistance = 14f * density }
-                    .clickable { flipped = !flipped },
-                shape = MaterialTheme.shapes.extraLarge,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
-            ) {
+                // (it is lifted off the pile while it turns)
+                .graphicsLayer { val lift = kotlin.math.sin(Math.toRadians(rot.toDouble().coerceIn(0.0, 180.0))).toFloat(); scaleX = 1f + 0.05f * lift; scaleY = 1f + 0.05f * lift; rotationY = rot; cameraDistance = 16f * density }
+                .clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) { flipped = !flipped; haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove) }) {
                 // the back is drawn turned over, so it reads the right way after the turn
-                Box(Modifier.fillMaxSize().graphicsLayer { if (rot > 90f) rotationY = 180f }.padding(24.dp),
-                    contentAlignment = Alignment.Center) {
+                com.brahmadeo.supertonic.tts.ui.art.PaperCard(Modifier.fillMaxSize().graphicsLayer { if (rot > 90f) rotationY = 180f }, dark, hole = desk) {
                     if (rot <= 90f) CardFront(card, speak) else CardBack(card, back)
+                    // what it will be stamped with, by the way it is pulled
+                    val said = { ok: Boolean -> val s = (if (ok) dx.value else -dx.value) / mark; maxOf(s, if (ok) struck.value else -struck.value) }
+                    com.brahmadeo.supertonic.tts.ui.art.Stamp("Помню", Color(0xFF1C7A4C), -13f, Modifier.align(Alignment.BottomStart).padding(start = 18.dp, bottom = 52.dp)) { said(true) }
+                    com.brahmadeo.supertonic.tts.ui.art.Stamp("Ещё раз", Color(0xFFB23A2C), 12f, Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 52.dp)) { said(false) }
                 }
             }
-            // what the colour of a swipe means: green right, red left
-            val hint = (dx.value / 400f).coerceIn(-1f, 1f)
-            if (hint != 0f) Box(Modifier.fillMaxSize()
-                .graphicsLayer { alpha = abs(hint) * 0.18f }
-                .background(if (hint > 0) Color(0xFF2E7D32) else Color(0xFFC62828), MaterialTheme.shapes.extraLarge))
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
         val buttonsAlpha by animateFloatAsState(if (flipped) 1f else 0f, tween(Motion.MEDIUM, easing = Motion.EaseOut), label = "btns")
-        Row(Modifier.fillMaxWidth().graphicsLayer { alpha = buttonsAlpha; translationY = (1f - buttonsAlpha) * 24f },
-            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            FilledTonalButton(onClick = { if (flipped) leave(false) }, enabled = flipped, modifier = Modifier.weight(1f).height(52.dp)) {
-                Text("Не помню")
-            }
-            Button(onClick = { if (flipped) leave(true) }, enabled = flipped, modifier = Modifier.weight(1f).height(52.dp)) {
-                Text("Помню")
-            }
+        Row(Modifier.fillMaxWidth().graphicsLayer { alpha = buttonsAlpha; translationY = (1f - buttonsAlpha) * 24f }, horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            com.brahmadeo.supertonic.tts.ui.Plaque(null, "Не помню", Modifier.weight(1f).height(56.dp)) { if (flipped) leave(false) }
+            com.brahmadeo.supertonic.tts.read.FireButton({ if (flipped) leave(true) }, Modifier.weight(1f)) { Text("Помню", style = MaterialTheme.typography.titleMedium) }
         }
-        Text(if (flipped) "или смахните: вправо — помню, влево — нет" else "коснитесь карточки, чтобы перевернуть",
+        Text(if (flipped) "или смахните: вправо помню, влево нет" else "Коснитесь карточки, чтобы перевернуть",
             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 10.dp))
     }
 }
 
+/** What stands over the red line of a card: on the left what it is, on the right how well it is known. */
 @Composable
-private fun CardFront(card: Cards.Card, speak: ((String) -> Unit)?) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(card.front, style = if (card.isWord) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall,
-            textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold)
-        if (speak != null) IconButton(onClick = { speak(card.front) }, modifier = Modifier.padding(top = 8.dp)) {
-            Icon(Icons.Default.VolumeUp, contentDescription = "Произнести", tint = MaterialTheme.colorScheme.primary)
-        }
-        if (card.box > 0) Text("уровень ${card.box}", style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+private fun androidx.compose.foundation.layout.BoxScope.CardHead(left: String, right: String) { val p = com.brahmadeo.supertonic.tts.ui.art.Paper
+    Row(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(60.dp).padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(left, style = com.brahmadeo.supertonic.tts.read.serif(17, 22, p.FADED), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f)); Text(right, style = MaterialTheme.typography.labelLarge, color = p.FADED) } }
+
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.CardFront(card: Cards.Card, speak: ((String) -> Unit)?) { val p = com.brahmadeo.supertonic.tts.ui.art.Paper
+    CardHead(if (card.isWord) "Слово" else "Фраза", if (card.box > 0) "уровень ${card.box}" else "новая")
+    Column(Modifier.align(Alignment.Center).padding(horizontal = 24.dp, vertical = 66.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(card.front, style = (if (card.isWord) MaterialTheme.typography.displayMedium else MaterialTheme.typography.headlineMedium), color = p.INK, textAlign = TextAlign.Center)
+        if (speak != null) IconButton(onClick = { speak(card.front) }, modifier = Modifier.padding(top = 10.dp)) { Icon(Icons.Default.VolumeUp, contentDescription = "Произнести", tint = Color(0xFF8A5A1E), modifier = Modifier.size(28.dp)) }
     }
 }
 
 @Composable
-private fun CardBack(card: Cards.Card, back: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.verticalScroll(rememberScrollState())) {
-        Text(card.front, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center)
-        Spacer(Modifier.height(12.dp))
+private fun androidx.compose.foundation.layout.BoxScope.CardBack(card: Cards.Card, back: String) { val p = com.brahmadeo.supertonic.tts.ui.art.Paper; val green = Color(0xFF1B5E4B)
+    CardHead(card.front, if (card.box > 0) "уровень ${card.box}" else "новая")
+    Column(Modifier.align(Alignment.Center).padding(horizontal = 24.dp).padding(top = 66.dp, bottom = 40.dp).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
         if (back.isBlank()) Pulse()
-        else Text(back, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center)
+        else Text(back, style = MaterialTheme.typography.headlineLarge, color = green, textAlign = TextAlign.Center)
         if (card.example.isNotBlank() && !card.example.equals(card.front, ignoreCase = true)) {
             Spacer(Modifier.height(20.dp))
             // the phrase it was met in, the word in it marked
             val ex = card.example
             val at = ex.lowercase(Locale.ROOT).indexOf(card.front.lowercase(Locale.ROOT))
             val text = buildAnnotatedString {
-                append("«")
                 if (at >= 0) {
                     append(ex.substring(0, at))
-                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)) {
-                        append(ex.substring(at, at + card.front.length))
-                    }
+                    withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = green)) { append(ex.substring(at, at + card.front.length)) }
                     append(ex.substring(at + card.front.length))
                 } else append(ex)
-                append("»")
             }
-            Text(text, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+            Text(text, style = com.brahmadeo.supertonic.tts.read.serif(18, 25, p.INK), textAlign = TextAlign.Center)
         }
         // the same word in another book: a new line for it tells more than the old one said again
         val c = LocalContext.current; var other by remember(card.key) { mutableStateOf<Pair<String, String>?>(null) }
         LaunchedEffect(card.key) { if (card.isWord) other = try { com.brahmadeo.supertonic.tts.read.ReadStore.elsewhere(c, card.front, card.example) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { null } }
         other?.let { (line, book) ->
             Spacer(Modifier.height(18.dp))
-            Text("А ещё так:", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(line, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
-            Text(book, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 2.dp))
+            Text("А ещё так:", style = MaterialTheme.typography.labelLarge, color = p.FADED)
+            Text(line, style = com.brahmadeo.supertonic.tts.read.serif(17, 24, p.INK), textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+            Text(book, style = MaterialTheme.typography.labelMedium, color = p.FADED, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 2.dp))
         }
     }
 }
 
+/** There is nothing to do here yet: the library's cat looks out of the window, and under it what to do about it. */
 @Composable
-private fun EmptyCards() {
-    Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("📚", fontSize = 56.sp)
-        Spacer(Modifier.height(16.dp))
-        Text("Пока нечего повторять", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(8.dp))
-        Text("Коснитесь английского слова в книге и нажмите «В словарик»: оно появится здесь карточкой.",
-            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-        com.brahmadeo.supertonic.tts.ui.PhrasalEntry(Modifier.padding(top = 32.dp))
-    }
+internal fun Quiet(title: String, line: String, below: @Composable () -> Unit = {}) = Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+    com.brahmadeo.supertonic.tts.ui.art.LivingHall(true, MaterialTheme.colorScheme.background, Modifier.fillMaxWidth().aspectRatio(1.36f), room = com.brahmadeo.supertonic.tts.ui.art.CAT, fade = 0.78f, crop = 0.6f, rise = 0.16f)
+    Column(Modifier.padding(horizontal = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(line, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp)); below() }
 }
+
+@Composable
+private fun EmptyCards() = Quiet("Пока нечего повторять", "Коснитесь английского слова в книге и нажмите «В словарик»: оно появится здесь карточкой.") { com.brahmadeo.supertonic.tts.ui.PhrasalEntry(Modifier.padding(top = 26.dp, bottom = 24.dp)) }
 
 @Composable
 private fun Finished(done: Int) {
     Box(Modifier.fillMaxSize()) {
-        Confetti()
-        Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally) {
-            val pop = remember { Animatable(0.6f) }
-            LaunchedEffect(Unit) { pop.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.45f, stiffness = 300f)) }
-            Text("🎉", fontSize = 64.sp, modifier = Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value })
-            Spacer(Modifier.height(16.dp))
-            Text("На сегодня всё!", style = MaterialTheme.typography.headlineSmall)
-            Spacer(Modifier.height(8.dp))
+        val pop = remember { Animatable(0f) }; LaunchedEffect(Unit) { pop.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.45f, stiffness = 120f)) }
+        Column(Modifier.fillMaxSize().padding(horizontal = 30.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+            // the evening's work is done: the torch stands in its own light
+            Box(contentAlignment = Alignment.TopCenter) { com.brahmadeo.supertonic.tts.ui.art.Glory(com.brahmadeo.supertonic.tts.ui.art.Fire.FLAME, { pop.value * 0.8f }, Modifier.around(380.dp, 74.dp)); com.brahmadeo.supertonic.tts.ui.art.Torch(150.dp, true, Modifier.graphicsLayer { scaleX = 0.6f + 0.4f * pop.value; scaleY = 0.6f + 0.4f * pop.value }) }
+            Text("На сегодня всё!", style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(top = 14.dp))
             Text(if (done > 0) "Повторено: $done. Следующие карточки придут в свой день." else "Новые карточки появятся, когда вы добавите слова.",
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-            com.brahmadeo.supertonic.tts.ui.PhrasalEntry(Modifier.padding(top = 32.dp))
+                style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
+            com.brahmadeo.supertonic.tts.ui.PhrasalEntry(Modifier.padding(top = 28.dp))
         }
+        Confetti()
     }
 }
 
@@ -487,8 +455,7 @@ private fun Pulse() {
 /** Confetti: drawn on a canvas from one clock (no layout, nothing measured per frame). */
 @Composable
 private fun Confetti() {
-    val colors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary,
-        Color(0xFFE57373), Color(0xFFFFD54F), Color(0xFF81C784), Color(0xFF64B5F6))
+    val colors = listOf(Color(0xFFF2AA45), Color(0xFFE2503A), Color(0xFFFFE2A6), Color(0xFF8ACFAC), Color(0xFFC79A55), Color(0xFF7E2429))
     class P(val x: Float, val vx: Float, val vy: Float, val spin: Float, val size: Float, val color: Color)
     val parts = remember {
         val r = Random(7)
@@ -537,7 +504,7 @@ private fun ProgressPane() {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
-        NudgeCard(GoalCoach.nudge(st))
+        NudgeCard(GoalCoach.nudge(st), st.streak > 0)
         // a week in a row: the goal may grow (asked once a week)
         var raise by remember(st) { mutableStateOf(GoalCoach.raiseTo(c, st)) }
         raise?.let { to ->
@@ -551,7 +518,7 @@ private fun ProgressPane() {
         Spacer(Modifier.height(20.dp))
         // three numbers that matter: the days, the words, the cards
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatTile(if (st.streak > 0) "🔥 ${st.streak}" else "—", if (st.streak == 0) "дни подряд" else "${GoalCoach.days(st.streak)} подряд", Modifier.weight(1f), glow = st.streak > 0)
+            StatTile("${st.streak}", if (st.streak == 0) "дней подряд" else "${GoalCoach.days(st.streak)} подряд", Modifier.weight(1f))
             StatTile("${st.learnt} из ${st.words}", "слов выучено", Modifier.weight(1f))
             StatTile("${st.due}", "повторить", Modifier.weight(1f))
         }
@@ -590,93 +557,58 @@ private fun ProgressPane() {
 
 private fun hours(min: Int) = if (min < 60) "$min мин" else "${min / 60} ч ${min % 60} мин"
 
-/** Today against the goal: a ring that fills from zero when shown (drawing only). */
+/** Today against the goal: a ring of fuse, and it has burnt as far as one has read. */
 @Composable
 private fun GoalRing(today: Int, goal: Int) {
-    val target = (today.toFloat() / goal.coerceAtLeast(1)).coerceIn(0f, 1f)
-    val sweep = remember { Animatable(0f) }
-    LaunchedEffect(target) { sweep.animateTo(target, tween(900, easing = Motion.EaseOut)) }
-    val track = MaterialTheme.colorScheme.surfaceContainerHighest
-    val fill = MaterialTheme.colorScheme.primary
-    val reached = today >= goal
-    Box(Modifier.size(200.dp), contentAlignment = Alignment.Center) {
+    val target = (today.toFloat() / goal.coerceAtLeast(1)).coerceIn(0f, 1f); val sweep = remember { Animatable(0f) }; val cs = MaterialTheme.colorScheme; val dark = cs.surface.luminance() < 0.5f; val art = com.brahmadeo.supertonic.tts.ui.art.Fire
+    LaunchedEffect(target) { sweep.animateTo(target, tween(1300, easing = androidx.compose.animation.core.FastOutSlowInEasing)) }
+    val live = com.brahmadeo.supertonic.tts.ui.art.rememberLive(); val t by com.brahmadeo.supertonic.tts.ui.art.rememberClock(live); val sheet by com.brahmadeo.supertonic.tts.ui.art.rememberPic("fire"); val n = com.brahmadeo.supertonic.tts.ui.art.rolling(today)
+    Box(Modifier.size(224.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            val w = 16.dp.toPx()
-            val inset = w / 2
-            val arcSize = Size(size.width - w, size.height - w)
-            drawArc(track, -90f, 360f, false, Offset(inset, inset), arcSize, style = Stroke(w, cap = StrokeCap.Round))
-            if (sweep.value > 0f)
-                drawArc(fill, -90f, 360f * sweep.value, false, Offset(inset, inset), arcSize, style = Stroke(w, cap = StrokeCap.Round))
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("$today", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.SemiBold)
-            Text("из $goal мин", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (reached) Text("цель есть ✓", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-        }
-    }
-}
-
-@Composable
-private fun StatTile(value: String, label: String, modifier: Modifier = Modifier, glow: Boolean = false) {
-    // a tile appears by fading and rising a little; the streak's flame breathes softly
-    val k = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { k.animateTo(1f, tween(Motion.MEDIUM + 80, easing = Motion.EaseOut)) }
-    val breathe = if (glow) {
-        val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "glow")
-        val v by t.animateFloat(1f, 1.06f, androidx.compose.animation.core.infiniteRepeatable(
-            tween(1200, easing = Motion.EaseOut), androidx.compose.animation.core.RepeatMode.Reverse), label = "glowV")
-        v
-    } else 1f
-    Card(modifier.graphicsLayer { alpha = k.value; translationY = (1f - k.value) * 16f },
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-        Column(Modifier.fillMaxWidth().padding(vertical = 14.dp, horizontal = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(value, style = MaterialTheme.typography.titleLarge, maxLines = 1,
-                modifier = Modifier.graphicsLayer { scaleX = breathe; scaleY = breathe })
-            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center)
-        }
-    }
-}
-
-/** Seven bars that grow up one after another (scaleY from the bottom); the goal is a dashed line. */
-@Composable
-private fun WeekBars(week: List<Int>, goal: Int) {
-    val max = maxOf(goal, week.maxOrNull() ?: 0, 1)
-    val days = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
-    val now = LocalDate.now()
-    val primary = MaterialTheme.colorScheme.primary
-    val soft = MaterialTheme.colorScheme.primaryContainer
-    val line = MaterialTheme.colorScheme.outline
-    Box(Modifier.fillMaxWidth().height(160.dp)) {
-        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
-            week.forEachIndexed { i, m ->
-                val grow = remember { Animatable(0f) }
-                LaunchedEffect(Unit) { delay(i * 60L); grow.animateTo(1f, tween(600, easing = Motion.EaseOut)) }
-                val d = now.minusDays((6 - i).toLong())
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
-                    Text(if (m > 0) "$m" else "", style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.graphicsLayer { alpha = grow.value; translationY = (1f - m.toFloat() / max) * 120.dp.toPx() })
-                    Box(Modifier.width(22.dp).height(120.dp), contentAlignment = Alignment.BottomCenter) {
-                        Box(Modifier.fillMaxSize()
-                            .graphicsLayer {
-                                scaleY = grow.value * (m.toFloat() / max).coerceAtLeast(0.02f)
-                                transformOrigin = TransformOrigin(0.5f, 1f)
-                            }
-                            .background(if (m >= goal) primary else soft, RoundedCornerShape(6.dp)))
-                    }
-                    Text(days[d.dayOfWeek.value - 1], style = MaterialTheme.typography.labelSmall,
-                        color = if (i == 6) primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp))
-                }
+            val w = 9.dp.toPx(); val inset = 24.dp.toPx(); val arc = Size(size.width - inset * 2, size.height - inset * 2); val at = Offset(inset, inset); val k = sweep.value
+            drawArc(if (dark) Color(0xFF2E2826) else cs.surfaceContainerHighest, -90f, 360f, false, at, arc, style = Stroke(w)); drawArc(Color.Black.copy(alpha = if (dark) 0.35f else 0.06f), -90f, 360f, false, at, arc, style = Stroke(1.dp.toPx()))
+            if (k > 0f) {
+                rotate(-90f) { drawArc(androidx.compose.ui.graphics.Brush.sweepGradient(0f to art.EMBER, (k * 0.7f).coerceIn(0.01f, 0.98f) to art.FLAME, k.coerceIn(0.02f, 1f) to art.HEART, 1f to art.EMBER), 0f, 360f * k, false, at, arc, style = Stroke(w, cap = StrokeCap.Round)) }
+                // the fire sits at the end of it
+                val a = Math.toRadians(360.0 * k - 90); val r = arc.width / 2; val o = Offset(size.width / 2 + r * kotlin.math.cos(a).toFloat(), size.height / 2 + r * kotlin.math.sin(a).toFloat())
+                with(art) { halo(o, 34.dp.toPx(), (if (dark) 0.8f else 0.5f) * light(t)); flame(sheet, o + Offset(0f, 3.dp.toPx()), 34.dp.toPx(), t, 2f); if (live) sparks(o, 34.dp.toPx(), t, 4) }
             }
         }
-        // the goal's height over the bars
-        Canvas(Modifier.fillMaxWidth().height(120.dp).padding(top = 16.dp)) {
-            val y = size.height * (1f - goal.toFloat() / max)
-            drawLine(line, Offset(0f, y), Offset(size.width, y), strokeWidth = 1.dp.toPx(),
-                pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("$n", style = MaterialTheme.typography.displayLarge)
+            Text("из $goal мин", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant)
+            if (today >= goal) Text("цель есть", style = MaterialTheme.typography.titleSmall, color = cs.primary)
         }
+    }
+}
+
+@Composable
+private fun StatTile(value: String, label: String, modifier: Modifier = Modifier) = Column(modifier.clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerLow).padding(vertical = 13.dp, horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    // (the first number runs up to itself)
+    val first = Regex("\\d+").find(value); val n = first?.value?.toIntOrNull()?.let { com.brahmadeo.supertonic.tts.ui.art.rolling(it) }
+    Text(if (first != null && n != null) value.replaceRange(first.range, "$n") else value, style = MaterialTheme.typography.headlineSmall, maxLines = 1)
+    Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+}
+
+/** The week in candles: as tall as the minutes of the day; the ones that reached the goal burn. */
+@Composable
+private fun WeekBars(week: List<Int>, goal: Int) {
+    val max = maxOf(goal * 1.15f, (week.maxOrNull() ?: 0).toFloat(), 1f); val days = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"); val now = LocalDate.now(); val cs = MaterialTheme.colorScheme; val dark = cs.surface.luminance() < 0.5f; val art = com.brahmadeo.supertonic.tts.ui.art.Fire
+    val live = com.brahmadeo.supertonic.tts.ui.art.rememberLive(); val t by com.brahmadeo.supertonic.tts.ui.art.rememberClock(live); val sheet by com.brahmadeo.supertonic.tts.ui.art.rememberPic("fire"); val grow = remember { Animatable(0f) }; LaunchedEffect(Unit) { grow.animateTo(1f, tween(1100, easing = androidx.compose.animation.core.LinearEasing)) }
+    Column(Modifier.fillMaxWidth()) {
+        Canvas(Modifier.fillMaxWidth().height(156.dp)) {
+            val foot = size.height - 6.dp.toPx(); val tall = size.height - 44.dp.toPx(); val step = size.width / 7; val w = 17.dp.toPx(); val gy = foot - tall * goal / max
+            drawLine(cs.outline.copy(alpha = 0.7f), Offset(0f, gy), Offset(size.width, gy), strokeWidth = 1.dp.toPx(), pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
+            week.forEachIndexed { i, m -> val k = Motion.EaseOut.transform(((grow.value - i * 0.07f) / 0.58f).coerceIn(0f, 1f)); val h = maxOf(tall * m / max, 7.dp.toPx()) * k; val x = step * (i + 0.5f); val top = foot - h; val won = m >= goal
+                // the saucer, the wax, the wick
+                drawOval(if (dark) Color(0xFF6B4D22) else Color(0xFFC6A266), Offset(x - w * 0.95f, foot - 3.dp.toPx()), Size(w * 1.9f, 7.dp.toPx()))
+                val wax = if (m > 0) (if (dark) listOf(Color(0xFFB8A57F), Color(0xFFF3E8CE), Color(0xFFC9B78F)) else listOf(Color(0xFFD9CBA9), Color(0xFFFFFBEF), Color(0xFFDCCDA9))) else if (dark) listOf(Color(0xFF3A3431), Color(0xFF4A423E), Color(0xFF383230)) else listOf(Color(0xFFCFCBC0), Color(0xFFDEDAD0), Color(0xFFC9C5BA))
+                drawRoundRect(androidx.compose.ui.graphics.Brush.horizontalGradient(wax, x - w / 2, x + w / 2), Offset(x - w / 2, top), Size(w, h), androidx.compose.ui.geometry.CornerRadius(3.dp.toPx()))
+                if (m > 0) { drawOval((if (dark) Color(0xFFFFF6E0) else Color(0xFFFFFFFF)).copy(alpha = 0.8f), Offset(x - w / 2, top - 2.dp.toPx()), Size(w, 5.dp.toPx())); drawLine(Color(0xFF2A2018), Offset(x, top), Offset(x, top - 5.dp.toPx()), 1.4f.dp.toPx())
+                    if (won && k > 0.95f) with(art) { drawRoundRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(Color(0xFFFFB45A).copy(alpha = 0.75f), Color.Transparent), top, top + 26.dp.toPx()), Offset(x - w / 2, top), Size(w, minOf(h, 26.dp.toPx())), androidx.compose.ui.geometry.CornerRadius(3.dp.toPx())); halo(Offset(x, top - 12.dp.toPx()), 26.dp.toPx(), (if (dark) 0.65f else 0.35f) * light(t, i * 2f)); flame(sheet, Offset(x, top - 3.dp.toPx()), 24.dp.toPx(), t, i * 1.9f) } } }
+        }
+        Row(Modifier.fillMaxWidth()) { week.forEachIndexed { i, m -> val d = now.minusDays((6 - i).toLong())
+            Column(Modifier.weight(1f).padding(top = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) { Text(if (m > 0) "$m" else "–", style = MaterialTheme.typography.titleSmall, color = if (m >= goal) cs.onSurface else cs.onSurfaceVariant); Text(days[d.dayOfWeek.value - 1], style = MaterialTheme.typography.labelMedium, color = if (i == 6) cs.primary else cs.onSurfaceVariant) } } }
     }
 }
 
@@ -685,16 +617,14 @@ private fun WeekBars(week: List<Int>, goal: Int) {
 
 /** The line of the day: what today's reading gives (the streak at stake, the cards waiting…). */
 @Composable
-private fun NudgeCard(n: Pair<String, String>) {
+private fun NudgeCard(n: Pair<String, String>, lit: Boolean) {
     val k = remember { Animatable(0f) }
     LaunchedEffect(n.first) { k.snapTo(0f); k.animateTo(1f, tween(Motion.MEDIUM + 100, easing = Motion.EaseOut)) }
-    Card(Modifier.fillMaxWidth().graphicsLayer { alpha = k.value; translationY = (1f - k.value) * -12f },
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-        Column(Modifier.padding(16.dp)) {
-            Text(n.first, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-            Text(n.second, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.padding(top = 2.dp))
+    Row(Modifier.fillMaxWidth().graphicsLayer { alpha = k.value; translationY = (1f - k.value) * -12f }, verticalAlignment = Alignment.CenterVertically) {
+        com.brahmadeo.supertonic.tts.ui.art.Torch(64.dp, lit)
+        Column(Modifier.padding(start = 10.dp).weight(1f)) {
+            Text(n.first.trimStart { !it.isLetterOrDigit() && it != '«' }, style = MaterialTheme.typography.headlineSmall)
+            Text(n.second, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
         }
     }
 }

@@ -104,12 +104,14 @@ object Catalog {
     fun find(all: List<CatBook>, ask: String, kinds: List<Kind>, levels: Set<String>, order: Order, known: Int): List<CatBook> {
         val w = fold(ask).split(' ').filter { it.isNotEmpty() }
         val some = all.filter { b -> kinds.all { k -> b.tags.any { it in k.tags } } && (levels.isEmpty() || b.level in levels) && (order != Order.SHORT || b.short) && w.all { hits(b.index, it) } }
-        return when (order) {
+        val line = when (order) {
             Order.LOVED -> some
             // plays and poems are read otherwise: they come only when asked for
             Order.YOURS, Order.SHORT -> (if (kinds.isEmpty() && w.isEmpty()) some.filter { b -> b.tags.none { it == "Poetry" || it == "Drama" } } else some).sortedByDescending { it.score(known) }
             Order.EASY -> (if (kinds.isEmpty() && w.isEmpty()) some.filter { b -> b.tags.none { it == "Poetry" || it == "Drama" } } else some).sortedByDescending { it.share(known) - 0.002f * maxOf(0, it.sentence - 12) - 0.012f * it.old }
         }
+        // asked by a title, one means the title: those that have all the words in it stand before those that only know the author or the hero
+        return if (w.isEmpty()) line else { val all2 = w.joinToString(" "); line.sortedByDescending { b -> val t = fold(b.title); val r = fold(b.titleRu); if (t.startsWith(all2) || r.startsWith(all2)) 2 else if (w.all { hits("$t $r", it) }) 1 else 0 } }
     }
     /** The word begins with it: «холм» finds «Холмса». */
     private fun hits(index: String, w: String): Boolean { var i = index.indexOf(w); while (i >= 0) { if (i == 0 || index[i - 1] == ' ') return true; i = index.indexOf(w, i + 1) }; return false }

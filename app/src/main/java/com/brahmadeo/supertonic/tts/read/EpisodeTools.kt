@@ -9,6 +9,7 @@ import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -65,11 +67,11 @@ internal fun GrammarNotes(notes: List<Grammar.Note>) {
 @Composable
 internal fun Choose(ch: Choice, chosen: String?, onChoose: (String) -> Unit) {
     val cs = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().padding(top = 18.dp).clip(RoundedCornerShape(20.dp)).background(cs.surfaceContainer).padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 18.dp).clip(RoundedCornerShape(18.dp)).background(cs.surfaceContainer).border(com.brahmadeo.supertonic.tts.ui.brass(cs.surface.luminance() < 0.5f), RoundedCornerShape(18.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
         Text("Решать вам", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
         Text(ch.prompt, style = serif(19, 26, cs.onSurface), modifier = Modifier.padding(bottom = 4.dp))
         for (w in ch.ways) { val on = w.flag == chosen
-            Text(w.text, style = serif(17, 24, if (on) cs.onPrimaryContainer else cs.onSurface), modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(if (on) cs.primaryContainer else cs.surfaceContainerHighest).clickable { onChoose(w.flag) }.padding(horizontal = 16.dp, vertical = 14.dp)) }
+            Text(w.text, style = serif(17, 24, if (on) cs.onPrimaryContainer else cs.onSurface), modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(if (on) cs.primaryContainer else cs.surfaceContainerHighest).clickable { onChoose(w.flag) }.padding(horizontal = 16.dp, vertical = 14.dp)) }
         ch.ways.firstOrNull { it.flag == chosen }?.let { Text(it.reply, style = serif(18, 27, cs.onSurface), modifier = Modifier.padding(top = 6.dp)) }
         Text(if (chosen == null) "История запомнит, что вы выбрали." else "Передумать можно, пока дверь закрыта.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
     }
@@ -87,7 +89,7 @@ private class Spoken { var line by mutableStateOf<Say.Heard?>(null); var told by
 internal fun SayAloud(x: Piece, words: Words, known: Int, looked: Collection<String>, onListen: (String) -> Unit, onSpeak: () -> Unit) {
     val c = LocalContext.current; val cs = MaterialTheme.colorScheme; var open by remember(x) { mutableStateOf(false) }
     val s = remember(x) { Spoken() }
-    Column(Modifier.fillMaxWidth().padding(top = 14.dp).clip(RoundedCornerShape(20.dp)).background(cs.surfaceContainer)) {
+    Column(Modifier.fillMaxWidth().padding(top = 14.dp).clip(RoundedCornerShape(18.dp)).background(cs.surfaceContainer)) {
         Row(Modifier.fillMaxWidth().clickable(onClickLabel = if (open) "Свернуть" else "Развернуть") { open = !open }.padding(horizontal = 18.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.Mic, contentDescription = null, tint = cs.primary)
             Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {

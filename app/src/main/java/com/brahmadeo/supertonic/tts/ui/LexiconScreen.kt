@@ -2448,6 +2448,8 @@ private fun AppThemeSection() {
                 FilterChip(selected = t.mode.value == v, onClick = { t.setMode(context, v) }, label = { Text(stringResource(label)) })
         }
     }
+    val art = com.brahmadeo.supertonic.tts.ui.art.Live; art.load(context)
+    PunctuationToggleRow(title = "Живые картинки", description = "Огонь, снег за окном, блеск обложек и медалей. Если выключить, картинки останутся, но замрут, и заряда уйдёт меньше.", checked = art.on.value, onToggle = { art.set(context, it) })
 }
 
 /** At start: the library only, not the last book (time for the engine to load on a slow phone: pallado, 4PDA). */

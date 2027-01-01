@@ -295,7 +295,7 @@ private fun ShelfBook(
             val c = cover
             if (c != null) Image(c.asImageBitmap(), contentDescription = title, contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize())
-            else MadeCover(title)
+            else com.brahmadeo.supertonic.tts.ui.art.ClothCover(title, "", Modifier.fillMaxSize())
             // the spine's fold, as on a real cover
             Box(modifier = Modifier.fillMaxSize().drawWithCache {
                 val fold = Brush.horizontalGradient(
@@ -319,25 +319,6 @@ private fun ShelfBook(
             DropdownMenuItem(text = { Text(labels.rename) }, onClick = { menu = false; onRename(book) })
             DropdownMenuItem(text = { Text(labels.delete) }, onClick = { menu = false; onDelete(book) })
         }
-    }
-}
-
-/** A book without a cover of its own: a coloured cloth binding with its title in gold. */
-@Composable
-private fun MadeCover(title: String) {
-    val palette = listOf(0xFF7A1E1E, 0xFF1F3A5F, 0xFF2E5A3A, 0xFF5B3A1E, 0xFF4A2A5E, 0xFF6B4E16)
-    val color = Color(palette[(title.hashCode() and 0x7fffffff) % palette.size])
-    Box(
-        modifier = Modifier.fillMaxSize().background(
-            Brush.verticalGradient(listOf(color.copy(alpha = 1f), Color(
-                red = color.red * 0.7f, green = color.green * 0.7f, blue = color.blue * 0.7f)))
-        ).padding(8.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            title, color = Color(0xFFF2D58A), fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold,
-            fontSize = 13.sp, lineHeight = 16.sp, textAlign = TextAlign.Center, maxLines = 6, overflow = TextOverflow.Ellipsis
-        )
     }
 }
 

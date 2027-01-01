@@ -135,6 +135,7 @@ internal fun LookControls(
                 steps = (BookFont.MAX - BookFont.MIN).toInt() - 1
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+                FilterChip(selected = fontFamily == BookFont.BOOK, onClick = { onFontFamily(BookFont.BOOK) }, label = { Text("Книжный", fontFamily = com.brahmadeo.supertonic.tts.ui.theme.BookFace) })
                 FilterChip(selected = fontFamily == BookFont.SERIF, onClick = { onFontFamily(BookFont.SERIF) },
                     label = { Text(stringResource(AppR.string.font_serif), fontFamily = androidx.compose.ui.text.font.FontFamily.Serif) })
                 FilterChip(selected = fontFamily == BookFont.SANS, onClick = { onFontFamily(BookFont.SANS) },

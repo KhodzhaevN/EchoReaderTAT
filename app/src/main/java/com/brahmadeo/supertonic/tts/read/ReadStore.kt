@@ -48,6 +48,8 @@ object ReadStore {
     suspend fun words(c: Context): Words = words ?: withContext(Dispatchers.IO) { lock.withLock { words ?: c.assets.open("read/ranks.txt").bufferedReader().useLines { Words(it) }.also { words = it } } }
     /** The stories, the easy ones first. */
     suspend fun stories(c: Context): List<Story> = stories ?: withContext(Dispatchers.IO) { lock.withLock { stories ?: load(c).also { stories = it } } }
+    /** The same if they are read already: for the first picture of a screen. */
+    fun storiesNow(): List<Story>? = stories
     /** A story was added or removed: they are looked for anew. */
     fun again() { stories = null }
     private fun load(c: Context): List<Story> {

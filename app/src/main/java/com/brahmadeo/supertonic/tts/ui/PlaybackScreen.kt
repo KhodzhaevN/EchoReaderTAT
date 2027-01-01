@@ -64,6 +64,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -1005,7 +1006,7 @@ fun PlaybackScreen(
 
                 if ((speaking && !hideBars) || chrome) {
                     // ---- the place and the buttons: one narrow panel ----
-                    Surface(tonalElevation = 3.dp, modifier = Modifier.fillMaxWidth()
+                    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, border = null, modifier = Modifier.fillMaxWidth().brassTop()
                         .onSizeChanged { barPx = it.height; if (speaking && it.height != panelPx) panelPx = it.height }) {
                         Column(modifier = Modifier.padding(horizontal = 12.dp).padding(top = 2.dp, bottom = 6.dp)) {
                             var seeking by remember { mutableStateOf<Float?>(null) }
@@ -1061,7 +1062,7 @@ fun PlaybackScreen(
                                             contentDescription = stringResource(AppR.string.player_prev_chapter))
                                     }
                                 }
-                                Slider(
+                                com.brahmadeo.supertonic.tts.ui.art.FuseSlider(
                                     value = seeking ?: fraction,
                                     onValueChange = { seeking = it },
                                     onValueChangeFinished = {
@@ -1081,7 +1082,7 @@ fun PlaybackScreen(
                                         }
                                         seeking = null
                                     },
-                                    enabled = n > 1 && jumpsOn,
+                                    enabled = n > 1 && jumpsOn, burning = isPlaying,
                                     modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
                                 )
                                 if (!speaking) Text(
@@ -1126,7 +1127,7 @@ fun PlaybackScreen(
                                         onClick = { timeGo(-1) },
                                         onLongClick = { if (peeking) { pendingSkip = "l-1"; onToVoice() } else playFrom((index - 1).coerceAtLeast(0)) }
                                     )
-                                    FilledIconButton(
+                                    com.brahmadeo.supertonic.tts.ui.art.Coal(
                                         onClick = {
                                             // 2.17: a pause goes on where it stopped (another place: «Читать отсюда»);
                                             // stopped, read by eye and scrolled: from the top phrase on screen
@@ -1134,8 +1135,7 @@ fun PlaybackScreen(
                                                 playFrom(topVisibleChunk())
                                             } else onPlayPauseClick()
                                         },
-                                        shape = CircleShape,
-                                        modifier = Modifier.size(56.dp)
+                                        what = stringResource(if (isPlaying) AppR.string.reader_pause else AppR.string.reader_play), burning = isPlaying
                                     ) {
                                         Icon(
                                             imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
@@ -2068,3 +2068,6 @@ private fun AaButton(onClick: () -> Unit) {
         Text("Аа", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
+
+/** A thin edge of brass along the top: the bar lies on the page like a ruler. */
+private fun Modifier.brassTop() = this.then(androidx.compose.ui.Modifier.drawWithContent { drawContent(); drawRect(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(androidx.compose.ui.graphics.Color(0x338A6A36), androidx.compose.ui.graphics.Color(0xFFB88C4B), androidx.compose.ui.graphics.Color(0x338A6A36))), size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx())) })

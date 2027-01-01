@@ -183,6 +183,9 @@ class EbookOutlineActivity : ComponentActivity() {
         
         var isPdf by remember { mutableStateOf(ebookFile.extension.lowercase() == "pdf") }
 
+        // EchoReaderTAT, 5.0: a book that goes straight to its place shows nothing of the contents on the way: an empty page, as the
+        // one it was opened at in the library
+        var quiet by remember { mutableStateOf(intent.getBooleanExtra(EXTRA_CONTINUE, false) && bookPath?.let { com.brahmadeo.supertonic.tts.utils.BookPositions.get(this@EbookOutlineActivity, File(it).name) } != null) }
         LaunchedEffect(ebookFile) {
             val result = ebookParser.openPublication(ebookFile)
             publication = result.getOrNull()
@@ -231,11 +234,16 @@ class EbookOutlineActivity : ComponentActivity() {
                         startOrLook(book, chapter, text)
                         openPlayer = true
                         onTextExtracted(text)
-                    }
-                }
+                    } else quiet = false
+                } else quiet = false
             }
         }
 
+        if (quiet) {
+            var slow by remember { mutableStateOf(false) }; LaunchedEffect(Unit) { kotlinx.coroutines.delay(900); slow = true }
+            Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { if (slow) CircularProgressIndicator() } }
+            return
+        }
         Scaffold(
             topBar = {
                 Column {

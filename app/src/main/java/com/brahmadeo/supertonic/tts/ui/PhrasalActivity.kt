@@ -34,13 +34,11 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -113,9 +111,9 @@ internal fun PhrasalList(x: Verbs, seen: Map<String, Phrases.Seen>, onBack: () -
         LazyColumn(Modifier.fillMaxSize().padding(pad), contentPadding = PaddingValues(bottom = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             item { Surface(Modifier.padding(horizontal = 16.dp, vertical = 8.dp).widthIn(max = 640.dp).fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = cs.surfaceContainer) { Column(Modifier.padding(20.dp)) {
                 Text("Знаю $known из ${x.all.size}", style = MaterialTheme.typography.titleLarge)
-                LinearProgressIndicator(progress = { known / x.all.size.toFloat() }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp), drawStopIndicator = {})
+                BurntLine(known / x.all.size.toFloat(), Modifier.fillMaxWidth().padding(top = 12.dp))
                 Text((if (met > 0) "В книгах вы уже встретили $met, с них и начнём. " else "") + "Три верных ответа подряд, и глагол считается выученным.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 12.dp))
-                Button(onClick = onStart, modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 52.dp)) { Text("Тренировка: 10 вопросов", style = MaterialTheme.typography.titleMedium) } } } }
+                com.brahmadeo.supertonic.tts.read.FireButton(onClick = onStart, modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) { Text("Тренировка: 10 вопросов", style = MaterialTheme.typography.titleMedium) } } } }
             item { Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = kind.isEmpty(), onClick = { kind = "" }, label = { Text("Все ${x.all.size}") })
                 for ((k, n) in kinds) FilterChip(selected = kind == k, onClick = { kind = if (kind == k) "" else k }, label = { Text("$k $n") }) } }
@@ -158,7 +156,7 @@ internal fun PhrasalQuiz(x: Verbs, tasks: List<Phrases.Task>, onAnswer: (Phrases
     Surface(Modifier.fillMaxSize(), color = cs.background, contentColor = cs.onBackground) { Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 24.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) { Icon(Icons.Default.Close, contentDescription = "Закончить") }
-            LinearProgressIndicator(progress = { at / line.size.toFloat() }, modifier = Modifier.weight(1f).padding(start = 8.dp), drawStopIndicator = {}) }
+            BurntLine(androidx.compose.animation.core.animateFloatAsState(at / line.size.toFloat(), label = "line").value, Modifier.weight(1f).padding(start = 8.dp)) }
         if (at >= line.size) { QuizDone(x, tasks.size, missed, onMore, onClose); return@Column }
         val t = line[at]; val i = x.of(t); val four = remember(at) { options(t) }; val a = answer
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) { Column(Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
@@ -173,7 +171,7 @@ internal fun PhrasalQuiz(x: Verbs, tasks: List<Phrases.Task>, onAnswer: (Phrases
                 Row(verticalAlignment = Alignment.CenterVertically) { Text(if (a == t.part) "Верно" else "Здесь нужно ${t.part}", style = MaterialTheme.typography.titleMedium, color = if (a == t.part) cs.primary else cs.error, modifier = Modifier.weight(1f)); IconButton(onClick = { Speak.say(c, t.whole) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Послушать фразу", tint = cs.primary) } }
                 Text(i.title, style = serif(20, 27, cs.onSurface)); Text(i.line, style = MaterialTheme.typography.bodyLarge, color = cs.onSurface, modifier = Modifier.padding(top = 2.dp))
                 Phrases.SENSE[t.kind]?.let { s -> Text("${t.kind}: ${s.replaceFirstChar { it.lowercase() }}", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp)) } } } }
-        if (a != null) Button(onClick = { answer = null; at++ }, modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp).widthIn(max = 560.dp).fillMaxWidth().heightIn(min = 54.dp).align(Alignment.CenterHorizontally)) { Text("Дальше", style = MaterialTheme.typography.titleMedium) }
+        if (a != null) com.brahmadeo.supertonic.tts.read.FireButton(onClick = { answer = null; at++ }, modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp).widthIn(max = 560.dp).fillMaxWidth().align(Alignment.CenterHorizontally)) { Text("Дальше", style = MaterialTheme.typography.titleMedium) }
     } }
 }
 
@@ -184,7 +182,7 @@ private fun QuizDone(x: Verbs, n: Int, missed: List<Phrases.Task>, onMore: () ->
         Text("Верно ${n - missed.size} из $n", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(top = 32.dp))
         Text(if (missed.isEmpty()) "Ни одной ошибки. Эти глаголы вернутся завтра, потом реже." else "Эти вернутся завтра:", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp, bottom = 12.dp))
         for (t in missed) Column(Modifier.padding(vertical = 8.dp)) { Text(x.of(t).title, style = serif(20, 27, cs.onSurface)); Text(x.of(t).senses[0].joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = cs.primary); Text(t.whole, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant) }
-        Button(onClick = onMore, modifier = Modifier.fillMaxWidth().padding(top = 24.dp).heightIn(min = 54.dp)) { Text("Ещё десять", style = MaterialTheme.typography.titleMedium) }
+        com.brahmadeo.supertonic.tts.read.FireButton(onClick = onMore, modifier = Modifier.fillMaxWidth().padding(top = 24.dp)) { Text("Ещё десять", style = MaterialTheme.typography.titleMedium) }
         TextButton(onClick = onClose, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) { Text("К списку") } } }
 }
 

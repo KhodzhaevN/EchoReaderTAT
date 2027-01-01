@@ -206,8 +206,8 @@ def read_episode(name, old=False):
                 break
         shot(name + "-2-word")
         tap("Убрать", quiet=True)
-    for _ in range(14):
-        if spot("Открыть дверь") or spot("Дверь ещё закрыта"):
+    for _ in range(16):
+        if spot("Смотритель спрашивает") or spot("Открыть дверь") or spot("Дверь ещё закрыта"):
             break
         swipe()
     shot(name + "-3-question")
@@ -217,7 +217,12 @@ def read_episode(name, old=False):
         opts = [b for t, _, b in q[asks + 2:] if t and "вер" not in t][:3]
         if opts:
             touch((opts[0][0] + opts[0][2]) / 2, (opts[0][1] + opts[0][3]) / 2)
-    swipe()
+            shot(name + "-3-answer")
+    for _ in range(4):
+        if spot("Открыть дверь") or spot("Дверь ещё закрыта"):
+            break
+        swipe()
+    shot(name + "-4-door")
     if spot("Дверь ещё закрыта"):
         shot(name + "-4-shut")
         t0 = time.time()
@@ -287,13 +292,13 @@ def first_start():
 
 def level():
     screen("read.ReadActivity")
-    tap("Проверить", scrolls=2)
+    tap("Проверить", scrolls=4)
     shot("20-test")
     for k in range(32):
         n = nodes()
         if any("Ваш уровень" in t for t, _, _ in n):
             break
-        opts = [b for t, _, b in n if t and b[1] > H * 0.24 and "угадывайте" not in t and t != "Не знаю" and b[3] - b[1] < H * 0.09][:4]
+        opts = [b for t, _, b in n if t and b[1] > H * 0.40 and "угадывайте" not in t and t != "Не знаю" and b[3] - b[1] < H * 0.09][:4]
         if k % 3 == 2 or not opts:
             tap("Не знаю", quiet=True, wait=0.6)
         else:
@@ -306,11 +311,13 @@ def level():
 
 def story():
     screen("read.ReadActivity")
-    tap("Адаптированная литература", scrolls=4)
+    tap("Истории по уровням", scrolls=5)
     shot("30-shelf")
     tap("Последний автобус", scrolls=1)
     shot("31-story")
-    tap("Начать", whole=True, wait=2)
+    swipe()
+    shot("31-story-below")
+    tap("Открыть книгу", scrolls=1, wait=2.5)
     read_episode("32-episode")
     tap("Дальше", scrolls=4, whole=True, wait=2.5)
     shot("33-next-episode")
@@ -362,10 +369,10 @@ def by_ear():
 def choice():
     """История с выбором: решение, что из него вышло, следующая серия."""
     screen("read.ReadActivity", "-f 0x10008000")
-    if not (tap("Адаптированная литература", scrolls=5) and tap("Переводчик", scrolls=3)):
+    if not (tap("Истории по уровням", scrolls=5) and tap("Переводчик", scrolls=4)):
         return
     shot("80-choice-story")
-    tap("Начать", whole=True, wait=2.5)
+    tap("Открыть книгу", scrolls=1, wait=2.5)
     shot("81-choice-episode")
     for _ in range(16):
         if spot("Решать вам"):
@@ -375,7 +382,7 @@ def choice():
     shot("82-choice")
     if tap("Her name is Vera", scrolls=1):
         shot("83-choice-made")
-    for _ in range(40):
+    for _ in range(44):
         if spot("Открыть дверь"):
             break
         swipe()
@@ -395,9 +402,9 @@ def whole():
     screen("read.ReadActivity", "-f 0x10008000")
     tap("Книги целиком", scrolls=4)
     shot("40-whole")
-    tap("Оз", scrolls=2, wait=2.5)
+    tap("Оз", scrolls=3, wait=2.5)
     shot("41-whole-book")
-    tap("Начать", whole=True, wait=2.5)
+    tap("Открыть книгу", scrolls=1, wait=2.5)
     shot("42-whole-episode")
     tap("Размер букв и голос")
     shot("43-text-menu")
@@ -407,8 +414,14 @@ def whole():
 def rest():
     for label, name in (("Находки", "50-finds"), ("Что читать дальше", "51-advice"), ("Мои книги сериями", "52-own-empty")):
         screen("read.ReadActivity", "-f 0x10008000")
-        if tap(label, scrolls=5, whole=True):
+        if tap(label, scrolls=6, whole=True):
             shot(name)
+            if name == "50-finds":                                          # находку можно взять в руки
+                swipe()
+                shot("50-finds-below")
+                if one := next((b for t, _, b in nodes() if re.fullmatch(r"★+", t)), None):
+                    touch((one[0] + one[2]) / 2, one[1] - 60, 2)
+                    shot("50-find-close")
     screen("LearnActivity")
     shot("53-learn")
     for t, n in (("Прогресс", "54-progress"), ("Коллекция", "55-collection")):
@@ -421,21 +434,27 @@ def rest():
 
 
 def library():
-    """Из библиотеки: история уходит в плеер, потом она же — в «Мои книги сериями»."""
-    screen("EbookLibraryActivity", "-f 0x10008000")
+    """Комната «Книги»: история уходит в плеер, потом она же в «Мои книги сериями»."""
+    home = lambda: screen("MainActivity", "-f 0x10008000 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER", wait=6)
+    home()
+    shot("60-home")
+    tap("Книги", whole=True, wait=2)
     shot("60-library")
     if tap("Ещё", whole=True):
         shot("61-library-menu")
         back()
-    if not tap("Факел", quiet=True, wait=3):                                # карточка чтения ведёт в зал, и в пустой библиотеке тоже
-        tap("Читать сериями", wait=3)
-    shot("62-from-library")
-    if tap("Адаптированная литература", scrolls=5) and tap("Дар волхвов", scrolls=2) and tap("Слушать в плеере", scrolls=2, wait=8):
+    tap("Зал", whole=True, wait=2)
+    if tap("Истории по уровням", scrolls=5) and tap("Дар волхвов", scrolls=2) and tap("Слушать в плеере", scrolls=2, wait=8):
         shot("63-player")
+    home()
+    tap("Книги", whole=True, wait=2)
+    shot("63-library-with-book")
+    if tap("The Gift", wait=5):
+        shot("63-book-again")
     screen("read.ReadActivity", "-f 0x10008000")
-    if tap("Мои книги сериями", scrolls=5, wait=5):
+    if tap("Мои книги сериями", scrolls=6, wait=5):
         shot("64-own")
-        if tap("Читать", whole=True, wait=4):
+        if tap("The Gift", wait=4):
             shot("65-own-episode")
 
 
@@ -448,7 +467,7 @@ def book():
     """Книга из каталога от поиска до чтения без голоса: слово, фраза, кнопки, перевод под абзацем."""
     screen("MainActivity", "-f 0x10008000 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER", wait=6)
     shot("90-home")
-    if not tap("Каталог", scrolls=1, wait=5):
+    if not tap("Каталог", whole=True, wait=5):
         return
     shot("91-catalog")
     if tap("B2", whole=True, wait=2) and tap("Детективы", wait=2):          # уровень и жанр вместе
@@ -456,10 +475,12 @@ def book():
         say("   " + next((t for t in texts() if t.startswith("Нашлось")), "!! сколько нашлось, не сказано"))
         tap("Сбросить", wait=2)
     tap("Название или автор", wait=1)
-    sh("input text holmes")
+    sh("input text adventures%sof%ssherlock")
     time.sleep(2.5)
+    sh("input keyevent 111")                                                # клавиатура уходит: она закрывает найденное
+    time.sleep(1)
     shot("92-catalog-search")
-    if not tap("The Adventures of Sherlock Holmes", wait=3):
+    if not tap("The Adventures of Sherlock Holmes", scrolls=1, wait=3):
         return
     shot("93-catalog-book")
     t0 = time.time()
@@ -608,6 +629,14 @@ def looks():
             shot("71-dark-word")
     screen("LearnActivity", "-f 0x10008000")
     shot("71-dark-learn")
+    screen("read.ReadActivity", "-f 0x10008000")
+    if tap("Истории по уровням", scrolls=5):
+        shot("71-dark-shelf")
+        if tap("Ночной поезд", scrolls=3):
+            shot("71-dark-story")
+    screen("read.ReadActivity", "-f 0x10008000")
+    if tap("Находки", scrolls=6, whole=True):
+        shot("71-dark-finds")
     sh("cmd uimode night no")
     sh("settings put system font_scale 1.3")
     screen("read.ReadActivity", "-f 0x10008000")
@@ -622,6 +651,64 @@ def looks():
     shot("74-small-hall")
     sh("wm size reset")
     sh("wm density reset")
+
+
+def film(name, seconds, act):
+    """Видео с экрана, пока делается [act]: движение по одной картинке не увидеть."""
+    p = subprocess.Popen(["adb", "shell", f"screenrecord --size 540x1200 --bit-rate 3000000 --time-limit {seconds} /sdcard/{name}.mp4"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1.5)
+    try:
+        act()
+    finally:
+        try:
+            p.wait(timeout=seconds + 30)
+        except subprocess.TimeoutExpired:
+            p.kill()
+    time.sleep(1)
+    adb("pull", f"/sdcard/{name}.mp4", str(OUT / f"{name}.mp4"), timeout=120)
+    f = OUT / f"{name}.mp4"
+    say(f"   видео {name}: {f.stat().st_size // 1024 if f.is_file() else 0} КБ")
+
+
+def alive():
+    """То же приложение с включённым движением: зал, комнаты, книга раскрывается, дверь открывается."""
+    sh("settings put global animator_duration_scale 1")
+    sh("am force-stop " + PKG)
+    try:
+        def rooms():
+            screen("MainActivity", "-a android.intent.action.MAIN -c android.intent.category.LAUNCHER", wait=6)
+            for t in ("Книги", "Каталог", "Учёба", "Зал"):
+                tap(t, whole=True, wait=2.5)
+        film("110-rooms", 40, rooms)
+        shot("110-hall")
+
+        def opening():
+            tap("Истории по уровням", scrolls=5, wait=2.5)
+            tap("Дар волхвов", scrolls=2, wait=3)
+            if not tap("Открыть книгу", wait=5, quiet=True):
+                tap("Читать серию", wait=5)
+        film("111-book", 40, opening)
+        shot("111-page")
+        for _ in range(16):
+            if spot("Открыть дверь") or spot("Дверь ещё закрыта"):
+                break
+            swipe()
+        t0 = time.time()
+        while time.time() - t0 < 100 and not spot("Открыть дверь"):
+            time.sleep(3)
+        shot("112-door")
+        film("112-door", 16, lambda: tap("Открыть дверь", wait=8))
+        shot("113-room")
+        screen("read.ReadActivity", "-f 0x10008000", wait=5)
+        sh(f"dumpsys gfxinfo {PKG} reset")
+        time.sleep(6)
+        for line in sh(f"dumpsys gfxinfo {PKG}").splitlines():
+            if re.match(r"\s*(Total frames|Janky frames:|50th percentile|90th percentile|99th percentile)", line):
+                say("   зал живёт: " + line.strip())
+        say("   память: " + " ".join(x.strip() for x in sh(f"dumpsys meminfo {PKG}").splitlines() if re.match(r"\s*(TOTAL PSS|Graphics|Java Heap|Native Heap):", x))[:200])
+    finally:
+        sh("settings put global animator_duration_scale 0")
+        sh("am force-stop " + PKG)
 
 
 def smooth():
@@ -642,7 +729,7 @@ time.sleep(3)
 adb("wait-for-device")
 W, H = (int(x) for x in re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
 say(f"Android {sh('getprop ro.build.version.release').strip()}, {W}x{H}, {sh('getprop ro.product.cpu.abilist').strip()}")
-sh("settings put global window_animation_scale 0; settings put global transition_animation_scale 0")
+sh("settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0")
 sh("settings put global hide_error_dialogs 1")                               # окна системы о чужих программах; падения приложения видны по журналу
 sh("svc power stayon true; input keyevent 82")
 adb("logcat", "-c")
@@ -652,7 +739,7 @@ installed = "package:" in sh(f"pm list packages {PKG}") and not OLD
 if not installed and not install(APK, "-r"):
     say("!! не устанавливается")
 for name, f in (("первый запуск", first_start), ("проверка уровня", level), ("серия", story), ("напоминание", when), ("на слух и вслух", by_ear), ("история с выбором", choice), ("книга целиком", whole),
-                ("остальные экраны", rest), ("библиотека", library), ("книга из каталога", book), ("слова и справка", tools_), ("тема и размеры", looks), ("плавность", smooth)):
+                ("остальные экраны", rest), ("библиотека", library), ("книга из каталога", book), ("слова и справка", tools_), ("тема и размеры", looks), ("плавность", smooth), ("живое приложение", alive)):
     stage(name, f)
 say(f"\nПадений: {len(falls)}. Не нашлось на экране: {', '.join(missed) or 'всё нашлось'}. Почти не видно: {'; '.join(faint) or 'всё видно'}.")
 (OUT / "report.txt").write_text("\n".join(notes) + "\n", encoding="utf8")

@@ -700,7 +700,7 @@
     <string name="shtorm_variant_fast_short">Бодрая</string>
     <string name="shtorm_variant_slow_short">Спокойная</string>
     <string name="settings_look">Оформление</string>
-    <string name="settings_look_desc">Цвета программы: тёплая коричневая, индиго или по обоям; тёмная или светлая</string>
+    <string name="settings_look_desc">Цвета, тёмная или светлая тема, живые картинки</string>
     <string name="theme_title">Цвета программы</string>
     <string name="theme_echo">EchoReaderTAT</string>
     <string name="theme_auto">Авто</string>

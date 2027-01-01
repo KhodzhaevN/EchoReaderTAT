@@ -3,6 +3,7 @@ package com.brahmadeo.supertonic.tts.read
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -10,6 +11,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -66,14 +68,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
@@ -96,6 +102,7 @@ import com.brahmadeo.supertonic.tts.bi.Hints
 import com.brahmadeo.supertonic.tts.bi.Hinting
 import com.brahmadeo.supertonic.tts.bi.Phrases
 import com.brahmadeo.supertonic.tts.bi.underPhrases
+import com.brahmadeo.supertonic.tts.ui.art.bleed
 import com.brahmadeo.supertonic.tts.ui.theme.Motion
 import com.brahmadeo.supertonic.tts.utils.AssetManager
 import com.brahmadeo.supertonic.tts.utils.ReadingTools
@@ -178,9 +185,10 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
             if (a.whole) a.lines.joinToString(" ") else a.trouble ?: "Перевести абзац не получилось." } catch (e: CancellationException) { throw e } catch (_: Exception) { "Перевести абзац не получилось." } }
     }
 
-    val cs = MaterialTheme.colorScheme
+    val cs = MaterialTheme.colorScheme; val live = com.brahmadeo.supertonic.tts.ui.art.rememberLive(); val come = remember(x) { Animatable(if (live) 0f else 1f) }; LaunchedEffect(x) { come.animateTo(1f, tween(420, easing = Motion.EaseOut)) }
     Surface(Modifier.fillMaxSize(), color = cs.surface, contentColor = cs.onSurface) { Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        // (the letters come up out of the page)
+        Column(Modifier.fillMaxSize().graphicsLayer { alpha = come.value }.statusBarsPadding()) {
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onClose) { Icon(Icons.Default.Close, contentDescription = "Закрыть") }
                 Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
@@ -192,10 +200,8 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
                     if (voice.waits) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
                     else Icon(if (voice.at >= 0) Icons.Default.Pause else Icons.Default.VolumeUp, contentDescription = if (voice.at >= 0) "Остановить голос" else "Прочитать вслух") }
             }
-            // how far: a thin line that only stretches
-            Box(Modifier.fillMaxWidth().height(3.dp).background(cs.surfaceContainerHighest)) {
-                Box(Modifier.fillMaxSize().graphicsLayer { scaleX = if (scroll.maxValue == 0) 1f else scroll.value / scroll.maxValue.toFloat(); transformOrigin = TransformOrigin(0f, 0.5f) }.background(Night.flame))
-            }
+            // how far: a thread that burns down as one reads
+            Fuse({ if (scroll.maxValue == 0) 1f else scroll.value / scroll.maxValue.toFloat() }, Modifier.fillMaxWidth())
             // (the strip under the system's bar is not for the text: it ran under it)
             Column(Modifier.fillMaxSize().navigationBarsPadding().verticalScroll(scroll).padding(horizontal = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(Modifier.widthIn(max = 620.dp).fillMaxWidth()) {
@@ -218,21 +224,23 @@ internal fun EpisodeScreen(x: Piece, words: Words, onClose: () -> Unit, onDone: 
                         x.question?.let { q -> Ask(q, x.number, answer) { answer = it; trace.answer = it } }
                         x.choice?.let { ch -> Choose(ch, answer) { answer = it; trace.answer = it } }
                         SayAloud(x, words, known, trace.looked.values.map { it.word }, onListen = { voice.say(it) }, onSpeak = { voice.stop() })
-                        Door(x, spent, answer, leaving) { key -> leaving = true; voice.stop()
+                        val near by remember(scroll) { androidx.compose.runtime.derivedStateOf { scroll.maxValue > 0 && scroll.value > scroll.maxValue - scroll.viewportSize * 3 / 2 } }
+                        Door(x, spent, answer, leaving, near) { key -> leaving = true; voice.stop()
                             // (the words with hints were met once more; the screen is gone by the time it is counted)
                             c.applicationContext.let { app -> kotlinx.coroutines.CoroutineScope(Dispatchers.Default).launch { try { val ph = ReadStore.phrasal(app); Phrases.meet(app, x.paragraphs.flatMap { t -> ph.find(t).map { it.item.name } }.toSet()); Phrases.save(app); Hints.episode(app, words, ReadStore.wordBook(app), ph, x.paragraphs, known, x.gloss) } catch (e: Exception) { android.util.Log.w("Read", "hints: ${e.message}") } } }
                             if (x.choice != null && x.story != null) answer?.let { ReadStore.decide(c, x.story.id, x.number - 1, it) }
                             onDone(key, trace.looked.values.toList()) }
                     } else TextButton(onClick = onClose, modifier = Modifier.padding(top = 20.dp)) { Text("Вернуться") }
-                    Box(Modifier.height(170.dp))
+                    // (after the last line — room for the word's card; the door needs none)
+                    Box(Modifier.height(if (onDone != null) 28.dp else 170.dp))
                 }
             }
         }
         // the word's card: low on the screen, over the text already read or not reached yet
-        AnimatedVisibility(pick != null, Modifier.align(Alignment.BottomCenter), enter = fadeIn(tween(Motion.SHORT)) + slideInVertically(tween(Motion.MEDIUM, easing = Motion.EaseOut)) { it / 3 },
+        AnimatedVisibility(pick != null, Modifier.align(Alignment.BottomCenter), enter = fadeIn(tween(Motion.SHORT)) + slideInVertically(androidx.compose.animation.core.spring(dampingRatio = 0.72f, stiffness = 420f)) { it / 2 },
             exit = fadeOut(tween(Motion.SHORT)) + slideOutVertically(tween(Motion.SHORT)) { it / 3 }) {
             var shown by remember { mutableStateOf(pick) }; pick?.let { shown = it }; val a = look
-            Surface(Modifier.navigationBarsPadding().padding(12.dp).widthIn(max = 560.dp).fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = cs.surfaceContainerHighest, shadowElevation = 6.dp) {
+            Surface(Modifier.navigationBarsPadding().padding(12.dp).widthIn(max = 560.dp).fillMaxWidth(), shape = RoundedCornerShape(16.dp), color = cs.surfaceContainerHigh, shadowElevation = 12.dp, border = com.brahmadeo.supertonic.tts.ui.brass(cs.surface.luminance() < 0.5f)) {
                 Row(Modifier.padding(start = 20.dp, end = 6.dp, top = 12.dp, bottom = 14.dp), verticalAlignment = Alignment.Top) {
                     Column(Modifier.weight(1f).padding(top = 6.dp)) {
                         LookCard(shown?.word.orEmpty(), a, failed, notes)
@@ -263,16 +271,39 @@ internal fun LookCard(said: String, a: Look?, failed: Boolean, notes: List<Gramm
     GrammarNotes(notes)
 }
 
-/** The door at the end: shut while the episode could not have been read yet, so what is behind it is given for reading. */
+/** Where the door stands on the screen as it is opened: it goes on from there when it takes the whole screen ([RewardScreen]). */
+internal object Threshold { @Volatile var y = Float.NaN }
+
+/**
+ * The door at the end: the page melts into the wall, and there it stands between its torches — shut while the episode could not
+ * have been read yet, so what is behind it is given for reading.
+ */
 @Composable
-private fun Door(x: Piece, spent: MutableLongState, answer: String?, leaving: Boolean, onOpen: (key: Boolean) -> Unit) {
-    val left = ((x.least - spent.longValue + 999) / 1000).coerceAtLeast(0)
-    val decide = x.choice != null && answer == null
-    FireButton(onClick = { if (!leaving) onOpen(x.choice != null || x.question != null && answer == x.question.right) }, enabled = !leaving && left == 0L && !decide, modifier = Modifier.fillMaxWidth().padding(top = 26.dp)) {
-        Text(if (left > 0) "Дверь ещё закрыта" else if (x.question != null && answer == null) "Открыть дверь без ответа" else "Открыть дверь", style = MaterialTheme.typography.titleMedium) }
-    if (left > 0 || decide || x.question != null && answer == null) Text(if (left > 0) "Так быстро серию не прочитать. Откроется через $left с." else if (decide) "Дверь откроется, когда вы решите." else "С верным ответом находка будет лучше.",
-        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 10.dp))
+private fun Door(x: Piece, spent: MutableLongState, answer: String?, leaving: Boolean, near: Boolean, onOpen: (key: Boolean) -> Unit) {
+    val left = ((x.least - spent.longValue + 999) / 1000).coerceAtLeast(0); val cs = MaterialTheme.colorScheme
+    val decide = x.choice != null && answer == null; val can = !leaving && left == 0L && !decide
+    fun open() { if (can) onOpen(x.choice != null || x.question != null && answer == x.question.right) }
+    Box(Modifier.bleed(22.dp).padding(top = 10.dp).fillMaxWidth().height(470.dp).clipToBounds()) {
+        // a little light is seen in the chink as soon as it may be opened
+        val chink by androidx.compose.animation.core.animateFloatAsState(if (can) 0.055f else 0f, tween(900), label = "chink")
+        // (far from the eyes it is not drawn: its torches would burn the battery through the whole text)
+        if (near) com.brahmadeo.supertonic.tts.ui.art.Doorway(Night.flame, { chink }, { 0f }, Modifier.onGloballyPositioned { Threshold.y = it.boundsInWindow().top + it.size.height / 2f }.clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, enabled = can) { open() })
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to cs.surface, 0.16f to cs.surface.copy(alpha = 0f), 0.66f to cs.surface.copy(alpha = 0f), 0.90f to cs.surface.copy(alpha = 0.92f), 1f to cs.surface)))
+        Column(Modifier.align(Alignment.BottomCenter).padding(horizontal = 22.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            FireButton(onClick = { open() }, enabled = can, modifier = Modifier.fillMaxWidth()) { Text(if (left > 0) "Дверь ещё закрыта" else if (x.question != null && answer == null) "Открыть дверь без ответа" else "Открыть дверь", style = MaterialTheme.typography.titleMedium) }
+            Text(if (left > 0) "Так быстро серию не прочитать. Откроется через $left с." else if (decide) "Дверь откроется, когда вы решите." else if (x.question != null && answer == null) "С верным ответом находка будет лучше." else "",
+                style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 10.dp)) }
+    }
 }
+
+/** How much is read: what is behind has burnt, and a spark sits at the end of it. */
+@Composable
+private fun Fuse(share: () -> Float, modifier: Modifier = Modifier) { val cs = MaterialTheme.colorScheme; val dark = cs.surface.luminance() < 0.5f
+    // (it is drawn anew only when the page moves)
+    androidx.compose.foundation.Canvas(modifier.height(7.dp)) { val h = 2.dp.toPx(); val y = size.height / 2; val x = size.width * share().coerceIn(0f, 1f); val art = com.brahmadeo.supertonic.tts.ui.art.Fire
+        drawRect(if (dark) Color(0xFF2C2624) else cs.outlineVariant, Offset(0f, y - h / 2), Size(size.width, h))
+        drawRect(Brush.horizontalGradient(listOf(art.EMBER.copy(alpha = 0.45f), art.FLAME), 0f, x.coerceAtLeast(1f)), Offset(0f, y - h / 2), Size(x, h))
+        val g = 8.dp.toPx(); drawCircle(Brush.radialGradient(listOf(art.FLAME.copy(alpha = 0.8f), Color.Transparent), Offset(x, y), g), g, Offset(x, y)); drawCircle(art.HEART, h * 1.05f, Offset(x, y)) } }
 
 /** The size of the letters and whose voice reads: behind one button. */
 @Composable
@@ -330,18 +361,24 @@ private fun Line(t: String, size: Int, gloss: Map<String, String>, slanted: List
 @Composable
 private fun Ask(q: Question, seed: Int, answer: String?, onAnswer: (String) -> Unit) {
     val options = remember(q) { (q.wrong + q.right).shuffled(Random(q.text.hashCode() + seed)) }; val cs = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth().padding(top = 18.dp).clip(RoundedCornerShape(20.dp)).background(cs.surfaceContainer).padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = 18.dp).clip(RoundedCornerShape(18.dp)).background(cs.surfaceContainer).border(com.brahmadeo.supertonic.tts.ui.brass(cs.surface.luminance() < 0.5f), RoundedCornerShape(18.dp)).padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
         Text("Смотритель спрашивает", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant)
-        Text(q.text, style = serif(19, 26, cs.onSurface), modifier = Modifier.padding(bottom = 4.dp))
-        for (o in options) {
-            val right = answer != null && o == q.right; val wrong = answer == o && o != q.right
-            Text(o, style = MaterialTheme.typography.bodyLarge, color = if (right) cs.onPrimaryContainer else if (wrong) cs.error else cs.onSurface,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(if (right) cs.primaryContainer else cs.surfaceContainerHighest)
-                    .clickable(enabled = answer == null) { onAnswer(o) }.padding(horizontal = 16.dp, vertical = 14.dp))
-        }
-        if (answer != null) Text(if (answer == q.right) "Верно. Вот вам ключ." else "Не совсем. Дверь всё равно откроется.", style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+        Text(q.text, style = serif(20, 27, cs.onSurface), modifier = Modifier.padding(bottom = 4.dp))
+        for (o in options) Option(o, answer, q.right) { onAnswer(o) }
+        if (answer != null) Row(verticalAlignment = Alignment.CenterVertically) { val won = answer == q.right
+            // the key drops into the hand
+            if (won) { val k = remember { Animatable(0f) }; LaunchedEffect(Unit) { k.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.35f, stiffness = 140f)) }; Glyph("key", 34.dp, cs.primary, Modifier.padding(end = 10.dp).graphicsLayer { rotationZ = (1f - k.value) * -140f; translationY = (1f - k.value) * -40.dp.toPx(); alpha = (k.value * 2f).coerceIn(0f, 1f) }) }
+            Text(if (won) "Верно. Вот вам ключ." else "Не совсем. Дверь всё равно откроется.", style = MaterialTheme.typography.bodyLarge, color = if (won) cs.onSurface else cs.onSurfaceVariant) }
     }
 }
+
+/** One of the answers: under a finger it sinks; the right one lights up, the wrong one shakes its head. */
+@Composable
+internal fun Option(text: String, answer: String?, right: String, modifier: Modifier = Modifier, onPick: () -> Unit) { val cs = MaterialTheme.colorScheme; val good = answer != null && text == right; val bad = answer == text && text != right; val shake = remember { Animatable(0f) }
+    LaunchedEffect(bad) { if (bad) { shake.snapTo(1f); shake.animateTo(0f, androidx.compose.animation.core.spring(dampingRatio = 0.16f, stiffness = 900f)) } }
+    val fill by androidx.compose.animation.core.animateFloatAsState(if (good) 1f else 0f, tween(260), label = "good")
+    Text(text, style = MaterialTheme.typography.bodyLarge, color = if (good) cs.onPrimary else if (bad) cs.error else cs.onSurface,
+        modifier = modifier.fillMaxWidth().graphicsLayer { translationX = shake.value * 9.dp.toPx() }.clip(RoundedCornerShape(12.dp)).background(cs.surfaceContainerHighest).drawBehind { if (fill > 0f) drawRect(cs.primary, size = Size(size.width * fill, size.height)) }.clickable(enabled = answer == null, onClick = onPick).padding(horizontal = 16.dp, vertical = 14.dp)) }
 
 /** The minutes read: while the window is in front and something moves on it at least once in a minute and a half. [onSecond] — each second counted. */
 @Composable

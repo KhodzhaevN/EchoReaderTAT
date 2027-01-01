@@ -160,7 +160,7 @@ object Achievements {
         val text = "${g.medal.flavor}\n${g.from} · ${g.medal.tier.title}, +${g.medal.tier.points}" + if (more > 0) "\nИ ещё $more в коллекции" else ""
         val n = NotificationCompat.Builder(c, ch)
             .setSmallIcon(R.drawable.ic_stat_tera)
-            .setLargeIcon(MedalArt.bitmap(256, g.look))
+            .setLargeIcon(com.brahmadeo.supertonic.tts.ui.art.Medals.bitmap(c, 256, g.look))
             .setContentTitle("Новая медаль: ${g.medal.title}")
             .setContentText(g.medal.flavor)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))

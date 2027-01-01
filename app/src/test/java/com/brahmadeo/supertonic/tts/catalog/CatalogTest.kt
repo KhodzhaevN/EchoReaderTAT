@@ -61,6 +61,8 @@ class CatalogTest {
     @Test fun foundInBothLanguages() {
         val all = books(2026); fun first(q: String) = Catalog.find(all, q, emptyList(), emptySet(), Catalog.Order.LOVED, 2700).firstOrNull()?.title
         assertEquals("The Adventures of Sherlock Holmes", first("холмс")); assertEquals("Treasure Island", first("остров сокр")); assertEquals("Jane Eyre", first("бронте джейн")); assertEquals("Jane Eyre", first("bronte jane"))
+        // one who asks for a title means the title, not the hero of some other book
+        val h = Catalog.find(all, "holmes", emptyList(), emptySet(), Catalog.Order.YOURS, 2700); assertTrue(h.first().title, "Holmes" in h.first().title); assertTrue(first("emma")!!.startsWith("Emma")); assertTrue(first("dracula")!!.startsWith("Dracula"))
         assertEquals("War and Peace", first("Толстой война")); assertEquals(null, first("нет такой книги")); assertEquals(all.size, Catalog.find(all, "  ", emptyList(), emptySet(), Catalog.Order.LOVED, 2700).size)
         assertTrue(Catalog.find(all, "", emptyList(), emptySet(), Catalog.Order.SHORT, 2700).all { it.words <= 40_000 })
         for (k in Catalog.KINDS) assertTrue(k.name, Catalog.find(all, "", listOf(k), emptySet(), Catalog.Order.YOURS, 2700).size > 10)

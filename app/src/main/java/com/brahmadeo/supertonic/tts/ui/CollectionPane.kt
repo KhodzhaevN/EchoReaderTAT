@@ -41,6 +41,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.graphics.luminance
+import com.brahmadeo.supertonic.tts.ui.art.loose
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -158,7 +160,7 @@ fun CollectionPane(coverage: @Composable (String) -> Unit, loading: @Composable 
             item(key = "tabs") {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = tab == 0, onClick = { tab = 0 }, label = { Text("Мои медали") })
-                    FilterChip(selected = tab == 1, onClick = { tab = 1 }, label = { Text("Книги · ${d.books.size}") })
+                    FilterChip(selected = tab == 1, onClick = { tab = 1 }, label = { Text("Книги, ${d.books.size}") })
                 }
             }
             if (tab == 0) {
@@ -181,30 +183,28 @@ private fun Head(d: Everything, onOpen: (Item) -> Unit) {
     val share = r.next?.let { (d.points - r.from).toFloat() / (it - r.from) } ?: 1f
     val fill = remember { Animatable(0f) }
     LaunchedEffect(share) { fill.animateTo(share, tween(900, easing = Motion.EaseOut)) }
-    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge)
-        .background(Brush.linearGradient(listOf(Color(0xFF1C2A2D), Color(0xFF23303F), Color(0xFF2C2338)))).padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
+    val cs = MaterialTheme.colorScheme; val dark = cs.surface.luminance() < 0.5f
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (d.show.isNotEmpty()) {
-            // one light goes over the medals on show, one after another
+            // they stand on a board of their own, and one light goes over them, one after another
             val t = rememberInfiniteTransition(label = "show")
             val k by t.animateFloat(0f, 4f, infiniteRepeatable(tween(6000, easing = LinearEasing), RepeatMode.Restart), label = "showK")
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
-                val order = if (d.show.size == 3) listOf(d.show[1], d.show[0], d.show[2]) else d.show
-                order.forEachIndexed { i, it ->
-                    val big = d.show.size != 3 || i == 1
-                    MedalView(it.look, if (big) 104.dp else 80.dp, it.medal.title, Modifier.clip(MaterialTheme.shapes.large).clickable { onOpen(it) }) { k - i }
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+                com.brahmadeo.supertonic.tts.ui.art.Glory(Color(MedalArt.tierColor(d.show.maxOf { it.look.tier })).lighter(), { if (dark) 0.55f else 0.22f }, Modifier.align(Alignment.Center).loose(330.dp, 330.dp))
+                Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
+                    val order = if (d.show.size == 3) listOf(d.show[1], d.show[0], d.show[2]) else d.show
+                    order.forEachIndexed { i, it ->
+                        val big = d.show.size != 3 || i == 1
+                        MedalView(it.look, if (big) 132.dp else 96.dp, it.medal.title, Modifier.clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null) { onOpen(it) }) { k - i }
+                    }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            com.brahmadeo.supertonic.tts.read.Board(dark)
         }
-        Text(r.title, style = MaterialTheme.typography.titleLarge, color = Color.White, textAlign = TextAlign.Center)
-        Text("${d.points} ${points(d.points)} · ${d.count} ${medals(d.count)}", style = MaterialTheme.typography.bodyMedium, color = Color(0xFFC3CCD0))
-        Box(Modifier.padding(top = 12.dp).fillMaxWidth().height(6.dp).background(Color(0x33FFFFFF), RoundedCornerShape(3.dp))) {
-            Box(Modifier.fillMaxSize().graphicsLayer { scaleX = fill.value; transformOrigin = TransformOrigin(0f, 0.5f) }
-                .background(Brush.horizontalGradient(listOf(Color(0xFFE2AE3A), Color(0xFFFBD978))), RoundedCornerShape(3.dp)))
-        }
-        if (r.next != null) Text("До звания «${r.nextTitle}» — ${r.next - d.points}", style = MaterialTheme.typography.labelMedium,
-            color = Color(0xFFC3CCD0), modifier = Modifier.padding(top = 6.dp))
+        Text(r.title, style = MaterialTheme.typography.headlineMedium, color = cs.onSurface, textAlign = TextAlign.Center)
+        Text("${d.points} ${points(d.points)}, ${d.count} ${medals(d.count)}", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant)
+        BurntLine(fill.value, Modifier.padding(top = 12.dp).fillMaxWidth())
+        if (r.next != null) Text("До звания «${r.nextTitle}» осталось ${r.next - d.points}", style = MaterialTheme.typography.labelLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
     }
 }
 
@@ -233,12 +233,7 @@ private fun Near(d: Everything, onOpen: (Item) -> Unit) {
 }
 
 @Composable
-private fun Bar(share: Float, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().height(4.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(2.dp))) {
-        Box(Modifier.fillMaxSize().graphicsLayer { scaleX = share; transformOrigin = TransformOrigin(0f, 0.5f) }
-            .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp)))
-    }
-}
+private fun Bar(share: Float, modifier: Modifier = Modifier) = BurntLine(share, modifier.fillMaxWidth())
 
 // ------------------------------------------------------------------ a series
 

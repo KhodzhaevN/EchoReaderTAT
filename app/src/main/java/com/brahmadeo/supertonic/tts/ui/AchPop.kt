@@ -61,18 +61,7 @@ import kotlin.math.sin
 
 /** A medal at [size]; [shine] 0..1 — a band of light crossing it (below 0 — none). */
 @Composable
-fun MedalView(look: MedalArt.Look, size: Dp, description: String?, modifier: Modifier = Modifier, shine: () -> Float = { -1f }) {
-    val c = LocalContext.current
-    val px = with(LocalDensity.current) { size.roundToPx() }
-    val img = remember(look.key, px) { Achievements.prepare(c); MedalArt.bitmap(px, look).asImageBitmap() }
-    Box(modifier.size(size)) {
-        Image(img, contentDescription = description, modifier = Modifier.fillMaxSize())
-        if (!look.locked) Canvas(Modifier.fillMaxSize()) {
-            val k = shine()
-            if (k in 0f..1f) drawIntoCanvas { MedalArt.shine(it.nativeCanvas, this.size.width, look, k) }
-        }
-    }
-}
+fun MedalView(look: MedalArt.Look, size: Dp, description: String?, modifier: Modifier = Modifier, shine: () -> Float = { -1f }) = com.brahmadeo.supertonic.tts.ui.art.Medal(look, size, description, modifier, shine)
 
 /**
  * EchoReaderTAT: a medal just earned — slides in at the top over whatever screen is open, turns once, a band of
@@ -186,7 +175,7 @@ object AchShare {
                 floatArrayOf(0f, 0.62f, 1f), android.graphics.Shader.TileMode.CLAMP)
             cv.drawRect(0f, 0f, w.toFloat(), h.toFloat(), p)
             p.shader = null
-            cv.save(); cv.translate(210f, 130f); MedalArt.draw(cv, 660f, look); cv.restore()
+            cv.drawBitmap(com.brahmadeo.supertonic.tts.ui.art.Medals.bitmap(c, 660, look), 210f, 130f, android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
             val serif = android.graphics.Typeface.create(android.graphics.Typeface.SERIF, android.graphics.Typeface.BOLD)
             fun text(s: String, y: Float, size: Float, color: Int, face: android.graphics.Typeface?, lines: Int): Float {
                 val tp = android.text.TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = size; this.color = color; typeface = face }

@@ -700,7 +700,7 @@
     <string name="shtorm_variant_fast_short">Lively</string>
     <string name="shtorm_variant_slow_short">Calm</string>
     <string name="settings_look">Appearance</string>
-    <string name="settings_look_desc">App colours: warm brown, indigo or from the wallpaper; dark or light</string>
+    <string name="settings_look_desc">Colours, dark or light theme, living pictures</string>
     <string name="theme_title">App colours</string>
     <string name="theme_echo">EchoReaderTAT</string>
     <string name="theme_auto">Auto</string>

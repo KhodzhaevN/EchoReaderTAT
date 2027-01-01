@@ -178,6 +178,8 @@ internal fun Modifier.pageTexture(style: String): Modifier {
 internal const val EYE_MINUTES = 10
 
 internal object BookFont {
+    /** The app's own book face: what a page is set in until another one is chosen. */
+    const val BOOK = "book"
     const val SERIF = "serif"
     const val SANS = "sans"
     const val MIN = 14f
@@ -191,7 +193,7 @@ internal object BookFont {
         if (now - touched.longValue > 5_000L) touched.longValue = now
     }
     val size = androidx.compose.runtime.mutableFloatStateOf(DEFAULT)
-    val family = androidx.compose.runtime.mutableStateOf(SERIF)
+    val family = androidx.compose.runtime.mutableStateOf(BOOK)
     /**
      * 2.45: the app's own type (PT Serif / PT Sans) instead of the phone's (a theme's font) — the same on any
      * phone. Off by default.
@@ -231,7 +233,7 @@ internal object BookFont {
         if (loaded) return
         loaded = true
         size.floatValue = prefs(c).getFloat("book_font_size", DEFAULT).coerceIn(MIN, MAX)
-        family.value = prefs(c).getString("book_font_family", SERIF)?.takeIf { it == SANS || it == OWN } ?: SERIF
+        family.value = prefs(c).getString("book_font_family", null)?.takeIf { it in listOf(BOOK, SERIF, SANS, OWN) } ?: if (prefs(c).getBoolean("book_font_builtin", false)) SERIF else BOOK
         loadOwn(c); light.floatValue = prefs(c).getFloat("book_light", -1f)
         builtin.value = prefs(c).getBoolean("book_font_builtin", false)
         typeset.value = prefs(c).getBoolean("book_justify", false)
@@ -322,7 +324,7 @@ internal object BookFont {
     }
 
     fun setFamily(c: Context, f: String) {
-        family.value = if (f == SANS || f == OWN) f else SERIF
+        family.value = if (f in listOf(BOOK, SERIF, SANS, OWN)) f else BOOK
         prefs(c).edit().putString("book_font_family", family.value).apply()
     }
 
@@ -332,6 +334,7 @@ internal object BookFont {
     }
 
     private val ptSerif by lazy { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.brahmadeo.supertonic.tts.R.font.pt_serif)) }
+    private val book by lazy { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.brahmadeo.supertonic.tts.R.font.alegreya_book_regular), androidx.compose.ui.text.font.Font(com.brahmadeo.supertonic.tts.R.font.alegreya_book_bold, androidx.compose.ui.text.font.FontWeight.Bold)) }
     private val ptSans by lazy { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.brahmadeo.supertonic.tts.R.font.pt_sans)) }
 
     // ---- EchoReaderTAT: the reader's own type (a .ttf or .otf file) ----
@@ -342,7 +345,7 @@ internal object BookFont {
     private fun loadOwn(c: Context) {
         val f = ownFile(c); ownName.value = if (f.isFile) prefs(c).getString("book_font_own_name", "")?.ifEmpty { "Свой шрифт" } ?: "Свой шрифт" else ""
         own.value = if (f.isFile) try { androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(f)) } catch (_: Exception) { null } else null
-        if (own.value == null && family.value == OWN) family.value = SERIF
+        if (own.value == null && family.value == OWN) family.value = BOOK
     }
     /** The file copied in and tried; false — it is no type. Call off the screen's thread. */
     fun takeOwn(c: Context, uri: android.net.Uri): Boolean {
@@ -365,6 +368,7 @@ internal object BookFont {
 
     fun fontFamily(): androidx.compose.ui.text.font.FontFamily = when {
         family.value == OWN && own.value != null -> own.value!!
+        family.value == BOOK -> book
         builtin.value && family.value == SANS -> ptSans
         builtin.value -> ptSerif
         family.value == SANS -> androidx.compose.ui.text.font.FontFamily.SansSerif

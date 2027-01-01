@@ -8,6 +8,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Row
@@ -15,6 +21,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -22,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.focus.focusRequester
@@ -89,8 +97,11 @@ class EbookLibraryActivity : ComponentActivity() {
         const val EXTRA_HOME = "library_home"
         /** In the result: the user left the home library — the app closes. */
         const val EXTRA_EXIT = "library_exit"
-        /** EchoReaderTAT: the stories at once, over the library (the first run). */
+        /** EchoReaderTAT: the stories at once (the first run): they are the first room anyway. */
         const val EXTRA_STORIES = "library_stories"
+        /** Which room is open first: 0 — «Зал», 1 — «Книги», 2 — «Каталог», 3 — «Учёба». */
+        const val EXTRA_TAB = "room"
+        internal val DOORS = listOf("dungeon-gate" to "Зал", "bookshelf" to "Книги", "compass" to "Каталог", "stars-stack" to "Учёба")
     }
 
     private val isHome get() = intent.getBooleanExtra(EXTRA_HOME, false)
@@ -221,22 +232,63 @@ class EbookLibraryActivity : ComponentActivity() {
         com.brahmadeo.supertonic.tts.utils.ReadingTools.load(this)
         com.brahmadeo.supertonic.tts.utils.NoAutofill.apply(this)
         if (savedInstanceState == null) intent.getStringExtra(EXTRA_OPEN)?.let { openBook(it) }
-        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_STORIES, false)) readLauncher.launch(com.brahmadeo.supertonic.tts.read.ReadActivity.intent(this))
+        com.brahmadeo.supertonic.tts.bi.Bi.load(this)
+        // the first time after the update: the days in a row counted by minutes and by the torch become one
+        val app = applicationContext; if (savedInstanceState == null && isHome) Thread { try { com.brahmadeo.supertonic.tts.utils.GoalCoach.stats(app) } catch (e: Exception) { android.util.Log.w("Read", "streak: ${e.message}") } }.start()
         setContent {
             SupertonicTheme {
                 com.brahmadeo.supertonic.tts.ui.UpdateDialogHost()
-                com.brahmadeo.supertonic.tts.ui.AchPopHost()
                 com.brahmadeo.supertonic.tts.ui.CommonDictAskHost()
-                // the home screen: system "Back" leaves the app (as from Moon+ Reader's bookshelf)
-                androidx.activity.compose.BackHandler(enabled = isHome) { leave() }
-                LibraryScreen(
-                    onBack = { leave() },
-                    onOpenNew = { ebookPickerLauncher.launch(arrayOf("*/*")) },
-                    onBookClick = { openBook(it.path) },
-                    onTocClick = { openBook(it.path, toContents = true) }
-                )
+                com.brahmadeo.supertonic.tts.ui.art.WithOpener { if (isHome) Shell() else { com.brahmadeo.supertonic.tts.ui.AchPopHost(); Books(null) { catalogLauncher.launch(com.brahmadeo.supertonic.tts.catalog.CatalogActivity.intent(this)) } } }
             }
         }
+    }
+
+    /** The keys of the volume turn the pages of a story here too. */
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean = com.brahmadeo.supertonic.tts.ui.PageKeys.key(this, event) || super.dispatchKeyEvent(event)
+    /** The words looked up go on to the common dictionary with ContexTAT. */
+    override fun onStop() { super.onStop(); com.brahmadeo.supertonic.tts.utils.ContexLink.soon(this, force = true) }
+
+    @Composable
+    private fun Books(bottom: androidx.compose.ui.unit.Dp?, onCatalog: () -> Unit) = LibraryScreen(onBack = { leave() }, onOpenNew = { ebookPickerLauncher.launch(arrayOf("*/*")) }, onBookClick = { openBook(it.path) }, onTocClick = { openBook(it.path, toContents = true) }, bottom = bottom ?: 0.dp, onCatalog = onCatalog)
+
+    /** EchoReaderTAT, 5.0: the app's first screen — four rooms of the library, and a bar with their doors. «Зал» has its own screens, one over another: then the bar goes away. */
+    @Composable
+    private fun Shell() {
+        val act = this@EbookLibraryActivity; val scope = androidx.compose.runtime.rememberCoroutineScope()
+        var tab by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(intent.getIntExtra(EXTRA_TAB, 0)) }
+        val stack = androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("hall") }; var turns by remember { androidx.compose.runtime.mutableIntStateOf(0) }; val deep = tab == 0 && stack.value != "hall"
+        com.brahmadeo.supertonic.tts.ui.AchPopHost(hold = tab == 0 && com.brahmadeo.supertonic.tts.read.reading(stack.value))
+        // the system's «Back»: to the hall first, then out of the app
+        androidx.activity.compose.BackHandler(enabled = !deep) { if (tab != 0) tab = 0 else leave() }
+        val d = androidx.compose.ui.platform.LocalDensity.current; val bar = 74.dp + with(d) { androidx.compose.foundation.layout.WindowInsets.navigationBars.getBottom(d).toDp() }; val dive = remember { androidx.compose.animation.core.Animatable(0f) }
+        var tools by remember { mutableStateOf(false) }; var interpreter by remember { mutableStateOf(false) }; if (interpreter) com.brahmadeo.supertonic.tts.bi.TranslationSheet(true, onDismiss = { interpreter = false })
+        val holder = androidx.compose.runtime.saveable.rememberSaveableStateHolder(); val live = com.brahmadeo.supertonic.tts.ui.art.rememberLive()
+        androidx.compose.material3.Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { Box(Modifier.fillMaxSize()) {
+            androidx.compose.animation.AnimatedContent(tab, transitionSpec = {
+                // the rooms stand side by side: one goes to the left or to the right of the last
+                val way = if (targetState > initialState) 1 else -1
+                if (!live) (androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None)
+                else ((fadeIn(tween(240, 40)) + slideInHorizontally(tween(320, easing = com.brahmadeo.supertonic.tts.ui.theme.Motion.EaseOut)) { way * it / 7 }) togetherWith (fadeOut(tween(160)) + slideOutHorizontally(tween(320, easing = com.brahmadeo.supertonic.tts.ui.theme.Motion.EaseOut)) { -way * it / 10 }))
+            }, label = "room", modifier = Modifier.fillMaxSize()) { t -> holder.SaveableStateProvider(t) { when (t) {
+                0 -> com.brahmadeo.supertonic.tts.read.ReadScreens(stack, resumeTick.intValue + turns, { turns++ }, onLeave = { stack.value = "hall" }, onListen = { s -> scope.launch { com.brahmadeo.supertonic.tts.read.storyBook(act, s)?.let { openBook(it) } } }, onPick = { ebookPickerLauncher.launch(arrayOf("*/*")) }) { nav, n ->
+                    com.brahmadeo.supertonic.tts.read.HallScreen(nav, n, home = true, bottom = bar, dive = dive) {
+                        Box { com.brahmadeo.supertonic.tts.read.GlassTool(Icons.Default.MoreVert, "Ещё") { tools = true }
+                            DropdownMenu(expanded = tools, onDismissRequest = { tools = false }) {
+                                DropdownMenuItem(text = { Text("Гирлянда года") }, leadingIcon = { Icon(Icons.Default.AutoAwesome, contentDescription = null) }, onClick = { tools = false; startActivity(com.brahmadeo.supertonic.tts.ui.YearActivity.intent(act)) })
+                                DropdownMenuItem(text = { Text("Перевод и слова") }, leadingIcon = { Icon(Icons.Default.Translate, contentDescription = null) }, onClick = { tools = false; interpreter = true })
+                                DropdownMenuItem(text = { Text("Свой текст") }, leadingIcon = { Icon(Icons.Default.EditNote, contentDescription = null) }, onClick = { tools = false; setResult(RESULT_CANCELED); finish() })
+                                DropdownMenuItem(text = { Text("Справка") }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null) }, onClick = { tools = false; startActivity(com.brahmadeo.supertonic.tts.bi.HelpActivity.intent(act)) })
+                                DropdownMenuItem(text = { Text(getString(R.string.lexicon_title)) }, leadingIcon = { Icon(Icons.Default.Settings, contentDescription = null) }, onClick = { tools = false; startActivity(Intent(act, LexiconActivity::class.java)) })
+                            } } } }
+                1 -> Box(Modifier.padding(bottom = bar)) { Books(0.dp) { tab = 2 } }
+                2 -> Box(Modifier.padding(bottom = bar)) { com.brahmadeo.supertonic.tts.catalog.CatalogScreen(onBack = null, onOpen = { openBook(it) }, onTest = { stack.value = "hall\ntest"; tab = 0 }, onStory = { stack.value = "hall\nstory:${it.id}"; tab = 0 }) }
+                else -> Box(Modifier.padding(bottom = bar)) { LearnScreen(0, onBack = null) }
+            } } }
+            // the bar goes down when one goes into a book or into another screen of the hall
+            val shown by androidx.compose.animation.core.animateFloatAsState(if (deep) 0f else 1f, tween(260, easing = com.brahmadeo.supertonic.tts.ui.theme.Motion.EaseOut), label = "bar")
+            if (shown > 0f) com.brahmadeo.supertonic.tts.ui.art.HomeBar(DOORS, tab, { tab = it }, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = size.height * (1f - shown * (1f - dive.value)) })
+        } }
     }
 
     private fun openBook(path: String, toContents: Boolean = false) {
@@ -254,7 +306,9 @@ class EbookLibraryActivity : ComponentActivity() {
         onBack: () -> Unit,
         onOpenNew: () -> Unit,
         onBookClick: (RecentBook) -> Unit,
-        onTocClick: (RecentBook) -> Unit = {}
+        onTocClick: (RecentBook) -> Unit = {},
+        bottom: androidx.compose.ui.unit.Dp = 0.dp,
+        onCatalog: () -> Unit = {}
     ) {
         var recentBooks by remember { mutableStateOf(EbookManager.getRecentBooks(this@EbookLibraryActivity)) }
         // back in the library (from a book, the contents, a new book): the list and places as they are now
@@ -291,18 +345,12 @@ class EbookLibraryActivity : ComponentActivity() {
         val known = remember(tick) { com.brahmadeo.supertonic.tts.read.ReadStore.known(ctx) }
         fun paste() { setResult(RESULT_CANCELED); finish() }
         if (adding) androidx.compose.material3.ModalBottomSheet(onDismissRequest = { adding = false }) { com.brahmadeo.supertonic.tts.ui.AddWays(
-            onCatalog = { adding = false; catalogLauncher.launch(com.brahmadeo.supertonic.tts.catalog.CatalogActivity.intent(ctx)) }, onFile = { adding = false; onOpenNew() }, onPaste = { adding = false; paste() }, modifier = Modifier.padding(bottom = 28.dp)) }
+            onCatalog = { adding = false; onCatalog() }, onFile = { adding = false; onOpenNew() }, onPaste = { adding = false; paste() }, modifier = Modifier.padding(bottom = 28.dp)) }
         moving?.let { book ->
             com.brahmadeo.supertonic.tts.ui.FolderDialog(titleOf(book), folderNames, folders.of(ctx, book.path),
                 onPick = { folders.put(ctx, book.path, it); moving = null },
                 onNew = { n -> folders.add(ctx, n)?.let { folders.put(ctx, book.path, it); folderNames = folders.all(ctx) }; moving = null },
                 onDismiss = { moving = null })
-        }
-        val readTop: @Composable () -> Unit = {
-            Column {
-                com.brahmadeo.supertonic.tts.ui.ReadCard(tick, onHall = { readLauncher.launch(com.brahmadeo.supertonic.tts.read.ReadActivity.intent(ctx)) },
-                    onGo = { readLauncher.launch(com.brahmadeo.supertonic.tts.read.ReadActivity.intent(ctx, go = true)) })
-            }
         }
         val folderRow: @Composable () -> Unit = {
             com.brahmadeo.supertonic.tts.ui.FolderRow(folderNames, folder?.takeIf { it in folderNames },
@@ -422,26 +470,17 @@ class EbookLibraryActivity : ComponentActivity() {
             )
         }
 
-        Scaffold(
-            topBar = {
-                TopAppBar(
-                    title = { Text(getString(R.string.library_title)) },
-                    navigationIcon = {
-                        if (!isHome) IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
-                        }
-                    },
-                    actions = {
-                        if (recentBooks.size > 5) IconButton(onClick = { seek = if (seek == null) "" else null }) { Icon(if (seek == null) Icons.Default.Search else Icons.Default.Close, contentDescription = if (seek == null) "Найти книгу" else "Закрыть поиск") }
-                        // EchoReaderTAT: two buttons only. «Учёба» — the words to repeat and how much is read…
-                        IconButton(onClick = { startActivity(android.content.Intent(ctx, com.brahmadeo.supertonic.tts.LearnActivity::class.java)) }) {
-                            Icon(Icons.Default.School, contentDescription = "Учёба: карточки и прогресс")
-                        }
+        com.brahmadeo.supertonic.tts.ui.art.RoomPage(com.brahmadeo.supertonic.tts.ui.art.HEARTH, if (isHome) "Книги" else getString(R.string.library_title), if (recentBooks.isEmpty()) "Ваша полка пока пуста" else com.brahmadeo.supertonic.tts.read.form(recentBooks.size, "книга", "книги", "книг") + " на вашей полке",
+            onBack = if (isHome) null else onBack,
+            tools = {
+                        if (recentBooks.size > 5) com.brahmadeo.supertonic.tts.read.GlassTool(if (seek == null) Icons.Default.Search else Icons.Default.Close, if (seek == null) "Найти книгу" else "Закрыть поиск") { seek = if (seek == null) "" else null }
+                        // (from another screen of the app: «Учёба» has no door of its own there)
+                        if (!isHome) com.brahmadeo.supertonic.tts.read.GlassTool(Icons.Default.School, "Учёба: карточки и прогресс") { startActivity(android.content.Intent(ctx, com.brahmadeo.supertonic.tts.LearnActivity::class.java)) }
                         // …and everything else by its name in one menu (there were six pictures without a word)
                         var menu by remember { mutableStateOf(false) }; var part by remember { mutableStateOf("") }
                         val shelf = view == com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF
                         Box {
-                            IconButton(onClick = { part = ""; menu = true }) { Icon(Icons.Default.MoreVert, contentDescription = "Ещё") }
+                            com.brahmadeo.supertonic.tts.read.GlassTool(Icons.Default.MoreVert, "Ещё") { part = ""; menu = true }
                             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) { when (part) {
                                 "" -> {
                                     DropdownMenuItem(text = { Text(getString(if (shelf) R.string.library_view_list else R.string.library_view_shelf)) },
@@ -525,17 +564,9 @@ class EbookLibraryActivity : ComponentActivity() {
                                 }
                             } }
                         }
-                    }
-                )
-            },
-            floatingActionButton = {
-                if (recentBooks.isNotEmpty()) FloatingActionButton(onClick = { adding = true }) {
-                    Icon(Icons.Default.Add, contentDescription = "Добавить книгу")
-                }
             }
-        ) { paddingValues ->
+        ) { Box(Modifier.fillMaxSize()) { val paddingValues = PaddingValues(0.dp)
             val home: (@Composable () -> Unit)? = if (!isHome) null else ({
-                readTop()
                 var latest by remember(recentBooks, tick) { mutableStateOf<RecentBook?>(null) }
                 LaunchedEffect(recentBooks, tick) {
                     val snapshot = recentBooks
@@ -550,9 +581,11 @@ class EbookLibraryActivity : ComponentActivity() {
                 val last = latest
                 com.brahmadeo.supertonic.tts.ui.LibraryActions(
                     empty = recentBooks.isEmpty(),
+                    last = last,
                     title = last?.let { titleOf(it) },
+                    tick = tick,
                     onResume = { if (last != null) onBookClick(last) },
-                    onCatalog = { catalogLauncher.launch(com.brahmadeo.supertonic.tts.catalog.CatalogActivity.intent(ctx)) },
+                    onCatalog = onCatalog,
                     onOpen = onOpenNew,
                     onPaste = { paste() },
                     voiced = voiced,
@@ -564,9 +597,8 @@ class EbookLibraryActivity : ComponentActivity() {
             } else if (recentBooks.isEmpty()) {
                 // EchoReaderTAT: no books of one's own yet — there is what to read all the same
                 Column(Modifier.fillMaxSize().padding(paddingValues)) {
-                    readTop()
                     Text("Добавить книгу", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 20.dp, top = 24.dp, bottom = 4.dp))
-                    com.brahmadeo.supertonic.tts.ui.AddWays(onCatalog = { catalogLauncher.launch(com.brahmadeo.supertonic.tts.catalog.CatalogActivity.intent(ctx)) }, onFile = onOpenNew, onPaste = { paste() })
+                    com.brahmadeo.supertonic.tts.ui.AddWays(onCatalog = onCatalog, onFile = onOpenNew, onPaste = { paste() })
                 }
             } else if (view == com.brahmadeo.supertonic.tts.ui.LibraryView.SHELF) {
                 com.brahmadeo.supertonic.tts.ui.BookShelf(
@@ -581,7 +613,7 @@ class EbookLibraryActivity : ComponentActivity() {
                         getString(R.string.library_rename), getString(R.string.delete)),
                     refresh = tick,
                     onFolder = { moving = it },
-                    header = { androidx.compose.material3.Surface { Column { home?.invoke() ?: readTop(); folderRow() } } }
+                    header = { androidx.compose.material3.Surface { Column { home?.invoke(); folderRow() } } }
                 )
             } else {
                 LazyColumn(
@@ -592,7 +624,7 @@ class EbookLibraryActivity : ComponentActivity() {
                     if (q != null) item { val f = remember { androidx.compose.ui.focus.FocusRequester() }
                         OutlinedTextField(q, { seek = it }, placeholder = { Text("Название книги") }, singleLine = true, leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(f)); LaunchedEffect(Unit) { try { f.requestFocus() } catch (_: Exception) { } } }
-                    else if (home != null) item { home() } else item { readTop() }
+                    else if (home != null) item { home() }
                     // EchoReaderTAT: no wish to read today? Just one minute (the hardest part is to start)
                     recentBooks.firstOrNull()?.takeIf { q == null }?.let { last ->
                         item {
@@ -612,102 +644,24 @@ class EbookLibraryActivity : ComponentActivity() {
                     item { folderRow() }
                     if (inFolder.isEmpty()) item { Text(if (q != null) "Такой книги здесь нет." else "Папка пока пуста. Откройте меню книги и выберите «В папку…».", style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) }
-                    items(inFolder) { book ->
-                        ListItem(
-                            headlineContent = {
-                                Text(titleOf(book), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            },
-                            supportingContent = {
-                                val pos = remember(book.path, tick) {
-                                    com.brahmadeo.supertonic.tts.utils.BookPositions.get(this@EbookLibraryActivity, java.io.File(book.path).name)
+                    items(inFolder, key = { it.path }) { book ->
+                        com.brahmadeo.supertonic.tts.ui.BookRow(book, titleOf(book), tick, known, counting, onOpen = { onBookClick(book) }, onHold = { menuFor = book.path }) {
+                            Box {
+                                IconButton(onClick = { menuFor = book.path }) { Icon(Icons.Default.MoreVert, contentDescription = getString(R.string.library_actions), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                                DropdownMenu(expanded = menuFor == book.path, onDismissRequest = { menuFor = null }) {
+                                    DropdownMenuItem(text = { Text(getString(R.string.player_toc)) }, leadingIcon = { Icon(Icons.Default.Toc, contentDescription = null) }, onClick = { menuFor = null; onTocClick(book) })
+                                    // EchoReaderTAT: the book's funny achievements
+                                    DropdownMenuItem(text = { Text("Медали книги") }, onClick = { menuFor = null; startActivity(android.content.Intent(ctx, com.brahmadeo.supertonic.tts.LearnActivity::class.java).putExtra("tab", 2)) })
+                                    DropdownMenuItem(text = { Text("В папку…") }, onClick = { menuFor = null; moving = book })
+                                    DropdownMenuItem(text = { Text(getString(R.string.library_rename)) }, onClick = { menuFor = null; renaming = book })
+                                    DropdownMenuItem(text = { Text(getString(R.string.delete)) }, onClick = { menuFor = null; deleting = book })
                                 }
-                                // how much of the book is read (its chapters are counted once, then kept)
-                                var share by remember(book.path, tick) {
-                                    mutableStateOf(com.brahmadeo.supertonic.tts.utils.BookProgress.savedShare(ctx, book.path))
-                                }
-                                LaunchedEffect(book.path, tick) {
-                                    if (share == null && pos != null) {
-                                        com.brahmadeo.supertonic.tts.utils.BookProgress.lengths(ctx, book.path)
-                                        share = com.brahmadeo.supertonic.tts.utils.BookProgress.savedShare(ctx, book.path)
-                                    }
-                                }
-                                // an English book: how many of its words the reader knows (counted once, a book at a time)
-                                val mix by androidx.compose.runtime.produceState(com.brahmadeo.supertonic.tts.read.ReadStore.ownMix(ctx, book.path), book.path) {
-                                    if (value == null && !com.brahmadeo.supertonic.tts.utils.BookSession.isPdf(book.path)) value = try { counting.withLock { com.brahmadeo.supertonic.tts.read.ReadStore.countOwn(ctx, book.path) } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { null } }
-                                Column {
-                                    mix?.takeIf { it.total > 0 }?.share(known)?.let { s -> Text("${Math.round(s * 100)} % слов знакомо", maxLines = 1, style = MaterialTheme.typography.labelLarge, color = com.brahmadeo.supertonic.tts.read.fitColor(com.brahmadeo.supertonic.tts.read.Fit.of(s))) }
-                                    Text(if (pos != null && pos.quote.isNotBlank()) "▶ «" + pos.quote.trim().take(60) + "…»"
-                                         else EbookManager.author(ctx, book.path) ?: EbookManager.readableTitle(EbookManager.originalName(this@EbookLibraryActivity, book.path))?.takeIf { it != titleOf(book) } ?: "Ещё не открыта",
-                                        maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    share?.let { s ->
-                                        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
-                                            LinearProgressIndicator(progress = { s }, modifier = Modifier.weight(1f).height(3.dp))
-                                            Text(String.format(java.util.Locale.getDefault(), "  %.1f %%", s * 100f),
-                                                style = MaterialTheme.typography.labelSmall)
-                                        }
-                                    }
-                                }
-                            },
-                            leadingContent = {
-                                // the book's cover (taken from it once and kept), else a book sign
-                                // (EchoReaderTAT: taken from memory at once when it was seen; else read in the
-                                // background and faded in — opacity only; the picture is converted once, not per frame)
-                                var cover by remember(book.path) {
-                                    mutableStateOf(com.brahmadeo.supertonic.tts.utils.BookProgress.cachedCover(book.path))
-                                }
-                                LaunchedEffect(book.path) {
-                                    if (cover == null) cover = com.brahmadeo.supertonic.tts.utils.BookProgress.cover(ctx, book.path)
-                                }
-                                Box(modifier = Modifier.width(48.dp).height(68.dp), contentAlignment = Alignment.Center) {
-                                    val c = cover
-                                    val img = remember(c) { c?.asImageBitmap() }
-                                    val fade by androidx.compose.animation.core.animateFloatAsState(
-                                        targetValue = if (img != null) 1f else 0f,
-                                        animationSpec = androidx.compose.animation.core.tween(
-                                            com.brahmadeo.supertonic.tts.ui.theme.Motion.MEDIUM,
-                                            easing = com.brahmadeo.supertonic.tts.ui.theme.Motion.EaseOut),
-                                        label = "coverFade")
-                                    if (img != null) androidx.compose.foundation.Image(img, contentDescription = null,
-                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                        modifier = Modifier.fillMaxSize().clip(MaterialTheme.shapes.extraSmall)
-                                            .graphicsLayer { alpha = fade })
-                                    else com.brahmadeo.supertonic.tts.catalog.PaperCover(titleOf(book), EbookManager.author(ctx, book.path).orEmpty(), 45.dp)
-                                }
-                            },
-                            trailingContent = {
-                                Row {
-                                    IconButton(onClick = { onTocClick(book) }) {
-                                        Icon(Icons.Default.Toc, contentDescription = getString(R.string.player_toc))
-                                    }
-                                    // rename / delete: this button or a long press on the book
-                                    Box {
-                                        IconButton(onClick = { menuFor = book.path }) {
-                                            Icon(Icons.Default.MoreVert, contentDescription = getString(R.string.library_actions))
-                                        }
-                                        DropdownMenu(expanded = menuFor == book.path, onDismissRequest = { menuFor = null }) {
-                                            // EchoReaderTAT: the book's funny achievements
-                                            DropdownMenuItem(text = { Text("🏅 Ачивки книги") }, onClick = {
-                                                menuFor = null
-                                                startActivity(android.content.Intent(ctx, com.brahmadeo.supertonic.tts.LearnActivity::class.java).putExtra("tab", 2))
-                                            })
-                                            DropdownMenuItem(text = { Text("В папку…") }, onClick = { menuFor = null; moving = book })
-                                            DropdownMenuItem(text = { Text(getString(R.string.library_rename)) },
-                                                onClick = { menuFor = null; renaming = book })
-                                            DropdownMenuItem(text = { Text(getString(R.string.delete)) },
-                                                onClick = { menuFor = null; deleting = book })
-                                        }
-                                    }
-                                }
-                            },
-                            modifier = Modifier.combinedClickable(
-                                onClick = { onBookClick(book) },
-                                onLongClick = { menuFor = book.path }
-                            )
-                        )
-                        HorizontalDivider()
+                            }
+                        }
                     }
                 }
             }
-        }
+            if (recentBooks.isNotEmpty()) FloatingActionButton(onClick = { adding = true }, modifier = Modifier.align(Alignment.BottomEnd).padding(18.dp), containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary) { Icon(Icons.Default.Add, contentDescription = "Добавить книгу") }
+        } }
     }
 }

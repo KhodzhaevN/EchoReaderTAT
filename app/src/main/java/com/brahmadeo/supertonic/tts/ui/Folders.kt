@@ -1,6 +1,5 @@
 package com.brahmadeo.supertonic.tts.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -29,41 +27,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.brahmadeo.supertonic.tts.read.FireButton
-import com.brahmadeo.supertonic.tts.read.Night
-import com.brahmadeo.supertonic.tts.read.ReadStore
-import com.brahmadeo.supertonic.tts.read.Torch
-import com.brahmadeo.supertonic.tts.read.serif
-import com.brahmadeo.supertonic.tts.utils.GoalCoach
-
-/** EchoReaderTAT: the way into «Читать» at the top of the library: the torch and the line the reading stopped at. */
-@Composable
-internal fun ReadCard(tick: Int, onHall: () -> Unit, onGo: () -> Unit) {
-    val c = LocalContext.current; val now = ReadStore.today()
-    val q = remember(tick) { ReadStore.quest(c) }; val hook = remember(tick) { ReadStore.hook(c) }; val on = remember(tick) { ReadStore.current(c) != null }
-    val t = q.torchOn(now); val today = q.todayOn(now)
-    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).clip(RoundedCornerShape(26.dp)).background(Night.stone).clickable(onClick = onHall)) {
-        // on the holidays a garland hangs over it: the days of the month with English are its lamps
-        if (remember(tick) { ReadStore.holidays(java.time.LocalDate.now()) }) MonthStrip(tick) { c.startActivity(YearActivity.intent(c)) }
-        Column(Modifier.padding(18.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Torch(46.dp, t > 0)
-            Column(Modifier.padding(start = 8.dp).weight(1f)) {
-                Text(if (q.rooms == 0) "Читать сериями" else if (t > 0) "Факел горит $t ${GoalCoach.days(t)}" else "Факел погас", style = MaterialTheme.typography.titleMedium, color = Night.text)
-                Text(if (q.rooms == 0) "Истории вашего уровня, по три минуты" else if (today > 0) "Комната ${q.rooms}, сегодня засчитано" else "Комната ${q.rooms}. Сегодня ещё не заходили", style = MaterialTheme.typography.bodyMedium, color = Night.muted)
-            }
-        }
-        if (hook != null && on) {
-            Text(hook.second.ifEmpty { hook.first }, style = serif(19, 27, Night.text), maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 12.dp))
-            FireButton(onGo, Modifier.fillMaxWidth().padding(top = 14.dp)) { Text("Узнать, что дальше", style = MaterialTheme.typography.titleMedium) }
-        } else FireButton(onHall, Modifier.fillMaxWidth().padding(top = 14.dp)) { Text(if (q.rooms == 0) "Выбрать историю" else "Выбрать следующую историю", style = MaterialTheme.typography.titleMedium) }
-        }
-    }
-}
 
 /** EchoReaderTAT: the reader's folders over the list of books; a second tap on the open one — rename, remove. */
 @Composable

@@ -191,17 +191,19 @@ private fun Fact(number: String, what: String) = Row(verticalAlignment = Alignme
     Text(number, style = serif(20, 26, Night.flame), modifier = Modifier.width(118.dp)); Text(what, style = MaterialTheme.typography.bodyLarge, color = Night.text, modifier = Modifier.weight(1f))
 }
 
-/** Over the card of «Читать» on the holidays: the month's own wire, and the way to the whole year. */
+/** On the holidays it hangs in the hall itself: a lamp of coloured glass for every day of the month; they twinkle by turns, and the days with English burn. */
 @Composable
-internal fun MonthStrip(tick: Int, onYear: () -> Unit) {
+internal fun Garland(tick: Int, modifier: Modifier = Modifier, onYear: () -> Unit) {
     val c = LocalContext.current; val now = remember(tick) { LocalDate.now() }; val y by produceState<YearLights?>(null, tick) { value = withContext(Dispatchers.IO) { YearLights.of(c, now.year, now) } }
-    val x = y; val lit = remember { Animatable(0f) }; val days = remember(x) { x?.month(now.monthValue) ?: IntArray(now.lengthOfMonth()) }
-    LaunchedEffect(x) { if (x != null) lit.animateTo(days.count { it > 0 }.toFloat(), tween(900, easing = LinearEasing)) }
-    Column(Modifier.fillMaxWidth().clickable(onClick = onYear)) {
-        Wire(days, now.monthValue, now.dayOfMonth, 0, 4.dp, Modifier.fillMaxWidth().padding(horizontal = 10.dp).height(44.dp)) { lit.value }
-        Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (x == null || x.lamps > 0) "Гирлянда ${now.year} года" + (if (x != null) ": ${lamps(x.lamps)}" else "") else "Гирлянда ${now.year} года: пока темно", style = MaterialTheme.typography.labelLarge, color = Night.muted, modifier = Modifier.weight(1f))
-            Text("Весь год", style = MaterialTheme.typography.labelLarge, color = Night.flame) }
+    val days = remember(y) { y?.month(now.monthValue) ?: IntArray(now.lengthOfMonth()) }; val live = com.brahmadeo.supertonic.tts.ui.art.rememberLive(); val t by com.brahmadeo.supertonic.tts.ui.art.rememberClock(live, 20); val n = days.count { it > 0 }
+    Canvas(modifier.fillMaxWidth().height(58.dp).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, onClickLabel = "Гирлянда года", onClick = onYear).clearAndSetSemantics { contentDescription = "Гирлянда: ${lamps(n)} за ${MONTHS_FULL[now.monthValue - 1].lowercase()}" }) {
+        val arcs = 3; val each = size.width / arcs; val sag = size.height * 0.42f; val w = 2.9f.dp.toPx(); val wire = Color(0xFF241C18)
+        for (a in 0 until arcs) drawPath(Path().apply { moveTo(a * each, 3.dp.toPx()); quadraticTo((a + 0.5f) * each, 3.dp.toPx() + 2 * sag, (a + 1) * each, 3.dp.toPx()) }, wire, style = Stroke(1.3.dp.toPx()))
+        for (i in days.indices) { val p = (i + 0.5f) / days.size * arcs; val a = p.toInt().coerceAtMost(arcs - 1); val u = p - a; val x = p * each; val yy = 3.dp.toPx() + 4 * sag * u * (1 - u); val col = LAMPS[i % LAMPS.size]; val won = days[i] > 0
+            // (each breathes at its own pace; one in five is bright at any moment)
+            val k = if (won) 0.92f + 0.08f * kotlin.math.sin(t * 2.1f + i) else 0.34f + 0.50f * Math.pow((0.5 + 0.5 * kotlin.math.sin(t * 0.9f + i * 2.4f)), 3.0).toFloat(); val o = Offset(x, yy + 7.dp.toPx())
+            drawCircle(Brush.radialGradient(listOf(col.copy(alpha = (if (won) 0.75f else 0.42f) * k), col.copy(alpha = 0f)), o, w * (if (won) 6.5f else 4.6f)), w * 6.5f, o, blendMode = androidx.compose.ui.graphics.BlendMode.Plus)
+            drawRect(wire, Offset(x - w * 0.55f, yy), androidx.compose.ui.geometry.Size(w * 1.1f, 3.2f.dp.toPx())); drawOval(androidx.compose.ui.graphics.lerp(androidx.compose.ui.graphics.lerp(col, Color.Black, 0.55f), androidx.compose.ui.graphics.lerp(col, Color.White, 0.35f), k), Offset(x - w, yy + 2.6f.dp.toPx()), androidx.compose.ui.geometry.Size(w * 2, w * 2.9f)); drawOval(Color.White.copy(alpha = 0.25f + 0.6f * k), Offset(x - w * 0.55f, yy + 3.8f.dp.toPx()), androidx.compose.ui.geometry.Size(w * 0.6f, w * 1.0f)) }
     }
 }
 
