@@ -18,6 +18,7 @@
 | Медали | `python medal.py 48 1.0 FACE:HEX,COMMON:HEX,…` | `medal/*` |
 | Ткань обложек | `python cover.py 48 1.0` | `cloth` |
 | Пламя | `python flame2.py 40` | `fire` |
+| Значок на экране телефона | `python icon.py 120 1.0`, потом `python icon_pack.py` | `res/mipmap-*`, картинка для магазина |
 
 Первое число у комнат: доля полного размера (0.5 для пробы), второе: сколько лучей на точку. Посмотреть пробу рядом в трёх
 светах: `python look.py out/H1 moon,torch,day`. Сложить готовое в приложение: `python pack_all.py rooms door chest medals`.
