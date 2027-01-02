@@ -82,7 +82,7 @@ private fun Plank(row: List<Story>, fit: Map<String, Float>, onPick: (Story) -> 
         Row(Modifier.padding(horizontal = 20.dp).padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (s in row) { val n = ReadStore.read(c, s.id); val f = fit[s.id]
                 Column(Modifier.weight(1f).clickable(remember { MutableInteractionSource() }, null) { onPick(s) }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(s.ru, style = unbroken(s.ru, MaterialTheme.typography.titleSmall, wide), color = cs.onSurface, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Text(s.ru.replace("-", "-\u200B"), style = unbroken(s.ru, MaterialTheme.typography.titleSmall, wide), color = cs.onSurface, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
                     Text(form(s.size, "серия", "серии", "серий"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center)
                     Text(if (n >= s.size) "прочитана" else if (n > 0) "вы на серии ${n + 1}" else listOfNotNull("новая".takeIf { s.fresh }, f?.let { fitWord(s, it) }).joinToString(", "), style = MaterialTheme.typography.labelMedium, color = if (n > 0 || s.fresh) cs.primary else if (f == null) cs.onSurfaceVariant else fitColor(Fit.of(f)), textAlign = TextAlign.Center)
                 } }

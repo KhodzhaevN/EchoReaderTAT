@@ -188,7 +188,9 @@ internal object Bindery {
     /** The name as it is set on the cover: as large as four lines allow. */
     fun set(tm: TextMeasurer, title: String, w: Int, plan: Plan, density: Density): TextLayoutResult { val u = w / 100f; val wide = (if (plan == Plan.GRID || plan == Plan.LATTICE || plan == Plan.RAYS || plan == Plan.ORBITS) 62f else 68f) * u; val most = (if (plan == Plan.FRIEZE) 62f else if (plan == Plan.WAVES) 42f else 46f) * u
         val cut = title.substringBefore(": ").let { if (it.length > 52) it.take(50).trimEnd() + "…" else it }; var px = (if (plan == Plan.FRIEZE) 15.5f else 13.5f) * u; var r: TextLayoutResult; val longest = cut.split(' ', '-').maxOf { it.length }
-        do { r = tm.measure(cut, TextStyle(fontFamily = BookFace, fontWeight = FontWeight.ExtraBold, fontSize = with(density) { px.toSp() }, lineHeight = with(density) { (px * 1.02f).toSp() }, textAlign = TextAlign.Center, fontFeatureSettings = "lnum"), constraints = Constraints(maxWidth = wide.toInt().coerceAtLeast(1)))
+        // (a phone breaks a line after a hyphen only where a break is allowed aloud)
+        val told = cut.replace("-", "-\u200B")
+        do { r = tm.measure(told, TextStyle(fontFamily = BookFace, fontWeight = FontWeight.ExtraBold, fontSize = with(density) { px.toSp() }, lineHeight = with(density) { (px * 1.02f).toSp() }, textAlign = TextAlign.Center, fontFeatureSettings = "lnum"), constraints = Constraints(maxWidth = wide.toInt().coerceAtLeast(1)))
             px *= 0.9f } while (px > 4.6f * u && (r.size.height > most || r.lineCount > 4 || longest * px * 0.60f > wide))
         return r }
     fun sign(tm: TextMeasurer, author: String, w: Int, density: Density): TextLayoutResult = tm.measure(author, TextStyle(fontFamily = HandFace, fontWeight = FontWeight.Bold, fontSize = with(density) { (6.4f * w / 100f).toSp() }), constraints = Constraints(maxWidth = (70f * w / 100f).toInt().coerceAtLeast(1)), maxLines = 1)

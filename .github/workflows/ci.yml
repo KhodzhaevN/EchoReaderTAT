@@ -158,6 +158,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # (видеокарта swangle: прежняя, swiftshader_indirect, роняла сам эмулятор на каждой серии с дверью, сборки 44 и 45)
       - name: Пройти по приложению
         continue-on-error: true
         timeout-minutes: 38
@@ -171,17 +172,18 @@ jobs:
           ram-size: 4096M
           disk-size: 8G
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: python3 tools/smoke.py out/EchoReaderTAT-arm64-v8a.apk seen old/previous-arm64-v8a.apk ${{ matrix.part }}; echo $? > seen/${{ matrix.part }}.code
 
       - name: Договорил ли эмулятор
         id: again
         if: always()
         run: |
-          echo "left=$([ -f "seen/${{ matrix.part }}.left" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+          if [ -f "seen/${{ matrix.part }}.left" ] || [ ! -f "seen/report-${{ matrix.part }}.txt" ]; then echo "left=yes" >> "$GITHUB_OUTPUT"; fi
           pkill -9 -f qemu-system || true
           adb kill-server || true
 
+      # (и с другой видеокартой: если замолчит и она, дело уже в приложении)
       - name: Второй эмулятор, с того места, где первый замолчал
         if: steps.again.outputs.left == 'yes'
         continue-on-error: true
@@ -196,7 +198,7 @@ jobs:
           ram-size: 4096M
           disk-size: 8G
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          emulator-options: -no-window -gpu lavapipe -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: python3 tools/smoke.py out/EchoReaderTAT-arm64-v8a.apk seen old/previous-arm64-v8a.apk ${{ matrix.part }}; echo $? > seen/${{ matrix.part }}.code
 
       - name: Отдать увиденное

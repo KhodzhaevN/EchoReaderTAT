@@ -79,7 +79,7 @@ def host(cmd):
 
 def autopsy(name, why):
     """Чем была занята машина, когда эмулятор замолчал, и что он сказал последним."""
-    pid = host("pgrep -f qemu-system | head -1").strip()
+    pid = host("pgrep -f '[q]emu-system' | head -1").strip()
     with open(OUT / f"dead-{PART}.txt", "a", encoding="utf8") as f:
         f.write(f"===== {name}: {why}\n\n" + host("top -b -n 1 | head -20") + "\n" + host("free -m") + "\n")
         f.write(host(f"top -H -b -n 2 -d 3 -p {pid} | awk '/^top -/{{n++}} n==2' | head -50") if pid else "эмулятор уже не запущен\n")
@@ -88,7 +88,7 @@ def autopsy(name, why):
             f.write("\n" + host(f"timeout 80 sudo gdb -p {pid} -batch -ex 'thread apply all bt 9' 2>/dev/null | grep -v '^\\[New' | head -1500"))
         said = LIVE.read_bytes()[-60000:].decode("utf8", "replace").splitlines() if LIVE.is_file() else []
         f.write("\n\nПоследние строки журнала Android:\n" + "\n".join(said[-260:]) + "\n")
-    host("pkill -9 -f qemu-system; sleep 2; adb kill-server")                  # иначе сборка ждала бы его до конца
+    host("pkill -9 -f '[q]emu-system'; sleep 2; adb kill-server")                  # иначе сборка ждала бы его до конца
 
 
 def sh(cmd, timeout=90):
@@ -593,13 +593,18 @@ def book():
         say("!! касание слова не открыло карточку")
     if body := words_on_page():
         b = body[min(1, len(body) - 1)]
-        x, y = int(b[0] + (b[2] - b[0]) * 0.5), b[1] + 40
-        sh(f"input swipe {x} {y} {x} {y} 900")
-        time.sleep(4)
+        x, y = int(b[0] + (b[2] - b[0]) * 0.5), b[1] + int((b[3] - b[1]) * 0.4)
+        for ms in (900, 1800):                                              # (занятый эмулятор отдаёт удержание касанием)
+            sh(f"input swipe {x} {y} {x} {y} {ms}")
+            time.sleep(4)
+            if held := spot("Читать вслух отсюда"):
+                break
+            tap("Закрыть карточку", quiet=True)
         shot("97-phrase")
-        if not spot("Читать вслух отсюда"):
+        if held:
+            back()
+        else:
             say("!! удержание фразы не открыло лист")
-        back()
     touch(10, H * 0.45, 1.5)                                                # поле слева: кнопки
     shot("98-bars")
     if tap("Перевод под абзацем", wait=9):
@@ -871,6 +876,7 @@ try:
     adb("wait-for-device")
     W, H = (int(x) for x in re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
     say(f"Android {sh('getprop ro.build.version.release').strip()}, {W}x{H}, {sh('getprop ro.product.cpu.abilist').strip()}")
+    say("   рисует: " + (", ".join(sorted(set(re.findall(r"/(gles_\w+|lib\w*(?:vulkan|vk_swiftshader)\w*)", host("cat /proc/$(pgrep -f '[q]emu-system' | head -1)/maps"))))) or "не видно") + "; " + next((x.strip() for x in sh("dumpsys SurfaceFlinger").splitlines() if "GLES:" in x), ""))
     sh("settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0")
     sh("settings put global hide_error_dialogs 1")                           # окна системы о чужих программах; падения приложения видны по журналу
     sh("svc power stayon true; input keyevent 82")
