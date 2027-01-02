@@ -23,10 +23,17 @@ def one(src, name, e=1.6, q=84, size=None, gray=False):
     im = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), al]) * 255 + .5).astype(np.uint8))
     if size: im = im.resize(size, Image.LANCZOS)
     f = '%s/%s.webp' % (D, name); os.makedirs(os.path.dirname(f), exist_ok=True); im.save(f, quality=q, method=6, alpha_quality=90); return os.path.getsize(f)
+def leaves(src, e, w=400, h=1300):
+    """Both leaves of the door in one picture: the right one is the left one in a mirror, so nothing has to be turned over on the phone."""
+    p = '%s%s.exr' % (O, src)
+    if not os.path.exists(p): print(src, 'нет'); return
+    a = load(p); al = np.clip(a[..., 3:], 0, 1); m = np.concatenate([np.clip(film(a[..., :3] * e), 0, 1) * al, al], -1)
+    m = np.dstack([np.asarray(Image.fromarray(m[..., i].astype(np.float32)).resize((w, h), Image.LANCZOS)) for i in range(4)]).clip(0, 1); al = m[..., 3:]; m[..., :3] = np.where(al > 1e-3, m[..., :3] / np.maximum(al, 1e-3), 0).clip(0, 1)
+    f = D + '/door_leaves.webp'; Image.fromarray((np.concatenate([m, m[:, ::-1]], 1) * 255 + .5).astype(np.uint8)).save(f, quality=88, method=6, alpha_quality=95); return os.path.getsize(f)
 if __name__ == '__main__':
     what = sys.argv[1:] or ['rooms', 'door', 'medals', 'chest']
     if 'rooms' in what: room('H1', 'hall'); room('DESK', 'desk', day=0.9); room('TOWER', 'tower', moon=1.5, torch=2.0, day=1.7); room('HEARTH', 'hearth', moon=1.5, torch=1.35, day=1.0); room('NICHE', 'niche', moon=1.25, torch=2.2, day=1.0); room('CAT', 'cat')
-    if 'door' in what: print('дверь', one('LEAF', 'door_leaf', 1.9), one('WALL', 'door_wall', 1.9, 80))
+    if 'door' in what: print('дверь', leaves('LEAF', 1.9), one('WALL', 'door_wall', 1.9, 80))
     if 'chest' in what:
         fr = [f for f in (O + 'CHEST_%d.exr' % i for i in range(10)) if os.path.exists(f)]
         if len(fr) == 10:

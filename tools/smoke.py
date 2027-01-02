@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Пройти по приложению в эмуляторе, как это сделал бы читатель: открыть экраны, прочитать серию, снять картинки.
 
-    python3 tools/smoke.py <apk> <папка для картинок> [apk прошлого выпуска]
+    python3 tools/smoke.py <apk> <папка для картинок> <apk прошлого выпуска> [часть]
 
-Нужен запущенный эмулятор с правами root (образ google_apis). В папке остаются картинки, report.txt и logcat.txt.
-Если приложение хоть раз упало, код возврата 3, и сборка не попадёт на телефон. Не нашедшаяся кнопка — только пометка.
+Нужен запущенный эмулятор с правами root (образ google_apis). Частей четыре, и в сборке каждая идёт в своём эмуляторе:
+way — обновление, первый запуск, серия до комнаты; reading — чтение и слова; books — библиотека и каталог; looks — темы,
+виджет, движение. В папке остаются картинки, report-<часть>.txt и logcat-<часть>.txt.
+
+Код возврата: 0 — прошло; 3 — приложение упало, сборка не попадёт на телефон; 4 — замолчал эмулятор: в <часть>.left
+осталось, что не проверено, и запуск с тем же файлом продолжит с этого места; 5 — замолчал там же второй раз, и это уже
+не случайность. Не нашедшаяся кнопка — только пометка.
 """
 import pathlib
 import re
@@ -16,6 +21,8 @@ import xml.etree.ElementTree as ET
 PKG, NS = "ru.tolyos.teratts", "com.brahmadeo.supertonic.tts"
 APK, OUT = sys.argv[1], pathlib.Path(sys.argv[2])
 OLD = sys.argv[3] if len(sys.argv) > 3 and pathlib.Path(sys.argv[3]).is_file() else None
+PART = sys.argv[4] if len(sys.argv) > 4 else "all"
+LEFT, LIVE = OUT / f"{PART}.left", pathlib.Path("/tmp/live.txt")
 OUT.mkdir(parents=True, exist_ok=True)
 notes, falls, missed, faint = [], [], [], []
 try:
@@ -29,12 +36,59 @@ def say(t):
     notes.append(t)
 
 
+class Dead(BaseException):
+    """Эмулятор перестал отвечать: дальше спрашивать его не о чем."""
+
+
+gone = False
+
+
 def adb(*a, timeout=90, raw=False):
+    if gone:
+        return b"" if raw else "timeout"
     try:
         r = subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired:
+        pulse(f"«{' '.join(a)[:60]}» без ответа {timeout} с")
         return b"" if raw else "timeout"
+    if r.returncode and re.search(rb"device offline|no devices/emulators|device '[^']*' not found|error: closed", r.stderr):
+        pulse(r.stderr.decode("utf8", "replace").strip()[:120])
     return r.stdout if raw else (r.stdout + r.stderr).decode("utf8", "replace")
+
+
+def pulse(why):
+    """Занят эмулятор или замолчал совсем. (В сборке 44 он замолчал, и час ушёл на вопросы без ответа.)"""
+    global gone
+    for _ in range(4):
+        try:
+            if b"alive" in subprocess.run(["adb", "shell", "echo alive"], capture_output=True, timeout=30).stdout:
+                return
+        except subprocess.TimeoutExpired:
+            pass
+        time.sleep(8)
+    gone = True
+    raise Dead(why)
+
+
+def host(cmd):
+    try:
+        return subprocess.run(cmd, shell=True, capture_output=True, timeout=90).stdout.decode("utf8", "replace")
+    except subprocess.TimeoutExpired:
+        return "(без ответа)"
+
+
+def autopsy(name, why):
+    """Чем была занята машина, когда эмулятор замолчал, и что он сказал последним."""
+    pid = host("pgrep -f qemu-system | head -1").strip()
+    with open(OUT / f"dead-{PART}.txt", "a", encoding="utf8") as f:
+        f.write(f"===== {name}: {why}\n\n" + host("top -b -n 1 | head -20") + "\n" + host("free -m") + "\n")
+        f.write(host(f"top -H -b -n 2 -d 3 -p {pid} | awk '/^top -/{{n++}} n==2' | head -50") if pid else "эмулятор уже не запущен\n")
+        f.write("\n" + host("sudo dmesg 2>/dev/null | tail -25"))
+        if pid:
+            f.write("\n" + host(f"timeout 80 sudo gdb -p {pid} -batch -ex 'thread apply all bt 9' 2>/dev/null | grep -v '^\\[New' | head -1500"))
+        said = LIVE.read_bytes()[-60000:].decode("utf8", "replace").splitlines() if LIVE.is_file() else []
+        f.write("\n\nПоследние строки журнала Android:\n" + "\n".join(said[-260:]) + "\n")
+    host("pkill -9 -f qemu-system; sleep 2; adb kill-server")                  # иначе сборка ждала бы его до конца
 
 
 def sh(cmd, timeout=90):
@@ -167,19 +221,32 @@ def check(where):
             say(f"!! УПАЛО: {where}\n" + "\n".join(part.splitlines()[:28]))
     if f"ANR in {PKG}" in log:
         say(f"!! надолго замерло: {where}")
-    with open(OUT / "logcat.txt", "a", encoding="utf8") as f:
+    with open(OUT / f"logcat-{PART}.txt", "a", encoding="utf8") as f:
         pid = sh(f"pidof {PKG}").strip().split(" ")[0]
         f.write(f"\n===== {where}\n" + (adb("logcat", "-d", "-v", "time", f"--pid={pid}", "*:W")[-20000:] if pid.isdigit() else "") + (log if "FATAL" in log else ""))
     adb("logcat", "-c")
 
 
+BEGAN, ROOM = time.time(), 26 * 60                                            # больше этого одна часть не идёт
+
+
+def written():
+    (OUT / f"report-{PART}.txt").write_text("\n".join(notes) + "\n", encoding="utf8")
+
+
 def stage(name, f):
+    t0 = time.time()
+    if t0 - BEGAN > ROOM:
+        say(f"\n== {name}: не хватило времени")
+        return
     say(f"\n== {name}")
     try:
         f()
     except Exception as e:                                                  # один сбойный шаг не мешает остальным
         say(f"   шаг сломался: {type(e).__name__}: {e}")
     check(name)
+    say(f"   заняло {time.time() - t0:.0f} с")
+    written()                                                               # если время выйдет, отчёт уже есть
 
 
 def install(apk, *more):
@@ -238,30 +305,28 @@ def read_episode(name, old=False):
 # ------------------------------------------------------------------ что проверяется
 
 def update():
-    """Новый выпуск встаёт поверх прошлого и сохраняет игру."""
+    """Новый выпуск встаёт поверх прошлого и сохраняет начатое. (До двери не доходит: она была бы ещё прошлого выпуска.)"""
     if not install(OLD):
         return
+    russian()
     screen("MainActivity", wait=6)
-    screen("read.ReadActivity")
+    screen("read.ReadActivity", "-f 0x10008000")
     time.sleep(8)                                                           # зал прошлых выпусков открывался долго
     tap("Начать с этой истории", scrolls=3)
-    tap("Начать", whole=True, scrolls=2, quiet=True)
-    for _ in range(12):
-        if spot("Открыть дверь"):
-            break
-        swipe()
-    tap("Открыть дверь", wait=3)
-    tap("На сегодня хватит", scrolls=4)
+    tap("Открыть книгу", scrolls=3, wait=5)
+    back()
+    began = lambda: [t for t in texts() if t.startswith("Читать") or "Последний автобус" in t][:2]
+    screen("read.ReadActivity", "-f 0x10008000", wait=6)
     shot("00-before-update")
-    before = [t for t in texts() if "Факел" in t or "Комнат" in t]
+    before = began()
     adb("logcat", "-c")
     ok = install(APK, "-r")
-    ms = screen("read.ReadActivity", wait=5)
+    ms = screen("read.ReadActivity", "-f 0x10008000", wait=5)
     shot("01-after-update")
-    after = [t for t in texts() if "Факел" in t or "Комнат" in t]
-    say(f"   было: {before[:2]}, стало: {after[:2]}; открылось за {ms} мс")
+    after = began()
+    say(f"   было: {before}, стало: {after}; открылось за {ms} мс")
     if ok and before and not after:
-        say("!! после обновления игра не видна")
+        say("!! после обновления начатая история не видна")
 
 
 def russian():
@@ -313,6 +378,14 @@ def story():
     screen("read.ReadActivity")
     tap("Истории по уровням", scrolls=5)
     shot("30-shelf")
+    for n in (2, 3, 4):                                                     # новые истории: как они стоят на полках
+        swipe()
+        shot(f"30-shelf-{n}")
+    if tap("Школа маленького волшебства", scrolls=3, wait=2.5, quiet=True):
+        shot("36-magic")
+        back()
+    for _ in range(8):
+        swipe(up=False)
     tap("Последний автобус", scrolls=1)
     shot("31-story")
     swipe()
@@ -369,7 +442,7 @@ def by_ear():
 def choice():
     """История с выбором: решение, что из него вышло, следующая серия."""
     screen("read.ReadActivity", "-f 0x10008000")
-    if not (tap("Истории по уровням", scrolls=5) and tap("Переводчик", scrolls=4)):
+    if not (tap("Истории по уровням", scrolls=5) and tap("Переводчик", scrolls=9)):
         return
     shot("80-choice-story")
     tap("Открыть книгу", scrolls=1, wait=2.5)
@@ -632,7 +705,7 @@ def looks():
     screen("read.ReadActivity", "-f 0x10008000")
     if tap("Истории по уровням", scrolls=5):
         shot("71-dark-shelf")
-        if tap("Ночной поезд", scrolls=3):
+        if tap("Ночной поезд", scrolls=10):
             shot("71-dark-story")
     screen("read.ReadActivity", "-f 0x10008000")
     if tap("Находки", scrolls=6, whole=True):
@@ -711,6 +784,22 @@ def alive():
         sh("am force-stop " + PKG)
 
 
+def widget():
+    """Виджет ставится на главный экран из меню зала; система спрашивает согласия."""
+    screen("MainActivity", "-a android.intent.action.MAIN -c android.intent.category.LAUNCHER", wait=5)
+    tap("Ещё", whole=True, wait=2)
+    if not tap("Виджет на главный экран", wait=4):
+        return
+    shot("115-widget-ask")
+    for t in ("Add automatically", "Add to home screen", "Добавить автоматически", "Добавить на главный экран"):
+        if tap(t, wait=3, quiet=True):
+            break
+    sh("input keyevent 3")
+    time.sleep(6)
+    shot("116-widget")
+    say("   журнал: " + "; ".join(x.split("Widget", 1)[1].strip(" :") for x in adb("logcat", "-d", "-s", "Widget").splitlines() if "Widget" in x and "beginning" not in x)[:300])
+
+
 def smooth():
     """Плавно ли листается текст: в эмуляторе без видеокарты числа хуже, чем на телефоне, но сравнимы между выпусками."""
     screen("read.ReadActivity", "-f 0x10008000")
@@ -724,23 +813,90 @@ def smooth():
             say("   " + line.strip())
 
 
-adb("root")
-time.sleep(3)
-adb("wait-for-device")
-W, H = (int(x) for x in re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
-say(f"Android {sh('getprop ro.build.version.release').strip()}, {W}x{H}, {sh('getprop ro.product.cpu.abilist').strip()}")
-sh("settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0")
-sh("settings put global hide_error_dialogs 1")                               # окна системы о чужих программах; падения приложения видны по журналу
-sh("svc power stayon true; input keyevent 82")
-adb("logcat", "-c")
-if OLD:
-    stage("обновление с прошлого выпуска", update)
-installed = "package:" in sh(f"pm list packages {PKG}") and not OLD
-if not installed and not install(APK, "-r"):
-    say("!! не устанавливается")
-for name, f in (("первый запуск", first_start), ("проверка уровня", level), ("серия", story), ("напоминание", when), ("на слух и вслух", by_ear), ("история с выбором", choice), ("книга целиком", whole),
-                ("остальные экраны", rest), ("библиотека", library), ("книга из каталога", book), ("слова и справка", tools_), ("тема и размеры", looks), ("плавность", smooth), ("живое приложение", alive)):
-    stage(name, f)
+def begin():
+    """Приложение с чистого листа и начатая история: с этого места проверяют все части, кроме первой."""
+    if not install(APK, "-r"):
+        say("!! не устанавливается")
+    sh(f"pm clear {PKG}")
+    russian()
+    sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+    screen("MainActivity", wait=6)
+    tap("Начать с коротких историй", wait=5)
+    screen("read.ReadActivity", "-f 0x10008000")
+    if tap("Истории по уровням", scrolls=5) and tap("Последний автобус", scrolls=2) and tap("Открыть книгу", scrolls=1, wait=3):
+        swipe()
+        tap("Закрыть")
+
+
+def old_door():
+    """Разовая проверка: дверь ли выпуска 5.0 остановила эмулятор в сборке 44. Уйдёт, когда ответ будет известен."""
+    if not OLD:
+        return
+    sh(f"pm uninstall {PKG}")
+    if not install(OLD):
+        return
+    v = re.search(r"versionName=(\S+)", sh(f"dumpsys package {PKG}"))
+    if not v or not v.group(1).startswith("5.0."):
+        return say("   прошлый выпуск уже с новой дверью")
+    russian()
+    screen("MainActivity", wait=6)
+    tap("Начать с коротких историй", wait=5)
+    screen("read.ReadActivity", "-f 0x10008000")
+    if tap("Истории по уровням", scrolls=5) and tap("Последний автобус", scrolls=2) and tap("Открыть книгу", scrolls=1, wait=3):
+        for _ in range(7):
+            swipe()
+            time.sleep(1.5)
+        shot("120-old-door")
+        say(f"   дверь выпуска {v.group(1)} эмулятор не остановила")
+
+
+OLD_DOOR = "дверь прошлого выпуска"
+PARTS = {
+    "way": [("обновление с прошлого выпуска", update), ("первый запуск", first_start), ("проверка уровня", level), ("серия", story), ("напоминание", when), ("остальные экраны", rest)],
+    "reading": [("на слух и вслух", by_ear), ("история с выбором", choice), ("книга целиком", whole), ("слова и справка", tools_)],
+    "books": [("библиотека", library), ("книга из каталога", book)],
+    "looks": [("тема и размеры", looks), ("виджет", widget), ("плавность", smooth), ("живое приложение", alive), (OLD_DOOR, old_door)],
+}
+todo = PARTS.get(PART) or [x for p in PARTS.values() for x in p]
+again = LEFT.read_text(encoding="utf8").split("\n") if LEFT.is_file() else []     # второй проход: с того места, где замолчал эмулятор
+if again:
+    todo = [x for x in todo if x[0] in again]
+    LEFT.unlink()
+    if (OUT / f"report-{PART}.txt").is_file():
+        notes += [(OUT / f"report-{PART}.txt").read_text(encoding="utf8").rstrip(), "", "== эмулятор запущен заново"]
+at, code, log = "запуск эмулятора", 0, None
+try:
+    adb("root")
+    time.sleep(3)
+    adb("wait-for-device")
+    W, H = (int(x) for x in re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1])
+    say(f"Android {sh('getprop ro.build.version.release').strip()}, {W}x{H}, {sh('getprop ro.product.cpu.abilist').strip()}")
+    sh("settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0")
+    sh("settings put global hide_error_dialogs 1")                           # окна системы о чужих программах; падения приложения видны по журналу
+    sh("svc power stayon true; input keyevent 82")
+    log = subprocess.Popen(["adb", "logcat", "-v", "time"], stdin=subprocess.DEVNULL, stdout=open(LIVE, "wb"), stderr=subprocess.DEVNULL)   # (последние слова перед тишиной)
+    adb("logcat", "-c")
+    if not OLD:
+        todo = [x for x in todo if x[1] is not update]
+    if again or not todo or todo[0][1] is not update:
+        at = "начало"
+        stage(at, begin)
+    for name, f in todo:
+        at = name
+        stage(name, f)
+        if f is update:
+            install(APK, "-r")                                              # (если прошлый выпуск не встал, проверять всё равно есть что)
+except Dead as e:
+    say(f"!! эмулятор замолчал: {at}: {e}")
+    autopsy(at, e)
+    names = [n for n, _ in todo]
+    if at == OLD_DOOR:
+        say("   дверь выпуска 5.0 и правда останавливает эмулятор, новая его не останавливала")
+    else:
+        code = 5 if again and at == again[0] and at != "обновление с прошлого выпуска" else 4
+        LEFT.write_text("\n".join(names[names.index(at):] if at in names else names), encoding="utf8")
 say(f"\nПадений: {len(falls)}. Не нашлось на экране: {', '.join(missed) or 'всё нашлось'}. Почти не видно: {'; '.join(faint) or 'всё видно'}.")
-(OUT / "report.txt").write_text("\n".join(notes) + "\n", encoding="utf8")
-sys.exit(3 if falls else 0)
+written()
+if log:
+    log.kill()
+sys.exit(3 if falls else code)

@@ -1,0 +1,409 @@
+title: Twenty Thousand Leagues Under the Sea
+ru: Двадцать тысяч льё под водой
+level: B1
+since: 5.1
+kind: Приключения
+by: По роману Жюля Верна
+icon: submarine
+color: 1D4E74
+about: Учёный искал морское чудовище и нашёл его. Внутри чудовища оказались библиотека, орган и человек, который поклялся не возвращаться на землю.
+relic: octopus | The Captain's Black Flag | Чёрный флаг капитана | Стоит на Южном полюсе. Солнце заходит за него раз в год.
+episodes: 14
+words: 5003
+count: 4866;2961,389,270,174,119,70,68,211,76,46,33,26,38,9,46,31,52,19,15,14,14,9,1,7,4,4,3,12,11,3,3,7,0,6,0,6,15,4,6,0,9,5,5,0,1,2,1,1,1,0,3,2,1,0,1,0,1,2,0,0,2,0,1,1,3,3,0,0,1,0,1,1,1,0,0,3,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,24
+
+# The Monster
+In the year 1866 something very strange was happening at sea.
+
+Several ships had met an enormous thing. It was long and shiny, it was faster than any whale, and at night it gave off light. At first people only joked about it. They sang songs about it in bars, and the newspapers that had nothing else to write about were very happy. Then a passenger ship, in good weather and in deep water, was hit by something from below. When the engineers looked at her in the dock, they could not believe their eyes. There was a hole in the iron, a perfect triangle, as if it had been made by a machine.
+
+After that nobody joked.
+
+I, Pierre Aronnax, a professor at the Museum in Paris, was in New York at that time. I had written a book about the secrets of the deep sea, and so everybody asked me what I thought. What could I say? It was not a rock, because it moved. It was not a submarine, because no country had one like that. So it had to be an animal: a giant narwhal, with a horn as hard as steel.
+
+Three hours before a warship, the *Abraham Lincoln*, left to hunt the monster, I got a letter. The captain would be pleased to have me on board.
+
+One second before I read it, I had wanted only one thing: to go home and rest. One second after, I understood that my whole life had been leading to this hunt.
+
+"Conseil!" I called.
+
+Conseil was my servant. He had gone everywhere with me for ten years. He was calm, he was never ill, and he was never surprised. He had one fault: he was so polite that he always spoke to me in the third person.
+
+"Did sir call me?"
+
+"Pack my things, my friend. We leave in two hours. We're going to hunt the monster. It's dangerous, you know. We may not come back."
+
+"As sir wishes," said Conseil, and he went to count my shirts.
+? Why did people stop joking about the monster? | It had made a hole in a passenger ship | It had eaten several sailors | The newspapers asked them to stop
+> "It's an interesting journey," I told him, "but not everybody comes back from it." "Then it will be good for sir to have company," said Conseil.
+~ monster: чудовище; enormous: огромная; shiny: блестящая; whale: кит; deep: глубокая; dock: док; triangle: треугольник; narwhal: нарвал; horn: рог, бивень; steel: сталь; warship: военный корабль; hunt: охотиться, охота; on board: на борту; servant: слуга; fault: недостаток; third person: третье лицо; submarine: подводная лодка; rock: скала; secrets: тайны; giant: гигантский; pack: собери; sailors: моряков; engineers: инженеры; iron: железо; professor: профессор; polite: вежливый
+
+# Ned Land
+The captain had promised two thousand dollars to the first man who saw the monster. You can imagine how carefully everybody looked at the sea. There was only one man on board who did not care, and it was the man we needed most.
+
+His name was Ned Land, and he was the best harpooner in the world. He was a tall Canadian of about forty, strong and serious, who did not talk much and got very angry when people did not agree with him. His eyes were as good as a telescope, and his arm was as good as a gun.
+
+"You know whales, Ned," I said to him one evening. "Why don't you believe in this one?"
+
+"That's exactly why, Professor," he said. "I've hunted a lot of whales, and some of them were very strong. But no tail and no tooth could ever break the iron of a ship."
+
+For three months we looked. We went round South America and up into the Pacific. We followed every whale that we saw. Nothing. In the end the sailors wanted to go home, and the captain asked them for three more days, like Columbus.
+
+On the last evening Conseil and I were standing on deck.
+
+"Well, Conseil, this is your last chance to win two thousand dollars," I said.
+
+"If sir will allow me to say so, I never counted on that money," said Conseil. "And I think that people will laugh at sir."
+
+At that moment a loud voice cut through the dark. It was Ned Land.
+
+"Hey! There it is! The thing we're looking for!"
+
+Everybody ran to him. Five hundred metres away, the sea was full of light. It was not the soft light that small sea animals make. It was strong and white and perfectly round at the edge. It was electric.
+
+"It's moving!" I cried. "It's coming towards us!"
+
+Our ship turned and ran. The light ran faster. It went round us, as if it was playing, and covered us in its white dust. Then it stopped, and came straight at us with terrible speed. And a few metres from the ship it went out, all at once, like a lamp.
+? Why did Ned Land not believe in the monster? | No animal could break the iron of a ship | He had never seen a whale in his life | The captain did not promise him money
+> A moment later it lit up again, on the other side. It had gone under us. It could have cut us in two. "We're not hunting it," said the captain quietly. "It's hunting us."
+~ harpooner: гарпунёр; canadian: канадец; telescope: телескоп; exactly: именно; whales, whale: киты; deck: палуба; allow: позволит; counted on: рассчитывал на; electric: электрический; towards: к; dust: пыль; speed: скорость; lit up: зажглось; followed: преследовали; columbus: Колумб; monster: чудовище; hunted, hunting: охотился; tail: хвост; tooth: зуб; promised: обещал; serious: серьёзный; gun: ружьё; metres: метрах; sailors: моряки; iron: железо; went out: погасло; soft: мягкий; edge: край; lamp: лампа
+
+# On Its Back
+In the morning the hunt began. We went at full speed, and the monster went at the same speed, always just out of reach. At noon the captain used the big gun. The ball hit the animal, slid off its round back, and fell into the sea two miles away.
+
+"That thing must be covered with iron!" shouted the old gunner.
+
+At night the light appeared again. It was not moving. Perhaps the monster was asleep. We came closer without a sound. Ned Land stood at the front with his harpoon in his hand. A hundred metres. Fifty. Twenty. His arm flew forward, and I heard the harpoon strike something hard.
+
+The light went out. Two mountains of water fell on our deck and swept everything off it. I was thrown into the sea.
+
+I am a good swimmer, and I did not lose my head. But the ship was going away in the dark, and my clothes were pulling me down.
+
+"Help! Help!"
+
+My mouth filled with water. Then a strong hand caught me by the coat.
+
+"If sir would be so kind as to lean on my shoulder," said a voice in my ear, "sir would swim much more easily."
+
+"Conseil! Were you thrown into the sea too?"
+
+"Not at all. But I am in sir's service, so I followed sir."
+
+He said it as if it was nothing.
+
+We swam for hours. One of us lay on his back and rested while the other pushed him. At last my fingers would not move any more. I hit something hard, and held on to it, and somebody pulled me out of the water.
+
+"Ned! Did you also fall in?"
+
+"Yes, Professor, but I was luckier. I found an island at once. Our monster, to be exact. And now I know why my harpoon didn't go into it. This animal is made of steel!"
+
+I kicked it with my foot. It was true. We were sitting on the back of a submarine.
+? Why did Conseil jump into the sea? | He followed the professor, as a servant should | He wanted to catch the monster himself | A wave threw him off the deck
+> At dawn the steel back began to sink. "Hey!" shouted Ned, and he beat on it with his feet. "Open up, you unfriendly people!" Inside, something heavy moved.
+~ hunt: охота; speed: скорость; out of reach: вне досягаемости; slid: соскользнуло; gunner: канонир; harpoon: гарпун; strike: ударил; swept: смели; swimmer: пловец; lean: опереться; service: служба; luckier: удачливее; exact: точным; steel: сталь; submarine: подводная лодка; dawn: рассвет; sink: погружаться; unfriendly: негостеприимные; deck: палуба; monster: чудовище; noon: полдень; miles: миль; shoulder: плечо; rested: отдыхал; island: остров; kicked: пнул; iron: железо; metres: метров; followed: последовал; thrown: сброшен; wave: волна; lay: лежал; servant: слуга; flew: метнулась
+
+# The Man Without a Country
+A door opened in the steel, and eight silent men with covered faces pulled us inside.
+
+They put us in a dark iron room. Half an hour later a strong white light came on, and two men came in. I looked at the taller one, and for some reason I felt calm. He had a high forehead, a straight nose and beautiful hands, and his black eyes were cold and sure. I had never met anyone like him, and I could not say if he was thirty-five or fifty.
+
+I told him our story in French. He listened politely and said nothing. Ned told it again in English, loudly, and added that we were dying of hunger. Nothing. Conseil told it in German. In the end I tried it in my bad Latin. The two men looked at each other, said a few words in a language that none of us knew, and went out.
+
+"I'm hungry!" shouted Ned at the door.
+
+It opened, and a man brought us dinner. It was excellent, though I could not tell if it came from an animal or a plant. On every fork and every knife there was the letter N.
+
+The next day the captain came back, and this time he spoke perfect French.
+
+"I speak all your languages, gentlemen," he said. "I wanted to know first who you are. You have come to trouble me. I have broken with all human society. I do not follow its laws, and I ask you never to speak of them in front of me. I could put you back on the deck, and dive, and forget that you ever existed."
+
+"That is what a savage would do," I said, "not a civilised man."
+
+"Professor," he answered quickly, "I am not what you call a civilised man!" There was anger in his eyes, and something else, much older. Then he was calm again. "You will stay. On my ship you will be free."
+
+"Free to do what?"
+
+"To walk, to look, to read, to see everything that I see."
+
+"But free to go home?"
+
+"No. Never. You have learned a secret that nobody on earth may know. I am not keeping you here, Professor. I am keeping myself."
+? What was the one thing they could not do? | Leave the ship and go home | Walk about inside the ship | Read the captain's books
+> "And what shall we call you?" I asked. "To you I am only Captain Nemo," he said. In Latin that means *nobody*. "And you are passengers of the *Nautilus*. Lunch is ready. After you."
+~ silent: молчаливых; forehead: лоб; politely: вежливо; added: добавил; hunger: голод; latin: латынь; excellent: превосходным; gentlemen: господа; trouble: беспокоить; broken with: порвал с; human society: человеческое общество; laws: законы; dive: погрузиться; existed: существовали; savage: дикарь; civilised: цивилизованный; anger: гнев; secret: тайна; loudly: громко; steel: сталь; deck: палуба; german: немецкий; follow: следую; fork: вилка; for some reason: почему-то; passengers: пассажиры
+
+# Inside the Nautilus
+I have seen many palaces, but I have never seen a library like the one on the *Nautilus*. Twelve thousand books stood there in black wood and copper. They were in every language, on every science. There was not one book about politics.
+
+"The world ended for me on the day when my *Nautilus* dived for the first time," said Captain Nemo. "On that day I bought my last books and my last newspapers. Since then, I want to believe, people have not thought or written anything."
+
+Next to the library there was a great room with paintings by the old masters, and a large organ, and glass cases full of the treasures of the sea. Some of the pearls were bigger than an egg. I tried to guess how many millions they had cost, and stopped, because I saw that he had found every one of them himself.
+
+"You love the sea, Captain," I said.
+
+"The sea is everything!" he said, and for the first time his voice was warm. "On its surface people can still fight and kill and carry their hate about. But ten metres down their power ends. Ah, Professor, live in the sea! Only there am I free. There I have no masters."
+
+Then he showed me the ship itself. It was seventy metres long. It took everything from the sea: food, clothes, even the ink in my pen and the cigar in my hand. And it was driven by something that in those days could only ring little bells in laboratories. Electricity gave it light and heat and movement. I understood how the monster could be faster than any ship in the world. I could not understand where such a man had learned to build it, and who had taken everything from him, so that he needed nothing any more.
+
+"And now," said Captain Nemo, "please sit down. Our journey under the water begins here."
+
+The light went out. In the dark I heard something slide, as if the walls were opening. And then I saw the sea.
+? What moved the Nautilus? | Electricity | Steam and coal | The power of the waves
+> Two huge windows stood open in its sides, and the electric light went out into the water for a mile. Silver, green and red fish came to the glass and looked in at us. "You wanted to see the sea, Ned," I said. "Well, now the sea wants to see you."
+~ palaces: дворцы; copper: медь; politics: политика; paintings: картины; organ: орган; treasures: сокровища; pearls: жемчужины; surface: поверхность; hate: ненависть; power: власть, сила; masters: мастера, господа; ink: чернила; cigar: сигара; driven: приводился в движение; laboratories: лаборатории; electricity, electric: электричество; heat: тепло; slide: скользит; huge: огромные; steam: пар; coal: уголь; mile: миля; dived: погрузился; guess: угадать; metres: метров; monster: чудовище; journey: путешествие; waves: волны; cases: витрины; movement: движение; science: наука
+
+# The Forest at the Bottom
+One morning I found a letter in my cabin. *Captain Nemo invites Professor Aronnax to a hunt tomorrow in his forests of Crespo Island.*
+
+"He hates the land, and he has forests?" said Ned. "Good! At last we'll eat some fresh meat!"
+
+"My forests, Professor," said the captain when I asked him, "do not need sun. There are no lions in them, and no tigers. Nobody knows them but me. They are forests under the sea."
+
+*He is ill*, I thought. *His mind is ill. What a pity.*
+
+An hour later they were putting a heavy suit of rubber and copper on me. On my back there was an iron box with air for ten hours, and on my belt an electric lamp. Ned looked at all this, understood that there would be no steak, and refused to go. They closed a metal ball over my head. I heard water coming in, and cold went up from my feet to my chest. Then a door opened, and we walked out onto the bottom of the sea.
+
+How can I describe it? The sun came down through ten metres of water, and it broke into all its colours on the rocks, the shells and the plants. I walked on sand that no wind had ever touched. I did not feel the weight of my clothes, my shoes or my box of air. Over my head fish passed like birds, and above them, like a sky, the surface moved.
+
+Then we went down, and the light became blue, then dark blue, then almost black. There stood the forest. Every plant in it grew straight up, and not one leaf moved. We hunted there, lay down in the grass, and slept, as people do in the country.
+
+When I woke up, a giant sea spider, a metre high, was looking at me and getting ready to jump. Captain Nemo's man killed it with one blow.
+
+On the way home the captain suddenly threw me to the ground and lay down next to me. I looked up, and my blood went cold. Two enormous sharks were passing over us. I could see their silver stomachs and their terrible mouths. They see badly. They brushed us with their brown fins, and swam on.
+? Why did Ned Land stay on the ship? | There was no real meat in that forest | He was afraid of sharks and spiders | The captain did not invite him
+> That night I wrote it all down. Then I thought of something. The captain's men never spoke to us. And lately he himself looked like a man who was waiting for somebody.
+~ cabin: каюта; invites, invite: приглашает; hunt, hunted: охота, охотились; fresh: свежее; lions: львы; tigers: тигры; what a pity: как жаль; suit: костюм; rubber: резина; copper: медь; belt: пояс; refused: отказался; describe: описать; shells: ракушки; weight: вес; surface: поверхность; leaf: лист; spider, spiders: паук; blow: удар; sharks: акулы; stomachs: животы; brushed: задели; fins: плавники; lately: в последнее время; lamp: лампа; electric: электрическая; steak: бифштекс; sand: песок; rocks: скалы; plants, plant: растения; giant: гигантский; enormous: огромные; metre, metres: метр; lay: лёг; forests: леса; chest: грудь; bottom: дно; mind: рассудок; iron: железный; silver: серебряные; island: остров
+
+# The Coral Cemetery
+One day in January the captain was standing on the deck with his telescope. I looked where he was looking, and I raised my own telescope to my eyes. Somebody tore it out of my hands.
+
+It was Captain Nemo, but I did not know his face. His whole body was full of hate, and the hate was not for me. It was for something far away on the sea.
+
+"Professor," he said, when he could speak, "you gave me your word that you would obey me. You and your friends must be locked up until I let you go."
+
+They brought us lunch in the same dark cell where we had spent our first night. Soon after it Ned was asleep, and then Conseil. My own head became heavy. *There was something in the food*, I thought. The last thing that I felt was that the *Nautilus* had begun to move.
+
+I woke up in my own bed. The captain came in. He looked as if he had not slept at all.
+
+"Are you a doctor, Professor?"
+
+"I was one, for several years."
+
+He led me to a small cabin. A man of about forty was lying there, with a strong, honest face. There was a bandage full of blood round his head. I lifted it. The wound was terrible. Nothing could be done.
+
+"A machine broke," said the captain quickly. "He was standing next to it. He threw himself in front of his friend." He looked away. "Can you save him?"
+
+"No. He'll be dead in two hours."
+
+Captain Nemo's hand closed slowly. I had not thought that those eyes could cry.
+
+The next day we put on our suits and went down with him. We walked for two hours, to a place where the trees were made of red coral and our lamps turned everything to fire. In the middle stood a cross of coral. Four men were carrying something long and white.
+
+Then I understood. It was a cemetery. They had brought their friend to the bottom of the sea, and they went down on their knees around him.
+? What was hidden from the professor? | How the sailor had really been hurt | Where the captain's library was | That the sailor was a doctor
+> "Your dead sleep quietly there, Captain," I said that night, "where no shark can reach them." "Yes, Professor," he said. "No shark, and no man."
+~ coral: коралл, коралловый; cemetery: кладбище; deck: палуба; telescope: подзорная труба; tore: вырвал; hate: ненависть; obey: подчиняться; locked up: заперты; cell: камера; honest: честное; bandage: повязка; wound: рана; suits: костюмы; cross: крест; knees: колени; shark: акула; reach: достать; cabin: каюта; lifted: приподнял; raised: поднял; hurt: ранен; sailor: моряк; lying: лежал; lamps: лампы; bottom: дно; captain's: капитана; blood: кровь
+
+# A Pearl Worth Ten Million
+"How would you like to visit the pearl fields of Ceylon?" the captain asked me near India. "The fishing season has not begun yet, and nobody will be there. By the way, Professor, are you afraid of sharks?"
+
+"I'm not very used to them yet, Captain."
+
+"We are. We may meet one. It is an interesting hunt. So, until tomorrow."
+
+He said it as you would say: *We're going to hunt rabbits.* I did not sleep well.
+
+This time he gave us no guns, only knives. "A knife is better," he said. "Steel is surer than lead." Ned had brought his old harpoon.
+
+We walked among millions of shells. Then the captain led us into a dark cave, and there he stopped and pointed. It was a giant shell, two metres wide. It was open a little. He put his knife between its two halves, so that it could not close, and lifted the soft edge with his hand. Under it lay a pearl as big as a coconut.
+
+I put out my hand. He stopped me, took back his knife, and the shell closed.
+
+"I leave it here to grow," he said. "Every year it becomes more beautiful. I am the only one who knows about it. I shall take it to my museum one day." I thought that it must be worth ten million francs.
+
+When we came out, we saw a shadow above us. It was a man, a poor Indian, who was diving alone before the season began. He had a stone tied to his feet to take him down fast. He filled his bag with shells, went up to breathe, and came down again.
+
+Suddenly he made a move of terror. A great shadow was coming at him. It was a shark.
+
+The man jumped aside, but the tail struck his chest, and he fell. The shark turned on its back to cut him in two.
+
+Then Captain Nemo stood up and walked straight towards it with his knife in his hand.
+? Why did the captain leave the pearl in the shell? | It was still growing | It was too heavy for him | It belonged to the poor diver
+> He waited until it was almost on him, threw himself to one side, and drove his knife into it. The water turned red. Then the giant body fell on him, and he could not get up.
+~ pearl: жемчужина, жемчужный; season: сезон; sharks, shark: акулы; rabbits: кролики; surer: надёжнее; lead: свинец; harpoon: гарпун; shells, shell: раковины; cave: пещера; pointed: показал; wide: шириной; coconut: кокос; worth: стоить; francs: франков; shadow: тень; diving, diver: нырял, ныряльщик; tied: привязан; terror: ужас; aside: в сторону; struck: ударил; towards: к; drove: вонзил; breathe: вдохнуть; hunt: охота, охотиться; steel: сталь; knives: ножи; metres: метра; used to: привык к; giant: гигантская; museum: музей; tail: хвост; chest: грудь; belonged: принадлежала; soft: мягкий
+
+# The Tunnel
+Ned Land's harpoon flew like lightning and hit the shark in the heart. In the same second Captain Nemo was on his feet. He did not look at his own wounds. He ran to the Indian, took him in his arms and brought him up to his boat.
+
+The poor man opened his eyes. What did he think when he saw four great copper heads bending over him? And what did he think when one of them took a little bag of pearls from his pocket and put it in his hand?
+
+"Thank you, Master Land," said the captain on board the *Nautilus*.
+
+"You owed me nothing, Captain," said Ned. "And now I owe you nothing."
+
+I had to say something too. I spoke of his courage, and of how he had risked his life for a member of that human race that he had run away from.
+
+"That Indian, Professor," he answered, and his voice shook a little, "lives in a country that has lost its freedom. I am from that country still. And until my last breath I shall be!"
+
+I thought about those words for a long time. Was he Indian himself? Who had taken his country from him?
+
+In February we entered the Red Sea. Ned was sure that we had to turn back, because there was no way out at the other end, and the canal at Suez was not finished yet.
+
+"The day after tomorrow we shall be in the Mediterranean," said the captain.
+
+"The day after tomorrow! Around the whole of Africa?"
+
+"Who said anything about going around Africa? There is a tunnel under Suez. I found it by thinking. I had seen the same kinds of fish in both seas. So I caught some fish in the Red Sea, put copper rings on their tails, and threw them back. A few months later, near Syria, I caught a fish with my ring."
+
+That night he took the wheel himself. I stood next to him and watched the black walls fly past us.
+? How did the captain know about the tunnel? | His fish with rings swam from one sea to the other | He read about it in an old book | An Indian fisherman told him about it
+> Twenty minutes later he let go of the wheel and turned to me. "The Mediterranean," he said. I ran to tell Ned. His eyes lit up. "Europe!" he said. "Professor, I'm leaving. Are you coming with me?"
+~ tunnel: туннель; lightning: молния; wounds: раны; bending: склонились; on board: на борту; owed, owe: были должны; courage: мужество; risked: рискнул; human race: человеческий род; freedom: свобода; breath: вздох; entered: вошли; canal: канал; wheel: штурвал; lit up: загорелись; pearls: жемчужины; copper: медные; shark: акула; harpoon: гарпун; tails: хвосты; shook: дрогнул; pocket: карман; member: представитель; fisherman: рыбак; indian: индиец; flew: метнулся
+
+# Gold
+It was a dark night near the coast of Spain. Ned's plan was ready. At nine o'clock we would take the small boat. I sat in the library in my warmest clothes and listened to my own heart. I thought about freedom. I also thought about everything that I had not seen yet.
+
+At that moment the *Nautilus* stopped.
+
+"Ah, Professor!" said the captain behind me, in a friendly voice. "I was looking for you. Do you know your Spanish history?"
+
+My face must have been very red.
+
+"In 1702," he said, "a fleet of ships came back from America full of gold and silver. The enemy was waiting for it. So the Spanish admiral brought his ships into this bay, and when he saw that he could not save the treasure, he burned them and sank them. We are in that bay now."
+
+The windows opened. In the strong electric light I saw his men in their suits. They were clearing away the sand and the black wood of old ships. Out of broken boxes ran a river of gold and silver. The men carried it back to the *Nautilus* and returned for more.
+
+So that was where his millions came from!
+
+"A thousand poor people could be happy with this money," I said. I was sorry at once.
+
+He stopped.
+
+"Do you think that I collect this gold for myself? Do you think I do not know that there are suffering people on this earth, whole peoples without freedom, victims who ask for revenge? Do you not understand..."
+
+He did not finish. He did not have to. I understood now who got the gold of the *Nautilus*.
+
+In the morning we were far from the coast, and Ned was pale with anger.
+
+"Bad luck, that's all," he said. "We'll try again."
+
+That evening the captain came to my cabin. "You have only seen the bottom of the sea by day," he said. "Would you like to see it on a dark night?"
+? What did the captain do with the gold? | He gave it to people who fought for freedom | He put it in his museum next to the pearls | He paid his men with it every month
+> We walked for hours in the black water, without our lamps, towards a red light on top of a mountain. On the sea bed, somebody had lit a fire.
+~ coast: берег; freedom: свобода; fleet: флот; admiral: адмирал; bay: бухта; treasure: сокровище; burned: сжёг; sank: потопил; clearing away: расчищали; sand: песок; collect: собираю; suffering: страдающие; peoples: народы; victims: жертвы; revenge: месть; bad luck: не повезло; cabin: каюта; towards: к; enemy: враг; friendly: дружелюбным; spanish: испанский; lit: зажёг; electric: электрический; suits: костюмы; lamps: лампы; pale: бледный; anger: гнев; bottom, sea bed: дно; pearls: жемчуг; fought: боролись; returned: возвращались; at once: сразу
+
+# The Lost City
+The road was difficult. We walked through a forest of dead trees. They were still standing, without leaves, black as coal, with fish between their branches instead of birds. The captain went up like a man who had been there many times. I followed him, and I did not want him to see that I was afraid.
+
+At the top I saw where the light came from. It was a volcano, and it was throwing out fire at the bottom of the sea. Fire needs air, but melted stone does not. It shone by itself, and it ran down the mountain like a red river and lit the whole valley.
+
+And there, under my eyes, was a city.
+
+It was dead, and it was huge. I saw roofs that had fallen in, and temples that still had their columns. I saw long streets and wide squares, and something that had once been a port, where ships had come from every sea. Nobody had walked there for thousands of years.
+
+Where was I? I wanted to tear off my copper ball and shout the question. The captain took my arm. He picked up a piece of white stone, went to a black rock and wrote one word:
+
+*ATLANTIS*
+
+It was like lightning in my head. Plato wrote about this country, and people had called it a fairy tale for two thousand years. An old, strong people lived here, and in one night and one day the sea covered them. I was standing on their mountain. My hand was touching their stones.
+
+I wanted to go down and walk those streets, but there was no time. The captain stood with his arms crossed and looked at the city as if he was a stone himself. Was he thinking of those people, and asking them about the secret of the human race? Did this strange man come here to remember history, he who did not want to live in our time?
+
+The moon appeared for a moment through the deep water and sent down a weak light. It was enough. He looked once more, and then he made a sign to me to follow him.
+? What made the light on the mountain? | A volcano under the sea | The moon through the water | The lamps of the Nautilus
+> After that we went south. Every day it was colder. "Is he mad?" asked Ned. "There's nothing there but ice!" "I think that is what he likes about it," I said.
+~ coal: уголь; branches: ветви; followed, follow: следовал; volcano: вулкан; melted: расплавленный; shone: светился; valley: долина; temples: храмы; columns: колонны; squares: площади; port: порт; tear off: сорвать; rock: скала; lightning: молния; plato: Платон; fairy tale: сказка; crossed: скрестив; appeared: появилась; sign: знак; mad: сошёл с ума; ice: лёд; huge: огромный; roofs: крыши; copper: медный; leaves: листья; weak: слабый; secret: тайна; human race: человечество; stone, stones: камень; wide: широкие; lamps: лампы; deep: глубокую; instead of: вместо; lit: освещал
+
+# Under the Ice
+In March we stood in front of a wall of ice. No ship had ever gone further.
+
+"So, Captain, we have to turn back," I said.
+
+"Turn back? We are going to the Pole."
+
+"The Pole! And how will you break the ice?"
+
+"I shall not go through it, Professor. I shall go under it."
+
+And he did. On the twenty-first of March, at noon, Captain Nemo stood on the South Pole, where no man had ever been. He put his hand on my shoulder. He had a black flag with a golden N on it. He turned to the sun, which was touching the sea for the last time before a night of six months.
+
+"Goodbye, sun!" he said. "Go and rest under this free sea, and let a night of six months cover my new land!"
+
+But the way home was different. In the night I was thrown out of my bed. A mountain of ice had turned over in the water, and now there was ice above us, ice under us, and ice on both sides. We were in a tunnel without an end.
+
+"There are two ways to die in our position," said the captain calmly, like a teacher of mathematics. "The first is to be crushed. The second is to have no air. We have enough for two days."
+
+The ice under us was ten metres thick. We cut it in turns, Ned and Conseil and I with the others, in our suits, in freezing water. Every hour was the same: you cut, you gave your air box to the next man, and you went back into the ship, where the air was worse each time. And while we were cutting the floor, the walls were growing. The water was freezing around us.
+
+On the fifth day I was lying on a sofa in the library. I could not think. My face was blue, and my hands were opening and closing by themselves. I understood that I was dying.
+
+Then, suddenly, there was air in my mouth. I opened my eyes. Ned and Conseil were bending over me. A little air had been left at the bottom of one of the boxes. They had not breathed it. They had kept it for me.
+? What did Ned and Conseil do for the professor? | They gave him the last air they had | They cut the ice in his place | They carried him to the South Pole
+> There was one metre of ice left. The *Nautilus* filled itself with water, rose, and fell on the ice with all its weight. I heard a sound like paper tearing. Then we were falling.
+~ pole: полюс; further: дальше; rest: отдыхай; tunnel: туннель; position: положение; calmly: спокойно; mathematics: математика; crushed: раздавлены; thick: толщиной; in turns: по очереди; freezing: ледяная, замерзала; lying: лежал; sofa: диван; bending: склонились; breathed: вдохнули; weight: вес; rose: поднялся; tearing: рвётся; noon: полдень; shoulder: плечо; flag: флаг; golden: золотой; metre, metres: метр; suits: костюмы; worse: хуже; ice: лёд; bottom: дно
+
+# The Giant Arms
+We came up to the surface, threw open the door and drank the air of the ocean like wine. Ned laughed like a child. Even Conseil said that sir's face had looked better in the past, but that it had never looked so good as now.
+
+For a month we went north, along the coast of America. The captain did not come to see us any more.
+
+On the twentieth of April we were sitting at the window and looking at the great underwater cliffs. We were talking about the giant octopus, and I said that I did not believe in most of those stories.
+
+"I remember very well," said Conseil in his serious voice, "that I saw a large ship pulled under the water by the arms of an octopus."
+
+"You saw that? With your own eyes? Where?"
+
+"In a church. In a picture."
+
+Ned laughed until he cried. But Conseil was looking past us, at the glass.
+
+"Was it about eight metres long?" he asked calmly. "With eight arms on its head, like a nest of snakes? And did it have green eyes?"
+
+"Yes, Conseil."
+
+"Then, if sir will allow me, here is one of its brothers."
+
+I turned round. It was enormous. Its arms were twice as long as its body, and its horrible mouth opened and closed against the window. There were seven of them. Then the *Nautilus* stopped. One of the arms was caught in the machine.
+
+"We'll have to fight them on the deck," said the captain, "with axes."
+
+As soon as the door was open, an arm came down the stairs like a snake. He cut it with one blow. But another one took the sailor in front of him, lifted him up and waved him in the air like a feather. "*Help me! Help me!*" the poor man cried, and he cried it in French. So I had a countryman on board! I shall hear that voice all my life.
+
+We ran at the animal. Seven of its arms were cut off, and it still held him. Then it threw a cloud of black ink in our faces. When we could see again, it was gone, and our friend was gone with it.
+? What did the professor learn about the sailor? | He was from France, too | He had painted the picture in the church | He was the captain's brother
+> The captain stood at the light, covered in blood, and did not move. He was looking at the sea that had taken one of his friends. Large tears were running down his face.
+~ surface: поверхность; wine: вино; coast: берег; cliffs: скалы; octopus: осьминог; nest: гнездо; snakes, snake: змеи; allow: позволит; enormous: огромный; horrible: ужасная; against: об; axes: топоры; blow: удар; sailor: матрос; waved: махал; feather: пёрышко; countryman: соотечественник; on board: на борту; ink: чернила; tears: слёзы; lifted: поднял; giant: гигантский; metres: метров; calmly: спокойно; serious: серьёзный; deck: палуба; church: церковь; stairs: лестница; ocean: океан; underwater: подводные; cloud: облако; captain's: капитана
+
+# Enough
+After that day the *Nautilus* had no plan. It went where the waves carried it. Then, on the first of June, a warship appeared and fired at us. It showed no flag.
+
+"Do you know why you will die?" said Captain Nemo to the ship, and I have never heard such a voice. "You know who I am, ship of a hated country! I do not need to see your colours to know you. Look! I will show you mine!" And he raised his black flag.
+
+"Captain," I said, "will you sink it?"
+
+"I will."
+
+"You can't do that!"
+
+"I am the law here!" he shouted. "They are the strong ones, and I am their victim! Because of them I have seen everything that I loved die: my country, my wife, my children, my father and my mother! Everything that I hate is there! Be quiet, and go down."
+
+I shall not describe how the *Nautilus* went through that ship like a needle through cloth. I saw it from the window. I saw people. Captain Nemo watched it to the end. Then he went to his room. On the wall there was a picture of a young woman with two little children. He held out his arms to them, went down on his knees and cried.
+
+We could not stay after that. "Tonight," said Ned.
+
+I went through the dark library for the last time. He was there. He was playing the organ, and the music was so sad that it was like a soul trying to leave the earth. I held my breath. I heard his last words, and they were almost a whisper.
+
+"Almighty God! Enough! Enough!"
+
+Ned and Conseil were already in the boat. Then a cry ran through the ship, one word, again and again.
+
+"The Maelstrom!"
+
+It was the most terrible whirlpool in the world, near the coast of Norway, and no ship has ever come out of it. The sea was turning round us like a wall. There was a crack, and the boat flew into the dark like a stone. My head struck iron.
+
+I woke up in the house of a fisherman. My two friends were holding my hands.
+
+What happened to the *Nautilus*? Does Captain Nemo live? I hope so. I hope that the sea has washed the hate from his heart.
+? Why did they leave the Nautilus? | They saw the captain sink a ship with people | They ran out of food and water | The captain told them to go home
+> An old book asks: *Who has ever reached the bottom of the sea?* Of all the people on the earth, only two have the right to answer now. Captain Nemo and I.
+~ waves: волны; warship: военный корабль; fired: выстрелил; flag: флаг; hated, hate: ненавистной, ненавижу; raised: поднял; sink: потопить; law: закон; victim: жертва; describe: описывать; needle: игла; cloth: ткань; knees: колени; organ: орган; soul: душа; breath: дыхание; whisper: шёпот; almighty god: Боже всемогущий; maelstrom: Мальстрём; whirlpool: водоворот; coast: побережье; crack: треск; struck: ударилась; iron: железо; fisherman: рыбак; reached: достиг; bottom: дно; right: право; appeared: появился; washed: смыло; flew: полетела; stone: камень

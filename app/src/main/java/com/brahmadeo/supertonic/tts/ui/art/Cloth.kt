@@ -187,7 +187,7 @@ internal object Bindery {
 
     /** The name as it is set on the cover: as large as four lines allow. */
     fun set(tm: TextMeasurer, title: String, w: Int, plan: Plan, density: Density): TextLayoutResult { val u = w / 100f; val wide = (if (plan == Plan.GRID || plan == Plan.LATTICE || plan == Plan.RAYS || plan == Plan.ORBITS) 62f else 68f) * u; val most = (if (plan == Plan.FRIEZE) 62f else if (plan == Plan.WAVES) 42f else 46f) * u
-        val cut = title.substringBefore(": ").let { if (it.length > 52) it.take(50).trimEnd() + "…" else it }; var px = (if (plan == Plan.FRIEZE) 15.5f else 13.5f) * u; var r: TextLayoutResult; val longest = cut.split(' ').maxOf { it.length }
+        val cut = title.substringBefore(": ").let { if (it.length > 52) it.take(50).trimEnd() + "…" else it }; var px = (if (plan == Plan.FRIEZE) 15.5f else 13.5f) * u; var r: TextLayoutResult; val longest = cut.split(' ', '-').maxOf { it.length }
         do { r = tm.measure(cut, TextStyle(fontFamily = BookFace, fontWeight = FontWeight.ExtraBold, fontSize = with(density) { px.toSp() }, lineHeight = with(density) { (px * 1.02f).toSp() }, textAlign = TextAlign.Center, fontFeatureSettings = "lnum"), constraints = Constraints(maxWidth = wide.toInt().coerceAtLeast(1)))
             px *= 0.9f } while (px > 4.6f * u && (r.size.height > most || r.lineCount > 4 || longest * px * 0.60f > wide))
         return r }
@@ -206,23 +206,25 @@ internal fun ClothCover(title: String, author: String, modifier: Modifier = Modi
         val name = remember(title, front, words) { if (words) Bindery.set(tm, title, front, b.plan, density) else null }; val sign = remember(author, front, words) { if (words && author.isNotBlank()) Bindery.sign(tm, author, front, density) else null }
         val key = "$title|${b.key}|$front|$words"; val made by produceState(Bindery.now(key), key) { value = Bindery.now(key) ?: withContext(Dispatchers.Default) { Bindery.make(c, key, b, front, h, name, sign, density.density) } }
         val run = live && rememberLive(); val tilt by rememberTilt(run); val come by animateFloatAsState(if (made != null) 1f else 0f, tween(if (Bindery.now(key) != null) 0 else 180), label = "cover")
-        Canvas(Modifier.fillMaxSize()) {
-            val fw = size.width / THICK; val fh = fw * 1.5f; val u = fw / 100f; val r = CornerRadius(1.6f * u)
-            // its shadow on what it stands on, the back board, the pages, the front
-            drawRoundRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.30f)), 0f, fh + 5f * u), Offset(2.5f * u, 5f * u), Size(fw + 3.4f * u, fh), CornerRadius(4f * u), alpha = 0.55f)
-            drawRoundRect(shade(b.cloth, 0.52f), Offset(1.5f * u, 2.6f * u), Size(fw + 2.0f * u, fh - 0.4f * u), r)
-            drawRect(Brush.horizontalGradient(listOf(Color(0xFFB9AA88), Color(0xFFEFE5CB), Color(0xFFC9BB99)), fw - u, fw + 2.6f * u), Offset(fw - 2f * u, 2.2f * u), Size(4.3f * u, fh - 2.0f * u))
-            for (i in 1..3) drawLine(Color(0xFF9B8B68).copy(alpha = 0.45f), Offset(fw + (i * 0.62f) * u, 2.4f * u), Offset(fw + (i * 0.62f) * u, fh), 0.16f * u)
-            drawRect(Brush.verticalGradient(listOf(Color(0xFFE6DAB9), Color(0xFFA89870)), fh - u, fh + 1.8f * u), Offset(2f * u, fh - u), Size(fw + 0.4f * u, 2.4f * u))
-            val m = made; if (m == null || come < 1f) drawRoundRect(b.cloth, size = Size(fw, fh), cornerRadius = r)
-            if (m != null) { val to = IntSize(fw.toInt(), fh.toInt())
-                drawImage(m.cloth, dstSize = to, alpha = come)
-                drawIntoCanvas { cv -> cv.saveLayer(Rect(0f, 0f, fw, fh), Paint()); drawRect(Bindery.foil(b.foil, Size(fw, fh), Offset(tilt.x + 0.10f, tilt.y)), size = Size(fw, fh), alpha = come); drawImage(m.stamp, dstSize = to, blendMode = BlendMode.DstIn); cv.restore() }
-                // a soft sheen that goes over the cloth with the light
-                if (run) { val x = fw * (0.30f + tilt.x * 0.55f); drawRect(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.13f), Color.Transparent), Offset(x, fh * (0.20f + tilt.y * 0.25f)), fw * 0.95f), size = Size(fw, fh)) } }
-            if (share > 0f) ribbon(fw, fh, u, share)
-        }
+        Canvas(Modifier.fillMaxSize()) { bound(b, made, come, tilt, run, share) }
     }
+}
+/** The book itself, as wide as the canvas: boards, pages, and the front of [m] (none yet — plain cloth). */
+internal fun DrawScope.bound(b: Binding, m: Bound?, come: Float = 1f, tilt: Offset = Offset.Zero, run: Boolean = false, share: Float = 0f) {
+    val fw = size.width / THICK; val fh = fw * 1.5f; val u = fw / 100f; val r = CornerRadius(1.6f * u)
+    // its shadow on what it stands on, the back board, the pages, the front
+    drawRoundRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.30f)), 0f, fh + 5f * u), Offset(2.5f * u, 5f * u), Size(fw + 3.4f * u, fh), CornerRadius(4f * u), alpha = 0.55f)
+    drawRoundRect(shade(b.cloth, 0.52f), Offset(1.5f * u, 2.6f * u), Size(fw + 2.0f * u, fh - 0.4f * u), r)
+    drawRect(Brush.horizontalGradient(listOf(Color(0xFFB9AA88), Color(0xFFEFE5CB), Color(0xFFC9BB99)), fw - u, fw + 2.6f * u), Offset(fw - 2f * u, 2.2f * u), Size(4.3f * u, fh - 2.0f * u))
+    for (i in 1..3) drawLine(Color(0xFF9B8B68).copy(alpha = 0.45f), Offset(fw + (i * 0.62f) * u, 2.4f * u), Offset(fw + (i * 0.62f) * u, fh), 0.16f * u)
+    drawRect(Brush.verticalGradient(listOf(Color(0xFFE6DAB9), Color(0xFFA89870)), fh - u, fh + 1.8f * u), Offset(2f * u, fh - u), Size(fw + 0.4f * u, 2.4f * u))
+    if (m == null || come < 1f) drawRoundRect(b.cloth, size = Size(fw, fh), cornerRadius = r)
+    if (m != null) { val to = IntSize(fw.toInt(), fh.toInt())
+        drawImage(m.cloth, dstSize = to, alpha = come)
+        drawIntoCanvas { cv -> cv.saveLayer(Rect(0f, 0f, fw, fh), Paint()); drawRect(Bindery.foil(b.foil, Size(fw, fh), Offset(tilt.x + 0.10f, tilt.y)), size = Size(fw, fh), alpha = come); drawImage(m.stamp, dstSize = to, blendMode = BlendMode.DstIn); cv.restore() }
+        // a soft sheen that goes over the cloth with the light
+        if (run) { val x = fw * (0.30f + tilt.x * 0.55f); drawRect(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.13f), Color.Transparent), Offset(x, fh * (0.20f + tilt.y * 0.25f)), fw * 0.95f), size = Size(fw, fh)) } }
+    if (share > 0f) ribbon(fw, fh, u, share)
 }
 private const val THICK = 1.035f
 

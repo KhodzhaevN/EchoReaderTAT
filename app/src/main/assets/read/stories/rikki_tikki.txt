@@ -1,0 +1,203 @@
+title: Rikki-Tikki-Tavi
+ru: Рикки-Тикки-Тави
+level: A2
+since: 5.1
+kind: Приключения
+by: По рассказу Редьярда Киплинга
+icon: cobra
+color: 3A7D5B
+about: Зверёк размером с кошку, который умирает от любопытства, и две кобры, которые считают этот сад своим.
+relic: acorn | The Last Egg | Последнее яйцо | Единственное, с чем Нагайна согласилась разговаривать вежливо.
+episodes: 6
+words: 2229
+count: 2132;1297,179,127,41,77,26,55,69,51,13,10,3,10,1,3,2,37,8,6,2,1,2,4,1,1,6,3,3,3,7,2,7,2,4,0,1,1,0,0,1,4,3,0,2,1,1,0,0,1,0,1,0,3,0,0,0,1,0,0,0,0,0,1,0,1,1,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3,0,0,0,0,0,0,0,0,0,32
+
+# The Flood
+One summer night a great flood washed a young mongoose out of his home. The water carried him down the road, and he held on to a little piece of grass until he could not hold on any more.
+
+When he woke up, he was lying in the hot sun in the middle of a garden. A small boy was standing over him.
+
+"Here's a dead mongoose," said the boy. "Let's have a funeral."
+
+"No," said his mother. "Let's take him in and dry him. Maybe he isn't really dead."
+
+They put him in a warm blanket by the fire. He opened his eyes and sneezed.
+
+"Don't frighten him," said the big man who lived in the house, "and we'll see what he does."
+
+It is the hardest thing in the world to frighten a mongoose, because he is full of curiosity from his nose to his tail. A mongoose wants to know. This one looked at the blanket, and decided that it was not good to eat. He ran all round the table. He sat up, put his fur in order, and jumped on the boy's shoulder.
+
+"He's making friends with you, Teddy," said the father.
+
+He was a little like a cat in his fur, and a little like a weasel in his head. His eyes were pink. When he was angry, he could make his tail as big as a bottle brush. And when he ran through the long grass, he made a sound: *Rikk-tikk-tikki-tikki-tchk!* So they called him Rikki-Tikki-Tavi.
+
+They gave him some meat, and he went to look at the house. There was more to find out here, he thought, than all his family could find out in all their lives. He nearly drowned in the bath. He put his nose in the ink. He burned it on the end of the big man's cigar, because he wanted to see how people write.
+
+At night he went to bed with Teddy. But he got up every five minutes, to find out what every noise was.
+
+"I don't like that," said Teddy's mother. "He may bite the child."
+
+"Teddy is safer with him than with a big dog," said the father. "If a snake came into this room now..."
+
+But she did not want to think about anything so terrible.
+? What is a mongoose like? | He wants to know everything | He is afraid of people and fire | He sleeps all day and all night
+> In the morning Rikki went out into the garden. It was big and wild and green. "This is a wonderful place for hunting," he said, and his tail grew thick at the very thought. Then he heard somebody crying in a bush.
+~ flood: наводнение; mongoose: мангуст; grass: трава; lying: лежал; funeral: похороны; dry: высушим; blanket: одеяло; sneezed: чихнул; frighten: пугай; curiosity: любопытство; tail: хвост; fur: шерсть; shoulder: плечо; weasel: ласка; bottle brush: ёршик для бутылок; drowned: утонул; bath: ванна; ink: чернила; burned: обжёг; cigar: сигара; bite: укусить; safer: безопаснее; snake: змея; wild: дикий; hunting: охота; thick: толстый; bush: куст; pink: розовые
+
+# Nag
+It was Darzee, the little bird, and his wife. They were sitting on the edge of their beautiful nest and crying.
+
+"What's the matter?" asked Rikki.
+
+"One of our babies fell out of the nest yesterday," said Darzee, "and Nag ate him."
+
+"That's very sad," said Rikki. "But I'm new here. Who is Nag?"
+
+The two birds did not answer. They went down into the nest and made themselves small. From the thick grass under the bush came a low, cold sound, and Rikki jumped back.
+
+Then, slowly, a head came up out of the grass, and it opened wide on both sides. It was Nag, the big black cobra. He was one and a half metres long from his tongue to his tail. He looked at Rikki with those terrible eyes that never change, whatever a snake is thinking.
+
+"Who is Nag?" he said. "*I* am Nag. Look, and be afraid!"
+
+Rikki *was* afraid, for a minute. But no mongoose can stay afraid for longer than that. He had never met a live cobra before, but his mother had fed him dead ones. He knew that it is a grown mongoose's business in life to fight snakes and eat them. Nag knew that too. Down in his cold heart he was afraid.
+
+"Well," said Rikki, and his tail began to grow, "is it right to eat babies out of a nest?"
+
+Nag was thinking. He was watching a very small movement in the grass behind Rikki. He put his head a little to one side.
+
+"Let us talk," he said. "You eat eggs. Why shouldn't I eat birds?"
+
+"*Behind you! Look behind you!*" sang Darzee.
+
+Rikki did not lose time by looking. He jumped up as high as he could, and just under him went the head of Nagaina, Nag's wife. She had come up behind him while he was talking. He came down almost on her back. An old mongoose would have known that this was the moment to break it. Rikki bit her, but he did not bite long enough. He was afraid of her tail. He jumped away, and she was hurt and angry.
+? Why did Nag talk to Rikki about eggs? | To give his wife time to come from behind | To find out what the birds had told him | To become friends with the mongoose
+> The two snakes went away into the grass without a word. When a snake says nothing, it means that it is planning something. Rikki sat down on the path and thought. He was very proud of himself, and he was quite right to be worried.
+~ nest: гнездо; edge: край; what's the matter: что случилось; cobra: кобра; tongue: язык; whatever: что бы ни; fed: кормила; grown: взрослый; movement: движение; bit: укусил; hurt: ранена; path: дорожка; proud: горд; worried: обеспокоен; planning: замышляет; bush: куст; thick: густой; grass: трава; metres: метра; tail: хвост; snake, snakes: змея; mongoose, mongoose's: мангуст; eggs: яйца; low: низкий; enough: достаточно
+
+# The Little Brown One
+Teddy came running down the path. He wanted to stroke his mongoose.
+
+As he bent down, something moved a little in the dust, and a very small voice said, "Be careful. I am Death!"
+
+It was Karait, the little brown snake that likes to lie in the dust. He is so small that nobody thinks about him, and so he does more harm than the cobras.
+
+Rikki's eyes became red. He danced up to Karait with a strange, swinging walk that he had from his family. It looks very funny, but it is so well balanced that you can jump off it in any direction. Rikki did not know that he was doing something much more dangerous than fighting Nag. Karait is very small and turns very quickly. If you do not bite him close to the back of the head, he will get you in the eye or in the lip.
+
+Karait struck. Rikki jumped sideways and tried to run in, but the little grey head went past his shoulder, and he had to jump over the body.
+
+"Oh, look!" shouted Teddy to the house. "Our mongoose is killing a snake!"
+
+His mother screamed. His father ran out with a stick. But by then Karait had struck once too often. Rikki had jumped on his back, and had bitten him as high up as he could, and had rolled away. It was over. He was just going to eat him up from the tail when he remembered that a full meal makes a slow mongoose. If he wanted to be strong and quick, he must stay thin.
+
+So he went and took a bath in the dust, while Teddy's father beat the dead snake with the stick.
+
+"What's the use of that?" thought Rikki. "It's finished already."
+
+Then Teddy's mother picked him up out of the dust and cried over him, and said that he had saved Teddy's life. The father looked serious. Teddy looked at everybody with big eyes. Rikki did not understand why people were so excited. But he quite liked it.
+? Why did Rikki not eat the snake? | A full mongoose is a slow mongoose | The snake was too small for lunch | Teddy's mother had asked him not to
+> That night at dinner he could have eaten three times as much as he wanted. But he remembered Nag and Nagaina. When Teddy was asleep, he went for his night walk round the house. In the dark he met somebody who was crying.
+~ stroke: погладить; bent down: наклонился; dust: пыль; careful: осторожен; harm: вред; cobras: кобры; swinging: раскачивающаяся; balanced: уравновешенная; direction: направление; lip: губа; struck: бросился; sideways: вбок; screamed: закричала; stick: палка; bitten, bite: укусил, укусить; rolled: откатился; thin: худым; bath: ванна; what's the use: какой толк; serious: серьёзным; excited: взволнованы; asleep: спал; lie: лежать; shoulder: плечо; path: дорожка; tail: хвост; beat: бил; mongoose: мангуст; snake: змея; meal: еда; lunch: обед; saved: спас; body: тело
+
+# In the Bathroom
+It was Chuchundra, the muskrat. He is a little animal with a broken heart. He cries all night, and he tries to make up his mind to run into the middle of the room. But he never gets there.
+
+"Don't kill me!" said Chuchundra. "Please don't kill me, Rikki!"
+
+"Do you think that someone who kills snakes kills muskrats?" asked Rikki.
+
+"Those who kill snakes get killed by snakes," said Chuchundra, even more sadly. "And how can I be sure that Nag won't take me for you one dark night?"
+
+"Nag is in the garden. And you don't go into the garden."
+
+"My cousin, the rat, told me..." said Chuchundra, and then he stopped.
+
+"Told you what?"
+
+"Sh! Nag is everywhere, Rikki. Can't you *hear*?"
+
+Rikki listened. The house was as quiet as it could be. But he thought that he heard the faintest *scratch-scratch* in the world, a noise like a fly walking on a window. It was the dry scratch of a snake's skin on bricks.
+
+"It's the bathroom," he said to himself. "He's coming in through the hole where the water goes out."
+
+He went there without a sound. By the wall there was a hole, and outside, in the moonlight, two voices were whispering.
+
+"When there are no people in the house," said Nagaina, "*he* will have to go away, and then the garden will be ours again. Go in quietly. The big man who killed Karait is the first one to bite."
+
+"But are you sure that it will help us?" said Nag.
+
+"Of course. When the house was empty, was there a mongoose in the garden? And remember, when our eggs open, and it may be tomorrow, our children will need room and quiet."
+
+"I hadn't thought of that," said Nag. "I'll go. I'll bite the big man, and his wife, and the child if I can, and come away quietly. Then the mongoose will go."
+
+Rikki shook all over with anger. And then Nag's head came through the hole, and the long cold body came after it. He was angry, but when he saw the size of the big cobra, he was very frightened.
+? What was the snakes' plan? | To kill the people, so that the mongoose would leave | To hide their eggs in the bathroom | To wait until the winter in the garden
+> Nag drank from the water jar. "In the morning the man will come here to wash," he said, "and he won't have a stick. I'll wait for him." He rolled himself round the bottom of the jar, fold after fold, and went to sleep. Rikki did not move for an hour.
+~ muskrat, muskrats: мускусная крыса; make up his mind: решиться; cousin: двоюродная сестра; rat: крыса; faintest: самый слабый; scratch: царап; fly: муха; skin: кожа; bricks: кирпичи; bathroom: ванная; moonlight: лунный свет; whispering: шептались; shook: дрожал; anger: гнев; frightened: напуган; hide: спрятать; jar: кувшин; rolled: обвился; fold: кольцо, складка; empty: пустой; hole: дыра; bite: укусить; eggs: яйца; stick: палка; bottom: дно; cobra: кобра; snake's, snakes, snakes': змеи; mongoose: мангуст; dry: сухой; outside: снаружи; everywhere: везде
+
+# A Fight in the Dark
+Nag was asleep. Rikki looked at his big back and thought about the best place to hold him.
+
+"If I don't break his back at the first jump," he thought, "he can still fight. And if he fights... Oh, Rikki!" He looked at the thick neck below the hood. That was too much for him. And a bite near the tail would only make Nag wild.
+
+"It must be the head," he said at last. "And when I'm once there, I must not let go."
+
+Then he jumped.
+
+His teeth met. He had one second, and he used it well. Then he was thrown from side to side, as a rat is thrown by a dog, up and down and round in great circles. But his eyes were red, and he held on. The body whipped over the floor and knocked down the soap and the brush, and banged against the side of the bath. He held, and closed his teeth tighter and tighter. He was sure that he would be banged to death. But for the honour of his family, he wanted to be found with his teeth locked.
+
+His head was going round, and he ached all over, and he felt broken into pieces. Then something went off like thunder just behind him. A hot wind took his senses away, and red fire burned his fur. The big man had heard the noise. He had fired both barrels of his gun into Nag, just behind the hood.
+
+Rikki held on with his eyes shut. Now he was quite sure that he was dead. But the head did not move any more.
+
+"It's the mongoose again, Alice," said the big man, and he picked him up. "The little fellow has saved *our* lives now."
+
+Teddy's mother came in with a very white face and saw what was left of Nag.
+
+Rikki dragged himself to Teddy's bed. He spent half of the night shaking himself softly, to find out if he was really broken into forty pieces, as he thought.
+
+In the morning he was very stiff. But he was quite pleased with what he had done.
+
+"Now I have Nagaina to settle with," he said, "and she will be worse than five Nags. And nobody knows when those eggs will open."
+? Why did Rikki bite Nag's head? | After any other bite the snake could still fight | He could not see the tail in the dark | The big man told him to hold the head
+> He did not wait for breakfast. He ran to the bush, and there sat Darzee, singing at the top of his voice about the death of Nag. The whole garden knew already. "You stupid bunch of feathers!" said Rikki. "Is this the time to sing?"
+~ asleep: спал; hood: капюшон кобры; circles: круги; whipped: хлестало; knocked down: сбивало; soap: мыло; brush: щётка; banged: ударялось, разобьёт; tighter: крепче; honour: честь; locked: сомкнутыми; ached: болел; thunder: гром; senses: чувства; burned: опалил; fur: шерсть; fired: выстрелил; barrels: стволы; fellow: малыш; dragged: дотащился; shaking: встряхивая; stiff: одеревеневший; settle: рассчитаться; worse: хуже; bunch: пучок; feathers: перья; thick: толстая; bite: укус; tail: хвост; neck: шея; teeth: зубы; against: о; bath: ванна; gun: ружьё; bush: куст; eggs: яйца; at the top of his voice: во весь голос; mongoose: мангуст; snake: змея; wild: бешеным; let go: отпускать; thrown: бросало; softly: тихонько; saved: спас; whole: весь
+
+# The Last Egg
+"Where's Nagaina?" asked Rikki.
+
+"On the rubbish heap by the stables," sang Darzee. "She's crying for Nag! Great is Rikki with the white teeth!"
+
+"And where are her eggs?"
+
+"In the melon bed, near the wall. But you aren't going to *eat* them?"
+
+"Not exactly," said Rikki. "If you have any sense, fly to the stables and pretend that your wing is broken. Make her follow you."
+
+Darzee had no sense. But his wife had. She flew down in front of Nagaina and cried out, "Oh, my wing is broken! The boy threw a stone at me!" And Nagaina went after her, slowly, further and further from the melon bed.
+
+Rikki found twenty-five eggs there, soft and white. He could see the baby cobras inside. He knew that the minute they came out, each of them could kill a man. He bit off the tops as fast as he could. There were only three left when he heard Darzee's wife scream.
+
+"Rikki! I led her to the house! She's gone up the steps, and... oh, come quickly! She means to kill!"
+
+He broke two eggs, took the third one in his mouth, and ran.
+
+Teddy and his mother and father were sitting at breakfast. They were not eating. They sat like stones, and their faces were white. Nagaina was lying on the floor next to Teddy's chair, close to his bare leg, and she was swinging to and fro.
+
+"Son of the big man who killed Nag," she said, "don't move. If you move, I strike. And if you do not move, I strike."
+
+"Turn round, Nagaina!" cried Rikki. "Turn round and fight!"
+
+"All in good time," she said, and she did not move her eyes. "Look at your friends, Rikki. They are afraid."
+
+"Look at your *eggs*," said Rikki, "in the melon bed near the wall!"
+
+She half turned, and saw the egg on the floor. "Ah! Give it to me!"
+
+He put his paws on each side of it. "What's the price of a snake's egg? Of a young cobra? Of the last one? The ants are eating all the others."
+
+She turned right round and forgot everything for that egg. And the big man put out a strong hand, and pulled Teddy across the table, away from her.
+
+"Tricked!" cried Rikki. "*Rikk-tchk-tchk!* The boy is safe!"
+? What saved Teddy? | Nagaina turned round for her last egg | The big man had his gun on the table | Darzee's wife flew into the room
+> They danced round each other, and she took the egg in her mouth and flew down the path like an arrow. He caught her tail at the hole where she and Nag used to live, and they went down into the dark together. Very few mongooses, however wise and old they are, follow a cobra into her hole. "It's all over with him," sang Darzee sadly. Then the grass moved. A very dirty little mongoose came out, foot by foot, and sneezed. "It's all over," he said. "She'll never come out again." And he lay down and slept until the afternoon, because he had done a hard day's work.
+~ rubbish heap: мусорная куча; stables: конюшня; melon bed: дынная грядка; exactly: совсем; sense: ума; pretend: притворись; wing: крыло; follow: идти за; flew: полетела; stone, stones: камень; further: дальше; soft: мягкие; scream: кричит; steps: ступеньки; bare: голая; swinging: раскачивалась; to and fro: взад-вперёд; strike: ударю; all in good time: всему своё время; paws: лапы; ants: муравьи; tricked: обманул; arrow: стрела; mongooses, mongoose: мангусты; however: какими бы ни; wise: мудрые; sneezed: чихнул; dirty: грязный; egg, eggs: яйцо; cobra, cobras: кобра; snake's: змеиное; grass: трава; hole: нора; path: дорожка; caught: схватил; tail: хвост; lay down: лёг; lying: лежала; bit off: откусывал; safe: в безопасности; gun: ружьё; ah: а; teeth: зубы; saved: спасло; fly: лети

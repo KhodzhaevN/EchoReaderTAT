@@ -1,70 +1,81 @@
 package com.brahmadeo.supertonic.tts.ui.art
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.absoluteOffset
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
  * The heavy door between an episode and what it gave: a wall of stone with two torches, two leaves that swing away from us,
  * the light behind them. [door] 0…1 — how far it is open; [pass] 0…1 — how far we have gone through it: the wall leaves the
- * screen past the eyes. (The pictures: tools/art/door.py; the doorway's place in them is told by the numbers below.)
+ * screen past the eyes; [above] — it comes up from the end of a text, and the wall is seen higher than its picture goes.
+ * (The pictures: tools/art/door.py; the doorway's place in them is told by the numbers below.)
+ *
+ * It is one plain drawing, without layers turned in space inside it: it stands at the end of every episode, and the emulator's
+ * screen went dead just as the turned ones came into view there.
  */
 @Composable
-internal fun Doorway(glow: Color, door: () -> Float, pass: () -> Float, modifier: Modifier = Modifier) {
-    val wall by rememberPic("door_wall"); val leaf by rememberPic("door_leaf"); val sheet by rememberPic("fire"); val live = rememberLive(); val t by rememberClock(live)
-    BoxWithConstraints(modifier.fillMaxSize().graphicsLayer { val p = pass(); val s = 1f + 2.4f * p * p; scaleX = s; scaleY = s; transformOrigin = TransformOrigin(0.5f, 0.47f); alpha = ((0.80f - p) / 0.25f).coerceIn(0f, 1f) }) {
+internal fun Doorway(glow: Color, door: () -> Float, pass: () -> Float, modifier: Modifier = Modifier, above: Boolean = false) {
+    val wall by rememberPic("door_wall"); val leaves by rememberPic("door_leaves"); val sheet by rememberPic("fire"); val live = rememberLive(); val t by rememberClock(live)
+    Canvas(modifier.fillMaxSize().graphicsLayer { val p = pass(); val s = 1f + 2.4f * p * p; scaleX = s; scaleY = s; transformOrigin = TransformOrigin(0.5f, 0.47f); alpha = ((0.80f - p) / 0.25f).coerceIn(0f, 1f) }) {
         // the wall covers the screen whatever its shape is
-        val k = maxOf(maxWidth / 1080f, maxHeight / 2340f); val w = k * 1080f; val h = k * 2340f; val x0 = (maxWidth - w) / 2; val y0 = (maxHeight - h) / 2; val d = LocalDensity.current
-        val left = x0 + w * L; val top = y0 + h * T; val lw = w * (R - L) / 2; val lh = h * (B - T)
+        val k = maxOf(size.width / 1080f, size.height / 2340f); val w = k * 1080f; val h = k * 2340f; val x0 = (size.width - w) / 2; val y0 = (size.height - h) / 2; val q = door()
         // what is behind the door: first a thread of light between the leaves, then all of it
-        Canvas(Modifier.fillMaxSize()) { val o = with(d) { Offset((x0 + w * 0.5f).toPx(), (y0 + h * 0.47f).toPx()) }; val q = door(); val r = with(d) { w.toPx() } * 0.42f
-            drawRect(Color(0xFF0B0808)); drawRect(Brush.radialGradient(0f to Color(0xFFFFF3CF).copy(alpha = 0.95f), 0.25f to lerp(Color(0xFFFFD98A), glow.copy(alpha = 1f), 0.25f).copy(alpha = 0.85f), 0.7f to lerp(Color(0xFFB8641E), glow.copy(alpha = 1f), 0.4f).copy(alpha = 0.5f), 1f to Color.Transparent, center = o, radius = r), alpha = (0.45f + 0.55f * q).coerceIn(0f, 1f))
-            // (the thread itself: as bright as it gets, over the whole height of the door)
-            val sw = with(d) { w.toPx() } * (0.05f + 0.20f * q); drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color(0xFFFFD58A).copy(alpha = 0.75f), Color(0xFFFFF6DE), Color(0xFFFFD58A).copy(alpha = 0.75f), Color.Transparent), o.x - sw, o.x + sw), alpha = (1f - q).coerceIn(0f, 1f)) }
-        leaf?.let { img ->
-            for (side in 0..1) Box(Modifier.absoluteOffset(if (side == 0) left else left + lw, top).size(lw, lh).graphicsLayer { transformOrigin = TransformOrigin(if (side == 0) 0f else 1f, 0.5f); rotationY = (if (side == 0) -1 else 1) * -104f * door(); cameraDistance = 9f * density }) {
-                Image(img, null, Modifier.fillMaxSize().graphicsLayer { if (side == 1) scaleX = -1f }, contentScale = ContentScale.FillBounds)
-                // the leaf goes into the shade as it turns away
-                Canvas(Modifier.fillMaxSize()) { drawRect(Color.Black, alpha = 0.55f * door(), blendMode = BlendMode.SrcAtop) } } }
-        wall?.let { img -> Canvas(Modifier.fillMaxSize()) { with(d) { val at = IntOffset(x0.roundToPx(), y0.roundToPx()); val to = IntSize(w.roundToPx(), h.roundToPx())
-            drawImage(img, dstOffset = at, dstSize = to, filterQuality = FilterQuality.Medium)
-            // (the same wall goes on upward: it is seen when the door comes up from the end of a text)
-            scale(1f, -1f, Offset(0f, at.y.toFloat())) { drawImage(img, dstOffset = at, dstSize = to, filterQuality = FilterQuality.Medium) }
-            with(Fire) { for (sx in listOf(0.0865f, 0.9135f)) { val root = Offset(x0.toPx() + w.toPx() * sx, y0.toPx() + h.toPx() * 0.4265f); val tall = h.toPx() * 0.062f; halo(root - Offset(0f, tall * 0.4f), tall * 3.4f, 0.8f * light(t, sx * 3)); flame(sheet, root, tall, t, sx * 9f); if (live) sparks(root, tall, t, 5) } }
-            // light falls out through the opening onto the steps and into the eyes
-            val q = door(); if (q > 0.01f) { val o = Offset(x0.toPx() + w.toPx() * 0.5f, y0.toPx() + h.toPx() * 0.50f); val r = w.toPx() * (0.45f + 0.55f * q); drawCircle(Brush.radialGradient(listOf(Color(0xFFFFE2A6).copy(alpha = 0.55f * q), lerp(Fire.FLAME, glow.copy(alpha = 1f), 0.4f).copy(alpha = 0.22f * q), Color.Transparent), o, r), r, o, blendMode = BlendMode.Plus)
+        val o = Offset(x0 + w * 0.5f, y0 + h * 0.47f); val hole = Offset(x0 + w * (L - 0.02f), y0 + h * (T - 0.01f)); val room = Size(w * (R - L + 0.04f), h * (B - T + 0.02f))
+        drawRect(Color(0xFF0B0808), hole, room); drawRect(Brush.radialGradient(0f to Color(0xFFFFF3CF).copy(alpha = 0.95f), 0.25f to lerp(Color(0xFFFFD98A), glow.copy(alpha = 1f), 0.25f).copy(alpha = 0.85f), 0.7f to lerp(Color(0xFFB8641E), glow.copy(alpha = 1f), 0.4f).copy(alpha = 0.5f), 1f to Color.Transparent, center = o, radius = w * 0.42f), hole, room, alpha = (0.45f + 0.55f * q).coerceIn(0f, 1f))
+        // (the thread itself: as bright as it gets, over the whole height of the door)
+        val sw = w * (0.05f + 0.20f * q); if (q < 0.999f) drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color(0xFFFFD58A).copy(alpha = 0.75f), Color(0xFFFFF6DE), Color(0xFFFFD58A).copy(alpha = 0.75f), Color.Transparent), o.x - sw, o.x + sw), Offset(o.x - sw, hole.y), Size(sw * 2, room.height), alpha = (1f - q).coerceIn(0f, 1f))
+        leaves?.let { leaves(it, x0 + w * L, y0 + h * T, w * (R - L) / 2, h * (B - T), q) }
+        wall?.let { val at = IntOffset(x0.roundToInt(), y0.roundToInt()); val to = IntSize(w.roundToInt(), h.roundToInt()); drawImage(it, dstOffset = at, dstSize = to, filterQuality = FilterQuality.Medium)
+            if (above) scale(1f, -1f, Offset(0f, at.y.toFloat())) { drawImage(it, dstOffset = at, dstSize = to, filterQuality = FilterQuality.Medium) }
+            with(Fire) { for (sx in listOf(0.0865f, 0.9135f)) { val root = Offset(x0 + w * sx, y0 + h * 0.4265f); val tall = h * 0.062f; halo(root - Offset(0f, tall * 0.4f), tall * 3.4f, 0.8f * light(t, sx * 3)); flame(sheet, root, tall, t, sx * 9f); if (live) sparks(root, tall, t, 5) } }
+            // light falls out through the opening onto the steps and into the eyes (through a chink — none yet)
+            val f = ((q - 0.06f) / 0.94f).coerceIn(0f, 1f); if (f > 0.01f) { val c = Offset(x0 + w * 0.5f, y0 + h * 0.50f); val r = w * (0.45f + 0.55f * f); drawCircle(Brush.radialGradient(listOf(Color(0xFFFFE2A6).copy(alpha = 0.55f * f), lerp(Fire.FLAME, glow.copy(alpha = 1f), 0.4f).copy(alpha = 0.22f * f), Color.Transparent), c, r), r, c, blendMode = BlendMode.Plus)
                 // (soft at its edges: one trapezium in another)
-                val y = y0.toPx() + h.toPx() * B; val end = y0.toPx() + h.toPx() * 0.838f
-                for (i in 0 until 6) { val k = i / 5f; val inn = 0.10f * k; val out = 0.20f - 0.16f * k; drawPath(Path().apply { moveTo(x0.toPx() + w.toPx() * (L + inn), y); lineTo(x0.toPx() + w.toPx() * (R - inn), y); lineTo(x0.toPx() + w.toPx() * (R + out), end); lineTo(x0.toPx() + w.toPx() * (L - out), end); close() }, Brush.verticalGradient(0f to Color(0xFFFFD890).copy(alpha = 0.105f * q), 0.7f to Color(0xFFFFC870).copy(alpha = 0.035f * q), 1f to Color.Transparent, startY = y, endY = end), blendMode = BlendMode.Plus) } }
-        } } }
+                val y = y0 + h * B; val end = y0 + h * 0.838f
+                for (i in 0 until 6) { val n = i / 5f; val inn = 0.10f * n; val out = 0.20f - 0.16f * n; drawPath(Path().apply { moveTo(x0 + w * (L + inn), y); lineTo(x0 + w * (R - inn), y); lineTo(x0 + w * (R + out), end); lineTo(x0 + w * (L - out), end); close() }, Brush.verticalGradient(0f to Color(0xFFFFD890).copy(alpha = 0.105f * f), 0.7f to Color(0xFFFFC870).copy(alpha = 0.035f * f), 1f to Color.Transparent, startY = y, endY = end), blendMode = BlendMode.Plus) } }
+        }
+    }
+}
+
+/**
+ * Both leaves, each turned on its hinge by [q] of 104° away from the eyes. The turn is drawn by upright strips: each is as
+ * narrow and as low as its distance makes it. [left], [top] — the corner of the doorway, [lw]×[lh] — one leaf.
+ */
+private fun DrawScope.leaves(pic: ImageBitmap, left: Float, top: Float, lw: Float, lh: Float, q: Float) {
+    val a = q * 104f * PI.toFloat() / 180f; val c = cos(a); val s = sin(a); if (c <= 0.01f) return        // (edge-on, then behind the wall)
+    val half = pic.width / 2; val right = left + lw * 2; val far = 648.dp.toPx()
+    if (q < 0.004f) return drawImage(pic, dstOffset = IntOffset(left.roundToInt(), top.roundToInt()), dstSize = IntSize((lw * 2).roundToInt(), lh.roundToInt()), filterQuality = FilterQuality.Medium)
+    // (the leaf goes into the shade as it turns away)
+    val shade = (1f - 0.55f * q).let { ColorFilter.tint(Color(it, it, it), BlendMode.Modulate) }; val n = 14 + (58 * s).toInt()
+    for (i in 0 until n) {
+        val u = i / n.toFloat(); val v = (i + 1) / n.toFloat(); val x = lw * u * c * far / (far + lw * u * s); val z = lw * v * c * far / (far + lw * v * s); val tall = lh * far / (far + lw * (u + v) / 2 * s)
+        val y = (top + (lh - tall) / 2).roundToInt(); val b = (top + (lh + tall) / 2).roundToInt(); val su = (half * u).roundToInt(); val sv = (half * v).roundToInt(); if (sv <= su) continue
+        for (side in 0..1) { val x1 = (if (side == 0) left + x else right - z).roundToInt(); val x2 = (if (side == 0) left + z else right - x).roundToInt(); if (x2 <= x1) continue
+            drawImage(pic, IntOffset(if (side == 0) su else pic.width - sv, 0), IntSize(sv - su, pic.height), IntOffset(x1, y), IntSize(x2 - x1, b - y), colorFilter = shade, filterQuality = FilterQuality.Medium) }
     }
 }
 

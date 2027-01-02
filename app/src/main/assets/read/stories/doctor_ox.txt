@@ -1,0 +1,241 @@
+title: Doctor Ox's Experiment
+ru: Опыт доктора Окса
+level: A1
+since: 5.1
+kind: Комедия
+by: По повести Жюля Верна
+icon: cabbage
+color: 4E7A3A
+about: Самый медленный город в мире получает бесплатные фонари. Через неделю он объявляет войну корове.
+relic: umbrella | The Mayor's Umbrella | Зонт мэра | Участвовал в войне. Не раскрылся.
+episodes: 7
+words: 1613
+count: 1553;932,131,65,63,31,33,26,82,41,15,8,6,9,1,1,3,20,8,2,0,0,1,22,3,4,0,0,2,0,2,0,0,0,2,1,1,0,0,5,5,7,0,0,0,0,0,2,0,0,0,0,0,0,3,0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9
+
+# The Slowest Town in the World
+There is a small town between two green hills. Nobody hurries there. Nobody.
+
+"Good morning," says the baker to the doctor.
+
+The doctor stops. He looks at the sky. He thinks about it.
+
+"Yes," he says after a minute. "Good morning."
+
+That is a fast conversation for this town.
+
+Young people wait ten years before they marry. The dogs do not bark. The cats sleep next to the mice. The town needs a new fire station, and the mayor and his old friend Nick talk about it every Monday.
+
+"Do we need it?" asks the mayor.
+
+"Maybe," says Nick.
+
+"Let's not hurry," says the mayor.
+
+It is the same conversation every Monday. It is nine years old now.
+
+Then one day a stranger comes to the town. His name is Doctor Ox. He is short and round, and he walks fast. People stop and look at him.
+
+"Where is he going?" they ask. "Is there a fire?"
+
+Doctor Ox goes straight to the mayor.
+
+"Your streets are dark," he says. "I want to give you light. Gas lights in every street and every house. You pay nothing."
+
+The mayor opens his mouth. He usually needs a week for an answer. But "nothing" is a very good word.
+
+"Yes," he says.
+? Why is the mayor's answer strange? | It comes very fast | It is very long | It is not true
+> Nick looks at the mayor. The mayor looks at Nick. It was the fastest "yes" in the history of the town.
+~ hills: холмы; nobody: никто; hurries, hurry: торопиться; baker: пекарь; bark: лают; mice: мыши; mayor: мэр; fire station: пожарная станция; stranger: незнакомец; round: круглый; gas: газ; marry: женятся; conversation: разговор; straight: прямо
+
+# Pipes
+Doctor Ox has a helper. His name is Gene. He is tall and thin, and he asks a lot of questions.
+
+They work all summer. They put pipes under the streets and into the houses, into the theatre and into the school. People stand and watch. It is the most interesting thing in a hundred years, so they bring chairs.
+
+One night the two men stand in front of a big machine.
+
+"Is it safe?" asks Gene.
+
+"It is science," says Doctor Ox.
+
+"That is not an answer, sir."
+
+"Nobody will see anything," says the doctor. "It has no colour. It has no smell. It is not only gas for the lights, Gene. I put something extra in it. A little present for these sleepy people."
+
+He opens the tap. Just a little.
+
+In the morning the baker meets the doctor in the street.
+
+"Good morning!" says the baker at once.
+
+"What is good about it?" says the doctor.
+
+"Are you saying that I don't know what a good morning is?"
+
+"I am saying that you don't know how to make bread!"
+
+They are shouting. They are shouting in the street! Windows open. People run out of their houses. An old woman begins to cry. She is ninety, and this is the first time in her life that she hears a shout.
+? What does Doctor Ox do at night? | He opens the tap of his machine | He takes the pipes out of the houses | He sells lights to the baker
+> "They shouted?" says the mayor. "In our town?" He sits down. For the first time in his life, he sits down quickly.
+~ pipes: трубы; machine: машина; helper: помощник; thin: худой; safe: безопасно; science: наука; smell: запах; extra: лишнее, дополнительное; sleepy: сонным; tap: кран; at once: сразу; shouting, shout: кричат, крик; theatre: театр
+
+# The Fast Opera
+People in this town love the opera. They go every Saturday. The singers sing very slowly, and the musicians play very slowly. One opera is six hours long. In winter they bring blankets.
+
+This Saturday the theatre is full. The new gas lights are on. How beautiful they are!
+
+The music begins. It is slow, as always. The mayor closes his eyes.
+
+Then something happens. The music is not so slow now. The mayor opens one eye. The violins are running. The drums are running after them. The singer comes out, and the words jump out of his mouth like fish from a bag.
+
+"I love you I love you will you marry me?" he sings.
+
+"Yes yes yes!" sings the woman.
+
+"Faster!" somebody shouts.
+
+Everybody is standing. Everybody is standing on the chairs! The mayor is standing on his chair too. He is waving his umbrella. A fat man kisses his wife. His wife kisses the man next to her. It was a mistake, but nobody stops to talk about it.
+
+Boom! The opera is over. Everybody is dead on the stage, and the singers are bowing. It was eighteen minutes long.
+
+The people run out into the street. There the air is cold and fresh. They stop. They look at their hands and their feet.
+
+"What was that?" asks Nick. He has only one shoe.
+
+"I think," says the mayor slowly, "it was an opera."
+? How much time does the opera take this evening? | Eighteen minutes | Six hours | Two evenings
+> Inside they were like wild horses. Outside they are quiet again. Nobody asks why. But it is a very good question.
+~ opera: опера; boom: бум; kisses: целует; mayor: мэр; shouts: кричит; singers, singer: певцы, певец; musicians: музыканты; blankets: одеяла; violins: скрипки; drums: барабаны; waving: машет; umbrella: зонт; mistake: ошибка; stage: сцена; bowing: кланяются; fresh: свежий; wild: дикие
+
+# Big Cabbages
+Strange things happen in the gardens too.
+
+The mayor has a cabbage. On Monday it is as big as a ball. On Friday it is as big as a table. Nick has a strawberry for two people. In the park there is a mushroom, and when it rains, three old women stand under it.
+
+The dogs bark all night. The cats remember what mice are for. In the school, a small boy asks a question, and the teacher throws a book at him. The boy throws it back.
+
+The mayor has a daughter, Susan. She is going to marry Frank. They have a plan: in four years. Every Sunday they sit by the river with a fishing rod. They do not talk. They never catch a fish. They are very happy.
+
+This Sunday Frank jumps up.
+
+"Four years!" he shouts. "Why four years? I want to marry you on Tuesday!"
+
+"Tuesday?" shouts Susan. "Why not tomorrow?"
+
+And then they catch a fish. They are so surprised that they fall into the river.
+
+That evening the mayor eats six dinners. He is angry with the soup. He is angry with the chair. He is angry with the moon. All the important people of the town are in his house, and they are all shouting.
+
+"We need something big!" shouts Nick.
+
+"Yes!" shouts the mayor. He hits the table. "We need a war!"
+? What happens to the plants in the gardens? | They become very big | They become very small | The cats eat them
+> "A war!" everybody shouts. "A war! Hooray!" Then it is quiet for a second. "With whom?" asks Nick.
+~ cabbage: капуста; shouts, shouting: кричит, кричат; strawberry: клубника; mushroom: гриб; bark: лают; mice: мыши; fishing rod: удочка; catch: поймать; surprised: удивлены; soup: суп; war: война; throws: бросает; angry: злится; plants: растения; whom: кем
+
+# The Old Cow
+The mayor runs to his books. He finds a very old one, and he opens it on the table.
+
+"Here!" he shouts. "Listen! In the year 1185 a cow came to our town. It was not our cow. It was from the next town. And it ate our grass!"
+
+"No!" shout the people.
+
+"Yes! Seven hundred years ago! And they never said sorry!"
+
+"War!" shout the people. "To the cow!"
+
+"The cow is dead," says Nick.
+
+"Then to its children!"
+
+They have no guns. They have brooms and umbrellas. They have one cannon, but a bird lives in it, and she has eggs, so they leave it at home.
+
+The mayor and Nick want to see the next town first. There is a high tower next to the church. They run to it.
+
+"I go first!" says the mayor.
+
+"You are fat and slow!" says Nick. "I go first!"
+
+They push. They pull. They call each other bad names, and some of them are new. Three hundred steps! At last they are at the top. The wind is cold and clean. Below them there are green hills and a little river.
+
+"How beautiful," says the mayor.
+
+"Very beautiful, my old friend," says Nick. He takes the mayor's hand.
+
+They stand there for a long time. Then they go down together. After a hundred steps Nick says, "You are standing on my foot." After two hundred steps they are fighting again.
+? Why does the town want a war? | Because of a cow that ate their grass long ago | Because of a bird that lives in the cannon | Because of a tower that is too high
+> The mayor stops on the stairs. At the top they are friends. At the bottom they are enemies. He thinks. It is very hard to think today. Is it... the air?
+~ cow: корова; umbrellas: зонты; grass: трава; sorry: извините; guns: ружья; brooms: мётлы; cannon: пушка; eggs: яйца; tower: башня; church: церковь; push: толкаются; pull: тянут; steps: ступеньки; enemies: враги; below: внизу; stairs: лестница; bottom: низ; ate: ела
+
+# The Tap
+"Stop the machine, sir," says Gene.
+
+Doctor Ox is standing at the window. In the street hundreds of people are running to war with brooms.
+
+"Look at them!" he says. "A week ago they were asleep. And what did I give them? Only oxygen! Clean, strong air! With a little oxygen a baker is a hero."
+
+"He is not a hero," says Gene. "He is a baker with a broom. And there are people with brooms in the next town too. Somebody will be hurt today. Turn it off."
+
+"One more day," says the doctor.
+
+"No, sir. Now."
+
+Gene goes to the tap. Doctor Ox stands in front of it. Gene pushes him. The doctor pushes back. They are not standing at the top of a tower. They are standing next to the machine, and there is more oxygen here than in all the town.
+
+So they do not talk. They shout. They fight. A chair falls. A table falls.
+
+On the table there is a lamp.
+
+Nobody looks at the lamp. It falls too, very slowly.
+
+"Oh," says Gene.
+
+BOOM!
+
+The house of Doctor Ox goes up into the sky: the roof, the pipes, the machine, and both of his left shoes. Every window in the town opens. And on the road to war the whole army falls down, one man after another, like books on a shelf.
+
+Then it is quiet.
+? What did Doctor Ox put in the gas? | Oxygen | Coffee | Something that makes people sleep
+> Nobody moves on the road. A broom falls. Then the mayor opens one eye.
+~ oxygen: кислород; tap: кран; baker: пекарь; boom: бум; asleep: спали; hero: герой; hurt: ранен; pushes: толкает; lamp: лампа; roof: крыша; shelf: полка; army: армия; turn it off: выключите; brooms, broom: мётлы, метла; left: левые; whole: вся
+
+# Good Morning
+The army sits on the road. The people look at their brooms.
+
+"Why are we here?" asks the baker.
+
+They think about it.
+
+"I think," says Nick, "there was a cow."
+
+"Ah," says the baker.
+
+They think about it a little more. The sun is warm. There are flowers by the road.
+
+"Let's go home," says the mayor.
+
+It took them ten minutes to come here. They go back in three hours. They stop to look at a butterfly.
+
+Nobody ever sees Doctor Ox again, or Gene. There is only a big hole in the ground where their house was. In the evening the streets are dark, and everybody is happy. You can sleep well in the dark.
+
+The cabbages are small again. The dogs do not bark. The opera on Saturday is six hours long, and the mayor sleeps in all of it.
+
+On Sunday Susan and Frank sit by the river with their fishing rod. They do not talk. They do not catch a fish. But after an hour Frank looks at her.
+
+"Tuesday?" he says.
+
+Susan thinks about it. She does not think for four years. She thinks for a minute.
+
+"Yes," she says.
+
+And on Monday the mayor meets Nick in the street.
+
+"About the fire station," says Nick.
+
+The mayor looks at the big black hole.
+
+"Yes," he says at last. "I think we need one." He is quiet for a moment. "But let's not hurry."
+? What is different after the explosion? | Susan and Frank do not want to wait four years | The mayor runs to work every morning | The town buys new gas lights
+> "Good morning," says the baker. The doctor stops. He looks at the sky. He thinks about it. It is a very good morning.
+~ army: армия; opera: опера; hurry: торопиться; butterfly: бабочка; ground: земля; fishing rod: удочка; hole: яма; explosion: взрыв; at last: наконец; bark: лают; catch: ловят; brooms: мётлы; cabbages: капуста

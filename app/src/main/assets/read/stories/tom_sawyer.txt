@@ -1,0 +1,527 @@
+title: The Adventures of Tom Sawyer
+ru: Приключения Тома Сойера
+level: A2
+since: 5.1
+kind: Приключения
+by: По роману Марка Твена
+icon: large-paint-brush
+color: B5651D
+about: Забор, который хотят красить все, собственные похороны и двенадцать тысяч долларов под крестом.
+relic: kite | Tom's Last Candle | Последняя свеча Тома | Огарок длиной в два сантиметра. Из пещеры выводит не она, а верёвка от змея.
+episodes: 14
+words: 4543
+count: 4276;2602,396,236,129,125,68,76,171,104,38,19,22,14,13,11,11,59,26,9,7,4,2,0,5,11,9,11,2,0,7,4,8,1,12,1,4,7,1,4,1,0,3,1,2,1,3,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,3,0,0,0,0,3,0,0,1,0,0,1,0,0,3,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,4,3,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,11
+
+# The Fence
+"Tom!"
+
+No answer.
+
+"Tom! Where is that boy?"
+
+Aunt Polly looked under the bed. She found the cat. Then she heard a small noise behind her, turned round and caught a boy by his coat.
+
+"There you are! What were you doing in that cupboard?"
+
+"Nothing."
+
+"Nothing! Look at your hands, and look at your mouth. What is that?"
+
+"I don't know, Aunt."
+
+"Well, I know. It's jam."
+
+The next morning was Saturday. The sun was shining, all the boys in the town were free, and Tom stood in the street with a bucket of white paint and a long brush. In front of him was a fence. It was thirty metres long and three metres high. That was the price of the jam.
+
+He painted one board and sat down. Life was sad. Soon the other boys would come past and laugh at him.
+
+Then he had a great idea.
+
+Ben Rogers came down the street. He was eating an apple. Tom went on painting. He painted slowly, stepped back, looked at his work like an artist, and added a little more.
+
+"Hello," said Ben. "You have to work, don't you?"
+
+"Oh, it's you, Ben. I didn't see you."
+
+"I'm going swimming. But you can't come, of course. You have to work."
+
+"What do you call work?" asked Tom.
+
+"Isn't *that* work?"
+
+"Maybe it is, and maybe it isn't. I like it. Does a boy get a chance to paint a fence every day?"
+
+Ben stopped eating his apple. He watched the brush go up and down.
+
+"Tom," he said, "let me paint a little."
+
+"I'm not sure, Ben. Aunt Polly is very careful about this fence. Maybe one boy in a thousand can do it right."
+
+"Please! I'll give you my apple. All of it!"
+? Why was Tom painting the fence? | He took the jam without asking | He wanted to become an artist | Ben gave him an apple for it
+> Tom gave him the brush slowly, with a sad face and a happy heart. Ben was only the first.
+~ fence: забор; caught: поймала; cupboard: шкаф; jam: варенье; bucket: ведро; paint, painted, painting: краска, красил; brush: кисть; board: доска; stepped back: отступал назад; artist: художник; aunt: тётя; careful: строго следит
+
+# Everybody Pays
+By the middle of the afternoon Tom was a rich man.
+
+Every boy who came to laugh stayed to paint. Ben gave his apple. Billy gave a kite. Johnny gave a dead rat and a string to swing it with. Hour after hour they came. Tom now had twelve marbles, a piece of blue glass to look through, a key that opened nothing, a tin soldier, six firecrackers, a cat with only one eye, and the handle of a knife.
+
+He sat under a tree all day and ate his apple, and the fence had three coats of paint on it. When the paint was finished, so were the boys. One more bucket of paint, and he would have everything that the boys in the town had.
+
+Tom learned an important thing that day. If you want people to want something, make it hard to get.
+
+"Aunt Polly, can I go and play now?"
+
+"Already? How much did you do?"
+
+"All of it, Aunt."
+
+"Tom, don't lie to me."
+
+She went out to look for herself. When she saw the white fence, she could not speak. Then she took Tom into the kitchen and gave him the best apple in the house.
+
+Tom went down the street with the apple in his hand. At the house of Judge Thatcher he stopped. There was a new girl in the garden. She had blue eyes, and yellow hair in two long tails.
+
+Until that moment Tom loved a girl called Amy Lawrence. He had wanted her love for months, and he had got it only a week ago. Now she went out of his heart in one second, like a stranger after a short visit.
+
+The new girl did not look at him. So Tom stood on his head. He walked on a wall. He did everything that a boy can do to look stupid.
+
+She went to the door. But before she went in, she threw a flower over the fence.
+? What did Tom learn that day? | People want the thing that is hard to get | People never work on Saturday | White paint is the most expensive
+> Tom put the flower inside his coat, next to his heart. Or next to his stomach. He was not very good at anatomy.
+~ rat: крыса; swing: раскачивать; marbles: стеклянные шарики; tin soldier: оловянный солдатик; firecrackers: петарды; handle: ручка; coats of paint: слоя краски; string: верёвочка; kite: воздушный змей; judge: судья; threw: бросила; lie: врать; stranger: незнакомец; stomach: желудок; anatomy: анатомия; paint: красить; fence: забор
+
+# I Stopped to Talk With Huckleberry Finn
+On Monday morning Tom did not want to go to school. He lay in bed and tried to be ill. He looked for something that hurt, but everything was fine. In the end he found a tooth, and Aunt Polly pulled it out. So he had to go to school without a tooth.
+
+On the way he met Huckleberry Finn. All the mothers in the town hated Huck, because he was free. He slept where he wanted. He never washed, he never went to school, and nobody told him what to do. All the boys wanted to be like him.
+
+"What's that, Huck?" asked Tom.
+
+"A dead cat."
+
+"What is it good for?"
+
+"Good for? It cures warts," said Huck. "You take your cat to the graveyard at midnight, when somebody bad was buried there that day. The devil comes for him. And you throw the cat and say: Devil follow the dead man, cat follow the devil, warts follow the cat. That takes off any wart."
+
+"When are you going to try it?"
+
+"Tonight. They buried old Williams on Saturday."
+
+"Take me with you!"
+
+"Of course. If you're not afraid."
+
+"Afraid!" said Tom.
+
+He was late for school.
+
+"Thomas Sawyer," said the teacher, "why are you late again?"
+
+Tom was going to lie. Then he saw two yellow tails of hair. The only free place in the whole class was next to them.
+
+"I stopped to talk with Huckleberry Finn!" he said.
+
+The class stopped breathing. Nobody had ever said such a terrible thing.
+
+After that the stick danced on Tom's back for a long time. "Now go and sit with the girls!" shouted the teacher. "That will teach you!"
+
+Tom sat down next to the new girl. She turned her face away. He put a peach in front of her. She pushed it back. He put it there again. She let it stay.
+? Why did Tom tell the teacher the truth? | He wanted to sit next to the new girl | He was tired of telling lies | He was afraid of Huck Finn
+> "My name's Becky Thatcher," she whispered. "What's yours? Oh, I know. It's Thomas Sawyer." "That's for when they beat me," he said. "Call me Tom."
+~ tooth: зуб; pulled it out: выдернула; cures: лечит; warts, wart: бородавки; graveyard: кладбище; midnight: полночь; buried: похоронили; devil: чёрт; throw: бросаешь; follow: следуй за; terrible: ужасную; stick: розга; peach: персик; beat: бьют; whispered: прошептала; breathing: дышать; lie: соврать
+
+# The Graveyard
+At half past nine Tom was in bed. He waited and waited. Then, under his window, a cat said "Miaow". It was a very bad cat. It was Huck.
+
+Half an hour later they were lying in the long grass in the graveyard, behind three big trees. The wind was moving in the leaves. The dead cat was ready.
+
+"Huck," whispered Tom, "do you think the dead people like it that we're here?"
+
+"I wish I knew. It's very quiet, isn't it?"
+
+"Sh! What's that?"
+
+Three lights were coming between the graves.
+
+"Devils!" said Huck. "Three of them! Tom, we're finished!"
+
+"Sh! They're not devils. They're people. One of them is old Muff Potter. I know his voice."
+
+"Is he drunk?"
+
+"He always is. And that's Doctor Robinson. And that... Huck, that's Wild Joe."
+
+Everybody in town was afraid of Wild Joe. He was a killer, people said, but nobody said it to his face.
+
+The two men began to open a grave. In those days doctors needed dead bodies to study, and they did not ask questions about them. It took a long time. At last the body was on the grass.
+
+"Now, Doctor," said Potter, "give us five dollars more, or it stays here."
+
+"I've paid you already!" said the doctor.
+
+"Yes, you've paid," said Wild Joe. He came closer. "But five years ago I came to your father's kitchen and asked for something to eat. Your father put me in prison for it. Did you think I'd forget?"
+
+The doctor hit him. Joe fell. Then Potter jumped on the doctor, and they fought. The doctor took a heavy board and hit Potter on the head. Potter fell and lay still.
+
+At that moment Wild Joe stood up. He had Potter's knife in his hand. The moon went behind a cloud.
+
+When it came out again, the doctor was lying across Potter, and the knife was in his heart.
+? Why did Wild Joe hate the doctor? | The doctor's father put him in prison | The doctor did not want to help him | The doctor stole money from him
+> Two boys were running away through the dark. So they did not see what Joe did next: he put the knife in Potter's hand.
+~ graveyard: кладбище; miaow: мяу; lying, lay: лежали, лежал; graves, grave: могилы; devils: черти; drunk: пьян; killer: убийца; body, bodies: тело, тела; prison: тюрьма; fought: дрались; board: доска; knife: нож; cloud: облако; stole: украл; leaves: листья; whispered: прошептал; wild: дикий
+
+# A Promise in Blood
+They ran until they could not run. In an old empty house by the river they fell on the floor.
+
+"Huck," said Tom at last, "what will happen now?"
+
+"If Doctor Robinson dies, they'll hang somebody."
+
+"But who'll tell them? We?"
+
+"Are you mad? If they don't hang Wild Joe, he'll kill us! He'll do it easily. Like two cats."
+
+Tom thought about that.
+
+"Potter can't tell them," he said. "He was on the ground when Joe did it. He doesn't know anything."
+
+"Then nobody knows. Only we. Tom, we must promise. And for a thing like this, we can't just say it. We must write it. In blood."
+
+Tom found a piece of wood and a red stone. By the light of the moon he wrote: *Huck Finn and Tom Sawyer will never tell anybody about this, and if they tell, they will fall down dead.* Each of them cut his finger and put his letters under it.
+
+In the morning the whole town knew. Doctor Robinson was dead in the graveyard. They had found Potter's knife.
+
+Everybody went there, and the boys went too. Their feet took them. Muff Potter was standing by the grave, with a policeman on each side. His face was grey.
+
+"I didn't do it, friends," he cried. "I promise you, I didn't do it!"
+
+"Is this your knife?" asked the policeman.
+
+Potter looked at it. Then he looked round and saw Joe.
+
+"Tell them, Joe," he said quietly. "Tell them. It doesn't help now."
+
+And Wild Joe told them, slowly and calmly, how Potter had killed the doctor. The boys waited for the lightning to come down from the clear sky and hit him. It did not come.
+
+That week Tom slept badly. "It's blood, it's blood!" he said at night. "Don't hurt me! I'll tell!"
+? What did the boys promise? | To tell nobody what they had seen | To help Potter get out of prison | To find the knife and hide it
+> Every day Tom went to the little window of the prison and gave Potter an apple or some tobacco. "You're a good boy," said Potter. It did not make Tom feel better.
+~ hang: повесят; mad: с ума сошёл; blood: кровь; promise: обещать; policeman: полицейский; calmly: спокойно; lightning: молния; tobacco: табак; hide: спрятать; hurt: ранить; graveyard: кладбище; grave: могила; wood: дерево; stone: камень; prison: тюрьма; quietly: тихо
+
+# Pirates
+Becky did not talk to Tom any more.
+
+It was his own fault. They had sat together after school, and he had said, "You're my best friend in the world, for ever", and she had said it too, very quietly. It was the best moment of his life. Then he said, "You'll see how nice it is! When Amy Lawrence and I..."
+
+Becky's eyes became very big.
+
+"Oh, Tom! So I'm not the first!"
+
+And she cried, and she did not want to look at him.
+
+So Tom decided to leave. Nobody loved him. He would go far away and never come back, and then they would all be sorry. On the road he met his friend Joe Harper. Joe's mother had beaten him for drinking some cream, and he had never even seen that cream. Nobody loved Joe either.
+
+"Let's be pirates," said Tom.
+
+They found Huck, and Huck said yes. He said yes to everything.
+
+At midnight the three pirates took a raft and some meat and went down the great river. Five kilometres below the town there was an island with no people on it. They made a fire under the trees. They ate the meat with their hands. They were free, and there was no school in the morning.
+
+"Isn't this great?" said Joe.
+
+"What do pirates do?" asked Huck.
+
+"They take ships, and burn them, and bury the money," said Tom. "And they wear beautiful clothes, all gold and silver."
+
+Huck looked at his old trousers. "I haven't got clothes for a pirate," he said sadly.
+
+The next day they swam and fished and swam again. Then they heard a strange sound from the river. *Boom!* A little later, again. *Boom!*
+
+They ran to look. There was a big boat on the water, and it was full of people.
+
+"I know!" said Tom. "They do that when somebody drowns! They shoot over the water, and the body comes up."
+
+"I wish I knew who it is," said Joe.
+
+Suddenly Tom jumped up.
+
+"Boys, I know who drowned. It's us!"
+? Why were people shooting over the water? | They thought that the boys had drowned | They were looking for pirates | It was a holiday in the town
+> They were heroes! The whole town was crying for them. It was wonderful. Then it got dark, and two of the pirates began to think about home.
+~ fault: вина; cream: сливки; raft: плот; island: остров; bury: закапывают; silver: серебро; trousers: штаны; drowns, drowned: тонет, утонул; shoot, shooting: стреляют; heroes: герои; pirates, pirate: пираты; beaten: побила; burn: сжигают; boom: бум; midnight: полночь; sorry: жалеть
+
+# The Best Funeral in Town
+That night Tom waited until the others were asleep. Then he swam across the river and went home.
+
+Through the window he saw Aunt Polly, Joe's mother and his brother Sid. He went in on his hands and knees and lay down under the bed.
+
+"He wasn't bad," said Aunt Polly. She was crying. "He was just wild. He never wanted to hurt anybody, and he had the best heart in the world."
+
+"My Joe was the same," cried Mrs Harper. "And I beat him for that cream! And then I remembered that I had thrown it out myself!"
+
+Tom was beginning to cry too. He was very sorry for himself.
+
+"If we don't find them by Sunday," said Aunt Polly, "the funeral will be on Sunday morning."
+
+When the old woman was asleep, Tom came out and looked at her for a long time. He kissed her, and she did not wake up. Then he went back to the island. He had an idea, and it was such a good idea that the other two stopped talking about home.
+
+On Sunday the church was full. All the children were there, and Becky was crying. The minister spoke about the three lost boys. He said how good they had been, and how kind. People remembered that last week they had wanted to beat them for the same things. Everybody cried. In the end the minister cried too.
+
+Then there was a little noise at the back. The door opened.
+
+The minister took his hands from his eyes and stood like a stone. One person turned round, and then another, and then the whole church stood up. Three dead boys were coming up between the seats. Tom was first, then Joe, then Huck, who was trying to hide behind them. They had been upstairs all the time. They had listened to their own funeral.
+? Where were the boys during the funeral? | In the church, upstairs | On the island by the fire | In Aunt Polly's house
+> Aunt Polly kissed Tom and hit him, and kissed him and hit him again. He got more of both that day than in a whole year, and he did not know which of them meant love.
+~ funeral: похороны; knees: колени; asleep: спали; kissed: поцеловал; minister: священник; kind: добрые; stone: камень; hide: спрятаться; seats: скамьи; upstairs: наверху; beat: побила; thrown it out: выбросила; cream: сливки; sorry: жаль; just wild: просто озорник
+
+# The Torn Page
+Now Tom was the most famous boy in the school. But Becky did not look at him.
+
+The teacher, Mr Dobbins, had a secret. In his desk there was a book. Every day he took it out, read a little, and locked it up again. All the children wanted to know what it was.
+
+One day at lunch Becky went past the desk and saw that the key was in the lock. Nobody was there. She opened the book. It was about the human body, and on the first page there was a picture of a man without any clothes.
+
+At that moment Tom came in. Becky tried to close the book quickly, and she tore the picture in half.
+
+"Tom Sawyer, you're terrible!" she cried. "You came up behind me! Now you'll tell him, and he'll beat me. Nobody has ever beaten me at school!"
+
+And she ran out.
+
+"Girls are strange," thought Tom. "I won't tell him. But he'll ask, and he'll look at their faces, and then he'll know."
+
+After lunch Mr Dobbins opened his desk. He took out the book and opened it. Tom looked at Becky. She looked like a rabbit in front of a gun.
+
+"Who tore this book?" said the teacher.
+
+It was so quiet that you could hear the clock.
+
+"Benjamin Rogers, did you tear this book?"
+
+"No, sir."
+
+"Joseph Harper, did you?"
+
+"No, sir."
+
+He asked all the boys. Then he turned to the girls.
+
+"Amy Lawrence?" She shook her head. "Susan Harper?" No. The next girl was Becky. Her face was white. "Rebecca Thatcher, did you... No, look at me... Did you tear this book?"
+
+A thought went through Tom's head like lightning. He jumped up.
+
+"I did it!" he shouted.
+? Who really tore the page? | Becky did | Tom did | The teacher did
+> He got the hardest beating that Mr Dobbins ever gave. He did not feel it. He was thinking of Becky's last words: "Tom, how could you be so noble!"
+~ tore, tear: порвал, порвать; locked it up: запирал; lock: замок; human body: тело человека; gun: ружьё; rabbit: кролик; terrible: ужасный; shook her head: покачала головой; lightning: молния; beating: порка; noble: благородный; desk: стол; beaten, beat: бил, бить; famous: знаменитый; secret: тайна
+
+# The Trial
+Summer came, and with it came the trial of Muff Potter.
+
+"Huck, have you told anybody?" asked Tom.
+
+"Of course not! If we told, we wouldn't be alive for two days."
+
+They went to the prison again and gave Potter some tobacco through the little window.
+
+"You've been good to me, boys," said the old man. "Better than anybody in this town. I was often good to the boys here. I mended their kites and showed them where the fish were. And now they've all forgotten old Muff. But you haven't. Let me shake your hands. Yours can come through the window. Little hands, and weak. But they've helped me a lot."
+
+Tom went home and could not sleep.
+
+In the court every seat was taken. Wild Joe sat by the window, as calm as always. One person after another spoke. A man had seen Potter washing by the river that night. Another man had found the knife. Potter's lawyer did not ask them any questions. People began to talk. Did he not want to save his own client?
+
+Then the lawyer stood up.
+
+"Call Thomas Sawyer!" he said.
+
+Everybody looked at the boy. He was so frightened that he could not speak at first.
+
+"Thomas Sawyer, where were you on the seventeenth of June, at midnight?"
+
+Tom looked at Joe's hard face, and his voice went away.
+
+"In the graveyard," he whispered.
+
+"A little louder, please. Don't be afraid. Were you near the grave?"
+
+"Yes, sir. Behind the trees."
+
+Tom began to speak. At first the words came slowly, and then they came faster, and soon there was no other sound in the room. Everybody was looking at him with open mouths.
+
+"And the doctor hit Muff Potter with the board, and he fell, and then Wild Joe jumped up with the knife and..."
+
+*Crash!*
+? What made Tom tell the truth? | He was sorry for Potter | The judge gave him money | Huck asked him to do it
+> Joe went through the window like lightning, and through all the people under it. Then he was gone. By day Tom was a hero. By night he saw Joe in every dream.
+~ trial: суд; alive: живы; mended: чинил; shake your hands: пожать вам руки; weak: слабые; court: суд; lawyer: адвокат; client: клиент; frightened: напуган; louder: громче; crash: треск; judge: судья; hero: герой; prison: тюрьма; tobacco: табак; seat: место; grave: могила; graveyard: кладбище; board: доска; midnight: полночь; truth: правда; kites: змеи
+
+# The Old House
+There comes a time in the life of every boy when he wants to dig for treasure.
+
+"Where do we dig?" asked Huck.
+
+"On islands, under old dead trees, and in houses where there are ghosts," said Tom.
+
+They dug under three dead trees and found nothing. So on Saturday they went to the old house on the hill. Nobody had lived in it for years. There was grass on the floor and no glass in the windows. They left their tools in a corner and went upstairs.
+
+"Sh!" said Tom. "Somebody's coming!"
+
+They lay down on the floor and looked through the holes in it. Two men came in. One of them was dirty and had an unpleasant face. The other was an old Spanish man with long white hair and green glasses. Everybody in town knew him. He could not hear or speak.
+
+"It's dangerous," said the dirty man.
+
+"Dangerous!" said the Spanish man. "You're a child!"
+
+The boys stopped breathing. It was the voice of Wild Joe.
+
+The men had some money with them, and they wanted to bury it in the corner. Joe began to dig with his knife. Then he stopped.
+
+"Hello! What's this? It's a box. No, wait. Man, it's money!"
+
+Gold coins fell on the floor. Upstairs, two boys were so happy that they forgot to be afraid.
+
+"Here are some tools," said the dirty man. "Somebody left them." They dug, and out came an old iron box. There were thousands of dollars in it.
+
+"Shall we bury it again?" he asked.
+
+"Yes," said Joe. The boys were very happy. "No! Wait! There's fresh earth on those tools. Who brought them here? Where are they now? We'll take the box to my place. Number two, under the cross."
+
+Then Joe looked up.
+
+"Do you think they're upstairs?" he said.
+? Who was the old Spanish man? | Wild Joe in other clothes | A friend of Huck's father | The owner of the old house
+> He took his knife and put his foot on the stairs. The boys could not move. One step. Two. Three.
+~ dig, dug: копать, копали; treasure: клад; ghosts: привидения; tools: инструменты; lay down: легли; unpleasant: неприятное; bury: закопать; coins: монеты; iron: железный; fresh: свежая; cross: крест; upstairs: наверху; spanish: испанский; islands: острова; holes: дыры; breathing: дышать; stairs: лестница; owner: хозяин; hill: холм
+
+# Huck Runs
+*Crack!* The old stairs broke, and Joe fell down in a cloud of dust.
+
+"Leave it," said his friend. "If they're up there, let them stay there. It'll be dark soon."
+
+They took the box and went away.
+
+"Number two," said Tom that evening. "It's a room, Huck! Room number two in some hotel!"
+
+There were only two hotels in town. Huck promised to watch the smaller one every night. "If he comes out, I'll follow him," he said.
+
+A week later Becky Thatcher's mother gave a picnic for the children. That same night Huck was standing in the dark street. At eleven the door of the hotel opened, and two men came out. One of them had something under his arm.
+
+"The box!" thought Huck, and he went after them without shoes, like a cat.
+
+They went up the hill, to the garden of Mrs Douglas. She was a rich widow, and she had always been kind to Huck. The men stopped so close to him that he could hear them breathe.
+
+"There are lights," said one. "She's got people there. Let's leave it."
+
+"Leave it!" said Joe. "Her husband was a judge. He beat me in front of the whole town. He's dead, but she's alive. I won't kill her. I'll cut her face. Wait until the lights go out."
+
+Huck stepped back. He put his foot down as if the ground was made of eggs. A small branch broke under it. He stopped breathing... Nothing. He turned round, slowly, like a ship. And then he ran.
+
+He ran to the house of old Mr Jones and hit the door with his hands.
+
+"Let me in! Quick! It's Huck Finn!"
+
+"That's not a name that opens many doors," said the old man. "But let him in, boys."
+
+Three minutes later Mr Jones and his two big sons went up the hill with guns. Huck hid behind a stone. First it was very quiet. Then there were shots and a cry.
+? What did Joe want to do on the hill? | Hurt the widow Douglas | Bury the box with the money | Kill old Mr Jones
+> The widow was safe, but Joe got away. And in the morning came news that was much worse: Tom and Becky had not come back from the picnic.
+~ crack: хруст; dust: пыль; picnic: пикник; widow: вдова; breathe, breathing: дышать, дышат; alive: жива; branch: ветка; stepped back: шагнул назад; hid: спрятался; shots: выстрелы; safe: в безопасности; worse: хуже; follow: пойду за; guns: ружья; promised: обещал; beat: избил; stone: камень; eggs: яйца; hill: холм; judge: судья; kind: добра; stairs: лестница; bury: закопать
+
+# The Cave
+The best thing at the picnic was the cave. It was so big that nobody knew all of it. The children ran in with candles, laughed and shouted, and in the evening they all went home on the boat. In the dark nobody saw that two of them were not there.
+
+Tom and Becky had wanted to find something new. They went down one passage, and then another. They found a lake, and a room full of bats. The bats flew at their candles, and the children ran away from them, left and right and left again.
+
+Then it was quiet.
+
+"Tom, I don't hear the others," said Becky.
+
+"We're far below them. Let's go back."
+
+"Can you find the way?"
+
+"Of course," said Tom. He said it too loudly.
+
+He went into one passage, looked round, and came back. He tried another one. Becky watched his face. He said, "It's all right!" again and again, but each time his voice was smaller.
+
+"Tom, you didn't make any marks!"
+
+"Becky, I was a fool. I never thought that we would want to come back. I can't find the way."
+
+She sat down and cried. He put his arm round her and called himself bad names, and that helped a little.
+
+They walked until they could not walk. Tom blew out one of the candles to save it. They ate a piece of cake, the last thing that they had. Then they sat and watched the small candle. It became smaller. The flame went up, went down, stood for a moment on a thin line of smoke, and then it was dark.
+
+You could feel that dark with your hands.
+
+They slept, and woke up, and slept again. Was it one day? Two? They did not know. Once they heard a shout, far away, and they ran to it. But there was a deep hole in front of them, and the voices went away.
+
+Tom had a kite string in his pocket. He tied the end of it to a stone and went on his hands and knees into a new passage. He felt the walls with his fingers. And then, twenty metres in front of him, he saw a hand with a candle.
+? Why did they get lost? | Tom did not make any marks on the way | The boat went home without them | Becky wanted to hide from the others
+> "Hey!" shouted Tom happily. After the hand came the face. It was Wild Joe.
+~ cave: пещера; candles, candle: свечи, свеча; passage: проход; bats: летучие мыши; marks: метки; fool: дурак; blew out: задул; flame: пламя; smoke: дым; string: верёвка; tied: привязал; loudly: громко; picnic: пикник; deep: глубокая; knees: колени; pocket: карман; hole: яма; stone: камень; hide: спрятаться; kite: воздушный змей; lake: озеро
+
+# The Iron Door
+Joe did not know the voice. He had heard a shout in the dark, and he ran away as fast as he could. If he had known that it was Tom, this story would be shorter.
+
+Tom went back to Becky and did not tell her what he had seen. She was very weak now. "I'll wait here," she said, "and I'll die. It won't be long. Take the string and look, if you want. But come back and talk to me. And when it's time, hold my hand."
+
+Tom pressed her hand and took the string.
+
+He tried one passage, as far as the string went. Nothing. He tried a second one. Nothing. He tried a third, and he was just turning back when he saw a small grey light, far away. He dropped the string and went to it. He pushed his head through a little hole and saw the big river going past in the sun.
+
+In the middle of Tuesday night all the bells in the town began to ring. "They're found! They're found!" People ran into the streets in their nightclothes. Nobody went back to bed.
+
+They were ill for a long time after that. Two weeks later Tom went to see Becky, and her father was there.
+
+"Well, Tom," said Judge Thatcher, "would you like to go to the cave again?"
+
+"I wouldn't be afraid, sir."
+
+"There are others like you, I'm sure. But nobody will get lost in there any more. I put an iron door on it two weeks ago, and I have the key."
+
+Tom became as white as paper.
+
+"What's the matter, boy? Quick, somebody, a glass of water!"
+
+"Oh, Judge," said Tom, "Wild Joe is in the cave!"
+
+They opened the door that same hour. Joe was lying on the ground with his face to the light under the door. His knife was broken in two. He had tried to cut through the wood with it. Tom knew how that felt. He was sorry for him, and he was free.
+? How did Tom find the way out? | He saw daylight at the end of a passage | He followed Wild Joe to the door | He heard the bells of the town
+> But Tom had one more question, and only Huck could help him with it. What was Wild Joe doing in that cave?
+~ iron: железная; weak: слаба; hold: держи; passage: проход; dropped: бросил; pushed: просунул; bells: колокола; nightclothes: ночное бельё; what's the matter: что с тобой; lying: лежал; daylight: дневной свет; cave: пещера; string: верёвка; pressed: пожал; sorry: жаль; ring: звонить; judge: судья; wood: дерево; shorter: короче
+
+# Under the Cross
+"Huck," said Tom, "the money was never in the hotel. It's in the cave."
+
+Huck's eyes became very big. "Say that again, Tom!"
+
+They took a boat, some candles, a bag and two kite strings, and they went in through Tom's little hole by the river. They walked a long way. Then Tom lifted his candle.
+
+"Look there, on that big rock. Do you see it?"
+
+There was a cross on the rock, made with candle smoke.
+
+"*Number two, under the cross*," said Huck. He was shaking. "Tom, let's get out of here! Joe's ghost is round here, I'm sure!"
+
+Tom thought about it. "No, Huck. Look! A ghost won't come near a cross!"
+
+That was true. They felt better, and they began to dig. Under the rock there was some wood, and under the wood there was a hole, and in it stood the old iron box.
+
+"We're rich, Tom!" said Huck. He had both hands in the gold.
+
+There were twelve thousand dollars in it. Nobody in that town had ever seen so much money. Now people listened when the boys spoke, and all the old houses on the hills lost their floors, because serious old men were digging in them.
+
+The widow Douglas took Huck into her home. They washed him and brushed him. He had to sleep in a clean bed and eat with a fork. For three weeks he was brave. Then he disappeared. Tom found him in an old barrel behind the hotel. He was dirty and happy.
+
+"I can't do it, Tom," he said. "She's good to me. But she makes me get up at the same time every morning. The shoes hurt. I can't breathe in those clothes. Being rich is just work and work, and you wish you were dead all the time. Take my half of the money, and give me ten cents sometimes."
+
+"But Huck," said Tom, "we're starting a band of robbers. And we can't take you if you live in a barrel. A robber has to be a gentleman."
+
+Huck was quiet for a long time.
+
+"All right," he said at last. "I'll go back to the widow for a month. If you let me be a robber."
+? Why did Huck go back to the widow? | To become one of Tom's robbers | To get his half of the money | To sleep in a clean bed again
+> So ends the story of a boy. If it went on, it would be the story of a man. And when you write about boys, you must know where to stop.
+~ rock: скала; cross: крест; shaking: дрожал; ghost: призрак; serious: серьёзные; brushed: причесали; fork: вилка; brave: держался храбро; disappeared: исчез; barrel: бочка; band: шайка; robbers, robber: разбойники; gentleman: джентльмен; cents: центов; lifted: поднял; breathe: дышать; dig, digging: копать, копали; iron: железный; cave: пещера; candles, candle: свечи; strings: верёвки; widow: вдова; hole: дыра, яма; smoke: копоть; hills: холмы; wood: дерево; kite: змей

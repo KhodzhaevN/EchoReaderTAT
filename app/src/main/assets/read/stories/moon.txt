@@ -1,0 +1,349 @@
+title: From the Earth to the Moon
+ru: С Земли на Луну
+level: B2
+since: 5.1
+kind: Фантастика
+by: По двум романам Жюля Верна
+icon: human-cannonball
+color: 3B4A8C
+about: Война кончилась, и клубу любителей пушек стало скучно. Они решают выстрелить в Луну. Потом приходит телеграмма: сделайте снаряд пустым внутри, я полечу в нём.
+relic: moon | The Hens of the Projectile | Куры из снаряда | Летали дальше всех птиц в истории. Ничего об этом не рассказали.
+episodes: 10
+words: 3977
+count: 3834;2239,272,183,141,96,52,78,129,72,49,36,32,31,16,17,20,51,23,13,16,8,14,2,9,14,3,5,11,7,5,15,4,5,6,1,6,8,2,7,6,5,1,1,0,7,2,11,3,3,0,2,1,1,1,1,2,3,1,2,0,0,0,0,0,2,0,1,0,0,0,1,1,1,1,0,3,2,0,4,1,0,0,0,1,0,0,0,0,1,0,4,1,0,2,0,0,2,1,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,46
+
+# The Gun Club Is Bored
+During the American Civil War a very influential club was founded in the city of Baltimore. One had to meet a single condition in order to become a member: one had to have invented a cannon, or at least to have improved one.
+
+They were energetic people. It had been calculated that in the whole Gun Club there was not quite one arm for every four members, and exactly two legs for every six. They were proud of it. When a battle was reported and the number of victims was ten times greater than the number of shells that had been fired, they felt the satisfaction of a job well done.
+
+Then one day, one sad and miserable day, peace was signed.
+
+The cannons went silent. The great rooms of the club stood empty. The servants fell asleep in the corners, and the newspapers lay unread on the tables.
+
+"It's disgusting," said brave Tom Hunter, whose wooden legs were quietly burning in the fireplace. "Nothing to do! Nothing to hope for! What a life! Where are the days when the guns used to wake you up every morning with their cheerful noise?"
+
+"Those days are gone," said Bilsby, and tried to stretch the arms that he no longer had.
+
+"And not a war in sight!" added the famous J. T. Maston, scratching his iron hook against his rubber skull. "And there is so much still to be done in the field of artillery! This very morning I finished a plan for a mortar that is going to change the laws of war!"
+
+"Really?" said Tom Hunter, and he remembered Maston's last one. It had killed three hundred and thirty-seven people, all of them on the wrong side, when it was tested.
+
+They had begun to talk quite seriously about leaving for the wild prairies to grow tobacco, when a letter was delivered to every member of the club. It was signed by the president.
+
+*Impey Barbicane has the honour to inform his colleagues that at the meeting of 5 October he will make an announcement of the greatest interest. He begs them to put everything else aside.*
+
+They had nothing else to put aside. On the fifth of October, at eight in the evening, all thirty thousand of them came.
+? Why were the members of the club unhappy? | The war was over, and nobody needed their cannons | Their president had decided to close the club | They had lost the last battle of the war
+> The president stood up. He was a calm, cold man of forty, and he had kept all his arms and legs, which was thought to be rather odd. "Gentlemen," he said, "every one of you has seen the Moon."
+~ influential: влиятельный; founded: основан; condition: условие; invented: изобрёл; cannon, cannons: пушка; improved: усовершенствовал; energetic: деятельные; calculated: подсчитано; victims: жертвы; shells: снаряды; satisfaction: удовлетворение; miserable: жалкий; disgusting: отвратительно; wooden: деревянные; fireplace: камин; cheerful: весёлый; stretch: потянуться; scratching: почёсывая; hook: крюк; rubber: каучуковый; skull: череп; artillery: артиллерия; mortar: мортира; tested: испытывали; prairies: прерии; tobacco: табак; delivered: доставлено; colleagues: коллеги; announcement: объявление; begs: просит; aside: в сторону; odd: странным; signed: подписан; battle: сражение; silent: замолчали; servants: слуги; burning: горели; guns, gun: пушки; brave: храбрый; proud: гордились; club: клуб; civil: гражданская; single: единственное; wild: дикие; seriously: всерьёз; honour: честь; in sight: на горизонте
+
+# A Small Matter of Nine Million
+"We have weighed it," said Barbicane. "We have measured it. We know its mountains better than we know our own. But nobody has ever been able to communicate with it directly."
+
+Thirty thousand people leaned forward.
+
+"I have spent some time asking myself," the president went on, "whether, with a sufficiently large cannon and a sufficiently strong projectile, it would be possible to send a ball to the Moon. I have looked at the question from every side. I have done the calculations. They are beyond dispute. Any projectile with an initial speed of twelve thousand yards a second, aimed at the Moon, must necessarily arrive there. I have the honour, gentlemen, to propose this little experiment."
+
+I shall not attempt to describe the noise. People shouted, clapped, stamped with whatever they had left to stamp with. They carried the president through the streets until two in the morning. The Moon, as if she knew that she was being talked about, shone with quiet magnificence, and the whole of Baltimore looked at her like an owner.
+
+In the following weeks the matter was settled over tea and sandwiches, the way great matters are. The ball would be made of aluminium, because it is light. The cannon would be nine hundred feet long and would be cast straight in the ground, because nothing could carry it. As for the powder, J. T. Maston's eyes shone with tears when he heard the amount.
+
+It remained to find the money. America gave four million dollars in three days. Then the club turned to the world. Russia gave an enormous sum, which surprised nobody who knows the Russians' taste for the sciences. France began by laughing at the Americans, and, having laughed, paid. Spain explained that it was not entirely sure about the Moon's feelings on the subject. England did not give a penny.
+
+Only one man in all the United States was against it. His name was Captain Nicholl, and for ten years he had been making iron plates that no cannonball could go through, while Barbicane had been making cannonballs that could go through any plate. They had never met. It was lucky for both of them.
+
+Nicholl published a bet of fifteen thousand dollars that the cannon would explode, that the ball would fall down after six miles, and that the whole thing would be a failure.
+
+The next day he received an envelope with two words in it. *Accepted. Barbicane.*
+? Who was Captain Nicholl? | Barbicane's old enemy, who did not believe in the plan | The engineer who designed the giant cannon | The officer who collected the money in Europe
+> The great hole was dug in Florida. On the day when they poured in the iron, twelve hundred ovens were opened at once, and sailors far out at sea thought that a new volcano had been born. Then, on the thirtieth of September, a telegram came from France.
+~ weighed: взвесили; measured: измерили; communicate: связаться; leaned: подались; sufficiently: достаточно; projectile: снаряд; calculations: расчёты; beyond dispute: неоспоримы; initial: начальный; yards: ярдов; aimed: нацеленный; necessarily: непременно; propose: предложить; experiment: опыт; attempt: пытаться; clapped: хлопали; stamped, stamp: топали; magnificence: великолепие; settled: улажено; sandwiches: бутерброды; aluminium: алюминий; cast: отлита; powder: порох; amount: количество; sum: сумма; entirely: вполне; plates, plate: броневые плиты; published: опубликовал; bet: пари; explode: взорвётся; miles: миль; failure: провал; envelope: конверт; accepted: принято; dug: вырыли; poured: залили; ovens: печи; volcano: вулкан; cannonball, cannonballs: ядро; cannon: пушка; honour: честь; tears: слёзы; enormous: огромная; iron: железо; telegram: телеграмма; thirtieth: тридцатого; shone: сияла; describe: описывать; speed: скорость; sailors: моряки; giant: гигантская; designed: спроектировал; penny: пенс; lucky: к счастью; feet: футов; gentlemen: господа
+
+# A Telegram From Paris
+Barbicane was a man who did not show his feelings. He had received the news of victories and disasters with the same cold face. Now he read the telegram, and sat down, and read it again.
+
+*Replace round ball with hollow cylinder. Will travel inside. Arriving by steamer Atlanta. Michel Ardan.*
+
+"Inside!" shouted J. T. Maston. "What an idiot!" And then, after a pause: "What an idea!"
+
+By the evening all America was talking about it. Nobody had thought of putting a man into the thing. The moment somebody had thought of it, it became quite impossible to imagine the thing without one.
+
+On the twentieth of October the *Atlanta* came in, and hundreds of boats went out to meet her. Barbicane was the first on deck.
+
+"Michel Ardan!" he called.
+
+"Present!" said a cheerful voice.
+
+He was a big man of forty-two with the head of a lion and hair to match. His clothes were enormously wide, his hands were never still, and he bit his nails as he spoke. He was one of those people who spend their lives jumping out of windows and landing on their feet. He had made five fortunes and given away six.
+
+"So you have really decided to go?" asked Barbicane.
+
+"Absolutely."
+
+"Nothing will stop you?"
+
+"Nothing. Have you changed the shape of your ball?"
+
+"I was waiting for you. But have you thought about it?"
+
+"Thought about it? Have I got time to waste? I find an opportunity to take a trip to the Moon, and I take it. It doesn't seem to me to deserve so much thought."
+
+"But you must have a plan! You must have some idea of how you will come back!"
+
+"I'm not coming back," said Ardan amiably.
+
+The next day he spoke before three hundred thousand people in an open field. They asked him whether there was air on the Moon. He said that he would be economical with it. They asked him about water. He said that he preferred wine. He charmed them like a conjuror with a hat.
+
+Then a dry, sharp voice came out of the crowd.
+
+"And the shock at the start, sir, that will smash you into a thousand pieces? Who is the ignorant fool that has designed this ridiculous journey?"
+? What did Michel Ardan want to do? | Fly to the Moon inside the projectile | Buy the cannon for the French army | Stop the experiment before it was too late
+> The ignorant fool stood up. He was white. He and the man in the crowd looked at each other for the first time in their lives. "Captain Nicholl," said Barbicane. "Tomorrow at five, in the wood. Bring your rifle." "I shall not forget it," said the captain.
+~ victories: победы; disasters: катастрофы; replace: замените; hollow: полый; cylinder: цилиндр; steamer: пароход; idiot: идиот; pause: пауза; deck: палуба; cheerful: весёлый; lion: лев; enormously: необычайно; nails: ногти; landing: приземляясь; fortunes: состояния; absolutely: безусловно; shape: форма; waste: терять зря; opportunity: возможность; deserve: заслуживать; amiably: любезно; economical: экономен; preferred: предпочитает; charmed: очаровал; conjuror: фокусник; sharp: резкий; shock: толчок; smash: разобьёт; ignorant: невежественный; ridiculous: нелепое; rifle: винтовка; projectile: снаряд; twentieth: двадцатого; telegram: телеграмма; dry: сухой; designed: придумал; crowd: толпа; fool: дурак; cannon: пушка; experiment: опыт; wine: вино; wide: широкая; field: поле; impossible: невозможно; army: армия; journey: путешествие
+
+# Two Hunters in the Wood
+J. T. Maston broke into Ardan's hotel room at half past four in the morning. He did it literally, with his iron hook, through the door.
+
+"They're going to kill each other!" he cried. "They're in the wood already, each with a rifle! That's how we do it here: you hunt the other man through the trees, like a wolf! If Barbicane dies, there'll be no Moon!"
+
+Ardan was dressed in less than two minutes.
+
+They ran through the wet grass and listened for shots. The wood was large and silent. After an hour they found Captain Nicholl. He was sitting on a tree stump, his rifle had been thrown down on the ground, and he was busy with something very small.
+
+A bird had been caught in the net of an enormous spider. Nicholl was setting it free with his big fingers, thread by thread, as carefully as a mother. It shook its wings and flew away. He watched it go.
+
+"You're a good man, Captain!" said a voice.
+
+He turned round in alarm. "What are you doing here, sir?"
+
+"Shaking your hand, and stopping you from killing Barbicane, or from being killed by him."
+
+"Never! One of us two..."
+
+"Yes, yes," said Ardan. "Where is he? If you were watching that spider for a quarter of an hour, and he hasn't shot you, he must be dead."
+
+They all went to look for him. They found him under a tree, perfectly still. Maston gave a groan. Then he saw that the president was writing. He was covering page after page of his notebook with figures, and his rifle lay forgotten in the grass beside him.
+
+"Ah!" cried Barbicane, and seized Ardan by the hand. "I've got it! The shock at the start! I know how to do it!"
+
+"How?"
+
+"Water! Simple water, used as a spring! And you, Maston, you're here too?"
+
+"And allow me to introduce Captain Nicholl," said Ardan. "He's here as well."
+
+"Good heavens, Captain!" said Barbicane, and he went red. "I am so sorry. I had completely forgotten."
+
+Ardan looked from one of them to the other, and a smile of pure happiness spread over his face.
+
+"Gentlemen," he said, "you have a quarrel about whether my projectile will arrive. I know how to settle it once and for all. Come with me."
+? Why had Barbicane not shot at Nicholl? | He had become absorbed in his calculations and forgotten the duel | He had lost his rifle in the long grass | He had decided that Nicholl was right about the danger
+> There was a silence in which you could have heard the grass grow. Then both of them said "Accepted!" at exactly the same moment, each afraid that the other would say it first.
+~ literally: буквально; hunt: выслеживаешь; wolf: волк; stump: пень; net: паутина, сеть; spider: паук; thread: нить; wings: крылья; alarm: тревога; groan: стон; figures: цифры; seized: схватил; spring: пружина, рессора; introduce: представить; good heavens: боже мой; completely: совершенно; pure: чистое; spread: расплылась; quarrel: спор; settle: уладить; once and for all: раз и навсегда; absorbed: поглощён; duel: дуэль; accepted: принято; exactly: точно; rifle: винтовка; hook: крюк; shots: выстрелы; grass: трава; silent: тих; enormous: огромный; calculations: расчёты; projectile: снаряд; shock: толчок; notebook: записная книжка; caught: попалась; silence: тишина; shaking: пожимаю; iron: железный; carefully: осторожно; gentlemen: господа; ah: а; allow: позвольте; forgotten: забыто; busy: занят; flew: улетела
+
+# Fire!
+The projectile stood nine feet wide and twelve feet high. From the outside it looked like a cannon shell. On the inside it was as comfortable as a good railway carriage: thick leather on the walls, round windows with glass like stone, food for a year, water for a few months, and fifty gallons of brandy.
+
+"One never knows whom one may meet," said Ardan.
+
+The question of air had been solved by J. T. Maston. He had had himself locked inside for eight days to test the apparatus that made oxygen. When they opened the door, he came out fatter. He had begged to go with them. Ardan had looked at the hook, and the rubber skull, and the one good arm, and had told him, as gently as he could, that one should not arrive in a new country incomplete. People up there might form a wrong idea of us.
+
+They also took two dogs, Diana and Satellite, several sacks of seeds, and a number of young trees packed in straw. And Ardan was seen carrying in a mysterious box that moved.
+
+On the first of December, at ten in the evening, five million people stood round the hill. They had been singing all day. Now, as the Moon came up over the horizon, full and calm, they fell silent, and a great sadness came over them. The three friends shook hands with everybody. Maston wept like a child.
+
+"There's still time," he said to Barbicane.
+
+"There isn't, my old friend," said the president.
+
+A crane lowered them down the long black throat of the cannon. They closed the heavy plate behind them. Inside, a little gas lamp was burning. The dogs lay down.
+
+"Nineteen minutes to eleven," said Nicholl, looking at his watch. "In five minutes we shall be shot like a bullet. Six minutes ago I could still have stayed at home."
+
+"And missed the view?" said Ardan. He lay down on his mattress and put his arms under his head.
+
+Up above, a man had his finger on an electric button and his eye on a clock. Nobody in that enormous crowd was breathing.
+
+"Thirty-seven! Thirty-eight! Thirty-nine! Forty! *Fire!*"
+
+It was not a noise. It was as if the earth had opened. A tower of flame went up into the sky, and every one of those five million people fell flat on the ground.
+? Why was Maston not allowed to go with them? | Ardan told him politely that too many parts of him were missing | He had eaten too much during the eight days inside | Barbicane needed him to press the button
+> Three hundred thousand people were deaf for a day. A ship two hundred miles out at sea was thrown on her side. And then the clouds closed over the sky, and for ten days nobody on earth could see the Moon.
+~ shell: снаряд; railway carriage: железнодорожный вагон; thick: толстая; leather: кожа; gallons: галлонов; brandy: бренди; solved: решён; locked: запереть; test: испытать; apparatus: аппарат; oxygen: кислород; begged: умолял; gently: мягко; incomplete: неполным; sacks: мешки; seeds: семена; straw: солома; mysterious: таинственный; horizon: горизонт; shook hands: пожали руки; wept: плакал; crane: кран; lowered: опустил; throat: горло; bullet: пуля; mattress: тюфяк; electric: электрическая; button: кнопка; tower: столб, башня; flame: пламя; flat: плашмя; deaf: глухи; missing: не хватает; press: нажать; projectile: снаряд; hook: крюк; rubber: каучуковый; skull: череп; cannon: пушка; plate: плита; gas lamp: газовая лампа; burning: горела; enormous: огромная; crowd: толпа; stone: камень; miles: миль; silent: замолчали; breathing: дышал; politely: вежливо; clouds: тучи; wide: шириной; feet: футов; outside: снаружи; lay: лёг; hill: холм
+
+# Did We Leave?
+It was perfectly dark, and it was perfectly quiet.
+
+"Is anybody dead?" asked a voice.
+
+After a while another voice said, "I am not sure." It was Nicholl's.
+
+Ardan lit the gas. Barbicane was lying under both of them, bleeding from the shoulder, and they rubbed him until he opened his eyes. His first words were not about the shoulder.
+
+"Are we moving?"
+
+They looked at each other. They had prepared answers to ten thousand questions, and it had not occurred to them that they might not know the answer to this one. There was no movement at all. There was no sound. They might have been sitting in a cellar in Florida. They might have been at the bottom of the sea.
+
+"I heard no explosion," said Nicholl slowly. "And nor did you. That is strange."
+
+"Thirty degrees in here," said Barbicane, with his eye on the thermometer. "It's hot. It comes from outside, from the air rubbing against the walls!" Then he struck his forehead. "Of course! We didn't hear it because we were going faster than the sound! It's still trying to catch us up!"
+
+"Then you have won your bet, sir," said the captain, and took out his wallet. "The cannon did not explode, and we have gone higher than six miles. Nine thousand dollars. Would you care to give me a receipt?"
+
+Barbicane wrote him one, very correctly, several thousand miles above the surface of the earth.
+
+They unscrewed the cover of a window. Outside it was black, blacker than any night, and full of stars that did not tremble. On one side there was a thin, bright crescent, very large, which was slowly getting smaller.
+
+"What's that?" asked Ardan.
+
+"That," said Barbicane, "is the earth."
+
+None of them said anything for a while.
+
+"Well," said Ardan at last, "she was a good old thing. Is anyone hungry?" He opened his mysterious box, and a loud and indignant noise filled the projectile. Six hens and a fine rooster came out of it and began to walk about on the ceiling of the world. "I was going to let them out on the Moon as a surprise," he explained. "Imagine the faces of the scientists, when they look through their telescopes and see a chicken!"
+
+Only one of the company was not hungry. Satellite, the dog, was lying in the corner. The shock had broken his head.
+? How did they know that they were really flying? | It was getting hot, and they had heard no explosion | The hens were walking on the ceiling | A telegram from Maston told them so
+> They had to bury him, and there was only one place for it. They opened the window for less than a second and pushed the poor animal out into the dark. They did not expect ever to see him again.
+~ bleeding: кровоточил; rubbed, rubbing: растирали, трётся; prepared: приготовили; occurred to them: пришло им в голову; cellar: погреб; explosion: взрыв; degrees: градусов; thermometer: термометр; forehead: лоб; wallet: бумажник; receipt: расписка; correctly: по форме; surface: поверхность; unscrewed: отвинтили; tremble: дрожали; crescent: полумесяц, серп; indignant: возмущённый; hens: куры; rooster: петух; ceiling: потолок; telescopes: телескопы; company: компания; bury: похоронить; bet: пари; miles: миль; explode: взорвалась; mysterious: таинственный; projectile: снаряд; shock: толчок; lying: лежал; after a while: через некоторое время; movement: движение; shoulder: плечо; bottom: дно; struck: ударил; loud: громкий; scientists: учёные; stars: звёзды; outside: снаружи; thin: тонкий; lit: зажёг; cannon: пушка; gas: газ; chicken: курица; against: о; fine: великолепный; telegram: телеграмма
+
+# A Dog That Would Not Leave
+The days were all alike, chiefly because there were no days. The sun shone on one side of them, and on the other there was night, and they carried both along. They slept, they argued about algebra, they fed the chickens. Ardan cooked. The wine was excellent.
+
+On the second morning he was looking out of the window, and he burst out laughing.
+
+"Well, well! Somebody is following us!"
+
+A flat grey thing like an empty bag was hanging in space, a few yards away. It was perfectly motionless. It was poor Satellite.
+
+"Of course," said Barbicane. "There is no air here to hold anything back. Whatever we throw out will travel with us all the way. We have become a small world, and he is our moon."
+
+"I named him well, then," said Ardan. He was silent for a moment. "And I had already invented a speech for him, too."
+
+It was a strange thing to have at the window while one was eating breakfast. After a day or two they nodded to him.
+
+Something else was happening to them, and it happened so gently that they were slow to notice. Ardan dropped a glass, and it took its time about falling. Nicholl picked up a sack with two fingers. They had been getting lighter every hour, because the earth was letting go of them, and the Moon had not yet taken hold.
+
+And then, on the night of the fourth of December, Ardan let go of his glass, and it did not fall at all.
+
+It stood in the air. He put the bottle next to it. He put his hat on top. Diana floated past at the height of his chest with an expression of deep embarrassment.
+
+"My friends," whispered Ardan, and he pushed himself off the floor with one toe and rose like a saint in a painting, "if only the good people at home could do this! No more prisons! No more tired feet! Just a little jump, and one is anywhere!"
+
+The three of them held hands in the middle of the air, three serious men with beards, and nobody laughed.
+
+It lasted for about an hour. Then the glass began to sink, but not to the floor. It sank towards the ceiling.
+
+"Gentlemen," said Barbicane, "we have crossed the line. From here on we are falling to the Moon."
+? Why did the glass hang in the air? | The pull of the earth and of the Moon was equal there | The air inside had become too thick | Ardan had tied it to the ceiling as a joke
+> But he was frowning at his notebook. They should have reached that line with a little more speed. Something had pushed them off their path. It was only a very small mistake, and it was going to cost them everything.
+~ alike: одинаковые; chiefly: главным образом; argued: спорили; algebra: алгебра; fed: кормили; burst out laughing: расхохотался; hanging, hang: висела; yards: ярдов; motionless: неподвижна; invented: придумал; nodded: кивали; gently: плавно; dropped: уронил; sack: мешок; lighter: легче; floated: проплыла; expression: выражение; embarrassment: смущение; toe: палец ноги; rose: поднялся; saint: святой; prisons: тюрем; beards: бороды; lasted: длилось; sink, sank: опускаться; towards: к; pull: притяжение; equal: равны; thick: плотный; tied: привязал; frowning: хмурился; reached: достигнуть; path: путь; mistake: ошибка; ceiling: потолок; whispered: прошептал; notebook: записная книжка; speed: скорость; serious: серьёзные; excellent: превосходным; silent: молчал; notice: заметить; chest: грудь; wine: вино; flat: плоская; bottle: бутылка; empty: пустой; space: пространство; gentlemen: господа; joke: шутка; shone: светило; whatever: всё что; following: следует; painting: картина
+
+# The Other Side
+"We are not going to hit it," said Barbicane.
+
+They had turned the projectile round so that it would land on its feet. They had packed the glasses. They were ready for everything, except for this.
+
+"We have been pulled aside. Do you remember that rock that flew past us on the first night? It was a second moon of the earth, and it came too close. It bent our course by a hair. We shall go round the Moon. We shall not go down to it."
+
+"But that's absurd!" said Ardan. "We have an appointment!"
+
+There was nothing to be done, and so they did the only sensible thing. They opened all the windows and looked.
+
+No human being had ever been so near to it. They saw seas that had no water, and mountains with edges like broken glass, and thousands upon thousands of circles, one inside another, as though it had once rained stones there for a million years. There were no clouds and no colours, no soft line anywhere. The shadows were as black as ink, and they began as suddenly as if somebody had cut them with scissors. Barbicane drew maps. Nicholl measured. Ardan saw the ruins of a castle, with a bridge and a church, and was deeply hurt when they did not put it on the map.
+
+Then, without any evening, it became night.
+
+They had passed behind the Moon, to the side which she has never shown to anybody. They could not see it. They could not see each other. There was nothing at the windows but darkness, and it was growing cold. The little lamp used too much gas; they turned it down. Their breath froze on the glass. Outside it was a hundred and forty degrees below zero.
+
+"We complain when we are on the earth," said Ardan, somewhere in the dark, "that we have no luck with the weather."
+
+They did not know whether they were rising or falling, or whether it would ever end. For hours nobody spoke.
+
+And then there was fire. A huge burning stone rushed out of the night straight towards them, and burst without a sound into a thousand coloured pieces. For two or three seconds the whole black landscape lit up beneath them like a stage.
+
+All three of them cried out at once.
+
+Then the darkness closed again. They stood with their faces against the ice-cold glass.
+
+"Did you see it?" whispered Ardan. "Were those... clouds? And was that water? And forests?"
+
+"I don't know," said Barbicane. He had never said those words before in his life.
+? What did they see on the far side of the Moon? | Something like seas and forests, for two seconds | The ruins of a castle with a bridge | A city that was lit by electric lamps
+> They had it in front of them for two seconds, and they argued about it for the rest of their lives. But first they had to have a rest of their lives, and for the moment there was little reason to expect it. "Gentlemen," said Nicholl, "how do we get home?"
+~ land: приземлиться; packed: упаковали; except: кроме; aside: в сторону; rock: камень; bent: отклонил; course: курс; absurd: абсурд; appointment: назначенная встреча; sensible: разумную; human being: человек; circles: круги; shadows: тени; ink: чернила; scissors: ножницы; measured: измерял; ruins: развалины; castle: замок; deeply: глубоко; darkness: темнота; breath: дыхание; froze: замерзало; degrees: градусов; zero: нуль; complain: жалуемся; rising: поднимаются; rushed: вылетел; burst: разлетелся; landscape: пейзаж; lit up, lit: осветился; beneath: под; stage: сцена; argued: спорили; projectile: снаряд; clouds: облака; burning: горящий; towards: к; whispered: прошептал; electric: электрические; gas: газ; lamp, lamps: лампа; somewhere: где-то; huge: огромный; luck: везёт; drew: чертил; edges: края; church: церковь; flew: пролетел; pulled: притянуло; ice: лёд; outside: снаружи; gentlemen: господа; rest: остаток; soft: мягкой; coloured: цветных; bridge: мост; against: к
+
+# Falling Home
+They came out into the sun again, and it was like being forgiven.
+
+Nicholl had put the question, and Barbicane had the answer, and the answer was that they did not get home. They would go round and round the Moon until the end of time, three gentlemen and a dog and some chickens, like a badly addressed letter.
+
+"How long will the air last?" asked Ardan.
+
+"For years, perhaps. The gas will not."
+
+"Then we'll be cold, but we'll be able to talk about it." He bit his nails. "Tell me, you two geniuses. We took rockets with us, didn't we? To soften the landing."
+
+"We did."
+
+"Well, we haven't landed. So we have them left. Suppose that we wait until we are at that point, you know, the one where the glass stood in the air. We weigh nothing there. A mouse could push us. If we lit the rockets then, we'd fall on the Moon after all, wouldn't we?"
+
+Barbicane looked at Nicholl. Nicholl looked at Barbicane. They had between them, at a modest estimate, about four thousand pages of calculations.
+
+"Yes," said Barbicane faintly. "I believe we should."
+
+They waited for two days. On the seventh of December, at one in the morning, the glass stood still in the air for the second time. Ardan held the match.
+
+"Now!" said Barbicane.
+
+They felt a push, and through the window they saw fire.
+
+"Are we falling?" asked Ardan.
+
+"We are falling," said Nicholl, who had not taken his eyes off the instruments. Then he was silent for a while. "We are falling," he said, "but not to the Moon."
+
+The projectile had kept the speed that it had had before, and the rockets had only helped it over the line. It was falling to the earth, from a height of a hundred and sixty thousand miles, and it would hit it at the same speed at which it had left the gun.
+
+"We're lost," said Nicholl calmly.
+
+"Well, if we die," said Barbicane, "the result of our journey will only be magnificently enlarged. God will tell us His secret Himself. In the next life the soul will need no machines and no calculations in order to know."
+
+"That's true," said Ardan. "The whole of the next world will surely make up for that stupid little moon."
+? What went wrong with the rockets? | They sent them towards the earth and not to the Moon | They exploded too early and broke a window | They were wet and did not burn at all
+> An American ship was measuring the depth of the ocean that night. At seventeen minutes past one the officer on watch heard a whistle from above. He looked up. A ball of fire, as big as a house, was coming down on him out of a clear sky.
+~ forgiven: прощённым; addressed: адресованное; geniuses: гении; rockets: ракеты; soften: смягчить; landing, landed: посадка; weigh: весим; modest: скромная; estimate: оценка; faintly: слабо; instruments: приборы; magnificently: великолепно; enlarged: увеличен; soul: душа; make up for: возместит; exploded: взорвались; depth: глубина; on watch: вахтенный; whistle: свист; nails: ногти; match: спичка; calculations: расчёты; projectile: снаряд; speed: скорость; miles: миль; silent: молчал; calmly: спокойно; secret: тайна; ocean: океан; towards: к; burn: горели; lit: зажгли; gas: газ; gentlemen: джентльмена; after all: всё-таки; for a while: некоторое время; last: хватит; result: результат; journey: путешествие; machines: машины; gun: пушка; surely: наверняка; measuring: измерял; mouse: мышь
+
+# A Flag on the Water
+"They've come back!"
+
+The telegram ran round the world in an hour, and nobody slept. The projectile had gone down into the Pacific, two hundred miles from the coast, in water that was four miles deep. J. T. Maston happened to be looking through a giant telescope in the mountains when they told him. He had been looking for them on the Moon for a week, and he had been seeing them quite clearly. He was so astonished that he fell into the telescope.
+
+"They're alive!" he shouted, when he had been pulled out by his hook. "They have air for two months! They're sitting down there and waiting for us! Hurry!"
+
+A ship went out with chains and hooks and a diving bell, and Maston went down in it himself. He went down for five days. He pressed his rubber head against the glass and shone his lamp into the black water and called their names. There was mud. There were some very ugly fish. There was nothing else.
+
+On the twenty-ninth of December they gave up. Nobody would look at Maston. The ship turned for home.
+
+"What's that?" said a sailor suddenly. "Is it a buoy?"
+
+Something was floating on the waves, a mile away. It looked like a large metal pot, and a little flag was flying on it. It was an American flag.
+
+There was a moment of complete silence. Then Maston struck himself on the skull with his iron hook so hard that he fell down.
+
+"Idiots!" he roared as soon as he could speak. "Fools! Triple, quadruple donkeys that we are! It weighs nineteen thousand pounds!"
+
+"Well?"
+
+"And it displaces fifty-six thousand! *It floats!*"
+
+It did. It had gone down like a stone, and come up again like a cork, and it had been bobbing about there for a fortnight while the finest minds of America searched the bottom of the sea.
+
+They rowed over to it as if they were rowing for their own lives. One of the windows was open, and the glass was broken. So they were dead, then. Maston was crying too hard to look. And then a voice came out of the window, clear and cheerful, and full of the joy of victory.
+
+"Double blank, Barbicane!" it said. "Double blank! I've won!"
+
+Michel Ardan, Barbicane and Nicholl were playing dominoes.
+? Why had nobody found the projectile on the bottom? | It was floating on the surface all the time | It had been carried away by a whale | It had broken into a thousand pieces
+> Will anybody go there again? A company has been founded for it already, with a capital of a hundred million. Barbicane is the president. Nicholl has made a small bet that it will fail. And there is a clause in the contract about chickens.
+~ flag: флаг; coast: берег; giant: гигантский; telescope: телескоп; astonished: поражён; hook, hooks: крюк; chains: цепи; diving bell: водолазный колокол; pressed: прижимал; mud: ил; ugly: уродливые; gave up: сдались; sailor: матрос; buoy: буй; floating, floats: плавал; waves: волны; metal: металлический; pot: котелок; complete: полная; silence: тишина; skull: череп; idiots: идиоты; roared: взревел; triple: тройные; quadruple: четверные; donkeys: ослы; weighs: весит; pounds: фунтов; displaces: вытесняет; cork: пробка; bobbing: покачивался; fortnight: две недели; searched: обыскивали; rowed, rowing: гребли; joy: радость; victory: победа; double blank: пусто-пусто; dominoes: домино; surface: поверхность; whale: кит; founded: основана; capital: капитал; bet: пари; fail: провалится; clause: пункт; contract: договор; projectile: снаряд; pacific: Тихий океан; telegram: телеграмма; miles, mile: миль; rubber: каучуковую; struck: ударил; iron: железный; alive: живы; deep: глубиной; bottom: дно; cheerful: весёлый; fools: дураки; shone: светил; lamp: лампа; minds: умы; stone: камень; hurry: скорее; twenty-ninth: двадцать девятого; against: к; finest: лучшие; happened to be: как раз; company: компания

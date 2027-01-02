@@ -11,11 +11,17 @@ class Story(
     val id: String, val title: String, val ru: String, val level: String, val kind: String, val by: String,
     val icon: String, val color: Int, val about: String, val relic: Relic,
     /** How many episodes and words there are: known before the text itself is read. */
-    val size: Int, val words: Int, val whole: Boolean, internal val counted: String?, load: () -> List<Episode>
+    val size: Int, val words: Int, val whole: Boolean, internal val counted: String?, load: () -> List<Episode>,
+    /** The version of the app it came with. */
+    val since: String = ""
 ) {
+    /** One of the last that were added. */
+    val fresh get() = since == NEWEST
     val episodes: List<Episode> by lazy(load)
     /** Minutes to read all of it, about (130 words a minute: a foreign language, no hurry). */
     val minutes: Int get() = Math.round(words / 130f).coerceAtLeast(1)
+
+    companion object { /** «since» of the stories that are called new. */ const val NEWEST = "5.1" }
 
     /** The translations given in the story up to episode [n]: a word explained once stays explained. */
     fun gloss(n: Int): Map<String, String> = if (whole) emptyMap() else HashMap<String, String>().also { m -> for (i in 0..n.coerceIn(0, episodes.lastIndex)) m.putAll(episodes[i].gloss) }
@@ -70,7 +76,7 @@ object StoryParser {
         val r = head["relic"].orEmpty().split('|').map { it.trim() }
         return Story(id, head["title"].orEmpty(), head["ru"].orEmpty(), head["level"] ?: "A2", head["kind"].orEmpty(), head["by"].orEmpty(), head["icon"] ?: "open-book",
             (0xFF000000 or (head["color"]?.toLongOrNull(16) ?: 0x2E6A6E)).toInt(), head["about"].orEmpty(),
-            Relic(r.getOrElse(0) { "open-book" }, r.getOrElse(1) { "" }, r.getOrElse(2) { "" }, r.getOrElse(3) { "" }), size, words, "mix" in head, head["mix"] ?: head["count"], load)
+            Relic(r.getOrElse(0) { "open-book" }, r.getOrElse(1) { "" }, r.getOrElse(2) { "" }, r.getOrElse(3) { "" }), size, words, "mix" in head, head["mix"] ?: head["count"], load, head["since"].orEmpty())
     }
 
     private fun episodes(lines: Sequence<String>): List<Episode> {

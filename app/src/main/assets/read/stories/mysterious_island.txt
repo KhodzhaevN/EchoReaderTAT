@@ -1,0 +1,461 @@
+title: The Mysterious Island
+ru: Таинственный остров
+level: B1
+since: 5.1
+kind: Приключения
+by: По роману Жюля Верна
+icon: island
+color: 2C6B52
+about: Пять человек и собака упали с неба на пустой берег. У них одна спичка и одно пшеничное зерно. И кто-то ещё, кто им помогает.
+relic: match-tip | The Only Match | Единственная спичка | Зажглась с третьей попытки. Никто в это время не дышал.
+episodes: 14
+words: 4644
+count: 4471;2811,353,201,132,95,57,69,195,104,42,34,22,15,13,41,24,54,23,10,8,3,6,4,8,4,5,4,2,9,1,4,2,2,3,1,1,14,4,8,1,5,4,3,1,3,1,0,1,8,0,0,2,4,3,2,5,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,2,0,6,0,1,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,18
+
+# Throw Everything Out
+"Are we going up?"
+
+"No! We're going down!"
+
+"It's worse than that, Mr Cyrus! We're falling!"
+
+"Throw everything out!"
+
+Those were the words that could be heard in the sky over the Pacific on the twenty-third of March 1865, in the worst storm of that century. A balloon was coming down. There were five men and a dog in its basket, and there was nothing under them but the sea.
+
+Five days earlier they had been prisoners in Richmond, in the American war. They had stolen the balloon from the square in the middle of the night, because nobody would look for a balloon in such weather. They had been right about that. But the storm had carried them more than ten thousand kilometres, and now the gas was going out of a hole in the top.
+
+They had thrown out their guns and their tools. They had thrown out their food. They threw out the last things from their pockets. Still the balloon was sinking, and the waves were jumping up at it.
+
+"Is there anything else?" called a calm voice. It was the engineer, Cyrus Smith.
+
+"Yes!" shouted the sailor, Pencroft. "The basket! Hold on to the net, and let the basket go!"
+
+They climbed into the ropes, all of them, and cut it. The balloon jumped up, and for half an hour they flew again. Then it began to sink.
+
+Suddenly the dog barked.
+
+"Top has seen something!" somebody shouted. And then: "Land! Land!"
+
+It was still far away. A wave hit them, and the heavy balloon rose again, as if something had been thrown out of it. It was carried to the beach, turned over on the sand, and dropped them. Then it flew away for ever, like a bird with a broken wing.
+
+Four men stood up and looked at each other. There had been five in the net, and a dog.
+
+"Where is Mr Smith?"
+? Why did the balloon suddenly rise near the land? | It had lost a man and a dog | They had thrown out the last tools | The storm was over
+> The fifth man was gone. The wave had taken him, and his dog had jumped after him. Without that man, the other four did not know how to live.
+~ storm: буря; century: век; balloon: воздушный шар; basket: корзина; prisoners: пленники; gas: газ; tools: инструменты; sinking, sink: опускался; engineer: инженер; sailor: моряк; net: сеть; ropes: верёвки; barked: залаяла; wing: крыло; rise, rose: подняться, поднялся; climbed: забрались; waves, wave: волны; pacific: Тихий океан; hole: дыра; kilometres: километров; stolen: украли; sand: песок; beach: берег; square: площадь
+
+# One Match
+Neb, who had once been Cyrus Smith's slave, and then his free friend, ran along the beach and shouted until he lost his voice. He did not want to eat or sleep. At last he went off to the north alone.
+
+The other three had to live through the night. There was Gideon Spilett, a newspaper man who was not afraid of anything; he had written his reports with one hand while soldiers were shooting at him. There was Pencroft, the sailor, and there was Herbert, a boy of fifteen, who was like a son to him and knew everything about plants and animals.
+
+They found some big rocks with holes between them, and they called it home. They found shellfish and eggs. Pencroft put a pile of dry wood together. He was very pleased with it.
+
+"Now the fire," he said, and he put his hand into his pocket.
+
+He put his hand into the other pocket. Then he went through all of his pockets again. His face became long.
+
+"Have you got matches, Mr Spilett?"
+
+"I threw them out. You told us to throw everything out."
+
+"Herbert?"
+
+"I never had any."
+
+They looked at the wood. The night was very cold, and the sea was very loud. Spilett was feeling his clothes again, slowly, and suddenly he stopped.
+
+"There's something here," he said. "In the lining. It's small... It's a match!"
+
+It was one match. They got it out with more care than a doctor.
+
+"Give it to me," said Pencroft. Then his hands began to shake, and he gave it back. "No. You do it."
+
+Spilett took a dry stone. He struck the match, very gently. Nothing. He had been afraid to do it too hard.
+
+"I can't," he said. "My heart is beating too fast."
+
+Herbert had never been so frightened in his life. He took it and struck it.
+? Why did they have only one match? | They had thrown the others out of the balloon | The sea had made the others wet | Pencroft had used them for the first fire
+> There was a little noise, and a small blue flame, and a smell of smoke. Herbert turned the match slowly and put it into the dry grass. Nobody breathed. Then the wood began to sing.
+~ slave: раб; reports: репортажи; soldiers: солдаты; shooting: стреляли; shellfish: моллюски; pile: куча; dry, dry grass: сухой, сухая трава; matches, match: спички; loud: громкое; lining: подкладка; shake: дрожать; struck: чиркнул; gently: осторожно; frightened: напуган; flame: пламя; smell: запах; smoke: дым; breathed: дышал; rocks: скалы; holes: щели; sailor: моряк; pocket, pockets: карман; with more care: осторожнее; plants: растения; stone: камень; eggs: яйца
+
+# The Man in the Cave
+On the third night a new storm came. They lay by their fire and listened to it.
+
+"Mr Spilett," whispered Herbert, "can you hear something?"
+
+"It's the wind."
+
+"No. It's a dog."
+
+They ran out into the dark. A dog jumped on them, wet and happy. It was Top! But he was alone, and he was not tired at all. He barked, and ran a few steps, and looked back at them.
+
+"He wants us to follow him!" cried Herbert.
+
+They walked behind the dog all night, against the wind. At six in the morning he led them over the sand hills to a small cave. Neb was there on his knees, and in front of him, on a bed of grass, lay Cyrus Smith.
+
+Was he dead? Spilett put his ear to his heart, and listened for a long time.
+
+"He's alive," he said.
+
+They rubbed his hands and gave him water. In the evening the engineer opened his eyes. His lips moved, and they bent down to hear.
+
+"Island?" he whispered. "Or land?"
+
+"We don't know yet!" cried Pencroft, laughing and crying. "But while you're alive, Mr Cyrus, we don't care!"
+
+The next day he could speak. He remembered the wave. He remembered that he had been swimming, and that Top had held him by his clothes. After that he remembered nothing.
+
+"But how did you get from the sea to this cave?" he asked Neb. "It's more than a kilometre."
+
+"I thought you had walked, sir. I found you here, and Top was guarding you. There were footprints on the sand."
+
+"Your footprints?"
+
+"No, sir. Yours."
+
+They put Smith's shoe to the last footprint that the rain had not washed away. It was exactly the same size.
+
+"Then I walked in my sleep," said the engineer slowly. But nobody saw his face.
+? What was strange about the engineer's story? | He did not remember how he had got to the cave | His shoes were bigger than the footprints | The dog had not been with him in the sea
+> There was one more thing. It had rained for two days, and the dog had run through that rain. When he found them, there was not one drop of mud on him. "I don't understand," said Cyrus Smith.
+~ cave: пещера; whispered: прошептал; barked: лаял; follow: шли за; against: против; sand hills: дюны; knees: колени; alive: жив; rubbed: растирали; engineer: инженер; lips: губы; bent down: наклонились; guarding: охранял; footprints, footprint: следы; washed away: смыл; exactly: точно; drop: капля; mud: грязь; storm: буря; sand: песок; grass: трава; kilometre: километр; yours: ваши; lay: лежали
+
+# We Are Not Castaways
+There was a mountain in the middle, with snow on its head. Cyrus Smith looked at it every day, and as soon as he could walk, he said, "We have to go up there."
+
+"Is it so important?" asked Pencroft. "Island or land, it's nice here."
+
+"It's important. If it's land, we need a road. If it's an island, we need a ship, or a lot of patience."
+
+It took them two days. They reached the top at night, and it was so dark that they could see nothing. Smith took the boy by the hand, and they waited. Then a little light fell between the clouds, far away, and in that light lay something flat and silver.
+
+"An island," said the engineer seriously.
+
+In the morning they saw all of it. It was fifty kilometres long, and it looked like a strange animal asleep on the sea. There was no smoke, no house and no road on it. Around it there was only water.
+
+Nobody spoke for a minute. They were more than two thousand kilometres from any town.
+
+"Well, my friends," said Cyrus Smith, "we may be here for a long time. Perhaps for ever."
+
+"Mr Cyrus," said Pencroft, "I have one thing to ask. Let's not think of ourselves as castaways. Let's say that we came here to live. We'll make a little America here! We'll build houses, and railways, and the telegraph! And one day, when it's all nice and ready, we'll give it to our country."
+
+They laughed, and then they stopped laughing, because it was a good idea.
+
+"Then let's give everything a name," said Herbert, "as people do at home."
+
+They named the mountain Franklin, and the river, and the forest, and the two capes that looked like jaws. And the island they called after the man who had fought for the freedom of all people: Lincoln. It was the thirtieth of March. They did not know that in sixteen days he would be dead.
+? What did Pencroft want? | To live on the island as if it was their new home | To build a ship and leave the same month | To walk to the nearest town for help
+> They had no tools, no guns, no pots, no knife. "We have less than Robinson Crusoe had," said Spilett. "He had a whole ship." "We have Mr Smith," said Pencroft, as if that was much more.
+~ castaways: потерпевшие кораблекрушение; patience: терпение; reached: добрались до; clouds: облака; flat: плоское; silver: серебряное; asleep: спящее; smoke: дым; railways: железные дороги; telegraph: телеграф; capes: мысы; jaws: челюсти; fought: боролся; freedom: свобода; tools: инструменты; pots: горшки; robinson crusoe: Робинзон Крузо; kilometres: километров; engineer: инженер; guns: ружья; seriously: серьёзно; thirtieth: тридцатое
+
+# Made From Nothing
+"Where do we begin?" asked Pencroft the next morning.
+
+"At the beginning," said Cyrus Smith.
+
+And they really began at the beginning. To live, they needed tools. To make tools, they needed iron, and to make iron they needed fire, and for a good fire they needed an oven, and for an oven they needed bricks. So they made bricks. They made three thousand of them with their bare hands.
+
+Before that, there had to be fire again. The rain had put it out on the second night, and there were no more matches. Pencroft had cried real tears about it. He tried to rub two pieces of wood together, as people do in books. He got very hot. The wood did not.
+
+Then he came home and saw a big fire, and Cyrus Smith sitting next to it.
+
+"Who lit it?" shouted Pencroft.
+
+"The sun."
+
+The engineer had taken the glass from his own watch and the glass from Spilett's. He had put a little water between them, and closed the edges with clay. He had made a lens, and it had burned a hole in the dry grass.
+
+Pencroft looked at him as if he was a magician. He asked Spilett to write it down.
+
+They found clay and made pots. The pots were ugly, and everybody loved them. They found iron and coal. They caught two seals and made bellows out of their skins, to blow air into the fire. By the end of April a man who fell from the sky with nothing in his pockets was holding a piece of steel in his hands. From the steel came an axe. From the axe came everything else.
+
+One evening it was raining, and Herbert was mending his jacket.
+
+"Look, Mr Cyrus," he said suddenly. "A grain of wheat!"
+
+It had been in the lining since Richmond. It was one little yellow grain. Pencroft laughed.
+
+"Wonderful, my boy! What are we going to do with one grain?"
+
+"We'll make bread," said Cyrus Smith.
+? How did Cyrus Smith make a fire? | With a lens that he made from two watches | With two dry pieces of wood | With a match from the old balloon
+> "One grain gives ten ears," he said, "and one ear gives eighty grains. In two years we'll have half a million." They planted it as if they were burying a king. Pencroft stood guard over it against the birds.
+~ tools: инструменты; oven: печь; bricks: кирпичи; bare: голыми; tears: слёзы; rub: тереть; clay: глина; lens: линза; magician: волшебник; pots: горшки; seals: тюлени; bellows: мехи; skins: шкуры; steel: сталь; axe: топор; mending: чинил; grain, grains: зерно; wheat: пшеница; lining: подкладка; ears, ear: колосья; planted: посадили; burying: хоронили; stood guard: охранял; matches: спички; coal: уголь; iron: железо; ugly: некрасивые; dry: сухая; grass: трава; edges: края; burned: прожгла; lit: зажёг; pockets: карманы; engineer: инженер; against: от
+
+# The House in the Rock
+They needed a real home before the winter.
+
+There was a lake above the beach, and it was full of water from a river. But no river came out of it. "The water goes somewhere," said Cyrus Smith. "So there must be a hole." He found it. It was under the surface of the lake, and behind it there was a tunnel that went down through the cliff.
+
+Then the engineer did something that Pencroft never forgot. From fat and acid and things that smelled terrible he made a yellow oil. He put a little of it on a stone and let a piece of iron fall on it, and the stone was not there any more. With that oil he blew open one side of the lake. The water found a new way down, and the tunnel was free.
+
+They went down into it with torches. In the heart of the cliff they came into a hall. It was as big as a church, and it was dry and silent. No man had ever stood there.
+
+"Here is our house," said Cyrus Smith.
+
+They cut a door and five windows in the rock, thirty metres above the beach. They closed the old tunnel with stones. They made a long ladder of ropes, and at night they pulled it up after them. They called it Granite House. Nobody in the world could come in if they did not want it.
+
+One evening in October they came home late and tired. They stood under the cliff and looked up.
+
+"Who took the ladder?" said Pencroft.
+
+It was not there. Somebody had pulled it up. All the doors and windows were closed, and the house was dark and quiet.
+
+"Who's in there?" shouted the sailor. He called them many names that are not in any dictionary.
+
+There was an answer. It came from high above their heads, and it sounded like a laugh.
+? How could people get into Granite House? | Only by the rope ladder | Through the lake and the tunnel | Up the stairs from the beach
+> They slept on the beach. In the morning they saw a face in the window of their own kitchen. It was wearing Pencroft's hat.
+~ lake: озеро; surface: поверхность; tunnel: туннель; cliff: утёс; fat: жир; acid: кислота; blew open: взорвал; torches: факелы; hall: зал; silent: тихий; metres: метров; ladder: лестница; ropes, rope: верёвки; granite: гранитный; dictionary: словарь; sounded: звучал; somewhere: куда-то; stone, stones: камень; rock: скала; beach: берег; engineer: инженер; sailor: моряк; iron: железо; church: церковь; dry: сухой; hole: дыра; smelled: пахли
+
+# The Chest on the Beach
+"Monkeys!" shouted Herbert.
+
+Six or seven of them were sitting in the windows. They were making faces. One of them was breaking a pot.
+
+Then something frightened them. They ran from window to window and jumped down, all at once, as if the devil was behind them. And suddenly the ladder fell out of the door, all thirty metres of it, and hung in its usual place.
+
+"That's very kind," said Pencroft. "But who threw it down?"
+
+"One of the monkeys, I suppose," said Spilett.
+
+"It must have been," said Cyrus Smith. He did not say it very loudly.
+
+One large ape had stayed in the house. He looked at them with sad, clever eyes, and he had an honest face. Herbert was sorry for him, so they kept him. They called him Jup. After a month he was carrying wood and washing the plates, and at dinner he stood behind Pencroft's chair.
+
+There were other strange things. One day they ate a young pig, and Pencroft stopped with his hand at his mouth.
+
+"How many guns are there on this island?"
+
+"None. You know that."
+
+He put something small and grey on the table. It had broken his tooth. It was a bullet.
+
+The pig was three months old. So not more than three months ago, somebody had been shooting here.
+
+A week later they found a big chest on the beach. Two empty barrels were tied to it, so that it could swim. It took them an hour to open it. It was full of tools. There were guns and powder, warm clothes, pots, paper, a good map of the Pacific, and even books. Pencroft jumped round it like a child at Christmas.
+
+"It's everything we need!" he cried. "It's as if somebody had asked us!"
+
+"Yes," said Cyrus Smith. "Where is the name of the ship?"
+
+They looked at every single thing. There was no name on any of them. Somebody had taken all the names off.
+? What was strange about the things in the chest? | Somebody had taken off all the names | They were old and broken | They were meant for children
+> "One thing is missing," said Pencroft in the evening. "Tobacco. If I had tobacco, I'd be completely happy." That was all they asked for. It took Herbert a year to find it in the forest.
+~ monkeys: обезьяны; pot, pots: горшок; frightened: напугало; devil: чёрт; hung: повисла; ape: обезьяна; honest: честное; bullet: пуля; shooting: стрелял; chest: сундук; barrels: бочки; tied: привязаны; powder: порох; christmas: Рождество; single: каждую; missing: не хватает; tobacco: табак; completely: совершенно; tools: инструменты; ladder: лестница; metres: метров; loudly: громко; clever: умными; kind: любезно; tooth: зуб; guns: ружья; pacific: Тихий океан; beach: берег; empty: пустые; plates: тарелки
+
+# The Message in the Bottle
+On their new map there was another little island, a hundred and fifty miles away. It was called Tabor.
+
+"I'd like to see it," said Pencroft, and he built a boat.
+
+It took him six months. She was a good boat, with a white sail. On the first day they only took her along the coast. Herbert was standing at the front, and suddenly he bent down and took something out of the water. It was a bottle.
+
+Inside there was a piece of paper. Cyrus Smith read it aloud.
+
+*Castaway. Tabor Island. 153 degrees west, 37 degrees 11 minutes south.*
+
+"There's a man there!" shouted Pencroft. "He's alone! We leave tomorrow!"
+
+Three of them went. They found a small house under the trees, and nobody had lived in it for a long time. There was dust on the table and on the bed. There was a Bible. In the garden, plants from Europe had gone wild.
+
+"He's dead," said Pencroft.
+
+"If he were dead, we'd have found his bones," said Spilett.
+
+Herbert had gone to the garden to collect seeds. Then they heard him scream.
+
+They ran. The boy was on the ground, and something was on top of him. It was an animal with long hair. They pulled it off him and tied its hands. Only then did they look at it.
+
+"It's an ape," said Pencroft.
+
+"No," said Spilett slowly. "Look at his eyes. It's a man."
+
+He had no clothes, and his nails were like claws. He did not understand anything that they said to him. He only looked at the sea.
+
+They had known many dangers on their island: cold and hunger and wild animals. They had never thought about this one. That was what happened to a man when he was alone.
+
+They took him with them. On the way back there was a storm. It was so dark that they could not find their own island. Then they saw a fire on the hill, like a star. It brought them home.
+? What had happened to the man on Tabor Island? | He had been alone so long that he was like an animal | He had died before they came | He had built a boat and sailed away
+> "Thank you for the fire, Mr Cyrus," said Pencroft. "Without it we'd be at the bottom of the sea." Cyrus Smith looked at him. "I didn't light any fire," he wanted to say. He said it later, and only to Spilett.
+~ miles: миль; sail, sailed: парус, уплыл; coast: берег; bent down: наклонился; aloud: вслух; castaway: потерпевший кораблекрушение; degrees: градусов; dust: пыль; bible: Библия; gone wild: одичали; bones: кости; seeds: семена; scream: кричит; tied: связали; ape: обезьяна; nails: ногти; claws: когти; dangers: опасности; hunger: голод; storm: буря; bottom: дно; bottle: бутылка; plants: растения; collect: собрать; star: звезда; hill: холм; didn't light: не зажигал
+
+# The Man Who Forgot His Words
+For weeks he sat in a corner and did not look at anybody. They cut his hair and gave him clothes. He ate only when nobody was watching.
+
+Then Cyrus Smith took him to the sea, far from the forest, and left him there alone. The others hid behind the rocks. The man looked at the water. He looked at the trees. And then two large tears ran down his face.
+
+"Ah," said Cyrus Smith quietly. "You are crying. So you are a man again."
+
+It was some weeks more before he spoke. He came to them one evening, and his voice was rough, like a door that nobody has opened for years.
+
+"Who are you?" he said. "Are you good men?"
+
+"We are," said the engineer.
+
+"I'm not," he said, and he ran away into the forest.
+
+But he came back. One day a big cat, a jaguar, jumped at Herbert, and the man fought it with only a knife, and killed it, and did not say a word about his wounds. That evening he told them his story.
+
+His name was Ayrton. He had been a sailor, and then something worse than a sailor. He had wanted to take a ship from its captain, to become a pirate, and kill everybody on board. He had been caught. The captain was a just man. He did not hang him. He put him on Tabor Island with tools and food and a Bible.
+
+"*You will be alone*, he told me, *but I will not forget you. One day I shall come back.* That was twelve years ago." He looked at his hands. "At first I worked and prayed. Then I began to forget words. I felt it, you know. I felt how I was becoming an animal. It's the worst thing that there is."
+
+Nobody spoke for a while. Then Cyrus Smith stood up and held out his hand.
+
+"You paid for it, Ayrton," he said. "You are one of us. But tell me one thing. When did you throw the bottle with the message into the sea?"
+
+"What bottle?" said Ayrton.
+? Why was Ayrton left alone on Tabor Island? | He had wanted to take a ship and kill people | His ship had gone down in a storm | He had asked the captain for it
+> He had never written any message. The paper was new, and the words on it were correct to the last minute. So somebody else knew about Ayrton. And about them.
+~ hid: спрятались; tears: слёзы; rough: хриплый; jaguar: ягуар; fought: боролся; wounds: раны; pirate: пират; on board: на борту; a just man: справедливый человек; hang: повесил; bible: Библия; prayed: молился; for a while: какое-то время; correct: верны; rocks: скалы; engineer: инженер; sailor: моряк; worse: хуже; tools: инструменты; bottle: бутылка; storm: буря; ah: а
+
+# The Black Flag
+Three years passed. They had bread now, real bread from that one grain. They had cows, a mill, and a telegraph from Granite House to the farm. Pencroft had his tobacco. They were almost too happy.
+
+Then, one evening in October, Herbert saw a dark point on the sea.
+
+It was a ship. They had waited for one for three years. They watched it come nearer, and nobody was glad. None of them could say why.
+
+"What flag is it?" asked Spilett.
+
+Ayrton had the best eyes. He looked through the telescope for a long time. When he put it down, his face was grey.
+
+"Black," he said.
+
+"Pirates!" said Pencroft. "On our island!"
+
+That night Ayrton went to the beach, took off his clothes and swam to the ship. He came back three hours later. There were fifty men on board, he said. He knew their captain, and he was the worst of them all. They liked the look of this island, and they wanted to stay.
+
+"Fifty," said Cyrus Smith. "And we are six. What do you think, my friends?"
+
+"I think we'll have to hurry, if we each want to get eight," said Pencroft.
+
+In the morning two boats full of men came to the beach. The six shot from behind the rocks, and they shot well. But then the ship came in close. It had four big guns. The first ball hit the cliff under the windows of Granite House. They had painted nothing and hung nothing outside, but some stupid bird had flown out of a window, and now the pirates knew. The second ball broke the door.
+
+"It's over," said Pencroft. "All our work. Everything."
+
+Just then there was a deep sound under the sea. The ship rose into the air, as if a giant had lifted it on his hand. It broke in the middle. In two minutes there was nothing there but waves.
+? How was the pirate ship destroyed? | Something exploded under it | Ayrton set fire to it at night | It hit the rocks near the beach
+> "It was their own powder, of course," said Pencroft. "God bless it!" But two days later they found a piece of thick iron on the beach. Cyrus Smith knew what it was. It was part of a torpedo. "Which of you has made a torpedo?" he asked.
+~ flag: флаг; grain: зерно; cows: коровы; mill: мельница; telegraph: телеграф; glad: рад; telescope: подзорная труба; pirates, pirate: пираты; on board: на борту; cliff: утёс; hung: повесили; rose: поднялся; lifted: поднял; giant: великан; waves: волны; destroyed: уничтожен; exploded: взорвалось; powder: порох; god bless it: благослови его Бог; torpedo: торпеда; shot: стреляли; beach: берег; rocks: скалы; iron: железо; thick: толстое; granite: гранитный; tobacco: табак; farm: ферма; deep: низкий; guns: пушки; hurry: поторопиться
+
+# The Little Box
+Six of the pirates had reached the forest alive.
+
+"They're people," said Cyrus Smith. "Perhaps they'll want to live in peace." He was the best of men, and he was wrong.
+
+In November the telegraph to the farm stopped answering. Ayrton was there. They went to look, and as they came out of the trees, there was a shot. Herbert fell.
+
+The bullet had gone through his chest. They carried him into the farmhouse. Pencroft sat next to him and could not do anything but cry, like a big child. Spilett was the only one who knew something about wounds. He washed it with cold water, and changed the water day and night. Ayrton was not there. There was blood on the gate.
+
+After ten days the boy opened his eyes. They thought that he was saved, and they took him home on a cart. And then the fever came.
+
+It came every day at the same hour. His skin was like fire. Then it was like ice. Spilett looked at him, went out of the room and closed the door behind him.
+
+"It's malaria," he told Cyrus Smith. "It'll come back a third time tomorrow, after midday. If we can't stop it, he'll die. There's only one thing in the world that helps, and it's quinine. We haven't got any. We can't make any."
+
+That night nobody slept. At three in the morning Herbert gave a terrible cry. Top, the dog, was barking at something in the corner.
+
+At five the first sun came in. It fell on the table next to the bed.
+
+Pencroft shouted and pointed.
+
+On the table there was a small box. It had not been there in the evening. Nobody had come in; the ladder was up. On the white paper there were three words:
+
+*Sulphate of quinine.*
+? Why did Herbert need quinine? | He had malaria after his wound | He could not sleep at night | He had eaten a bad plant
+> The boy lived. "I don't understand anything any more," said Pencroft. "But if I ever meet this man, I'll kiss his hands. I don't care if he's the devil himself." "We'll find him," said Cyrus Smith. "We owe him a life."
+~ alive: живыми; peace: мир; bullet: пуля; chest: грудь; farmhouse: дом на ферме; wounds, wound: раны; gate: ворота; cart: повозка; fever: лихорадка; skin: кожа; malaria: малярия; midday: полдень; quinine: хинин; barking: лаял; pointed: показал; ladder: лестница; sulphate: сульфат; kiss: поцелую; devil: дьявол; owe: в долгу; reached: добрались до; pirates: пираты; telegraph: телеграф; farm: ферма; shot: выстрел; ice: лёд; saved: спасён
+
+# The Wire
+They searched the island from one end to the other. They were looking for six pirates and one friend.
+
+Near the farm they saw a light in the window at night. They came up with their guns in their hands. Inside, a man was lying on the bed. It was Ayrton. He was thin, and there were marks of ropes on his hands and feet.
+
+"Where am I?" he said. "Who brought me here? They kept me in a cave. They were going to kill me yesterday."
+
+"And where are they now?"
+
+Outside, Top began to bark. By the river, in the light of the moon, lay the five men they had been looking for, and a little further on the sixth. They were all dead. There was no blood and no wound on them, only a small red point, on the forehead of one, on the chest of another.
+
+"Lightning?" said Pencroft. "From a clear sky?"
+
+"Something like it," said Cyrus Smith. "But somebody was holding it in his hand."
+
+Months went by. They were building a ship now, a big one, because the mountain had begun to smoke, and the engineer did not like the sound of it. They looked in every cave and found nobody.
+
+On the evening of the fifteenth of October they were sitting together after dinner. It was raining. Suddenly a bell rang.
+
+They all looked at it. It was the telegraph. It rang when somebody at the farm wanted to speak to them. But nobody was at the farm. All six of them were in the room.
+
+Cyrus Smith went to the machine. "*What do you want?*" he asked. The answer came letter by letter.
+
+*Come to the farm at once.*
+
+They ran through the storm without a word. The farm was dark and empty. On the table lay a piece of paper in English: *Follow the new wire.*
+
+The engineer went out with a lamp. There was a second wire next to the old one. It went down from the post, through the grass and over the rocks, straight to the west. Straight to the sea.
+? Why was the sound of the bell so strange? | There was nobody at the farm to ring it | The telegraph was broken by the storm | It rang six times, and then it stopped
+> The wire went under the water. "We wait for low tide," said Cyrus Smith. At midnight the sea went back, and there was a cave under the cliff. In the cave a small steel boat was waiting for them, with its oars ready.
+~ wire: провод; searched: обыскали; lying, lay: лежал, лежали; marks: следы; ropes: верёвки; cave: пещера; further: дальше; wound: рана; forehead: лоб; chest: грудь; lightning: молния; engineer: инженер; fifteenth: пятнадцатого; rang, ring: зазвонил; telegraph: телеграф; storm: буря; lamp: лампа; post: столб; grass: трава; rocks: скалы; low tide: отлив; cliff: утёс; steel: стальная; oars: вёсла; bark: лаять; pirates: пираты; farm: ферма; guns: ружья; smoke: дымить; midnight: полночь; thin: худой; machine: аппарат; outside: снаружи; follow: идите вдоль
+
+# The Old Captain
+They went in under the black roof, without a word. Then there was light in front of them, white and very strong. The cave was as high as a cathedral, and in the middle of it, on the still water, lay something long and dark, like a sleeping whale.
+
+Cyrus Smith stood up in the boat and took Spilett by the arm.
+
+"It's him!" he said. "It can't be anyone else. It's him!" And he whispered a name.
+
+They went in through the steel door. They walked through a library and a great hall full of treasures. On a sofa an old man was lying. He had a white beard, and his face was very beautiful and very tired.
+
+"You asked for us, Captain Nemo," said Cyrus Smith. "We are here."
+
+The old man raised himself on his arm.
+
+"You know my name?"
+
+"I know it, and I know the name of this wonderful ship. A Frenchman wrote a book about you. He lived on board for ten months."
+
+"So he got out of the whirlpool, that professor," said the captain, and something like a smile passed over his face. "Then he told the world that I was a criminal."
+
+"It is not for me to judge you, Captain," said the engineer. "I only know that somebody has been looking after us since our first day here, and that we owe him everything."
+
+"He carried you from the sea, sir!" cried Herbert. "And the chest! And the bottle, and the fire, and my medicine!"
+
+"Yes," said the old man. "I had decided to hate people. Then I saw five of them fall out of the sky. I watched you from under the water. You were honest, and you worked, and you loved each other." He was silent for a moment. "It was interesting."
+
+He told them who he was. He had been a prince in India, and he had fought for the freedom of his people, and lost the war, his wife and his children. All his sailors were dead. He had been alone here for six years.
+
+"I have until tomorrow," he said calmly. "And I have two things to ask you."
+? Who had been helping them all this time? | Captain Nemo | The French professor | The last of the pirates
+> "The first: I want to lie in my ship at the bottom of the sea, where all my friends are. The second is for you." He took the engineer's hand and pulled him closer. "It is about the mountain. You have less time than you think."
+~ roof: свод; cathedral: собор; whale: кит; hall: зал; treasures: сокровища; lying, lie: лежал, лежать; beard: борода; raised: приподнялся; whirlpool: водоворот; criminal: преступник; judge: судить; owe: обязаны; honest: честные; silent: молчал; prince: принц; fought: боролся; freedom: свобода; calmly: спокойно; bottom: дно; whispered: прошептал; steel: стальную; sofa: диван; cave: пещера; engineer: инженер; chest: сундук; bottle: бутылка; on board: на борту; professor: профессор; medicine: лекарство; sailors: моряки; hate: ненавидеть
+
+# The Last Rock
+He died a little after midnight. "God and my country," he said, and he closed his eyes.
+
+They did as he had asked. They closed the doors of the *Nautilus* and opened the valves, and she went down slowly, with all her lights on. For a long time they could see her under the water. Then it was dark.
+
+The captain had told Cyrus Smith a secret. Under the mountain there was a cave, and the sea was behind its wall. The wall was getting thinner. When the sea reached the fire, the island would not just burn. It would explode, like a pot with a closed lid.
+
+They worked on their ship day and night. It was nearly ready. On the night of the eighth of March there was a sound that people heard two thousand kilometres away. The mountain went up to the sky, and the sea ran into the place where it had been.
+
+In the morning there was no Lincoln Island. There was one rock, ten metres long, and on it were six people and a dog. They had been thrown into the water, and they had swum to it. Poor Jup was dead. Their ship was gone, and the wheat, and the mill, and the house with five windows.
+
+They had nothing at all. Cyrus Smith had been right when he had counted on everything, but even he could not count on this. They ate what they had in their pockets. They drank the rain from the holes in the stone. For nine days they lay and looked at the sea. By the end they could not stand.
+
+On the tenth day Ayrton lifted his head. He thought that he was dreaming.
+
+"A ship," he said.
+
+It was the *Duncan*. It was the same captain who had left Ayrton on Tabor twelve years before. He had come back for him, as he had promised. And in the empty house he had found a paper: *Ayrton is now on Lincoln Island, with five friends. Here is the exact place.*
+
+"But who put it there?" asked Pencroft. Then he took off his hat.
+? How did the Duncan know where to look for them? | Captain Nemo had left a note on Tabor Island | They had sent a message in a bottle | The captain saw the smoke of the mountain
+> In America they bought some land, all together, and they called it Lincoln. There is a river there, and a hill called Franklin. In the evenings they often talk about the island. There is nothing left of it but one rock, and under the sea next to it there is a man who did not want to love people, and could not stop himself.
+~ midnight: полночь; valves: клапаны; secret: тайна; thinner: тоньше; reached: дошло до; explode: взорвётся; pot: горшок; lid: крышка; kilometres: километров; rock: скала; metres: метров; wheat: пшеница; mill: мельница; counted on, count on: рассчитывал; pockets: карманы; holes: ямки; stone: камень; lifted: поднял; promised: обещал; exact: точное; note: записка; bottle: бутылка; smoke: дым; hill: холм; cave: пещера; eighth: восьмого; burn: сгорит; lay: лежали

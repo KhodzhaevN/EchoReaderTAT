@@ -169,7 +169,7 @@ internal fun RewardScreen(x: Piece, d: ReadStore.Done, looked: List<ReadStore.Lo
                 }
             }
         }
-        if (pass.value < 1f) Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { hurry = true }) { if (pass.value < 0.82f) Doorway(glow, { door.value }, { pass.value }, Modifier.graphicsLayer { if (!from.isNaN()) translationY = (from - size.height / 2) * slide.value }); Flood(glow, { pass.value }) }
+        if (pass.value < 1f) Box(Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, null) { hurry = true }) { if (pass.value < 0.82f) Doorway(glow, { door.value }, { pass.value }, Modifier.graphicsLayer { if (!from.isNaN()) translationY = (from - size.height / 2) * slide.value }, above = !from.isNaN()); Flood(glow, { pass.value }) }
         if (veil.value > 0f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = veil.value }.background(page))
     }
 }

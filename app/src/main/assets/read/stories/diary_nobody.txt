@@ -1,0 +1,268 @@
+title: The Diary of a Nobody
+ru: Дневник мистера Путера
+level: A2
+since: 5.1
+kind: Комедия
+by: По книге Джорджа и Уидона Гроссмитов
+icon: paint-bucket
+color: A33A2C
+about: Мистер Путер уверен, что его дневник должны прочитать все. Он красит ванну, шутит раз в месяц и очень следит за своим достоинством. Достоинство не следит за ним.
+relic: soap | The Red Bath | Красная ванна | Была белой. Потом мистер Путер купил слишком много краски.
+episodes: 10
+words: 3684
+count: 3546;2280,336,150,110,81,51,47,135,88,14,15,22,19,10,6,13,33,15,15,11,6,1,2,5,2,4,5,1,4,1,2,1,0,1,0,2,0,1,0,0,1,4,1,2,2,2,0,1,2,3,1,0,2,2,0,0,1,0,0,0,1,2,6,0,0,0,0,0,0,1,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15
+
+# Our New House
+My dear wife Carrie and I have been in our new house for just a week. It is called The Laurels. It has six rooms, and a nice little garden at the back that goes down to the railway. We were afraid of the noise of the trains at first. But the owner said that we would soon like it, and he took two pounds off the price. He was quite right. Except for the cracks in the garden wall, we have had no trouble.
+
+Why should I not write a diary? I have often read the memories of people that I have never even heard of. I am not a "Somebody", but I do not see why my diary should not be interesting.
+
+Charles Pooter
+The Laurels, Holloway, London
+
+*April 3.* A man came for orders, a butcher called Horwin. I did not like the look of him, but he was clean. I gave him an order. A second butcher came later. I liked him more, so I gave him an order too. Carrie asked me why we needed two legs of lamb for two people. I said that it was a mistake, and that a gentleman is not afraid to say so.
+
+*April 4.* In the evening my friends Cummings and Gowing came to see me. At the front door there is an iron scraper for cleaning boots. Cummings fell over it. I must have that scraper moved, or somebody will get hurt.
+
+*April 5.* Gowing fell over the scraper.
+
+*April 6.* The eggs for breakfast were terrible. I sent them back to the shop and told the man that I would never buy from him again. In the evening, in the dark, I fell over somebody at my own door. It was the egg man. He had come to talk about the eggs. He stood up and said some things about me, in front of the neighbours. I said, very calmly, that I was not angry, and that he should go home.
+
+I went in, and I was so calm and so full of dignity that I did not look where I was going. I hit my foot on the scraper.
+? What keeps happening at Mr Pooter's front door? | People fall over the iron scraper | Trains make too much noise there | Butchers fight about the lamb
+> Carrie asked what had hurt me. I answered that a man of good character does not feel such things. Then I asked her to help me take off my shoe.
+~ railway: железная дорога; owner: хозяин; except for: кроме; cracks: трещины; trouble: неприятностей; diary: дневник; orders, order: заказы; butcher, butchers: мясник; lamb: ягнёнок; mistake: ошибка; gentleman: джентльмен; iron: железный; scraper: скребок для обуви; boots: сапоги; eggs, egg: яйца; neighbours: соседи; calmly: спокойно; calm: спокоен; dignity: достоинство; character: характер; somebody: важная персона; pounds: фунта; memories: воспоминания; hurt: ушибётся
+
+# Red Paint
+*April 25.* My friend Brickwell told me that his wife was doing wonders with the new paint. I decided to try it. On my way home I bought two pots of red.
+
+After dinner I went out into the garden and painted some flower pots. They looked beautiful. I called Carrie. She said, "You're always so new-fashioned, dear." But I could see that even she was pleased.
+
+*April 26.* I got more of the red paint, because red, in my opinion, is the best colour. I painted the coal box, and the backs of our Shakespeare, which were almost worn out.
+
+*April 27.* I painted the bath red. I was delighted with it. I am sorry to say that Carrie was not. In fact, we had words about it. She said that I should have asked her first, and that she had never heard of such a thing as a red bath. I said, "It's only a matter of taste."
+
+*April 28.* At the office the youngest clerk, Pitt, was forty minutes late. I told him that it would not do. He said, "All right, old man." I have been in that office for twenty years, and I told him so. He said, "You look it."
+
+*April 29.* I had terrible pains in my arms and legs, perhaps from the painting. Carrie said that a very hot bath would help. I asked Sarah to make it as hot as she could.
+
+I got in. It was so hot that I jumped out, and then I got in again, a little at a time, and lay there quite still. It was very pleasant. I closed my eyes. Then I lifted my hand out of the water.
+
+I have never been so frightened in my life. My hand was full of blood!
+
+My first thought was that something inside me had broken, and that I was bleeding to death, and that people would find me there like the picture of a dead man in the museum. My second thought was to ring the bell. There was no bell. My third thought was that it was only the paint, which had come off in the hot water.
+
+I got out. I was red all over, from head to foot.
+? Why was Mr Pooter red after his bath? | The new paint came off in the hot water | The water was too hot for his skin | He cut his hand on the edge of the bath
+> I decided not to say one word to Carrie, and to tell a man to come on Monday and paint the bath white. Then I met her on the stairs.
+~ wonders: чудеса; paint, painted, painting: краска, красил; pots: банки, горшки; new-fashioned: современный; opinion: мнение; coal: уголь; worn out: истрёпаны; delighted: в восторге; had words: повздорили; taste: вкус; clerk: служащий; it would not do: так не годится; pains: боли; pleasant: приятно; lifted: поднял; frightened: напуган; blood: кровь; bleeding to death: умираю от потери крови; museum: музей; ring: позвонить; bell: звонок; skin: кожа; bath: ванна; stairs: лестница; in fact: по правде говоря; lay: лежал
+
+# An Invitation
+*May 2.* The postman brought a letter with a gold edge. I am so proud that my hand is shaking as I write.
+
+*The Lord Mayor of London invites Mr and Mrs Pooter to a ball at the Mansion House.*
+
+My heart was beating like a schoolboy's. Carrie and I read it two or three times. I could hardly eat my breakfast. I said, "Carrie, darling, I was a proud man on our wedding day. I shall be just as proud when I lead my dear wife up to the Lord Mayor."
+
+Carrie said with tears in her eyes, "Charlie dear, it is *I* who have to be proud of you." I told her that it was Mr Perkupp, the head of our office, who had arranged it for us. Good Mr Perkupp!
+
+*May 4.* Carrie's mother sent the invitation back to us. Carrie had sent it to her, to look at. She was very sorry, but she had spilled a glass of wine over it. I was too angry to speak.
+
+*May 7.* A big day: the Lord Mayor's ball. Carrie had been dressing since five o'clock. She came down the stairs in light blue silk. I have never seen anything so lovely. I had bought new boots for the evening.
+
+There were so many people! I told Carrie that it was wonderful to be in such company. We did not know anybody at all. Then a man came towards me with his hand out. I took it, full of pleasure. And then I saw who it was. It was Farmerson, the man who mends our scraper!
+
+"I didn't expect to see *you* here," I said.
+
+"I like that!" said Farmerson. "If *you* can be here, why not *me*?"
+
+I was going to ask him how he knew the sheriff. Before I could say it, the sheriff himself slapped Farmerson on the shoulder and called him Jim, because they had been at school together.
+
+I asked Carrie to dance. I have not danced for years. We had just started when my left foot went away from me. The boots were new, you see, and the floor was like ice. I fell with such force that I could not understand for several seconds what had happened. Carrie fell too. There was a roar of laughter.
+? Who did Mr Pooter meet at the ball? | The man who mended his boot scraper | The butcher with the two legs of lamb | The young clerk from his office
+> A gentleman helped Carrie to get up. Farmerson helped me. He said, "We're too old for this game, old man." I did not answer. I said to Carrie, with dignity, that we were going to have supper.
+~ invitation: приглашение; postman: почтальон; edge: край; proud: горд; shaking: дрожит; lord mayor: лорд-мэр; invites: приглашает; ball: бал; hardly: едва; darling: дорогая; wedding: свадьба; tears: слёзы; arranged: устроил; spilled: пролила; silk: шёлк; lovely: прелестный; company: общество; towards: ко мне; pleasure: удовольствие; mends, mended: чинит; expect: ожидал; sheriff: шериф; slapped: хлопнул; shoulder: плечо; ice: лёд; force: сила; roar: взрыв; laughter: смех; supper: ужин; gentleman: джентльмен; dignity: достоинство; boots, boot: ботинки; scraper: скребок; clerk: служащий; stairs: лестница; beating: билось; butcher: мясник; lamb: ягнёнок
+
+# My Name in the Newspaper
+*May 8.* I woke up with a terrible headache, and I could hardly see. At first I thought that I must have eaten something bad at the ball. Carrie said that it was the champagne. I said that I had only had two glasses. She said, "Of each bottle."
+
+*May 9.* I was still a little weak. But I bought the newspaper, because there was a long list in it of all the guests at the Mansion House. I looked for our names. They were not there! I was very disappointed. I read the list again. Farmerson was there.
+
+I wrote to the newspaper about it.
+
+*May 12.* A short note in the paper: *We have been asked to say that Mr and Mrs C. Porter were also at the ball.* I threw it into the corner. Then I wrote to them again and told them very clearly how our name is spelled.
+
+*May 16.* It is too much. Today they wrote: *We have received two letters from Mr and Mrs Charles Pewter, who want us to say the important news that they were at the Mansion House ball.* I tore up the paper. My time is too valuable for such things.
+
+*May 20.* A lovely evening. Cummings and Gowing came in. Gowing began to sniff, as he always does. He said that he could smell paint. Gowing sometimes goes too far.
+
+Then I made a joke. It was one of the best jokes that I have ever made in my life. I was looking at the two of them, and it just came to me. I said, "Isn't it funny? Gowing is always *coming*, and Cummings is always *going*!"
+
+Carrie laughed so much that she had to hold on to the table. I laughed so much that the chair shook under me. Then I saw that Gowing and Cummings were not laughing at all. They sat there and looked at the wall.
+
+Cummings stood up, buttoned his coat, and said that he had never heard anything so stupid in his life. Gowing said that he agreed with him. And they both left.
+
+I said to Carrie that I was surprised. I said, "We have known them for years, and we never knew that they cannot take a joke."
+
+At two o'clock in the morning I woke up, because I was laughing in my sleep.
+? Why did his two friends leave? | They did not like his joke about their names | They could smell the red paint again | They were not in the newspaper either
+> I told Carrie my joke again, in the dark, in case she had forgotten it. She said, "Go to sleep, Charlie." And she put her pillow over her head. She does not always have the strength for so much humour.
+~ headache: головная боль; champagne: шампанское; weak: слаб; guests: гости; disappointed: разочарован; note: заметка; is spelled: пишется; received: получили; tore up: разорвал; valuable: ценно; sniff: принюхиваться; joke, jokes: шутка; shook: трясся; buttoned: застегнул; surprised: удивлён; in case: на случай если; pillow: подушка; strength: силы; humour: юмор; hardly: едва; ball: бал; lovely: чудесный; paint: краска; smell: пахнет, чувствовать запах; threw: бросил; clearly: ясно
+
+# Lupin
+*August 4.* A great surprise! It was our son's birthday on Saturday. He is twenty, and he works in a bank in Oldham. At half past five there was a loud knock, and then a crash. It was our dear boy, and he had fallen over the scraper.
+
+We were so happy! Carrie kissed him again and again. I noticed that he had become thin, and that his trousers were very wide. He said that he had got a holiday, and that from now on he wanted to be called by his second name, Lupin, and not William any more. I told him that he had been called William after his uncle, who was a well-known man in the City. Lupin said, "Yes, I know all about him. Good old Bill!" and began to laugh.
+
+*August 5.* We have put Lupin in the little room over the kitchen. He slept until dinner.
+
+*August 6.* It was a lovely morning, and I knocked at Lupin's door at eight. He asked me to send him up some hot water. I told him that we have breakfast at half past eight in this house. At half past nine I knocked again. At a quarter to eleven he called down that he had a headache. At half past two he came to lunch. His hair was hanging in his eyes. He said that he was not feeling up to much.
+
+*August 7.* I said to Lupin, in a friendly way, "Well, my boy, and when does your holiday end?"
+
+"It doesn't," said Lupin.
+
+Carrie put down her spoon.
+
+"I've been waiting to tell you," he said. "I've got the chuck."
+
+"My boy, we don't know that word," I said.
+
+"They've thrown me out. They asked me to leave. So I left. It was a rotten bank, and too far from everything."
+
+I felt the blood go to my head. In twenty years I have never been late at the office. I said that in my day a young man who lost his place was sorry for it. Lupin said that in my day there was nothing else to do in the evenings.
+? What did Lupin tell his parents? | He had lost his job at the bank | He was going to marry in Oldham | He had a very long holiday
+> "Don't worry, Guv," said my son, and gave me a friendly slap on the back. "Something will come up." I do not know why he calls me Guv. I asked Carrie. She said that she supposed it was Latin.
+~ surprise: сюрприз; loud: громкий; knock, knocked: стук, стучал; crash: грохот; noticed: заметил; thin: худой; trousers: брюки; wide: широкие; uncle: дядя; well-known: известный; lovely: чудесное; headache: головная боль; not feeling up to much: ни на что не годен; the chuck: увольнение, пинок; rotten: паршивый; thrown: выгнали; slap: хлопок; latin: латынь; guv: шеф; scraper: скребок; spoon: ложка; sorry: сожалел; kissed: целовала; lunch: обед; quarter: четверть; hanging: свисали; friendly: дружеский; something will come up: что-нибудь подвернётся; marry: жениться; blood: кровь
+
+# The Best People
+*November 5.* Lupin came home at midnight and woke us up to tell us that he is going to be married. He has known Miss Daisy Mutlar for three weeks. He says that she is the nicest, prettiest and most clever girl that he has ever met. Carrie cried. I asked if she had any money. Lupin said, "You're always thinking of money, Guv."
+
+*November 13.* We are giving a party for Miss Mutlar. We have invited all our best friends. To show what kind of people we know, I also invited Mr Perkupp, the head of my office. Of course, a man in his position will not come.
+
+*November 15.* The party. I took the doors off the rooms to make more space, and I hung a curtain. I bought a cheap champagne, but it looks quite expensive. Everything was ready at seven, and it looked lovely. Then I sat down on a small table, because all the chairs were against the wall, and it broke.
+
+Miss Mutlar is older than Lupin, I am afraid. I asked Carrie how old. Carrie said, "Eight years. In this light."
+
+They came at nine. They were much noisier than our friends usually are. At half past nine Gowing was on his hands and knees on the carpet. He was being a horse. Lupin's friend, a Mr Burwin-Fosselton from the theatre, was doing the voice of a famous actor. He did it very well, and then he could not stop. Somebody was throwing bread. I was just coming out of the kitchen on tiptoe, with a cushion on my head, because it was part of the game.
+
+And there, in the door, with his hat in his hand, stood Mr Perkupp.
+
+I have never felt such shame in my life. I asked him to come in. I had forgotten that I still had the cushion on. He said that he could only stay for a moment, that he did not want to spoil the fun, and could he have some soda water?
+
+"I'm afraid, sir," I said, "that there's no soda water left."
+
+"Then there's nothing left at all!" said Lupin loudly, behind me. "They've eaten everything, Guv!"
+? Why was Mr Pooter ashamed? | His boss saw him in the middle of a silly game | The champagne was too cheap for the guests | His son had not invited Miss Mutlar
+> Mr Perkupp said that it did not matter in the least. He said that we looked very happy. He said, "Good night, Mr Pooter," and he shook my hand, and he looked at the cushion. I lay awake all night. I shall have to look for another job.
+~ midnight: полночь; prettiest: самая хорошенькая; clever: умная; invited: пригласили; position: положение; space: место; hung: повесил; curtain: занавес; champagne: шампанское; expensive: дорогое; noisier: шумнее; knees: колени; carpet: ковёр; theatre: театр; actor: актёр; throwing: бросал; on tiptoe: на цыпочках; cushion: подушка; shame: стыд; spoil: портить; fun: веселье; soda water: содовая; loudly: громко; ashamed: стыдно; silly: глупая; guests: гости; matter: имеет значение; in the least: нисколько; awake: без сна; boss: начальник; lovely: чудесно; against: у; lay: лежал; married: жениться; cheap: дешёвое
+
+# Twenty-One Years
+*December 20.* All day I waited for Mr Perkupp to speak about the party. He said nothing. I could not eat.
+
+*December 21.* He sent for me. My legs were like water. I went in, and for some seconds I could not see anything.
+
+"Mr Pooter," he said, "please sit down."
+
+I sat down.
+
+"How long have you been with us?"
+
+"Twenty-one years next week, sir," I said. I thought: now it is coming.
+
+"We have been making some changes here," said Mr Perkupp. "I have been watching you for a long time. You have been a good and honest worker, and you have never asked for anything. I want to make you head clerk."
+
+I do not remember what I answered. My heart was so full that I could not speak. He put his hand on my shoulder.
+
+"We shall talk about your new salary tomorrow," he said. "And, Mr Pooter... I enjoyed your party."
+
+I do not know how I got home. I think that I ran. I fell over the scraper and did not feel it. I told Carrie, and she put her arms round me and cried, and then I cried too. We opened a bottle of the champagne. It was the cheap one. It tasted wonderful.
+
+*December 22.* I shall have a hundred pounds a year more! I worked it out on paper. In all my twenty-one years I have never had such a sum. I waited for Lupin. He came down late for dinner.
+
+"My boy," I said, and my voice shook, "your father has some news. After twenty-one years of hard and honest work, he has been made head clerk, and he will get a hundred pounds more every year."
+
+"Well done, old man!" said Lupin. "That's funny. I've got some news too. I've only been with my new people for four weeks. They gave me a tip this morning, to buy some papers, and I bought them, and I sold them again after lunch." He put his hands in his wide pockets. "I've made two hundred. Pass the cheese, please."
+? How did Mr Pooter get more money? | He became head clerk after many years | He sold some papers after lunch | Lupin gave him half of his money
+> I passed the cheese. Carrie looked at me, and I looked at my plate. There are moments in the life of a father for which nobody has ever written the right words.
+~ sent for me: вызвал меня; honest: честный; worker: работник; head clerk: старший служащий; shoulder: плечо; salary: жалованье; enjoyed: получил удовольствие от; tasted: было на вкус; pounds: фунтов; worked it out: посчитал; sum: сумма; tip: совет; papers: бумаги, акции; pockets: карманы; passed, pass: передал; plate: тарелка; scraper: скребок; champagne: шампанское; cheap: дешёвое; shook: дрожал; lunch: обед; wide: широкие
+
+# The Man Who Said Everything
+*May 30.* I do not understand why Carrie listens so much to her friend Mrs James. Mrs James is now interested in spirits. They sat round a table in the dark all evening and asked it questions. The table said that I was going to die in a few days. I told it that it was wrong. It said that it was sorry, it had meant somebody else.
+
+*June 10.* Dinner at the house of a Mr Franching. He had an American guest, Mr Hardfur Huttle, a very famous man who writes in all the papers. I shall never forget that evening.
+
+Mr Huttle said everything that he thought. He did not know what it is to be polite, and it was wonderful, and it was terrible. Nobody could look away.
+
+"Happy medium!" he cried, when I had said that I liked the happy medium. "Do you know what that means? It means that you're nothing! Go first class, or go third. Marry a duchess, or marry her cook! The happy medium means a half-dead man in a small house with a small garden, who gives dinners and puts on white gloves. He drinks two glasses of wine, and he buys champagne for three and six a bottle, and he tells his guests that it's very old!"
+
+I felt my face become hot. I have a small house with a small garden. I have white gloves. I buy that champagne.
+
+"Quite right!" said a fat gentleman. He knocked over his glass.
+
+"And what does he talk about, your happy medium?" shouted Mr Huttle. "About the scraper at his front door!"
+
+I had been talking about it to the lady on my left.
+
+Everybody laughed. I laughed too. I did not want them to think that I had understood.
+
+On the way home Carrie was quiet for a long time.
+
+"I think that he was right about everything," she said at last.
+
+I was going to answer. Then I thought about my house. I thought about the trains at night, and about the garden wall, and about Carrie in the window when I come home at six. "Carrie," I said, "I have been a happy medium for twenty years. And I have never met anybody who was happier."
+? What did Mr Huttle say about the "happy medium"? | It means a boring life in the middle | It is the best way to live | It is only for very rich people
+> She put her arm through mine. It was a lovely warm evening. I saw the scraper in time, and I walked round it. I said, "Well, well!" And then I walked into the door.
+~ spirits: духи; guest, guests: гость; famous: знаменитый; polite: вежливым; happy medium: золотая середина; duchess: герцогиня; cook: кухарка; gloves: перчатки; champagne: шампанское; three and six: три шиллинга шесть пенсов; knocked over: опрокинул; lady: дама; boring: скучная; scraper: скребок; gentleman: джентльмен; lovely: чудесный; marry: женитесь; wine: вино; sorry: извиняется
+
+# Lupin Speaks the Truth
+*June 29.* The worst day of my life.
+
+First I must explain. Two months ago Lupin lost all his money, and all my friend Gowing's, and some of Cummings's. His firm closed in one night, and its head went to Spain. Then my dear Mr Perkupp did a noble thing. He took Lupin into our own office! Every morning my son and I walked to the train together. I was so proud. People looked at us, perhaps because Lupin's hat was very large.
+
+Today Mr Perkupp called me. He was white with anger. I had never seen him like that.
+
+"Mr Pooter," he said, "do you know what your son has done? We had an excellent client, Mr Crowbillon, one of our best. Yesterday he wrote to complain about our work. And your son answered him! He told him that he was quite right! He told him that we were old and slow, and that he should go to another firm! He even gave him the address!"
+
+The room turned round me. I do not know how I got to my desk.
+
+When I came home, Lupin was singing.
+
+"It's true, Guv," he said. "You *are* old and slow. Not you. The firm. I only told the man the truth. You always told me to tell the truth."
+
+"You have lost your job," I said, "and perhaps you have lost me mine."
+
+"Oh, I've got another job," said Lupin. "The other firm wrote to me this morning. They're giving me two hundred a year, because I sent them a good client. And they gave me twenty-five pounds as a present."
+
+I could not speak. I went up to my room and closed the door, and I sat on the bed for a long time.
+
+In the evening I wrote a letter to Mr Perkupp. I said that I was ashamed of my son. I said that after what had happened I could not ask to keep my place. I read it aloud to Carrie. She said that it was a beautiful letter, and that I was the best man in London, and that I had spelled "Perkupp" with one *p*.
+? Why was Mr Perkupp so angry? | Lupin had told a client to go to another firm | Mr Pooter had written a rude letter | Lupin had come to work in a very large hat
+> I have put the letter in the post. It is half past three in the morning, and I can hear the milk train. Twenty-one years! I wonder what the scraper will say, when I come home at ten in the morning and not at six.
+~ truth: правда; firm: фирма; noble: благородный; anger: гнев; excellent: превосходный; client: клиент; complain: пожаловаться; address: адрес; desk: рабочий стол; ashamed: стыдно; aloud: вслух; spelled: написал; rude: грубое; wonder: интересно; proud: горд; pounds: фунтов; scraper: скребок; worst: худший; explain: объяснить
+
+# The Happiest Day of My Life
+*July 2.* Mr Perkupp did not accept my letter. He said, "I don't throw away a good clock because somebody has broken a window." I shall write that down and put it on the wall.
+
+*July 10.* A telegram from Mr Franching: *Come to my hotel at once. Very important.* I thought that somebody had died.
+
+Mr Hardfur Huttle was with him. He took me by the hand, and he shook it so hard that it hurt for an hour.
+
+"Pooter," he said, "I've been thinking about you. I said some things that night, and everybody laughed. But you didn't get angry, and you didn't pretend. I said to myself: that's an honest man, and where there's an honest man there must be an honest firm. I've got a friend in America. He does more business than any three of your clients. He's looking for somebody in London, and he has asked me for a name. I'm going to give him yours!"
+
+I ran all the way to the office. I gave Mr Perkupp the letter. He read it, and then he walked to the window and stood there with his back to me. When he turned round, he could hardly speak.
+
+"My dear Pooter," he said. He had never called me that before. "You have brought us the best client that we have ever had. You have saved this firm." He sat down. "Tell me, do you like your house?"
+
+"I do, sir. I'm very fond of it. I hope that I shall never have to leave it."
+
+"You won't," said Mr Perkupp. "I shall buy it today, and I shall give it to you. It is for the most honest and hard-working man that I have ever had the good luck to meet."
+
+I tried to thank him. I could not see very well.
+
+*July 11.* I came home, and I told Carrie. We went out into the garden, just the two of us. It is *our* garden now. We stood by the wall with the cracks in it, and the seven o'clock train went past, and everything shook. We both thought that it was a beautiful sound.
+
+I went round the whole house and touched everything. Then I stood at the front door for a long time.
+? What did Mr Perkupp give Mr Pooter? | The house in which he lived | A trip to America with Mr Huttle | Two hundred pounds and a new hat
+> I had wanted to have the scraper moved for more than a year. Now it was *my* scraper, and I could do what I liked with it. I said to Carrie, "Let it stay." I have asked our friends to dinner on Sunday. I think that I have a new joke ready.
+~ accept: принял; throw away: выбрасываю; telegram: телеграмма; at once: немедленно; pretend: притворялся; honest: честный; firm: фирма; business: дела; clients, client: клиенты; hardly: едва; saved: спас; fond of: люблю; hard-working: трудолюбивый; luck: удача; cracks: трещины; touched: потрогал; joke: шутка; shook: тряс, дрожало; scraper: скребок; trip: поездка; pounds: фунтов; whole: весь; clock: часы

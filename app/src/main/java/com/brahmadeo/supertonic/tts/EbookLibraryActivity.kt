@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.SettingsBackupRestore
 import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.GridView
@@ -276,6 +277,8 @@ class EbookLibraryActivity : ComponentActivity() {
                         Box { com.brahmadeo.supertonic.tts.read.GlassTool(Icons.Default.MoreVert, "Ещё") { tools = true }
                             DropdownMenu(expanded = tools, onDismissRequest = { tools = false }) {
                                 DropdownMenuItem(text = { Text("Гирлянда года") }, leadingIcon = { Icon(Icons.Default.AutoAwesome, contentDescription = null) }, onClick = { tools = false; startActivity(com.brahmadeo.supertonic.tts.ui.YearActivity.intent(act)) })
+                                if (com.brahmadeo.supertonic.tts.read.HookWidget.canPin(act)) DropdownMenuItem(text = { Text("Виджет на главный экран") }, leadingIcon = { Icon(Icons.Default.Widgets, contentDescription = null) }, onClick = { tools = false
+                                    if (!com.brahmadeo.supertonic.tts.read.HookWidget.pin(act)) android.widget.Toast.makeText(act, "Удерживайте пустое место на главном экране и выберите «Виджеты»", android.widget.Toast.LENGTH_LONG).show() })
                                 DropdownMenuItem(text = { Text("Перевод и слова") }, leadingIcon = { Icon(Icons.Default.Translate, contentDescription = null) }, onClick = { tools = false; interpreter = true })
                                 DropdownMenuItem(text = { Text("Свой текст") }, leadingIcon = { Icon(Icons.Default.EditNote, contentDescription = null) }, onClick = { tools = false; setResult(RESULT_CANCELED); finish() })
                                 DropdownMenuItem(text = { Text("Справка") }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.HelpOutline, contentDescription = null) }, onClick = { tools = false; startActivity(com.brahmadeo.supertonic.tts.bi.HelpActivity.intent(act)) })

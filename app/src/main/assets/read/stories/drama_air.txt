@@ -1,0 +1,211 @@
+title: A Drama in the Air
+ru: Драма в воздухе
+level: A1
+since: 5.1
+kind: Триллер
+by: По рассказу Жюля Верна
+icon: air-balloon
+color: 2E6F9E
+about: Воздушный шар поднимается с одним человеком в корзине. Через минуту их там двое.
+relic: feather | The Last Bag of Sand | Последний мешок песка | Пока он на борту, спуститься ещё можно. Он за бортом.
+episodes: 6
+words: 1283
+count: 1279;812,105,70,35,27,13,18,60,31,15,4,4,5,0,2,3,16,0,3,1,0,0,2,3,2,0,5,0,0,0,0,0,0,0,0,0,2,0,0,0,0,9,0,0,11,1,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2
+
+# Good Afternoon
+It is a beautiful day in September. I am in a big square in Frankfurt. There are thousands of people here, and they are all looking at my balloon.
+
+It is big and yellow. Under it there is a basket for four people. I fly balloons. It is my job.
+
+Today three men want to fly with me. But now they are standing in front of the balloon, and their faces are white.
+
+"My wife is ill," says the first man. He goes home.
+
+"I have a headache," says the second. He goes home too.
+
+The third man does not say anything. He just runs.
+
+Well, I can fly alone. I like it. I get into the basket.
+
+"Let go!" I shout.
+
+The people let go of the ropes, and the balloon goes up. The square is small now. The people are very small. I can see red roofs, a river, and green fields. It is quiet. I am happy.
+
+Then I hear a voice behind me.
+
+"Good afternoon," it says.
+? Why is the man alone in the balloon? | The other three are afraid to fly | The balloon is too small for them | The other three come too late
+> I am a hundred metres over the city. I am alone in my balloon. So who says "Good afternoon"?
+~ balloon: воздушный шар; shout: кричу; square: площадь; basket: корзина; ropes: верёвки; let go: отпустите; headache: головная боль; roofs: крыши; fields: поля; voice: голос
+
+# The Man in My Basket
+I turn round. There is a man in my basket.
+
+He is about thirty years old. He is thin, and he has black hair and grey eyes. He is not wearing a hat.
+
+"Who are you?" I ask.
+
+"I am your passenger," he says.
+
+"How did you get in?"
+
+"I jumped. You were busy, and I was quick."
+
+I do not know what to say. The city is far below us. I cannot open a door and say goodbye.
+
+"Do you want to go down?" I ask.
+
+"Down?" he says. He looks at me as if I am a child. "No, no. Up, please."
+
+There are ten bags of sand in the basket. They are heavy. When you throw one out, the balloon goes up. When you throw them all out, it is a problem. You need sand to come down slowly.
+
+The man takes a bag and throws it out.
+
+The balloon jumps up. I take his arm.
+
+"Stop!" I say. "This is my balloon. I say when."
+
+"Of course," he says. He smiles. "How high do you fly?"
+
+"Eight hundred metres."
+
+"Eight hundred!" he says. "That is not flying. That is a tall chair."
+
+And he throws out the second bag.
+? What does the balloon do without the bags of sand? | It goes up | It goes down | It stops
+> I do not like this man. But there is no door in a balloon, and it is a long way down.
+~ thin: худой; passenger: пассажир; sand: песок; heavy: тяжёлые; throw, throws: бросать; as if: как будто; far below: далеко внизу; quick: быстрый; busy: заняты; metres: метры; cannot: не могу
+
+# The Book of Falls
+It is cold now. The clouds are under us, like a white sea. I cannot see the city.
+
+The man sits down on a bag of sand. He takes a little book out of his coat.
+
+"Do you like history?" he asks.
+
+It is a book of pictures. There is a balloon in every picture.
+
+"Look," he says. "This is the first balloon with passengers. A sheep, a duck and a chicken. The year is 1783. The sheep was the bravest. Nobody asked it, of course."
+
+He laughs. I laugh too. Maybe he is just a strange man who loves balloons.
+
+He opens another page.
+
+"This man fell," he says.
+
+Another page.
+
+"This woman fell. There was a fire in her balloon. She was very famous. This man fell. And this one. And these two, together. Isn't it beautiful?"
+
+I stop laughing.
+
+"Why is it beautiful?" I ask.
+
+"Because they were free," he says. "Down there are little streets and little people. They buy and sell. They eat and sleep. Up here there is nothing. Who wants to go home from here?"
+
+"I do," I say.
+
+There is a rope in the basket. I pull it when I want to go down. It opens the top of the balloon, and the gas goes out.
+
+I put out my hand, very slowly. The man looks at my hand.
+
+"No," he says.
+? What is the man's book about? | People who flew balloons and fell | People who buy and sell balloons | Animals that live in the clouds
+> "Nobody goes home today," he says. He is not smiling now.
+~ sheep: овца; duck: утка; bravest: самая храбрая; famous: знаменитая; fell: упал; pull: тяну; gas: газ; strange: странный; clouds: облака; passengers: пассажиры
+
+# Higher
+He ties the rope high over our heads. I cannot get it now.
+
+Then he throws things out of the basket. He throws out my coat. He throws out the food and the water. He throws out my instruments.
+
+"Those show how high we are!" I shout.
+
+"Yes," he says. "And now we don't know. Isn't that better?"
+
+Another bag of sand goes out, and another. We fly up and up. How high are we now? Five thousand metres? Six? My hands are blue. There is ice on the ropes. It is hard to breathe. I open my mouth, but there is not enough air.
+
+I must be calm. I must be nice to him. I must talk.
+
+"We are friends now," I say. "What is your name?"
+
+He thinks about it.
+
+"I am the first man who flew," he says. "The very first. In 1783, after the sheep."
+
+I know this name. Everybody in my job knows it. That man flew over Paris, and the king gave him money. Then he tried to fly over the sea to England.
+
+"But that man is dead," I say. "He fell. It was sixty years ago."
+
+"Yes," he says. "I remember it very well."
+
+The last bag of sand goes out.
+
+Then he puts his hand in his coat and takes out a knife.
+? Who does the man think he is? | A man who died sixty years ago | The king of France | A famous doctor from Paris
+> There is no sand in the basket now. There are only two heavy things in it: him and me. And he has a knife.
+~ ties: привязывает; instruments: приборы; ice: лёд; breathe: дышать; enough: достаточно; calm: спокойным; knife: нож; king: король
+
+# Eight Ropes
+He does not look at me. He looks at the ropes. Eight ropes go from the balloon to the basket. They hold us in the sky.
+
+"Do you know what is heavy?" he asks. "The basket! Without it, we can fly to the stars."
+
+"Without it, we fall!" I shout.
+
+"Don't be so small," he says.
+
+He cuts the first rope. Then he cuts the second.
+
+I jump at him. We fight. It is a strange fight, because nobody can breathe. We move slowly, like two old men. I hold his arm, but he is strong. He cuts the third rope, and the fourth. The basket is not flat now. I am falling to one side.
+
+Five. Six.
+
+I look up. Over my head there is a big net. It goes all round the balloon. I jump and catch it with my two hands.
+
+Seven.
+
+"Stop!" I shout. "Please! Give me your hand!"
+
+He looks up at me. For a moment his eyes are quiet and sad. I think he understands everything. Then he puts the knife on the last rope.
+
+Eight.
+
+The basket goes away from under my feet. It is small. It is smaller. The man is standing in it. He is standing very straight, like a captain.
+
+He puts his hand to his head. He has no hat, but he takes it off to me.
+
+"Good afternoon," he says.
+? What saves the man who tells the story? | He catches the net over his head | He takes the knife from the other man | He holds the last rope in his teeth
+> The basket is gone. He is gone. There is only me, a net, and six kilometres of air.
+~ hold: держать; stars: звёзды; cuts: режет; flat: ровно; net: сеть; catch: хватаюсь; straight: прямо; sad: грустные; fight: драться; captain: капитан; fourth: четвёртая; saves: спасает; teeth: зубах
+
+# Now I Am
+Without the basket, the balloon goes up very fast. I do not look down. I know what is there. Nothing is there.
+
+I must open the balloon, and I have no knife.
+
+But I have teeth.
+
+I go up the net, like a cat on a tree. My hands hurt. I put my face to the balloon, and I bite it. I bite it again. It is hard, and it tastes very bad. Again. Again.
+
+There is a hole! It is small, but I can hear the gas. Ssss...
+
+The balloon stops. It thinks. Then it begins to go down.
+
+Here are the clouds. It is white all round me, and wet. Then it is green. I see fields and water and a little house. The green comes up fast, too fast. I close my eyes.
+
+I fall into a river. It is cold and dirty. It is the best river in the world.
+
+I get out and lie on the grass. Somebody is looking at me. It is a farmer. A cow is standing next to him, and it is looking at me too.
+
+"Good afternoon," I say.
+
+"Good afternoon," says the farmer. He looks at the sky, and then at me. "Are you alone?"
+
+I look up. The sky is blue and very big. There is nobody in it.
+
+"Yes," I say. "Now I am."
+? How does he open the balloon? | With his teeth | With a knife | With the long rope
+> I still fly. It is my job, and I love it. But before I say "Let go!", I look behind me. Always.
+~ bite: кусаю; tastes: на вкус; hole: дыра; wet: мокро; lie: лежу; grass: трава; farmer: фермер; cow: корова; teeth: зубы; hurt: болят; dirty: грязная

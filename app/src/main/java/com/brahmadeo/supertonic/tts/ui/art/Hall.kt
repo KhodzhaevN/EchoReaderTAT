@@ -125,7 +125,8 @@ internal fun LivingHall(lit: Boolean, floor: Color, modifier: Modifier = Modifie
         val pw = maxOf(w * 1.05f, h * 1.02f * room.ratio); val ph = pw / room.ratio; val d = dive()
         val left = (w - pw) / 2 + tilt.x * w * 0.020f; val top = -(ph - h).coerceAtLeast(0f) * crop - ph * 0.010f - tilt.y * w * 0.012f + scroll() * 0.42f
         val all = IntSize(pw.toInt() + 1, ph.toInt() + 1); val g = glow.value.coerceIn(0f, 1.25f)
-        clipRect { scale(1f + d * d * 5.2f, 1f + d * d * 5.2f, Offset(left + room.eye.x * pw, top + room.eye.y * ph)) { translate(left, top) {
+        // (a pixel short of the edge: on a phone its last row showed from under the melting as a hair line)
+        clipRect(bottom = h - 1f) { scale(1f + d * d * 5.2f, 1f + d * d * 5.2f, Offset(left + room.eye.x * pw, top + room.eye.y * ph)) { translate(left, top) {
             room.window?.let { q -> val r = Rect(q.left * pw, q.top * ph, q.right * pw, q.bottom * ph)
                 clipRect(r.left, r.top, r.right, r.bottom) { translate(r.left - tilt.x * w * 0.014f, r.top) { inSize(Size(r.width, r.height)) { sky(sky, t, dark) } } } }
             drawImage(b, dstSize = all, alpha = come, filterQuality = FilterQuality.Medium)
@@ -152,11 +153,11 @@ internal fun LivingHall(lit: Boolean, floor: Color, modifier: Modifier = Modifie
         } } }
         // it melts into the page (with [rise] — at its top too)
         if (rise > 0f) drawRect(Brush.verticalGradient(0f to floor, rise * 0.35f to floor.copy(alpha = 0.86f), rise to floor.copy(alpha = 0f)))
-        drawRect(Brush.verticalGradient(0f to (if (dark) Color(0x59000000) else Color(0x22FFFFFF)), 0.11f to Color.Transparent, fade to floor.copy(alpha = 0f), fade + (1f - fade) * 0.55f to floor.copy(alpha = if (dark) 0.80f else 0.86f), 1f to floor))
+        drawRect(Brush.verticalGradient(0f to (if (dark) Color(0x59000000) else Color(0x22FFFFFF)), 0.11f to Color.Transparent, fade to floor.copy(alpha = 0f), fade + (1f - fade) * 0.55f to floor.copy(alpha = if (dark) 0.80f else 0.86f), 1f to floor, endY = h - 2f), size = Size(w, h + 2f))
     }
 }
 /** Whether the fire has been lit before the eyes already: it is lit once, not on every screen anew. */
 internal object Lit { @Volatile var seen = false }
 
 /** Draws as if the canvas were of [s]. */
-private inline fun DrawScope.inSize(s: Size, block: DrawScope.() -> Unit) { val old = drawContext.size; drawContext.size = s; try { block() } finally { drawContext.size = old } }
+internal inline fun DrawScope.inSize(s: Size, block: DrawScope.() -> Unit) { val old = drawContext.size; drawContext.size = s; try { block() } finally { drawContext.size = old } }

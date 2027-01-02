@@ -1,0 +1,433 @@
+title: Journey to the Centre of the Earth
+ru: Путешествие к центру Земли
+level: A2
+since: 5.1
+kind: Приключения
+by: По роману Жюля Верна
+icon: volcano
+color: 8A2F1E
+about: Нетерпеливый профессор, его племянник, который боится высоты, и проводник, который за всю дорогу сказал слов двадцать.
+relic: compass | The Compass That Lied | Компас, который врал | Он не врал. Его просто напугала молния.
+episodes: 12
+words: 4080
+count: 4023;2469,374,184,131,92,34,46,160,143,29,31,24,11,3,27,24,63,24,5,12,10,6,1,4,8,2,5,2,2,6,0,2,1,14,0,2,6,2,0,1,1,8,1,0,1,2,1,0,1,0,1,0,0,1,1,0,1,0,0,0,0,0,3,0,1,0,0,0,0,0,0,0,0,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,1,0,0,10,0,0,1,0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,19
+
+# The Paper in the Old Book
+On the twenty-fourth of May 1863, my uncle came home too early for dinner.
+
+My uncle, Professor Otto Lidenbrock, was a great scientist and a terrible man to live with. He could not wait. When he planted flowers in his garden, he pulled them by the leaves every morning to make them grow faster.
+
+"Axel! Come here!" he shouted.
+
+I ran to his room. I was his nephew and his helper, and with him it was healthier to run.
+
+He was holding an old yellow book.
+
+"Look at it! Seven hundred years old! It's a history of the kings of Iceland, and it's written by hand! Isn't it beautiful?"
+
+"Wonderful," I said. I was thinking about the soup.
+
+Then a small piece of paper fell out of the book. There were strange letters on it, like little trees and broken sticks.
+
+My uncle forgot the book at once.
+
+"These are old Icelandic letters," he said. "But the words mean nothing. It's a secret message! Somebody was hiding something here. I shall not eat or sleep until I can read it." He looked at me. "And you won't either."
+
+He was not joking. He locked the front door and put the key in his pocket.
+
+We found a name on one page of the book: *Arne Saknussemm*. He was a famous scientist of the sixteenth century, and the king had burned all his books. The message was his. But what did it say? My uncle tried to read every second letter, and every third one, and he tried to read them from the top to the bottom. He shouted. He hit the table. Night came, and then morning. There was no breakfast. There was no lunch.
+
+At two in the afternoon I was alone in the room, and I was very hungry. It was hot, and I began to wave the paper in front of my face.
+
+The light from the window fell through it. I saw the back of the paper, with all the letters the other way round.
+
+And I read a word. Then another one.
+? How did Axel find the secret of the message? | He saw the letters from the back | He found a key in the old book | He asked his uncle's friends
+> I read it to the end, and my blood went cold. "No!" I said. "He must never know! If he reads this, he'll go there. And he'll take me with him!"
+~ uncle: дядя; nephew: племянник; scientist: учёный; planted: сажал; leaves: листья; soup: суп; iceland, icelandic: Исландия, исландский; sticks: палочки; secret: тайна, тайное; hiding: прятал; locked: запер; century: век; burned: сжёг; wave: обмахиваться; the other way round: наоборот; blood: кровь; at once: сразу; professor: профессор; joking: шутил; healthier: полезнее для здоровья; pocket: карман
+
+# The Message
+I wanted to throw the paper into the fire. I had my hand over the flames when the door opened.
+
+My uncle sat down and began to write again. He wrote all day. He did not see me. The cook was crying in the kitchen, because there was nothing in the house to eat and nobody could go out to buy it. Evening came.
+
+I sat and thought. If I told him, he would kill us both on some terrible journey. If I did not tell him, he would kill us both with hunger right here. His head was hot, and he had not slept. He could really die over that paper.
+
+At last I was too hungry to be clever.
+
+"Uncle," I said, "I have the key."
+
+"What key? To the door?"
+
+"To the message. Read it from the end."
+
+He looked at me as if I was mad. Then he took the paper, turned it round and read it in a shaking voice:
+
+*Go down into the crater of the volcano Sneffels, which the shadow of Scartaris touches before the first of July, brave traveller, and you will reach the centre of the earth. I did it. Arne Saknussemm.*
+
+My uncle jumped as if he had touched lightning. He laughed, he threw his books into the air and caught them, and that was very unusual, because he loved his books. Then he fell into his chair.
+
+"What time is it?" he asked.
+
+"Three o'clock."
+
+"Really? I'm terribly hungry. Let's eat. And then..."
+
+"Then?"
+
+"Then you'll pack my bag."
+
+"All right, uncle."
+
+"And yours," he added.
+
+I felt cold all over. "But, uncle, it's impossible!" I said. "The deeper you go, the hotter it gets. In the centre of the earth it's two hundred thousand degrees! Everything there is gas and fire!"
+
+"Are you afraid that you'll melt?" asked my uncle.
+? What does the message say? | You can reach the centre of the earth through a volcano | There is gold under a mountain in Iceland | Nobody has ever come back from the volcano
+> "Nobody knows what is inside the earth," he said. "So we'll go and look. We leave the day after tomorrow." It was not a question. It never was.
+~ flames: пламя; hunger: голод; mad: сумасшедший; shaking: дрожащим; crater: кратер; volcano: вулкан; shadow: тень; brave: отважный; traveller: путешественник; reach: достигнуть; centre: центр; touched, touches: коснулся, касается; lightning: молния; caught: ловил; unusual: необычно; pack: собирать; added: добавил; degrees: градусов; melt: расплавишься; journey: путешествие; deeper: глубже; throw, threw: бросить; impossible: невозможно; gas: газ; cook: кухарка
+
+# Hans
+I hoped that Grauben would help me. She was a clever young woman with blue eyes, and we were going to marry.
+
+"It will be a wonderful journey, Axel," she said. "When you come back, you'll be a man."
+
+So much for help.
+
+Two days later we were in the train, with ropes, lamps, guns, tools and a lot of dried meat. In Copenhagen we had to wait for a ship, and my uncle found a church with a very high tower. The stairs went round it on the outside.
+
+"We're going up," he said.
+
+"But I'm afraid of high places!"
+
+"That's why."
+
+I went up on my hands and knees. At the top he made me stand and look down. The houses were like toys, and the whole earth was turning. My legs were like water.
+
+"That was your first lesson," he said. "We'll do it every day."
+
+We did it for five days.
+
+In Iceland everything was grey: the sky, the sea, the stones, and the fish that we ate for breakfast. There we met our guide. His name was Hans. He was very tall, and he had long red hair. When you asked him something, he thought about it and then moved his head, one centimetre up or one centimetre down. He did it as if every movement cost money. He did not ask where we were going. He wanted only one thing: three dollars every Saturday evening.
+
+"Does he know that we're going into the earth?" I asked.
+
+"I told him," said my uncle.
+
+"And what did he say?"
+
+"Nothing."
+
+We rode for nine days on little horses. Then we saw the mountain. It stood with its head in the clouds, and it looked at us like a giant who was not in a hurry.
+
+"That is the giant that I'm going to fight!" cried my uncle, and he showed it his fist.
+
+Hans looked at the giant, at my uncle, and at me. He picked up the bags and began to climb.
+? What did Hans ask for? | Three dollars every Saturday | A map of the volcano | A horse with a good heart
+> We slept at the top. In the morning I looked down into the crater. It was like a huge glass, half a kilometre wide. At the bottom there were three black holes. But which one was ours?
+~ marry: пожениться; so much for: вот тебе и; ropes: верёвки; lamps: лампы; tools: инструменты; dried: сушёное; tower: башня; stairs: лестница; outside: снаружи; knees: колени; stones: камни; guide: проводник; movement: движение; giant: великан; fist: кулак; climb: подниматься; crater: кратер; bottom: дно; holes: дыры; clouds: облака; guns: ружья; journey: путешествие; church: церковь; toys: игрушки; hoped: надеялся; wide: шириной; volcano: вулкан; iceland: Исландия; kilometre, centimetre: километр, сантиметр; clever: умная; earth: земля
+
+# The Shadow
+At the bottom of the crater my uncle ran from one hole to another like a dog that has lost its dinner. Then he gave a shout.
+
+"Axel! Come here!"
+
+On a big stone, half eaten by time, there were those same letters, the little trees and the broken sticks: *Arne Saknussemm*.
+
+So it was true. He had really been here. I sat down. I had hoped very much that it was a joke.
+
+But the old scientist had left one more riddle. There were three holes, and only one of them was the right one. *The one that the shadow of Scartaris touches before the first of July.* Scartaris was a sharp rock high above us. On the last days of June, at noon, its shadow would fall on the right hole and show us the way.
+
+There was only one problem. For a shadow you need the sun.
+
+My uncle looked up. The sky was as grey as an old blanket. It stayed grey all day. It was the twenty-sixth of June.
+
+On the twenty-seventh it rained. My uncle did not speak. I was quietly happy. If the sun did not come, we would have to wait for a whole year! On that day Hans built a little house of stones. He did not ask why we were waiting.
+
+On the twenty-eighth, in the morning, the wind changed.
+
+The clouds broke, and the sun came down into the crater. Every stone had its own shadow. My uncle turned with the shadow of Scartaris as if he was tied to it. It moved over the stones, slowly, like the hand of a clock. At noon it lay down, very softly, on the edge of the hole in the middle.
+
+"There it is!" shouted my uncle. "There it is! To the centre of the earth!"
+
+I looked at Hans.
+
+"*Forut*," said Hans calmly. Forward.
+? What did they need to find the right hole? | The sun | A lamp | A map of Iceland
+> Until that moment I could still say no. I went to the edge and looked down. It was black, and it had no end. My hair stood up. Hans tied a rope to a stone and threw it into the dark.
+~ shadow: тень; shout: крик; riddle: загадка; sharp: острая; rock: скала; noon: полдень; blanket: одеяло; quietly: тихо; tied: привязан; softly: мягко; edge: край; calmly: спокойно; forward: вперёд; threw: бросил; crater: кратер; bottom: дно; hole, holes: дыра; stone, stones: камень; sticks: палочки; scientist: учёный; centre: центр; clouds: тучи; rope: верёвка; touches: касается; hoped: надеялся; iceland: Исландия; joke: шутка; twenty-seventh: двадцать седьмое; twenty-eighth: двадцать восьмое
+
+# The Wrong Way
+We went down on that rope for ten hours. At the bottom I lay on my back and looked up. At the end of a long black pipe I could see one little star.
+
+"Now," said my uncle the next morning, "our journey really begins."
+
+We lit our lamps and went into a tunnel. A long time ago fire had run through it. The walls were black and brown and shone like glass, and the floor went down and down. It was not hot at all. My uncle looked at me and smiled, and I had to say nothing.
+
+In the evening Hans put down the bags. We had dried meat and very little water.
+
+"We've only got enough for five days," I said.
+
+"We'll find more," said my uncle. "There's always water in the earth."
+
+Then the tunnel became two tunnels. My uncle did not want to look as if he was thinking, so he pointed to the left at once.
+
+We walked for two days. The tunnel did not go down any more. I looked at the walls. I saw shells in the stone, and then plants, and then something black and shiny that I knew very well.
+
+"Uncle, it's coal," I said. "These are old forests. We aren't going deeper. We're going up!"
+
+"Be quiet," he said.
+
+On the third day we came to a wall. There was no way to the right, to the left, up or down.
+
+"Well," said my uncle, "now I know. Saknussemm didn't come this way. We'll go back to the place with the two tunnels."
+
+"We haven't got any water, uncle."
+
+"And have we got any courage?" he asked, and he looked at me very hard.
+
+It was three days back. By the end I could not feel my legs, and my tongue was like a piece of wood. When we came to the two tunnels, I fell. Somebody lifted my head.
+
+"Drink," said my uncle. His eyes were wet. "It's the last mouthful. I saved it for you. Twenty times I wanted to drink it. But no. I kept it for my Axel."
+? Why did they have to go back? | The tunnel ended with a wall | They had lost one of their bags | Hans did not want to go on
+> I drank. I loved him at that moment as I never had before. "Now we can go home," I whispered. He let go of my hand. "Home?" he said.
+~ pipe: труба; lit: зажгли; tunnel, tunnels: туннель; shone: блестели; pointed: показал; shells: ракушки; shiny: блестящее; coal: уголь; deeper: глубже; courage: мужество; tongue: язык; lifted: приподнял; mouthful: глоток; wet: мокрые; whispered: прошептал; rope: верёвка; bottom: дно; dried: сушёное; lay: лежал; lamps: лампы; journey: путешествие; at once: сразу; enough: достаточно; plants: растения; star: звезда
+
+# Hans Listens
+"Listen to me," said my uncle. "When Columbus was looking for a new world, his men were ill and afraid, and they wanted to turn back. He asked them for three days. He found America. I'm asking you for one day. If we don't find water in one day, we'll go home."
+
+How could I say no to that?
+
+We went down the second tunnel. The walls were like a palace now, white and red and green, and our lamps made a thousand little lights in them. I did not look. I was thinking only about water. Hour after hour there was none. My uncle walked in front and listened. In the evening my legs stopped.
+
+"Help!" I cried. "I'm dying!"
+
+He came back and stood over me with his arms crossed. "It's all over," he said.
+
+They were the saddest words that I had ever heard from him. Then I did not hear anything more.
+
+When I opened my eyes, it was night. That is, it was the same as always. But there was a light. It was moving. It was Hans, with a lamp in his hand. He was going away! He was leaving us!
+
+"Hans!" I wanted to shout, but I had no voice.
+
+Then I saw that he was not going up. He was going down. A man who wanted to leave us would go up. So what was he looking for?
+
+An hour later the light came back. Hans put his hand on my uncle's arm.
+
+"*Vatten*," he said.
+
+I do not speak Hans's language, but I understood that word. I think that even a stone would understand it.
+
+"Water!" I shouted. "Water!"
+
+We ran after him. Soon I heard it, a deep sound behind the wall, like thunder far away. There was a river there, just behind the stone! Hans put his ear to the wall and moved along it very slowly. Then he took his iron bar and began to hit. It went in ten centimetres, and then twenty, and then half a metre.
+
+*Ssssss!*
+? What did Hans do during the night? | He went down alone to look for water | He went back to the top for help | He drank the last water in the bag
+> The water jumped out of the wall and hit Hans in the chest. He shouted. I put my hands in it, and I shouted too. It was boiling!
+~ palace: дворец; his arms crossed: скрестив руки; saddest: самые грустные; stone: камень; thunder: гром; iron bar: железный лом; metre, centimetres: метра, сантиметров; chest: грудь; boiling: кипяток; lamp, lamps: лампа; tunnel: туннель; it's all over: всё кончено; deep: глубокий, низкий; columbus: Колумб; dying: умираю
+
+# Alone
+Hot water becomes cold water, if you wait. We waited. Then we drank, and no wine in the world was ever as good as that.
+
+"We'll call it Hansbach," said my uncle. "Hans's river. It will run down in front of us and show us the way."
+
+So now we had a guide that sang. For three weeks we went down after it, sometimes on our feet and sometimes on ropes. Thirty kilometres of stone were over our heads, then sixty, then a hundred. We were under the sea now. I could hardly believe how brave I had become.
+
+Then, on the seventh of August, I walked in front. I was carrying a lamp and looking at the walls. When I turned round, I was alone.
+
+"They're walking slowly," I thought. I went back for ten minutes. Nobody. I shouted. Only my own voice came back.
+
+"It's nothing," I said. "I'll follow the river."
+
+I bent down to put my hand in the water. There was no water. My foot stood on dry stone.
+
+When had I lost it? I did not know. Somewhere the tunnel had become two tunnels, and the river had gone one way and I had gone the other.
+
+I ran. I shouted and ran, up and down, left and right. I fell against a wall. My lamp was broken. I watched its little light. It became red. Then it was a thin line. Then it was gone.
+
+It is never really dark on the earth. There is always something, a star, a grey line under the door. Here there was nothing. I put out my hands and ran again, and hit my head, and fell.
+
+I do not know how long I lay there. Then I heard something. I put my ear to the wall. Voices! They were far away, and I could hardly hear the words. But one of them was my name.
+
+"Uncle!" I shouted into the stone.
+
+I waited. Ten seconds. Twenty.
+
+"Axel! Is that you?"
+? How did Axel lose the others? | He did not see that the river had gone another way | He stopped to sleep by the wall | He wanted to go home alone
+> "I'm lost! I have no lamp!" "Be brave," said the wall. "We'll count the seconds, and we'll know how far you are." It was forty seconds there and back. It was nearly seven kilometres.
+~ guide: проводник; ropes: верёвки; kilometres: километров; hardly: едва; brave: храбрый; lamp: лампа; bent down: нагнулся; somewhere: где-то; thin: тонкая; star: звезда; tunnel, tunnels: туннель; stone: камень; seventh: седьмого; wine: вино; lay: лежал; follow: пойду вдоль; against: об
+
+# The Sea Under the Earth
+"Come down!" said my uncle's voice. "All the tunnels go down to where we are. Walk, and if you can't walk, slide!"
+
+I went down with my hands on the walls. Soon it was not walking any more. It was falling. My head hit something hard.
+
+When I woke up, I was lying on a soft blanket, and my uncle was holding my hand.
+
+"He's alive! He's alive!" he cried.
+
+I heard a strange noise. It was like wind, and like waves on a beach.
+
+"Am I mad?" I asked. "I can hear the sea."
+
+"You're not mad," said my uncle. "Get up and look."
+
+I came out of the cave and closed my eyes, because of the light. Then I opened them.
+
+It was a sea. A real sea! It went away as far as I could see, and its waves broke on yellow sand. Above it there were clouds, and the light came from somewhere over them, white and cold, like the northern lights. There was no sky. Somewhere up there, behind the clouds, was a roof of stone.
+
+I had no words for it. I just breathed. After forty-seven days in tunnels, the wind from that sea was better than any medicine.
+
+"Can you walk a little?" asked my uncle.
+
+We went along the beach, and then I saw a forest. The trees had strange round tops, all white. They did not move in the wind.
+
+"Uncle, what kind of trees are they?"
+
+"Come closer," he said, and he was smiling.
+
+They were not trees. They were mushrooms! Each of them was ten metres high, and it was cold and dark under them, as in a church.
+
+"But how will we go on?" I asked. "The sea is in our way."
+
+"Then we'll cross it. Hans is already working."
+
+I heard the sound of a hammer. Behind some rocks our guide was making a raft. He had not asked where we were going.
+? What kind of forest did Axel see? | A forest of giant mushrooms | A forest of stone trees | A forest of old ships
+> "What's the name of this sea?" I asked. "The Lidenbrock Sea," said my uncle. "I found it. Somebody has to give it a name." He was trying very hard to look modest.
+~ slide: скользи; alive: жив; waves: волны; mad: сошёл с ума; cave: пещера; sand: песок; clouds: облака; northern lights: северное сияние; roof: крыша; breathed: дышал; medicine: лекарство; mushrooms: грибы; hammer: молоток; rocks: скалы; raft: плот; giant: гигантские; modest: скромным; somewhere: где-то; metres: метров; guide: проводник; church: церковь; tunnels: туннели; soft: мягкое; blanket: одеяло; beach: берег; lying: лежал; stone: камень
+
+# Two Monsters
+For two days there was only water and light. The raft went fast, because the wind was strong. Hans caught a fish, and my uncle looked at it for an hour.
+
+"This fish has no eyes," he said. "And nobody has seen such a fish alive for millions of years. They died out before there were any people!"
+
+I looked at the water. If such old fish were alive here, what else was alive?
+
+My uncle wanted to know how deep the sea was. He tied an iron bar to a rope of four hundred metres and let it down. It did not reach the bottom. When Hans pulled the bar up, he looked at it and then showed it to me.
+
+There were marks in the iron. They were the marks of teeth.
+
+On the eighteenth of August I was asleep when the raft jumped.
+
+"What is it?" shouted my uncle. "Have we hit a rock?"
+
+Hans pointed. Something black was going up and down in the water, half a kilometre away. Then I saw a tail. Then I saw an eye, and it was as big as my head.
+
+"It's a whale!" I said.
+
+"No, look at the other side!"
+
+There was another one there. It had a body like a turtle and a neck like a snake, and the neck was ten metres long. We were between them, on a few pieces of wood. I took my gun. Hans shook his head.
+
+They came past us very fast, and they did not even look at us. They had seen each other. What followed was terrible. The water stood up like mountains. Twenty times we were almost under it. For two hours they fought, and we lay on the raft and held the ropes. Then both of them went down, and the sea was quiet.
+
+Suddenly a great head came up, and the long neck. It hit the water like a whip, left and right. It became weaker, and lay still.
+
+"And the other one?" I whispered.
+
+The other one had gone home to its house at the bottom of the sea. Or it was coming back.
+? What made the marks in the iron? | The teeth of a sea animal | Rocks at the bottom of the sea | The hammer of Hans
+> The wind carried us away. It was a good wind. But the next day the air became heavy and yellow, and my hair began to stand up by itself. "There's going to be a storm," I said.
+~ raft: плот; alive: живым; died out: вымерли; tied: привязал; rope, ropes: верёвка; reach: достать; bottom: дно; marks: следы; iron: железо; rock, rocks: скала; pointed: показал; whale: кит; turtle: черепаха; neck: шея; snake: змея; gun: ружьё; shook his head: покачал головой; followed: последовало; fought: дрались; whip: кнут; weaker: слабее; whispered: прошептал; storm: буря; tail: хвост; caught: поймал; eighteenth: восемнадцатого; metres, kilometre: метров; lay: лежали; hammer: молоток; asleep: спал; deep: глубоко
+
+# The Ball of Fire
+"Let's take down the sail," I said.
+
+"No!" shouted my uncle. "A hundred times no! Let the storm take us! At last I'll see the other side of this sea!"
+
+It took us.
+
+I do not remember those three days very well. We could not eat. We could not hear each other, even when we shouted into each other's ears. There was lightning all the time, from the clouds to the water and from the water to the clouds, and our raft flew between them like a leaf.
+
+Then a ball of fire fell on the raft. It was blue and white, and it was as big as a man's head. It turned slowly round and round. It went to the bag of gunpowder. I closed my eyes. It went away from it. It came up to Hans, who looked at it calmly. It came up to my uncle. It came up to me, and I could not pull back my foot, because all the nails in my shoe were holding on to the iron on the raft. Then it broke, and everything was fire.
+
+After that I remember only the noise of waves on rocks. Hans carried me out of the water in his arms.
+
+The next morning was quiet and warm.
+
+"Well, my boy!" said my uncle happily. "We've crossed the sea! Now we'll walk again, and go down and down. Let's look at the compass and see where we are."
+
+He put the compass on a stone. He looked at it. He closed his eyes and opened them and looked again. Then he pushed it. It always turned back to the same side.
+
+It showed north in the place where we thought south was. There could be no mistake. The wind had turned in the storm. It had carried us back to the same side that we had left.
+
+I have never seen a man so surprised, and then so angry.
+
+"So that's how it is!" he shouted. "The air, the fire and the water are all against me! But I won't go back one step! We'll see who wins!"
+? What did the compass show them? | The storm had carried them back | They were near the centre of the earth | The sea was deeper than before
+> He wanted to go out on the sea again that same day. "But first," he said, "let's look at these rocks. We haven't been on this part of the beach." That saved us.
+~ sail: парус; storm: буря; lightning: молнии; flew: летел; leaf: лист; gunpowder: порох; calmly: спокойно; nails: гвозди; iron: железо; compass: компас; mistake: ошибка; surprised: удивлённый; raft: плот; waves: волны; rocks: скалы; clouds: тучи; stone: камень; centre: центр; deeper: глубже; beach: берег; against: против
+
+# Somebody Was Here Before Us
+The ground was white with bones. There were thousands and thousands of them, like a cemetery of all the animals that had ever lived. My uncle ran from one to another and called them by name, as if they were old friends.
+
+Then we came to a forest. It was the real thing, with leaves and grass, but there was no sun, and so nothing had any colour. All of it was brown and grey, like an old photograph.
+
+I stopped and took my uncle's arm.
+
+Between the trees some huge animals were walking. They were pulling down branches with their long noses and eating them. They were mammoths. And they were alive.
+
+"Come on!" said my uncle. "Let's go closer!"
+
+"No!" I said. "Look there!"
+
+Somebody was standing by a tree. He was like a man, but he was almost four metres tall. His head was as big as a buffalo's, and his hair was like a forest. He had a young tree in his hand. He was looking after the mammoths, as a boy looks after cows.
+
+We did not breathe. Then we ran. For the first time in his life, my uncle ran away from something.
+
+Was it really a man? Now, when I am sitting in my room, I say that it was not. It could not be. But I know what I saw.
+
+We came back to the sea, and something was shining in the sand. I picked it up. It was a knife.
+
+"Is it yours?" asked my uncle.
+
+"No. I thought it was yours."
+
+It was old and brown, and its edge was broken. Somebody had cut stone with it.
+
+"Axel," said my uncle slowly, "this is a knife of the sixteenth century. Somebody was here before us. And he wrote his name somewhere with this knife. Let's look for it!"
+
+Between two rocks we found a dark tunnel. And over it, on the stone, there were two letters: *A. S.*
+? What did they find on the sand? | An old knife | A compass | The bone of a mammoth
+> "Arne Saknussemm!" cried my uncle. He put his hand on the letters as if they were alive. If the storm had not brought us back, we would never have found this place.
+~ bones, bone: кости, кость; cemetery: кладбище; grass: трава; photograph: фотография; branches: ветки; mammoths, mammoth: мамонты; alive: живые; buffalo's: бизонья; breathe: дышать; shining: блестело; sand: песок; edge: лезвие; century: век; somewhere: где-то; rocks: скалы; tunnel: туннель; storm: буря; stone: камень; metres: метра; leaves: листья; compass: компас; cows: коровы; grey: серое
+
+# Up
+We went into the tunnel, and after six steps we hit a wall. A huge stone had fallen from the roof, a long time after Saknussemm.
+
+"We've got gunpowder," I said. "Let's blow it up!"
+
+Yes, it was I who said it. I wanted to go on more than my uncle did. Grauben was right about me.
+
+We put fifty pounds of powder under the stone. We lit the end of a long rope and pushed the raft out on the sea. My uncle looked at his watch. "Five... four... three..."
+
+I did not hear anything. I saw the rocks open like a curtain. Behind them there was no tunnel. There was a hole without a bottom, and the sea ran into it like water from a bath, and it took us with it.
+
+We fell for an hour, maybe more. I held Hans, and Hans held the raft. Then there was a crash, and water over our heads. And then it was quiet.
+
+"We're going up!" said my uncle.
+
+It was true. We were in a narrow pipe, and the water was lifting us. We had one piece of meat left, and we ate it. It was getting hot. I touched the wall and pulled my hand back. I touched the water. It was boiling. Then there was no water under the raft. There was something thick and red.
+
+"Uncle," I said, "we're in a volcano."
+
+"Yes," he said, and he looked at me over his glasses. "It's the best thing that could happen to us."
+
+I thought that he had gone mad. But he was right. There was no other way home.
+
+I remember the noise. I remember red light, and Hans's face, calm as always. Then a giant hand took us and threw us into the sky.
+
+When I opened my eyes, I was lying on a warm hill. There were olive trees, and under them was a sea as blue as a dream. Hans was holding me with one hand and my uncle with the other.
+
+A little boy was looking at us from behind a tree.
+
+"What's the name of this place?" my uncle asked him in every language that he knew.
+
+"Stromboli," said the boy.
+? How did they come back to the top? | A volcano threw them out | They climbed up on ropes | Hans found the old tunnel
+> We went in through a volcano in Iceland, and we came out of a volcano in Italy! My uncle became famous, and I married Grauben. Only the compass still worries me. It always shows south instead of north. It was that ball of fire, you see. So we had crossed the sea after all.
+~ blow it up: взорвём; pounds: фунтов; powder: порох; lit: подожгли; curtain: занавес; bath: ванна; crash: грохот; narrow: узкая; pipe: труба; lifting: поднимала; touched: потрогал; boiling: кипела; thick: густое; volcano: вулкан; mad: с ума сошёл; giant: гигантская; threw: бросила; lying: лежал; olive trees: оливы; instead of: вместо; after all: всё-таки; worries: беспокоит; compass: компас; gunpowder: порох; raft: плот; rope, ropes: верёвка; hole: яма; bottom: дно; tunnel: туннель; roof: потолок; rocks: скалы; climbed: забрались; iceland: Исландия; stone: камень; glasses: очки; hill: холм; calm: спокойное

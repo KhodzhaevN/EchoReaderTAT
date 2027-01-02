@@ -1,0 +1,597 @@
+title: Around the World in Eighty Days
+ru: Вокруг света за восемьдесят дней
+level: A2
+since: 5.1
+kind: Приключения
+by: По роману Жюля Верна
+icon: elephant
+color: 1F6E6A
+about: Самый точный человек Лондона поспорил на двадцать тысяч фунтов. За ним едут слуга, который мечтал о покое, и сыщик, который уверен, что ловит вора.
+relic: pocket-watch | Passepartout's Watch | Часы Паспарту | Всю дорогу показывали точное лондонское время. Про лишний день промолчали.
+episodes: 16
+words: 4928
+count: 4680;2870,372,239,185,105,72,83,201,121,56,23,14,38,9,24,25,39,28,12,29,1,6,10,5,4,2,7,6,4,8,6,4,1,4,3,2,5,0,1,0,0,4,2,0,3,1,0,0,0,0,0,0,0,0,0,0,6,3,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,6,0,0,1,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17
+
+# The Man Who Was Never Late
+Nobody in London knew much about Mr Phileas Fogg.
+
+He was rich, but nobody knew where his money came from. He had no wife, no children and no friends. He never travelled, but he knew the map of the world better than anyone. He never hurried, and he was never late.
+
+His day was always the same. At half past eleven he left his house. He put his right foot in front of his left foot five hundred and seventy-five times, and there was his club. There he ate his lunch, read the newspapers, ate his dinner and played cards. At midnight he went home to bed.
+
+On the second of October 1872 he sent his servant away. The man had brought him water for shaving at twenty-nine degrees. It should have been thirty.
+
+The new servant came at eleven. He was a young Frenchman with a kind face and very untidy hair.
+
+"Your name is John?" asked Mr Fogg.
+
+"Jean, sir, if you please. Jean Passepartout. I've been a singer, and I've worked in a circus, and I've been a fireman in Paris. Now I'm looking for a quiet life. I heard that Mr Fogg is the quietest man in England."
+
+"What time is it?" asked Mr Fogg.
+
+Passepartout pulled a big silver watch out of his pocket. "Twenty-two minutes past eleven."
+
+"Your watch is slow."
+
+"Excuse me, sir, that's impossible."
+
+"It is four minutes slow. So, from this moment, eleven twenty-six, you are in my service."
+
+Mr Fogg stood up, put on his hat and left.
+
+Passepartout looked round the house. On the wall of his room there was a list. Eight o'clock: get up. Twenty-three minutes past eight: tea and toast. Everything was there, until midnight.
+
+"A man like a clock!" said Passepartout happily. "I shall never have to run again!"
+? Why did Mr Fogg send his old servant away? | The water was one degree too cold | The tea was four minutes late | The servant lost his silver watch
+> That evening Mr Fogg came home at ten minutes to eight. It was the wrong time. "We leave in ten minutes," he said. "We are going around the world."
+~ servant: слуга; shaving: бритьё; degrees, degree: градусов; untidy: растрёпанные; circus: цирк; fireman: пожарный; silver: серебряные; toast: тост; midnight: полночь; slow: отстают; hurried: торопился; in my service: у меня на службе; club: клуб; excuse: простите; impossible: невозможно; quietest: самый тихий
+
+# Twenty Thousand Pounds
+It began with a robbery.
+
+Three days before, a thief had walked out of the Bank of England with fifty-five thousand pounds. The bank described him as a gentleman with good manners. That evening at the club everybody was talking about it.
+
+"He'll get away," said one of the card players. "The world is big."
+
+"It was, once," said Phileas Fogg. He put down a card.
+
+"Once? Has the earth become smaller?"
+
+"It has. You can go round it now in eighty days. It is in the newspaper today."
+
+"Eighty days! Maybe on paper," said Mr Stuart. "But what about bad weather, and storms, and trains that are late?"
+
+"All included," said Mr Fogg, and he put down another card.
+
+"I'd like to see you do it!"
+
+"Would you? Then let us go together."
+
+"Me? No! But I'll give you four thousand pounds if you can."
+
+"I have twenty thousand pounds in the bank," said Mr Fogg. "I will risk all of it."
+
+"Twenty thousand!" cried the others. "You can lose it because of one late train!"
+
+"The unexpected does not exist," said Mr Fogg.
+
+They thought that he was joking.
+
+"An Englishman never jokes about a bet," he said. "The train leaves this evening at a quarter to nine. Today is Wednesday, the second of October. I shall be back in this room on Saturday, the twenty-first of December, at a quarter to nine in the evening. Gentlemen, it is your turn to play."
+
+At eight o'clock Passepartout was ready. He had one small bag in his hand. Mr Fogg put twenty thousand pounds in it.
+
+"Take good care of this," he said.
+
+Passepartout nearly dropped it.
+? What must Mr Fogg do to win? | Be back at the club in eighty days | Catch the thief from the bank | Lose no cards until December
+> The train was moving when Passepartout gave a terrible cry. "My room, sir! I forgot to turn off the gas lamp!" "Then it will burn for eighty days," said Mr Fogg, "and you will pay for it."
+~ robbery: ограбление; thief: вор; described: описал; manners: манеры; storms: бури; included: включено; risk: рискнуть; the unexpected: неожиданное; exist: существует; bet: пари; your turn: ваш ход; dropped: уронил; gas lamp: газовая лампа; burn: гореть; joking, jokes: шутит; pounds: фунтов; catch: поймать; gentleman: джентльмен
+
+# The Detective
+A week later, a small thin man was walking up and down by the sea in Suez, in Egypt. His name was Fix, and he was a detective.
+
+Detectives had gone to all the big ports of the world. Whoever caught the bank robber would get two thousand pounds. Fix looked at every traveller who came off every ship. He did not only look. He smelled them, as he liked to say.
+
+The *Mongolia* came in from Europe, and a young man with untidy hair walked up to him.
+
+"Excuse me, sir, where can I get a stamp in this passport?"
+
+Fix looked at the passport, and his hand began to shake. *A gentleman with good manners. Tall. Light hair. Calm.* It was all there.
+
+"Is this your passport?" he asked.
+
+"No, it's my master's. He stays on the ship. We're going around the world, you see. In eighty days! He says that it's a bet, but between you and me, I don't believe it. There's something else."
+
+"Is he rich?"
+
+"He must be. He's carrying a lot of money with him, all in new notes. And we left London so quickly! I had no time for anything. I didn't even buy socks."
+
+"When did you leave?" asked Fix.
+
+"On Wednesday evening. Three hours after dinner."
+
+*On the day when everybody read about the robbery*, thought Fix. He could not feel his feet.
+
+"Your watch is slow," he said, to say something. "It's two hours behind. You must change it in every country."
+
+"Change my watch!" cried Passepartout. "Never! It was my grandfather's. It's never five minutes wrong in a year."
+
+"But then it won't agree with the sun!"
+
+"So much the worse for the sun, sir," said Passepartout. "The sun will be wrong!"
+? Why does Fix think that Fogg is the thief? | He looks like the man from the bank | He did not want to show his passport | He bought a lot of new socks
+> An hour later a telegram went to London: *I have the robber. Phileas Fogg. Send papers to Bombay so that I can arrest him.* Then Fix bought a ticket for the *Mongolia*.
+~ detective, detectives: сыщик; ports: порты; robber: грабитель; robbery: ограбление; traveller: путешественник; stamp: штамп; passport: паспорт; shake: дрожать; manners: манеры; notes: банкноты; socks: носки; agree: совпадать; so much the worse for: тем хуже для; arrest: арестовать; telegram: телеграмма; master's: хозяина; calm: спокойный; bet: пари; thief: вор; excuse: простите; untidy: растрёпанные; grandfather's: дедушкины
+
+# The End of the Railway
+They arrived in Bombay two days early. Mr Fogg wrote it in his little book, in the column "Won". The papers from London were not there, and Fix could do nothing but follow.
+
+The train to Calcutta left at eight in the evening. For three days India ran past the windows: rivers, fields of coffee, white temples, and elephants under the trees. Passepartout could not believe that it was all real. Mr Fogg did not look out. He was playing cards with an English general, Sir Francis, whom he had met on the ship.
+
+Then the train stopped in the middle of a forest.
+
+"All passengers leave the train here!" shouted the guard.
+
+"Where are we?" asked Sir Francis.
+
+"At the end of the railway, sir. There are eighty kilometres more to build. It begins again at Allahabad."
+
+"But the newspapers said that it was finished!"
+
+"Newspapers say a lot of things, sir."
+
+Sir Francis was red with anger. Passepartout wanted to hit somebody. Mr Fogg closed his cards.
+
+"This was expected," he said.
+
+"You knew about it?"
+
+"No. But I knew that something would happen sooner or later. I have two days that I won. The ship leaves Calcutta on the twenty-fifth. Today is the twenty-second. We shall be there in time."
+
+"But how?"
+
+Passepartout came back from the village. He had a strange look on his face.
+
+"I think I've found something, sir," he said. "It has four legs."
+
+It was an elephant. His name was Kiouni, and his owner did not want to sell him. Mr Fogg offered a thousand pounds. No. Twelve hundred. No. Fifteen hundred. Passepartout had to sit down.
+
+"Two thousand," said Mr Fogg.
+? Why did they need an elephant? | The railway was not finished | The train was too slow for them | They lost their tickets
+> "Two thousand pounds!" cried Passepartout. "For meat on four legs!" An hour later he was sitting on it, and the forest closed behind them.
+~ railway: железная дорога; column: колонка; temples: храмы; elephants, elephant: слоны; general: генерал; guard: кондуктор; anger: гнев; expected: предвидено; sooner or later: рано или поздно; owner: хозяин; offered: предложил; pounds: фунтов; passengers: пассажиры; follow: следовать; real: настоящее; village: деревня; fields: поля; kilometres: километров
+
+# Time for a Good Heart
+A young guide sat on the elephant's neck. He knew every path in the forest. By the evening they had done half of the journey.
+
+Suddenly the elephant stopped. There was music between the trees, and it was not happy music.
+
+"Quiet," said the guide, and he led the elephant behind some bushes.
+
+A long line of people went past. There were drums, and men with swords. In the middle four men carried an old prince, dressed in gold. He was dead. Behind him came a young woman. She was very beautiful, and she could hardly walk.
+
+"Who is she?" asked Mr Fogg.
+
+"His wife," said the guide sadly. "Her name is Aouda. Her parents died, and they married her to this old man. Three months later he was dead too. Tomorrow morning his family will burn his body. And they will burn her with him."
+
+"Alive?" cried Passepartout.
+
+"It's against the law, sir, and good people hate it. But his brothers want her money. They've given her something, so that she can't fight. She ran away once. They brought her back."
+
+Nobody spoke. Mr Fogg looked at his watch.
+
+"I still have twelve hours," he said. "What if we save this woman?"
+
+Sir Francis looked at him in surprise. "Mr Fogg! You have a heart!"
+
+"Sometimes," said Phileas Fogg. "When I have the time."
+
+They waited until night. They went to the old temple on their hands and knees, but there were men with swords at every door. They tried to make a hole in the wall at the back, and then somebody shouted, and they had to run.
+
+"There's nothing that we can do," said Sir Francis.
+
+"Wait," said Mr Fogg. "I do not have to be in Allahabad before noon."
+
+Passepartout did not say anything. He was sitting in a tree and thinking. Then he was not in the tree any more.
+? Why did Mr Fogg decide to help the woman? | He still had some hours that he did not need | Sir Francis asked him to do it | The guide promised him money
+> The sun came up. They put the young woman next to the old man, and somebody brought fire. Mr Fogg took out his knife. And then the dead prince stood up.
+~ guide: проводник; path: тропа; bushes: кусты; drums: барабаны; swords: мечи; prince: принц; hardly: едва; alive: живой; law: закон; temple: храм; noon: полдень; burn: сжечь; elephant, elephant's: слон; knees: колени; hole: дыра; neck: шея; knife: нож; led: отвёл; hate: ненавидят; promised: обещал
+
+# The Prince in the Smoke
+The people screamed and fell to the ground with their faces down.
+
+Through the smoke they saw the old prince. He took his young wife in his arms and walked down from the fire like a ghost. He came straight to Mr Fogg.
+
+"Quick!" said the prince. "Let's go!"
+
+It was Passepartout! In the dark he had climbed up and put on the dead man's clothes. He had lain there all night next to him. "It was nothing, sir," he said later. "I've been a fireman. And it's funny to think that for a few minutes I was the husband of a beautiful lady, and an old Indian prince, and dead!"
+
+The elephant ran. Behind them there were shouts, and a bullet went through Mr Fogg's hat. He took it off, looked at the hole, and put it on again.
+
+In Allahabad he paid the guide.
+
+"That is for your work," he said. "But not for your good heart. Would you like this elephant?"
+
+The young man began to cry.
+
+In the train Aouda opened her eyes. When she understood everything, she thanked them with her tears more than with her words. She could not stay in India. They would find her.
+
+"I have a cousin in Hong Kong," she said.
+
+"We are going there," said Mr Fogg. "It is on our way."
+
+In Calcutta a policeman was waiting for them.
+
+"Mr Fogg? Please follow me. You and your servant."
+
+In the court an angry man put something on the table. It was a pair of shoes.
+
+"My shoes!" cried Passepartout.
+
+In Bombay he had gone into a beautiful temple, and he had not known that you must take your shoes off there. Three angry men had pulled them off for him. Somebody had paid those men to come all the way to Calcutta. That somebody was sitting at the back of the room, and his name was Fix.
+? Why did they have to go to the court? | Passepartout wore his shoes in a temple | Mr Fogg did not pay for the elephant | They took Aouda away from the fire
+> "Fifteen days in prison," said the judge. Fix smiled. The ship was leaving in an hour. "How much is it to go free?" asked Mr Fogg, and he opened the bag with the money.
+~ screamed: закричали; smoke: дым; ghost: привидение; lain: пролежал; bullet: пуля; tears: слёзы; cousin: двоюродный брат; policeman: полицейский; servant: слуга; court: суд; pair: пара; judge: судья; prison: тюрьма; temple: храм; climbed: забрался; fireman: пожарный; prince: принц; guide: проводник; follow: следуйте за; elephant: слон; hole: дырка; indian: индийский
+
+# A Quiet Drink in Hong Kong
+It was two thousand pounds. Mr Fogg put it on the table and walked out to his ship. Fix ran after them, and he was almost crying.
+
+"He throws money away like a prince!" he thought. "There'll be nothing left for me!"
+
+There was a storm on the way to Hong Kong, and they arrived a day late. Their next ship, the *Carnatic*, should have left without them. But the *Carnatic* was broken, and they were still mending it. It would leave only the next morning. The storm had taken a day away, and luck had given it back.
+
+Aouda's cousin was not there. He had moved to Holland two years before.
+
+"What shall I do, Mr Fogg?" she asked quietly.
+
+"It is very simple," he said. "Come to Europe."
+
+Passepartout went to buy three tickets. At the port he heard good news: the ship was ready, and it would leave that same evening. He had to tell his master at once!
+
+But there was his old friend Mr Fix.
+
+"Let's have a drink first," said Fix. His face was strange. In the bar he came very close.
+
+"Listen. I'm not a traveller. I'm a detective. Your master is a thief. He stole fifty-five thousand pounds from the Bank of England. Hong Kong is the last English port. I need one day, and my papers will be here. Help me keep him here, and you'll get five hundred pounds."
+
+"Never!" said Passepartout. He tried to stand up. "He's the best man in the world. I'd rather lose my head!"
+
+"So you say no?"
+
+"I say no."
+
+"Then let's forget it," said Fix in a friendly voice, "and drink."
+
+Passepartout drank. It had a strange taste. He put his head on the table for a second. Only for a second.
+? What did Passepartout not tell his master? | The ship was leaving that evening | The tickets were too expensive | Aouda's cousin was in Holland
+> In the morning Mr Fogg and Aouda came to the port with one small bag. There was no ship, and there was no Passepartout.
+~ storm: буря; mending: чинили; luck: удача; cousin: двоюродный брат; simple: просто; port: порт; master: хозяин; at once: сразу; traveller: путешественник; detective: сыщик; thief: вор; stole: украл; taste: вкус; throws: бросает; prince: принц; i'd rather: я скорее; pounds: фунтов; friendly: дружелюбным
+
+# The Smallest Boat
+Mr Fogg did not say anything about it. He only walked along the port, slowly, and looked at the boats. Fix was walking behind him, and he was happy.
+
+"Are you looking for a ship, sir?" asked a man with a red beard.
+
+"Have you got a fast one?"
+
+"The best. The *Tankadere*. Do you want to see the sea?"
+
+"I want to go to Japan."
+
+The man opened his mouth and forgot to close it.
+
+"Sir, she's only a small boat. It's two and a half thousand kilometres, and it's the time of storms!"
+
+"A hundred pounds a day," said Mr Fogg. "And two hundred more if we are in time."
+
+The man looked at the sea. He looked at the sky, and then he looked at his boat. He loved her very much.
+
+"Not Japan," he said at last. "But the American ship doesn't start there. It starts from Shanghai! And Shanghai is half as far."
+
+"When do we leave?"
+
+"In an hour."
+
+Mr Fogg turned to Fix. "You are looking for a ship too, I think. Come with us."
+
+So the detective travelled in the robber's boat and ate the robber's bread. It did not taste good.
+
+On the third day the storm came. The wind was like a wall. The waves were higher than houses, and the little boat ran between them like a mouse. All night Aouda sat next to Mr Fogg and looked at him. He was as calm as at his club. It was as if the storm was in his plan too.
+
+In the morning they were still alive, but they were late. At seven in the evening Shanghai was five kilometres away. And there, in front of them, was a long line of black smoke. The American ship was leaving.
+
+"Shoot!" said Mr Fogg.
+? Where were they going in the little boat? | To Shanghai, for the American ship | To Japan, for Passepartout | Back to India, for the papers
+> There was one old gun on the boat. *Boom!* All of them looked at the big ship. For a minute nothing happened. Then it began to turn.
+~ beard: борода; waves: волны; alive: живы; smoke: дым; shoot: стреляйте; gun: пушка; robber's: грабителя; storm, storms: буря, бури; port: порт; detective: сыщик; taste: быть на вкус; calm: спокоен; kilometres: километров; mouse: мышь; boom: бум; at last: наконец; pounds: фунтов
+
+# The Long Noses
+Three days earlier, a young man with very untidy hair had walked down the streets of Yokohama. He had no money, no hat and no friends, and he did not speak a word of Japanese.
+
+Passepartout had woken up in the bar with a terrible head, and one thought in it: *the Carnatic!* He had run and fallen and run again. He had jumped on the ship at the last second. Then he looked for his master in every cabin. And then he remembered everything.
+
+"It's my fault!" he cried. "I've lost him! He'll lose his bet!"
+
+On the ship he ate for three people, because he did not know when he would eat again. In Yokohama he sold his coat and got an old Japanese one and a few coins. He had some chicken for breakfast. And what about lunch?
+
+Then he saw a sign.
+
+*THE LONG NOSES! LAST SHOW BEFORE AMERICA!*
+
+"America!" said Passepartout. "That's just where I want to go."
+
+"Are you strong?" asked the owner of the circus.
+
+"After lunch, very."
+
+"Can you sing when you're standing on your head, with a toy on your left foot and a sword on your right?"
+
+"I was born like that," said Passepartout.
+
+In the evening the circus was full. Fifty men with wings on their backs and noses two metres long came out. Some of them lay down on their backs. Others stood on their noses, and others stood on the noses of those. It went up and up, like a castle made of people. Passepartout was at the bottom. He was one of the noses that held everything up.
+
+The music played. People clapped. The castle was as high as the roof.
+
+Suddenly it began to shake. One nose was gone from the bottom. All fifty men came down like cards.
+
+"Master! My master!" shouted a voice in the crowd.
+? Why did the castle of people fall down? | Passepartout saw his master and ran to him | The toy fell from his left foot | The music stopped too early
+> "Is it you?" asked Mr Fogg. "It's me!" "Then let us go to the ship," said Mr Fogg. And he looked at the wings on his servant's back, and did not ask.
+~ cabin: каюта; fault: вина; bet: пари; coins: монеты; sign: вывеска; circus: цирк; sword: меч; wings: крылья; castle: замок; bottom: низ; clapped: хлопали; crowd: толпа; master: хозяин; untidy: растрёпанные; held: держали; roof: крыша; shake: дрожать; servant's: слуги; owner: хозяин; lay down: легли; fallen: падал; japanese: японский; metres: метра; noses: носы
+
+# The Bridge
+They crossed the biggest ocean in the world in twenty-two days, and nothing happened. Passepartout told his master about the bar, but he did not tell him who Fix was. And when he met Fix on the ship, he did not say a word. He just hit him, for a long time, and very well.
+
+"Have you finished?" asked Fix.
+
+"For now."
+
+"Then listen. In Asia I wanted him to go slowly. Now I want him to go fast. I can only arrest him in England. So from today I'm your friend."
+
+"You're not my friend," said Passepartout. "But if you play a trick on us, I'll break your neck."
+
+On the third of December they were in San Francisco, and in the evening they were in the train to New York. It was seven days across America. They saw mountains and deserts. Once the train stopped for three hours, because ten thousand buffaloes were crossing the line. Nobody can hurry ten thousand buffaloes.
+
+Then it stopped again.
+
+"What's the matter?" asked Passepartout.
+
+"The bridge at Medicine Bow is weak," said the guard. "It won't hold the train. We'll have to walk to the next station. It's twenty-five kilometres, in the snow."
+
+"Maybe there's another way," said the driver of the train. He was a real American. "If we go at full speed, we have a chance."
+
+"What chance?" asked Passepartout.
+
+"Eighty out of a hundred."
+
+Everybody liked the idea. Passepartout thought about it.
+
+"But there's something simpler," he said. "The passengers could walk over the bridge first, and then..."
+
+"Are you afraid?" they asked him.
+
+"Me? I'll show you who's afraid!" said Passepartout, and he went back to his seat. "All the same," he said quietly, "it would be better if the train came after us."
+? What was Passepartout's idea? | To walk over the bridge before the train | To wait for the buffaloes to go away | To mend the bridge with wood
+> The train went back a kilometre. Then it began to run. It went so fast that it did not touch the ground. They did not see the bridge at all. They only heard it fall into the river behind them.
+~ ocean: океан; arrest: арестовать; trick: злая шутка; deserts: пустыни; buffaloes: бизоны; what's the matter: в чём дело; weak: слабый; guard: кондуктор; driver: машинист; at full speed: на полной скорости; simpler: проще; passengers: пассажиры; all the same: всё-таки; mend: починить; neck: шея; master: хозяин; seat: место; kilometre, kilometres: километр; bridge: мост; touch: касался
+
+# Robbers
+"A hundred robbers! They're on the roof!"
+
+They had jumped from their horses onto the train. There were shots at the windows, and people lay on the floor between the seats. The robbers hit the driver, and he fell. Now nobody was driving the train, and it was going faster and faster.
+
+"We must stop it at Fort Kearney!" shouted the guard. "There are soldiers there. If we don't stop, we're all dead!"
+
+"It will stop," said Mr Fogg, and he stood up.
+
+"Stay here, sir," said Passepartout. "This is my work."
+
+He opened the door and went down under the train. He had worked in a circus, and now it helped him. He moved from one carriage to the next, over the wheels, with his hands on cold iron. Nobody saw him. At last he was behind the engine. There was an iron bar that held it to the carriages. He could not pull it out. Then the train jumped, and the bar jumped out by itself.
+
+The engine ran away alone. The train went more and more slowly, and it stopped a hundred steps from the fort. The soldiers came out, and the robbers ran away.
+
+The passengers counted each other. Three were missing. One of them was Passepartout.
+
+"Is he dead?" asked Aouda. There were tears in her eyes.
+
+"Dead or alive, I will find him," said Mr Fogg.
+
+He knew what it meant. If he lost one day, he would miss the ship in New York. He would lose everything. He did not think for even a minute.
+
+"I can't leave the fort, sir," said the captain of the soldiers.
+
+"Three people are in danger."
+
+"And can I risk fifty for three?"
+
+"I do not know if you can, sir," said Mr Fogg. "But you must."
+
+The captain looked at him. "You've got a good heart," he said. "Thirty men! Who wants to go?"
+
+All of them wanted to go.
+? How did Passepartout stop the train? | He let the engine go without the carriages | He climbed up and hit the driver | He called the soldiers from the fort
+> Then the engine came back. "All aboard!" shouted the guard. "We can't wait!" Aouda watched the train leave. It was dark, and it was snowing. Nobody had come back.
+~ robbers: грабители; shots: выстрелы; soldiers: солдаты; carriage, carriages: вагон; wheels: колёса; iron: железо; engine: паровоз; bar: стержень; missing: не хватало; tears: слёзы; captain: капитан; danger: опасность; risk: рисковать; all aboard: по вагонам; guard: кондуктор; roof: крыша; passengers: пассажиры; alive: живой; driver: машинист; lay: лежали; circus: цирк; fort: форт; climbed: залез
+
+# A Boat on the Snow
+Fix sat in the station all night. He could have gone with the train. He did not know why he had not. "I'm a fool," he said to himself. "He's gone, and he'll never come back."
+
+At seven in the morning there were shots in the distance. Then they saw them: soldiers in the snow, and in front of them Mr Fogg, and next to him Passepartout and the two other men. Passepartout had been fighting the robbers with his hands when help came.
+
+"Where's the train?" cried Passepartout.
+
+"Gone," said Fix.
+
+"And the next one?" asked Mr Fogg.
+
+"This evening."
+
+Phileas Fogg was twenty hours behind his plan. Passepartout wanted to hit himself. It was all because of him!
+
+Then Fix did a strange thing. "Do you really have to be in New York on the eleventh?" he asked.
+
+"I do."
+
+"Last night a man spoke to me. He has a sledge. With sails."
+
+It looked like a boat, but it stood on two long pieces of wood. In winter, when the trains stopped in the snow, people flew over the white fields in it from one station to the next.
+
+"The wind is good," said its owner. "If nothing breaks, we'll be in Omaha in five hours."
+
+Nothing broke. It was so cold that nobody could speak. The sledge flew over the snow at sixty kilometres an hour, and the ropes sang like a violin. Once a group of hungry wolves ran after them. Passepartout had his gun ready. But the sledge was faster.
+
+At one o'clock they saw white roofs. "We're there," said the man.
+
+There was a train. And then another one. Mr Fogg did not wait for a second anywhere. Chicago, Pittsburgh, Philadelphia. On the eleventh of December, at a quarter past eleven in the evening, they ran out of the station in New York, and there was the river, and there was the port.
+
+The ship to England had left forty-five minutes before.
+? Who helped Mr Fogg after the night at the fort? | The detective who wanted to arrest him | The driver of the lost train | The captain with thirty soldiers
+> Passepartout sat down on the ground. Forty-five minutes! They had lost them because of him. "We will see about it tomorrow," said Mr Fogg. "Come."
+~ fool: дурак; in the distance: вдалеке; sledge: сани; sails: паруса; flew: летели; ropes: верёвки; violin: скрипка; wolves: волки; roofs: крыши; port: порт; gun: ружьё; shots: выстрелы; robbers: грабители; soldiers: солдаты; owner: хозяин; kilometres: километров; fields: поля; detective: сыщик; arrest: арестовать; captain: капитан; fort: форт; driver: машинист; eleventh: одиннадцатое
+
+# Captain Fogg
+In the morning Mr Fogg walked along the river. There were a lot of ships, but most of them had only sails. Then he saw the *Henrietta*. Black smoke was coming out of her. She was ready to leave.
+
+Her captain was a big man of fifty with red hair. He did not look friendly.
+
+"Where are you going?" asked Mr Fogg.
+
+"To Bordeaux, in France."
+
+"Will you take four passengers to Liverpool?"
+
+"Liverpool? Why not China? I said Bordeaux."
+
+"The price does not matter."
+
+"There's no price. I don't take passengers."
+
+"Two thousand dollars," said Mr Fogg. "For each."
+
+The captain scratched his head. Eight thousand dollars! For that kind of money a passenger is not a passenger any more. He is a box of gold.
+
+"I leave at nine," he said. "If you're there, you're there."
+
+Mr Fogg agreed to go to Bordeaux. But the next day it was not the captain who gave orders on the *Henrietta*. It was Phileas Fogg. He had talked to the sailors, and he talked best with money. The captain was locked in his cabin, and he shouted so loudly that they could hear him in the engine room.
+
+They were going to Liverpool, and they were going fast.
+
+On the sixteenth of December the engineer came up. "Sir, we've burned too much coal," he said. "We've got enough to go slowly to Bordeaux. We haven't got enough to go fast to Liverpool."
+
+"Keep the fires up until the coal is finished," said Mr Fogg.
+
+Two days later it was finished. "Bring the captain here," he said.
+
+The captain came out like a bomb.
+
+"Where are we?" he shouted. "Pirate!"
+
+"Twelve hundred kilometres from Liverpool," said Mr Fogg. "Sir, I want to buy your ship."
+
+"No! Never!"
+
+"I shall have to burn her, you see."
+? Why did Mr Fogg want to buy the ship? | He needed its wood for the fires | He liked to be a captain | The ship was old and cheap
+> "Burn my ship!" cried the captain. "She cost fifty thousand dollars!" "Here are sixty," said Mr Fogg. The captain forgot his anger, his cabin, and all the bad words that he knew.
+~ sails: паруса; smoke: дым; passengers, passenger: пассажиры; scratched: почесал; orders: приказы; sailors: моряки; locked: заперт; cabin: каюта; engine room: машинное отделение; engineer: механик; burned, burn: сожгли, сжечь; coal: уголь; bomb: бомба; pirate: пират; anger: гнев; captain: капитан; matter: иметь значение; loudly: громко; kilometres: километров; sixteenth: шестнадцатое; friendly: дружелюбным; cheap: дешёвый
+
+# The Name of the Law
+First they burned the doors and the beds. Then they burned the cabins, the tables and the stairs. Passepartout cut and carried wood for ten people. On the twentieth they burned the masts and the boats. The *Henrietta* was as flat as a table now.
+
+"You know," said the captain to Mr Fogg, "you're almost an American."
+
+On the twenty-first of December, at twenty minutes to twelve, Phileas Fogg stood on the ground in Liverpool. London was six hours away. He had nine hours.
+
+Then a hand fell on his arm.
+
+"You are Phileas Fogg?" said Fix. He had a paper in his hand, and his voice was not very strong.
+
+"Yes, sir."
+
+"Then, in the name of the law, I arrest you."
+
+They locked him up in a room in the port. Aouda did not understand anything. She cried, and she said that this man was good and honest, and that he had saved her. Passepartout could not look at her. He had known who Fix was, and he had not told his master! It was all his fault.
+
+Mr Fogg sat on a wooden chair and looked at his watch on the table in front of him. He did not say a word. Was he angry? Did he still hope? Nobody knows. He took out his little book and read: *21st December, Saturday, Liverpool.* He added: *80th day, 11.40 in the morning.* And he waited.
+
+One o'clock. Two o'clock. If he could leave now, he could still be at the club in time.
+
+At thirty-three minutes past two there was noise outside. The door flew open. There was Fix. He could not breathe, and his hair was standing up.
+
+"Sir... sir... forgive me! He looked so much like you... They caught the thief three days ago. You are free!"
+? Why did Fix let Mr Fogg go? | The real thief was already in prison | Aouda gave him a lot of money | He was sorry for Passepartout
+> Mr Fogg walked up to him. He looked him in the face. Then he did the first and the last quick thing in his life. He hit him. "Well done!" said Passepartout.
+~ cabins: каюты; masts: мачты; flat: плоская; arrest: арестовываю; law: закон; locked him up: заперли; honest: честный; fault: вина; wooden: деревянный; hope: надеялся; added: добавил; forgive: простите; prison: тюрьма; thief: вор; burned: сожгли; stairs: лестницы; master: хозяин; port: порт; saved: спас; breathe: дышать; flew open: распахнулась; captain: капитан; twentieth: двадцатого; outside: снаружи; sorry: жаль
+
+# Ten Minutes to Nine
+There was no train in the station, so Mr Fogg paid for one. It flew across England. But twice it had to wait for other trains, and there was nothing that money could do about it.
+
+When it stopped in London, all the clocks said ten minutes to nine.
+
+He had gone around the world, and he was five minutes late.
+
+He had lost.
+
+The next day the house was so quiet that you would have thought nobody was at home. In Passepartout's room the gas lamp was still burning. He turned it off. Nobody had called him. Nobody had asked for tea at eight twenty-three.
+
+Mr Fogg had given his word, and now his twenty thousand pounds belonged to the men from the club. The rest he had spent on the way. He had nothing. He sat in his room all day and worked at his papers, as if it was a normal day. Passepartout listened at the door. He was afraid that his master would do something terrible.
+
+At half past seven in the evening Mr Fogg came to Aouda's room and sat down by the fire.
+
+"Will you forgive me?" he said. "When I brought you here, I was rich. I wanted to give you a part of my money, so that you could be free. Now I have nothing."
+
+"I know," said Aouda. "And what will you do?"
+
+"I? I do not need anything."
+
+"But your friends..."
+
+"I have no friends."
+
+"Your family..."
+
+"I have no family."
+
+"Then I'm sorry for you, Mr Fogg," said the young woman, "because it's sad to be alone. People say that even bad luck is easy when there are two of you." She stood up and gave him her hand. "Do you want a friend and a family at the same time? Will you take me as your wife?"
+
+Mr Fogg stood up too. For the first time there was light in his eyes. He closed them for a second.
+
+"I love you," he said simply.
+? Why did Mr Fogg have nothing? | He lost the bet and spent the rest on the way | The detective took all his money | He paid for Passepartout's lamp
+> It was five past eight. Passepartout ran to ask the minister to marry them the next day, on Monday. At twenty-five to nine he ran back. He had no hat. "Impossible!" he cried. "Tomorrow... impossible!"
+~ belonged: принадлежали; the rest: остальное; spent: потратил; as if: как будто; normal: обычный; forgive: простите; bad luck: невезение; simply: просто; minister: священник; gas lamp: газовая лампа; burning: горела; bet: пари; master: хозяин; flew: летел; detective: сыщик; impossible: невозможно; marry: поженить; sorry: жаль; pounds: фунтов
+
+# The Day Nobody Counted
+"Why is it impossible?" asked Mr Fogg.
+
+"Because tomorrow is Sunday!"
+
+"Monday," said Mr Fogg.
+
+"No! Today is Saturday! You've made a mistake of one day, sir! We came twenty-four hours early! And now there are only ten minutes left!"
+
+Passepartout took his master by the coat and pulled him out of the house. Mr Fogg jumped into a cab. They drove over two dogs and hit five other cabs.
+
+At the club five gentlemen were sitting at the card table and looking at the clock.
+
+"Eight forty-two," said Mr Stuart. "The last train from Liverpool was at seven twenty-three. He isn't here. We've won."
+
+"Let's not hurry," said another. "You know how exact he is."
+
+Eight forty-three. They wanted to play, but nobody could look at the cards. Eight forty-four. There was a noise in the street. People were shouting. The hand of the clock moved. One more second...
+
+The door opened.
+
+"Here I am, gentlemen," said Phileas Fogg in his calm voice.
+
+How could such an exact man make such a mistake? It is very simple. He had travelled to the east, towards the sun, and every day was a few minutes shorter for him. He saw the sun come up eighty times, but his friends in London saw it only seventy-nine times. If Passepartout's watch, which was never wrong, had shown the days too, they would have known.
+
+So he won twenty thousand pounds. But he had spent about nineteen thousand on the way. What was left he gave to his honest Passepartout, and to poor Fix. From Passepartout's half he took the price of the gas for eighty days. Order is order.
+
+And what did he bring home from this journey? Nothing, you will say?
+
+Nothing but a charming wife, who made him the happiest of men. And really, wouldn't you go around the world for less than that?
+? Where did the extra day come from? | They travelled to the east, towards the sun | Passepartout stopped his silver watch | The clock at the club was slow
+> On Monday morning Passepartout hit the door of his master's room. "Sir! We could have done it in seventy-eight days!" "Without doubt," said Mr Fogg, "if we hadn't crossed India. But then I wouldn't have a wife."
+~ mistake: ошибка; cab, cabs: извозчик; gentlemen: джентльмены; exact: точный; towards: навстречу; shorter: короче; honest: честный; order: порядок; journey: путешествие; charming: прелестная; extra: лишний; without doubt: без сомнения; master, master's: хозяин; spent: потратил; impossible: невозможно; hurry: торопиться; calm: спокойным; pounds: фунтов; drove over: переехали; simple: просто; silver: серебряные; gas: газ

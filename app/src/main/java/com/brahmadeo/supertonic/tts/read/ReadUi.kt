@@ -135,7 +135,7 @@ internal fun Heading(text: String, modifier: Modifier = Modifier) = Text(text, s
 @Composable
 internal fun fitColor(f: Fit): Color { val cs = MaterialTheme.colorScheme; val dark = cs.surface.luminance() < 0.5f; return when (f) { Fit.EASY, Fit.RIGHT -> if (dark) cs.tertiary else cs.primary; Fit.HARD -> if (dark) cs.primary else cs.tertiary; Fit.EARLY -> cs.onSurfaceVariant } }
 /** An adapted story explains its hard words itself, so it is never «too early»: only slower. */
-internal fun fitWord(s: Story?, share: Float) = if (s != null && !s.whole && Fit.of(share) >= Fit.HARD) "с подсказками" else Fit.of(share).label
+internal fun fitWord(s: Story?, share: Float) = if (s != null && !s.whole && Fit.of(share) >= Fit.HARD) "с\u00A0подсказками" else Fit.of(share).label
 internal fun fitLine(share: Float, s: Story? = null) = "${fitWord(s, share)}, знакомо ${Math.round(share * 100)} %"
 
 internal fun form(n: Int, one: String, few: String, many: String): String { val a = n % 10; val b = n % 100; return "$n " + if (a == 1 && b != 11) one else if (a in 2..4 && b !in 12..14) few else many }

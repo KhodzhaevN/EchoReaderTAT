@@ -123,9 +123,9 @@ internal fun HallScreen(nav: Nav, tick: Int, home: Boolean = false, bottom: andr
                 if (x.tested) TextButton({ nav.go("test") }) { Text("Проверить") } else FilledTonalButton({ nav.go("test") }) { Text("Проверить") }
             } }
             item { Heading("Двери зала") }
-            val (whole, short) = x.all.partition { it.whole }; val read = short.count { it.id in x.q.relics }
+            val (whole, short) = x.all.partition { it.whole }; val read = short.count { it.id in x.q.relics }; val fresh = short.count { it.fresh && ReadStore.read(c, it.id) == 0 }
             item { Doors(listOfNotNull(
-                Way("bookshelf", "Истории по уровням", form(short.size, "история", "истории", "историй") + " от A1 до B2" + if (read > 0) ", прочитано $read" else "") { nav.go("shelf") },
+                Way("bookshelf", "Истории по уровням", form(short.size, "история", "истории", "историй") + " от A1 до B2" + (if (fresh > 0) ", новых $fresh" else "") + if (read > 0) ", прочитано $read" else "") { nav.go("shelf") },
                 if (whole.isEmpty()) null else Way("spell-book", "Книги целиком", "Оз, Холмс, Призрак Оперы и ещё ${whole.size - 3}") { nav.go("whole") },
                 Way("quill-ink", "История под вас", "ИИ сочинит рассказ с вашими словами") { nav.go("tale") },
                 Way("open-book", "Мои книги сериями", if (x.own == 0) "Ваша книга частями по три минуты" else form(x.own, "книга", "книги", "книг") + ", частями по три минуты") { nav.go("own") },

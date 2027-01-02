@@ -1,0 +1,457 @@
+title: The Wind in the Willows
+ru: Ветер в ивах
+level: A2
+since: 5.1
+kind: Сказка
+by: По повести Кеннета Грэма
+icon: frog-prince
+color: 4F7F4A
+about: Крот бросил уборку и пошёл гулять. Так у него появились река, лучший друг и мистер Тоуд, которого нельзя пускать за руль.
+relic: wooden-chair | Toad's Last Song | Последняя песня Тоуда | Исполнена один раз, в пустой комнате, для двенадцати стульев. Стулья хлопали.
+episodes: 13
+words: 4812
+count: 4593;2816,435,215,127,124,67,69,192,159,36,37,11,15,12,10,26,59,25,10,7,2,14,3,4,4,3,2,0,3,6,2,3,2,3,4,4,2,6,1,2,0,2,0,1,3,1,1,1,0,1,0,0,2,1,0,1,2,3,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,2,0,10,0,0,0,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,27
+
+# The River
+Mole had been cleaning his little house all morning. He had dust in his eyes, and white paint on his black fur, and his back hurt. It was spring. He could feel it through the ceiling.
+
+"Oh, bother!" he said suddenly, and threw his brush on the floor. "I hate cleaning!"
+
+And he ran out of the house without his coat. He dug and pushed and dug, up and up, and then *pop!* His nose was in the sun, and he was rolling in the warm grass of a big field.
+
+"This is better than cleaning!" said Mole.
+
+He walked and walked, and then he came to a river. He had never seen one before. It ran and laughed and played, and it shone in the sun. Mole sat down and could not stop looking at it.
+
+On the other side there was a dark hole, and in the hole there was something bright, like a star. Then the star closed one eye at him. It was a small brown face with small round ears.
+
+"Hello, Mole!" said the Water Rat.
+
+"Hello, Rat!" said Mole.
+
+"Would you like to come over?"
+
+"It's easy for you to say that," said Mole.
+
+Rat pulled on a rope, and there was a little blue boat. Mole had never been in a boat in all his life, and he told Rat that.
+
+"Never?" cried Rat. "You've never... Well, what have you been doing, then? Believe me, my young friend, there is *nothing* so nice as doing nothing in a boat."
+
+There was a basket in it, and it was very heavy.
+
+"What's inside?" asked Mole.
+
+"Cold chicken," said Rat. "And cold meat and cold ham and salad and bread and eggs and cheese and fruit cake and lemonade and..."
+
+"Oh, stop!" cried Mole. "It's too much!"
+
+"Do you really think so?" asked Rat seriously. "The others always say that I don't bring enough."
+? Why did Mole run out of his house? | He was tired of cleaning on a spring day | He had no more food in the kitchen | He wanted to find his friend Rat
+> On the way home Mole jumped up. "Let me do it!" he said, and took the oars from Rat. Mole did not know how to use oars. A second later there was no Mole in the boat. There was no boat, either.
+~ mole: крот; dust: пыль; paint: краска; fur: шерсть; ceiling: потолок; bother: а, ну его; threw: бросил; brush: щётка; dug: копал; rolling: катался; shone: сверкала; rat: крыс, водяная крыса; rope: верёвка; basket: корзина; ham: ветчина; seriously: серьёзно; oars: вёсла; lemonade: лимонад; fruit: фрукты; salad: салат; grass: трава; hole: нора; star: звезда; bright: яркое; field: поле; ears: уши; easy: легко; enough: достаточно; pop: хлоп; tired: устал
+
+# Poop-Poop!
+Rat pulled him out, and dried him, and was so kind about it that Mole cried a little. And then Rat said, "Stay with me for a while. I'll teach you to row and to swim." So Mole never went home that summer.
+
+One morning he said, "Ratty, take me to Mr Toad. I've heard so much about him."
+
+"It's never the wrong time to visit Toad," said Rat. "He's always in a good mood, he's always happy to see you, and he's always sorry when you go. He isn't very clever. And he does talk about himself a lot. But he has a good heart."
+
+Mr Toad lived in Toad Hall, the finest house on the river. He was short and fat, and he ran to meet them with his arms open.
+
+"I'm so glad you've come! I've found it! The only real thing in life!"
+
+"Is it boats again?" asked Rat.
+
+"Boats! That's for children. Come and see!"
+
+Behind the house stood a yellow and green caravan with red wheels. There were little beds in it, and a little kitchen, and books, and a bird in a cage.
+
+"Here today, and in another place tomorrow!" cried Toad. "The open road! The whole world in front of you! We leave this afternoon."
+
+"*We?*" said Rat.
+
+But Mole's eyes were shining, and Rat could never say no to a friend.
+
+The first day was lovely. On the second day they were walking along a big road, next to the horse, and talking quietly. Then, far behind them, they heard a sound. It was like an animal in pain. *Poop-poop!*
+
+A cloud of dust came at them with something dark in the middle of it. There was wind and noise, and they jumped. The great motor-car, all glass and gold, flew past and became a small point in the distance.
+
+The caravan lay on its side. The wheels were broken, and the bird was calling for its mother. Rat danced with anger. "You criminals!" he shouted. "You... you road pigs!"
+
+Toad was sitting in the middle of the road with his legs out in front of him. He was looking at the place where the car had been. There was a quiet, happy smile on his face.
+
+"Poop-poop," he said softly.
+? What happened to Toad on the road? | He fell in love with motor-cars | He broke his leg under the caravan | He was afraid to travel any more
+> "Oh, what a beautiful thing!" said Toad. "And I never knew! All those years!" "What shall we do with him?" asked Mole. "Nothing," said Rat. "I know him. He's got a new one. He'll be like this for days."
+~ dried: высушил; row: грести; mood: настроение; toad: жаба; hall: усадьба; glad: рад; caravan: кибитка, фургон; wheels: колёса; cage: клетка; whole: целый; pain: боль; cloud: облако; dust: пыль; motor-car, motor-cars: автомобиль; in the distance: вдалеке; lay: лежал; criminals: преступники; softly: тихо; lovely: чудесный; anger: гнев; point: точка; finest: лучший; for a while: на время; clever: умный; shining: сияли; sorry: жалеет; flew: пролетел; so kind: так добр
+
+# The Wild Wood
+Summer went, and winter came. Rat slept a lot and wrote poems by the fire. Mole wanted to meet one more person, and his name was Mr Badger.
+
+"You can't just go and see him," said Rat. "He hates guests. He'll come, one day or another. And he lives right in the middle of the Wild Wood."
+
+So one cold afternoon, when Rat was asleep in his chair, Mole put on his coat and went to the Wild Wood alone.
+
+At first it was only trees. They had no leaves, and he could see far between them, and he liked that. Then it began to get dark.
+
+Then he saw the first face.
+
+It was a small, sharp face, and it looked at him from a hole. When he turned his head, it was gone. He walked faster. There was another one, and another, and then every hole had a face with cold, hard eyes.
+
+Then he heard the whistle. It was very thin, and far behind him. Then it was in front of him.
+
+Then he heard feet. *Pat-pat-pat-pat.* They were little feet, and there were a lot of them. They came nearer, on all sides. The whole wood was running now, and something was running after somebody.
+
+Mole ran too. He ran against things and fell over things, and he did not know where he was going. At last he found a deep hole under an old tree, and there he lay, covered with dry leaves, and shook.
+
+"Moly! Moly! It's me! It's old Rat!"
+
+Rat had woken up, and had seen the empty hook for Mole's coat. He had looked at the ground outside, and had taken two guns and a big stick.
+
+"You really shouldn't do this, Mole," he said when they had rested. "We river animals never come here alone. Now, let's go home."
+
+They put out their heads. Everything was white. It was snowing, and there was no road any more.
+
+They walked for two hours and fell into holes. They could not go on. And then Mole shouted and held his leg.
+
+"I've cut it! On something sharp, under the snow."
+
+Rat looked at the leg. Then he looked at the snow, and he began to dig like mad.
+? Why did Rat begin to dig in the snow? | He guessed that there was a door near them | He wanted to make a warm bed for Mole | He had lost one of his guns
+> "A door-scraper!" cried Rat. "For cleaning your boots! Don't you see what it means?" "It means that somebody is very careless," said Mole. Five minutes later there was a green door in front of them. There was a name on it: *MR BADGER*.
+~ wood: лес; wild: дикий; poems: стихи; badger: барсук; hates: ненавидит; asleep: спал; sharp: острое; whistle: свист; thin: тонкий; against: о; lay: лежал; shook: дрожал; hook: крючок; rested: отдохнули; dig: копать; mad: сумасшедший; guessed: догадался; door-scraper: скребок для обуви у двери; careless: неаккуратный; boots: сапоги; leaves: листья; hole, holes: дыра; deep: глубокая; dry: сухие; guns: пистолеты; stick: палка; empty: пустой; outside: снаружи; guests: гости; whole: весь; alone: один
+
+# Mr Badger at Home
+There was the noise of old slippers, slow and heavy. The door opened a little, and they saw a long nose and two sleepy eyes.
+
+"If this happens *again*," said a deep, angry voice, "I shall be *extremely* angry. Who is it this time?"
+
+"Oh, Badger, let us in, please! It's Rat, and my friend Mole. We're lost in the snow!"
+
+"What, Ratty, my dear little man!" said the voice, and it was quite different now. "Come in, both of you! Why, you must be frozen!"
+
+He took them to the kitchen. There was a great fire there, and a long wooden table, and from the ceiling hung hams and dried herbs and onions. It was the kind of kitchen where two friends can sit for a hundred years and be happy. Badger gave them warm coats, and washed Mole's leg himself. And then he gave them supper, and for a long time nobody could talk.
+
+He did not mind when they put their elbows on the table. He did not mind when they all spoke at the same time. He did not say "I told you so", or "You should have done this", and Mole began to love him very much.
+
+"Now," said Badger, when they were sitting by the fire, "what's the news from your part of the world? How's old Toad?"
+
+"Oh, from bad to worse," said Rat sadly. "Another crash last week. He thinks that he's a wonderful driver, and he's a terrible one."
+
+"How many has he had?"
+
+"Crashes, or cars? It's the same thing, with Toad. This is the seventh. He's been in hospital three times."
+
+Badger thought about it for a long time. His eyes were almost closed.
+
+"You know that I can't do anything *now*," he said at last.
+
+They understood. No animal does anything big in the middle of winter. All of them are sleepy, and some of them are really asleep.
+
+"But when the year has turned, and the nights are shorter," said Badger, "we'll take Toad in hand. We'll be his true friends. We'll make him *sensible*, if he likes it or not."
+? What did Badger promise to do in the spring? | To stop Toad from driving cars | To visit Rat's house by the river | To buy a new car for Toad
+> Mole slept in a big bed under the ground, where nobody could hurt him, and nothing could fall on him, and it was quiet. He was an underground animal too, you see. And that night he remembered something for the first time. He had a home of his own.
+~ slippers: тапочки; extremely: чрезвычайно; frozen: замёрзли; hung: свисали; hams: окорока; dried: сушёные; herbs: травы; onions: лук; supper: ужин; mind: возражал; elbows: локти; from bad to worse: всё хуже и хуже; crash, crashes: авария; sensible: разумным; underground: подземный; badger: барсук; ceiling: потолок; wooden: деревянный; sleepy: сонные; asleep: спят; deep: низкий; shorter: короче; promise: пообещал; toad: Тоуд; hurt: обидеть; driver: водитель; mole: крот; extremely angry: чрезвычайно сердит
+
+# Home
+It was the week before Christmas, and it was getting dark. Rat and Mole were walking home across the fields, and they were thinking about supper.
+
+Suddenly Mole stopped.
+
+It was a smell. People have forgotten what a smell can be. This one was like a voice, and it was calling him, very softly, in the dark. *Come back! It's me! Where have you been?*
+
+It was his home, the little old house that he had left on that spring morning. He had not thought about it once. He had been too happy. And now it was somewhere near, and it missed him. It was not angry. It only wanted him to know that it was there.
+
+"Ratty!" he called. "Please, stop! Come back!"
+
+But Rat was far in front, and the wind was strong. "We can't stop now!" he shouted. "It's going to snow! Come on, Mole!"
+
+Poor Mole stood alone in the road, and something in him was breaking. But he could not leave his friend. He turned his back on the smell and ran after Rat. He did not say anything.
+
+They went on for a while. Then there was a strange sound, and Rat looked round. Mole was sitting on a stone and crying as if he would never stop.
+
+"I know it's a poor, dirty little place," he cried. "It isn't like your nice house, or Toad's beautiful Hall, or Badger's big one. But it was my *own* little home! And I smelled it, and I called you, and you didn't come! We could have gone to it, just for one look... It was so near..."
+
+Rat looked in front of him and did not speak for a minute.
+
+"I see it all now," he said quietly. "What a *pig* I've been! Just a pig!" Then he stood up. "Well, come on, old man."
+
+"Where are we going?" asked Mole, and he dried his eyes.
+
+"We're going to find that home of yours," said Rat. "And it'll take some finding, so you had better blow your nose. We'll need it."
+? Why was Mole crying? | They had walked past his old home | Rat had laughed at his little house | He was hungry and very tired
+> It was a small dark house, and everything in it was covered with dust. "There's nothing to eat," said Mole, "and it's so poor and cold!" "What a wonderful place!" said Rat. He was already lighting the fire. And then there were little voices outside the door.
+~ christmas: Рождество; fields: поля; supper: ужин; softly: тихо; missed: скучал; somewhere: где-то; for a while: какое-то время; stone: камень; smelled, smell: почуял, запах; blow your nose: высморкаться; lighting: разжигал; dust: пыль; dried: вытер; dirty: грязное; toad's: Тоуда; badger's: барсука; yours: твой; tired: устал; outside: за дверью
+
+# The Field Mice
+"It must be the field mice," said Mole. "They go from house to house at Christmas and sing. They always came to me last. I used to give them something hot to drink." He stopped. "I haven't got anything now."
+
+"Open the door!" said Rat.
+
+Eight or ten little mice were standing in the snow, in red scarves. They looked at each other, and laughed, and one of the big ones said, "One, two, three!" And then their thin voices went up into the cold air. They sang about snow, and about a long road, and about a door that is open at the end of it. When they finished, nobody spoke. Far away, across the fields, bells were ringing.
+
+"Well done, boys!" cried Rat. "Come in, all of you, and get warm!"
+
+"But, Ratty!" said Mole, and sat down on a chair. "We've got nothing to give them!"
+
+"Leave it to me," said Rat. "You, with the lamp! Are the shops still open?"
+
+"Yes, sir. All night, at Christmas."
+
+"Then take this basket, and take this money, and listen..."
+
+There was a long quiet conversation, and Mole heard only parts of it. "*Fresh*, please... no, only the best..." Then the mouse ran off with the basket, and the others sat in a row on the bench by the fire, and their little feet did not touch the floor.
+
+An hour later Mole was sitting at the head of his own table, and there was no room on it for one more plate. He looked at his friends. All their mouths were full. He ate, too, and thought that he was the happiest animal in the world. Nobody had been angry with him. Not Rat, and not the house.
+
+When the mice had gone home with full pockets, Rat rolled himself in a blanket. "I'm ready for bed," he said. "What a day! I'll take this one, shall I? What a wonderful little house this is! Everything is in the right place!"
+
+Mole lay down in his own bed. Before he closed his eyes, he looked round his old room. The fire was playing on all the things that knew him.
+? Who brought the food for the supper? | One of the field mice, with Rat's money | Mr Badger, in a big basket | Mole, from his old kitchen
+> He did not want to leave the river and the sun and his new life. The world up there was calling him, and he would go back to it. But it was good to know that this place was here, and that it would always be glad to see him.
+~ field mice: полевые мыши; scarves: шарфики; bells: колокола; ringing: звонили; basket: корзина; fresh: свежее; row: ряд; bench: скамья; plate: тарелка; rolled: завернулся; blanket: одеяло; glad: рад; conversation: разговор; touch: касаться; lay down: лёг; pockets: карманы; christmas: Рождество; mouse: мышь; supper: ужин; thin: тоненькие; lamp: фонарь; fields: поля; mole: Крот
+
+# We Take Toad in Hand
+It was a bright morning in May. Rat and Mole were having breakfast when somebody knocked at the door.
+
+"It's time," said Badger.
+
+"Time for what?" asked Rat.
+
+"For *whom*, you should say. For Toad! Today he is getting another new car. Come with me, both of you. We're going to save him."
+
+It was standing in front of Toad Hall, and it was big and red and shiny. Toad came down the steps in glasses, a cap, and an enormous coat.
+
+"Hello! You're just in time for a lovely... a lovely..." He saw their faces and stopped.
+
+"Take him inside," said Badger.
+
+They took off his coat and his cap and his glasses, and Toad kicked them all. Then Badger took him into a room and closed the door. For three quarters of an hour they could hear his deep voice. And then they could hear crying.
+
+"My friends," said Badger when they came out, "Toad sees now that he has been wrong. He is very, very sorry. He has promised never to touch a motor-car again. Toad, tell your friends what you told me."
+
+It was quiet for a long time. Toad looked to the left and to the right.
+
+"No!" he said suddenly. "I'm *not* sorry. And I wasn't wrong at all! It was wonderful!"
+
+"What?" cried Badger. "Didn't you tell me in there..."
+
+"Oh yes, in *there*," said Toad. "You speak so beautifully, dear Badger! I would say anything in there. But I've been thinking about it since then, and I'm not a bit sorry. And the first car that I see, *poop-poop!* Off I go!"
+
+"Very well," said Badger, and he stood up. "Then we'll do it the other way."
+
+They locked him in his bedroom and took turns to guard the door. It was for his own good. At first Toad put three chairs together, sat on them, and made terrible noises with his mouth. Then he became quiet. One day, when Rat was alone with him, he did not want to get up at all.
+
+"Dear Ratty," he said in a very weak voice, "I don't want to give you any trouble. But could you go to the village and bring the doctor? And a lawyer, too. It may be too late tomorrow."
+? Why did Toad ask for a doctor? | He wanted Rat to leave the house | He was really very ill | Badger had hurt him in the room
+> Rat ran all the way. He had locked the door very carefully. Toad lay and listened until it was quiet. Then he laughed, jumped out of bed, tied two sheets together, and went down from the window like a young man.
+~ knocked: постучал; shiny: блестящая; steps: ступеньки; enormous: огромное; cap: кепка; kicked: пинал; motor-car: автомобиль; locked: заперли; took turns: по очереди; guard: охранять; weak: слабый; trouble: беспокойство; village: деревня; lawyer: адвокат; tied: связал; sheets: простыни; carefully: тщательно; toad: Тоуд; badger: барсук; promised: пообещал; hall: усадьба; bright: ясное; lovely: чудесной; whom: кого; touch: прикасаться; deep: низкий; hurt: обидел; sorry: сожалеет; glasses: очки; not a bit: ничуть
+
+# Twenty Years
+Toad had walked a few miles, very pleased with himself. "How clever I am!" he was saying. "Poor old Rat! He's a good animal, but he has no education."
+
+He came to a small hotel and ordered the best lunch that they had. He was in the middle of it when he heard a sound in the street. *Poop-poop!*
+
+He had to hold on to the table.
+
+The people from the car went in to have lunch. Toad paid and walked round the yard, slowly. There it stood. "There can't be any harm," he said to himself, "if I only *look* at it." He looked at it. "I wonder," he said, "if this kind of car starts easily."
+
+The next moment he was holding the handle. The moment after that he was sitting in it. Then the yard was gone, and the village was gone, and there was only the road, and the wind, and he was Toad again, Toad the terror, Toad the king of the road!
+
+It did not last very long.
+
+"The prisoner," said the judge, "has been found guilty of three things. First, he stole a very expensive motor-car. Second, he drove it in a way that was dangerous to the public. Third, he was rude to a policeman. How much do we give him for each?"
+
+"Twelve months for the car," said the clerk, "and that's kind. Three years for the driving. And fifteen years for the rudeness, because it was a very bad kind of rudeness. That makes nineteen."
+
+"Let's make it twenty, and be safe," said the judge.
+
+They put chains on him and took him to the oldest castle in England, past soldiers and policemen and big dogs, and down and down, to the darkest room at the bottom of it. A door closed behind him, and then another one.
+
+"This is the end of everything!" cried Toad. He lay on the floor and did not eat for a week.
+
+But the guard had a daughter, and she was kind, and she was fond of animals. One day she brought him tea and hot toast with butter. Now, hot toast with butter talks. It talks about warm kitchens, and about breakfast on cold mornings. Toad sat up. He dried his eyes. He ate the toast. And then he began to tell her about his house.
+
+"I have an aunt," said the girl one day, when she had thought about it. "She washes the clothes here. You look quite like her, from behind."
+? What was Toad punished for most? | He was rude to a policeman | He drove the car too fast | He stole an expensive car
+> "I!" said Toad. "Like a *washerwoman*!" He was so angry that he could not find words. Then he thought about the twenty years. "How much would she take for her dress?" he asked.
+~ miles: миль; education: образование; yard: двор; harm: вред; handle: ручка; terror: гроза, ужас; prisoner: подсудимый; judge: судья; guilty: виновен; stole: украл; public: публика; rude: груб; rudeness: грубость; clerk: секретарь; chains: цепи; castle: замок; soldiers: солдаты; guard: тюремщик; was fond of: любила; toast: тосты; butter: масло; washerwoman: прачка; punished: наказан; clever: умён; policeman, policemen: полицейский; village: деревня; lay: лежал; motor-car: автомобиль; bottom: низ; expensive: дорогой; aunt: тётя; ordered: заказал; lunch: обед; wonder: интересно; did not last: длилось недолго; dried: вытер; driving: езда; toad: Тоуд
+
+# The Washerwoman
+It was easy, and it was terrible. All the policemen in the castle were polite to the fat old washerwoman. They made jokes about her hat, and Toad had to laugh at the jokes. He thought that they were very bad ones. Then the last big door closed behind him, and he was free!
+
+He ran to the station. A train was going in the right direction. He put his hand where his pocket should be.
+
+There was no pocket. There was only a dress. And his coat, with his money, his keys and his watch, was in the prison.
+
+"Please," he said at the window, "I've left my money at home. I'm the famous... I mean, I'm a poor washerwoman."
+
+"I've heard that one before," said the man. "Go away. People are waiting."
+
+Toad walked along the train and cried. He came to the engine. The driver was a big man with a friendly face, and he had a cloth in his hand.
+
+"What's the matter, mother?"
+
+"Oh, sir! I'm a poor washerwoman, and I've lost my money, and I've got children at home, and they'll be hungry, and they'll play with matches!"
+
+"I'll tell you what," said the driver. "You wash clothes, and I make a lot of shirts dirty. Wash a few for me, and you can ride on my engine."
+
+Toad had never washed a shirt in his life. "I'll send him some money," he thought, and he jumped up.
+
+They went through fields and woods, and every minute Toad was nearer to his house. Then he saw that the driver was looking back.
+
+"That's strange," said the man. "We're the last train tonight. But there's another one behind us. It's coming very fast. It's full of policemen, and they're all waving and shouting *Stop, stop, stop!*"
+
+Toad went down on his knees in the coal.
+
+"Save me, dear kind Mr Driver! I'm not a washerwoman! I haven't got any children! I'm a toad, the famous Mr Toad!"
+
+"What did you do?" asked the driver, and he looked at him very hard.
+
+"I only borrowed a car," said Toad, "when the people were having lunch."
+? Why did Toad have no money with him? | It was in his coat, in the prison | He had given it to the girl's aunt | A policeman had taken it at the door
+> The driver thought for a moment. "You've been a bad toad," he said. "But I don't like cars. And I don't like policemen on my own engine. When we come out of the next tunnel, I'll go slowly. Then you jump, and run!"
+~ polite: вежливы; jokes: шутки; direction: направление; pocket: карман; prison: тюрьма; engine: паровоз; cloth: тряпка; what's the matter: что случилось; matches: спички; waving: машут; knees: колени; coal: уголь; borrowed: позаимствовал; tunnel: туннель; washerwoman: прачка; castle: замок; policemen, policeman: полицейские; driver: машинист; friendly: дружелюбное; fields: поля; woods: леса; famous: знаменитый; aunt: тётя; lunch: обед; toad: Тоуд, жаба; dirty: грязными
+
+# Toad Is Himself Again
+Toad slept in a hollow tree. In the morning he walked along a canal, in his cotton dress, and tried to look poor. A boat came along, pulled by a horse, and a big woman was standing in it.
+
+"Nice morning," she said. "A washerwoman! What luck! I've got a pile of dirty clothes here. You wash them, and I'll take you where you want to go."
+
+He tried. He really tried. He shouted at the clothes, and he hit them, and the soap jumped out of his hands fifty times. Then he heard her laugh. She was laughing so much that the tears ran down her face.
+
+"You've never washed anything in your life!" she cried.
+
+"You rude, fat woman!" shouted Toad. "I'm not a washerwoman! I'm Toad, the famous, the great Toad!"
+
+She came nearer and looked under his hat. "So you are!" she said. "A horrible, dirty toad! In my nice clean boat!" And she took him by one front leg and one back leg, and the world turned over, and he was flying, and then he was very wet.
+
+So he stole her horse.
+
+By lunch he had sold the horse. By three o'clock he was walking along a big road, full of soup and very proud. "There is nobody like me in the whole world!" he was singing, when he heard a noise behind him.
+
+*Poop-poop!*
+
+"Now *this* is real life!" said Toad. Then his knees became soft. It was the same red car, and the same people were in it! "I'm lost," he thought, and fell down in the road.
+
+"How sad!" said a kind voice. "A poor old washerwoman! Let's take her with us."
+
+They did not know him! He sat between them on the soft seat, and felt better, and then he felt *much* better.
+
+"Please, sir," he said to the driver, "let me try for a minute. I've been watching you, and it looks so easy!"
+
+They laughed, and they let him. He drove very slowly. Then he drove a little faster.
+
+"Be careful, washerwoman!" said the man behind him.
+
+"Washerwoman!" shouted Toad. He stood up in the seat. "I'm Toad! The man who steals cars! The man who breaks out of prisons! Sit still, and you'll see what real driving is!"
+? Why did the people in the car take Toad with them? | They thought that he was a poor old woman | They wanted to bring him to the police | They were old friends of his
+> Half a minute later the car was standing in a pond. Toad flew through the air like a bird. He landed on his back in the grass and ran, with two policemen behind him, and sang as he ran. He did not look in front of him. That is why he did not see the river.
+~ hollow: дуплистое; canal: канал; cotton: ситцевое; luck: удача; pile: куча; soap: мыло; tears: слёзы; rude: грубая; horrible: ужасная; proud: горд; soft: мягкие; seat: сиденье; pond: пруд; landed: приземлился; steals, stole: крадёт, украл; washerwoman: прачка; driving: езда; driver: водитель; knees: колени; policemen: полицейские; prisons: тюрьмы; grass: трава; soup: суп; famous: знаменитый; flew: полетел; careful: осторожны; whole: целом; dirty: грязные; lunch: обед; toad: Тоуд, жаба
+
+# The Secret Tunnel
+The river carried him past a dark hole. In the hole there was something bright, like a star. A strong brown hand took him by the neck and pulled him in.
+
+"Ratty!" cried Toad. "You can't imagine what I've been through! Such times! And how cleverly I did it all! I was in prison, and I got out. I was thrown into a canal, and I swam. I stole a horse, and I sold it..."
+
+"Toad," said Rat, "go upstairs and take off that dress. I've never seen anything that looked worse. Then we'll talk."
+
+When he came down, Rat was very serious.
+
+"Do you really mean that you haven't heard?" he said. "About the stoats and the weasels? About Toad Hall?"
+
+"What about it?" said Toad slowly, and a big tear fell on the table.
+
+"When you... when you had that trouble, people talked. We animals of the river said that you had been treated badly. But in the Wild Wood they said that you would never come back. Mole and Badger moved into your house, to keep it warm for you. And then one dark night the weasels came, hundreds of them, with guns and sticks. They beat those two poor animals and threw them out into the rain. They're living there now. They lie in bed half the day, and they eat your food, and they sing bad songs about you."
+
+"Oh, do they?" said Toad, and he took a stick.
+
+"It's no good," Rat called after him. "You'll only get into trouble."
+
+It was true. There was a gun at every gate. Toad came back wet to the skin.
+
+In the evening Mole came, and then Badger. Their shoes were dirty, and there was mud on their coats. They had been sleeping in the fields all this time and watching the Hall, night after night, for a friend who had run away from them.
+
+"Oh, Toad!" said Badger. "Poor old Toad! Poor Hall!"
+
+Then he stood in front of the fire with his hands behind his back.
+
+"Stop crying," he said. "I'm going to tell you a great secret. There's a *tunnel*."
+? What had Mole and Badger been doing? | They were watching Toad Hall at night | They were living in Rat's house | They were looking for Toad in the prison
+> "It starts at the river, and it comes out in the kitchen of Toad Hall," said Badger. "Your father told me about it. He said: *Don't tell my son. He's a good boy, but he can't keep a secret.* And tomorrow night the weasels are having a birthday party."
+~ cleverly: ловко; stoats: горностаи; weasels: ласки; treated: обошлись; trouble: неприятность; sticks, stick: палки; beat: побили; skin: кожа; mud: грязь; fields: поля; secret: тайна; tunnel: туннель; prison: тюрьма; canal: канал; gate: ворота; upstairs: наверх; worse: хуже; serious: серьёзен; gun, guns: ружьё; neck: шиворот; bright: яркое; star: звезда; hole: нора; badger: барсук; toad: Тоуд; hall: усадьба; wood: лес; wild: дикий; tear: слеза; imagine: представить; lie: лежат; thrown: бросили; stole: украл; hundreds: сотни
+
+# Just Four of Us
+Rat was very busy the next day. He put four piles on the floor. "Here's-a-sword-for-the-Mole, here's-a-sword-for-the-Rat, here's-a-sword-for-the-Toad, here's-a-sword-for-the-Badger," he said. "Here's-a-stick-for-the-Mole..."
+
+"That's all very nice, Rat," said Badger. "But with my stick I shan't want any swords."
+
+Mole had been out. He came back very pleased with himself. He had put on Toad's old dress and had gone to the front door of the Hall.
+
+"I asked them if they had any dirty clothes," he said. "They told me to go away. And then I said: *My daughter washes for Mr Badger. A hundred badgers with guns are coming tonight, and two hundred rats in boats!* You should have seen them run about!"
+
+"You silly donkey!" cried Toad. "You've told them everything!"
+
+"Mole," said Badger quietly, "you have more sense in your little finger than some animals have in their whole fat bodies."
+
+Mole was very happy. Toad was not.
+
+At night they went into the tunnel, one behind the other. It was cold and low and wet. Toad was last, and he was afraid to stay behind, so he ran into Rat, and Rat ran into Mole, and Mole ran into Badger. Badger said some words in the dark.
+
+Then they heard it, over their heads: music, and feet, and glasses, and a voice that was singing.
+
+"*Toad, he went for a ride one day...*"
+
+"Just let me get at him!" said Toad between his teeth.
+
+They pushed the little door with their backs. Now they were standing in the kitchen. There was only one more door between them and the party.
+
+"Ready?" said Badger. He took his stick in both hands and grew very tall. "The hour has come! Follow me!"
+
+He threw the door open.
+
+How the weasels screamed! How they jumped out of the windows and up the chimney! There were four of them, only four, but to those poor weasels the room was full of terrible animals, grey and black and brown, with enormous sticks. Mole was everywhere at once. Toad was twice his usual size, and he went straight for the singer.
+
+It was over in five minutes.
+? How did Mole help before the fight? | He frightened the weasels with a false story | He opened the kitchen door from inside | He counted the guns at the gate
+> There was broken glass everywhere. "I want some food," said Badger. "Move yourself, Toad! We've got your house back for you, and you don't even offer us a sandwich." Toad was a little hurt. Nobody had said how well *he* had fought.
+~ busy: занят; piles: кучки; sword, swords: меч; silly: глупый; donkey: осёл; sense: ума; whole: целый; follow: за мной; screamed: визжали; chimney: труба, дымоход; twice: вдвое; false: выдуманная; sandwich: бутерброд; hurt: обижен; fought: сражался; stick, sticks: палка; weasels: ласки; tunnel: туннель; badger, badgers: барсук; frightened: напугал; gate: ворота; guns: ружья; enormous: огромные; singer: певец; usual: обычный; offer: предлагаешь; toad: Тоуд; hall: усадьба; mole: крот; rat: крыс; ride: прогулка; bodies: тела; dirty: грязное; everywhere: везде; glasses: бокалы
+
+# The New Toad
+"We must have a party," said Badger the next morning. "It is expected. And you must write to all our friends, Toad."
+
+"What, *me*?" said Toad. "Sit inside and write letters, on a beautiful morning like this?" Then an idea came to him, and he smiled sweetly. "Of course, dear Badger! I'll do it with pleasure."
+
+When Rat met a weasel at the gate with a pile of letters, he opened one of them. It said that there would be a party. It also said that in the evening there would be:
+
+*A speech, by Toad. Another speech, by Toad. A song, by Toad (words and music by himself). Another song, by Toad...*
+
+And so on, down to the bottom of the page.
+
+"Now look here, Toad," said Rat. "There will be no speeches, and there will be no songs. We aren't talking about it with you. We're just telling you."
+
+"Not one little song?" asked Toad.
+
+"No, Toady. You know very well that all your songs are about yourself. It's for your own good. You must begin to be different some day, and now is a very good time."
+
+Toad was quiet for a long time. When he lifted his head, you could see that it had not been easy.
+
+"You have won, my friends," he said in a broken voice. "From now on I'll be a very different Toad."
+
+And he left the room.
+
+"Rat," said Mole, "I feel like a criminal."
+
+"I know," said Rat. "I know. But it had to be done."
+
+Upstairs in his bedroom Toad closed the curtains and locked the door. He put all the chairs in a half circle. He stood in front of them and bowed. Then he coughed, and he sang his last song to them, very loudly, all of it. It was about a very great hero, and his name was Toad. The chairs sat quite still.
+
+Then he opened the door and went down to his guests.
+
+Everybody shouted when he came in. They said that he was so brave, and so clever! Toad only smiled. "Not at all," he said softly. "It was Badger who thought of everything. Mole and Rat did most of the fighting. I did very little."
+
+Badger and Rat looked at each other with open mouths. That was the best moment of Toad's evening.
+? What did Toad do before the party? | He sang his song to the empty chairs | He wrote a longer speech for the guests | He ran away to buy a new car
+> After that, when they walked through the Wild Wood on summer evenings, the weasels brought out their children to look. "See, baby? There goes the great Mr Toad. And that's the brave Rat. And there's the famous Mr Mole." And if the babies were bad, their mothers told them that the terrible grey Badger would come. That was not fair. He did not like parties, but he was quite fond of children.
+~ expected: положено; sweetly: сладко; pleasure: удовольствие; speech, speeches: речь; lifted: поднял; criminal: преступник; curtains: шторы; circle: круг; bowed: поклонился; coughed: кашлянул; loudly: громко; hero: герой; guests: гости; brave: храбрый; fair: справедливо; fond of: любит; locked: запер; pile: пачка; weasel, weasels: ласка; gate: ворота; upstairs: наверху; softly: тихо; bottom: низ; badger: барсук; wild: дикий; wood: лес; toad: Тоуд; clever: умный; famous: знаменитый; empty: пустым; longer: подлиннее; fighting: сражался

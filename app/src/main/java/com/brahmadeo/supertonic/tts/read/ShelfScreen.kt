@@ -48,13 +48,13 @@ import com.brahmadeo.supertonic.tts.ui.art.rememberLive
 @Composable
 internal fun ShelfScreen(nav: Nav, tick: Int, whole: Boolean) {
     val c = LocalContext.current; val cs = MaterialTheme.colorScheme; val known = ReadStore.known(c)
-    var all by remember { mutableStateOf(ReadStore.storiesNow()?.filter { it.whole == whole }.orEmpty()) }; var fit by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
-    LaunchedEffect(tick) { all = ReadStore.stories(c).filter { it.whole == whole }; fit = all.associate { it.id to ReadStore.mix(c, it).share(known) } }
+    var all by remember { mutableStateOf(ReadStore.storiesNow()?.filter { it.whole == whole }.orEmpty().sortedBy { place(c, it) }) }; var fit by remember { mutableStateOf<Map<String, Float>>(emptyMap()) }
+    LaunchedEffect(tick) { all = ReadStore.stories(c).filter { it.whole == whole }.sortedBy { place(c, it) }; fit = all.associate { it.id to ReadStore.mix(c, it).share(known) } }
     val mine = Stock.level(known)
     RoomPage(HALL, if (whole) "Книги целиком" else "Истории", if (whole) "Настоящие книги, порезанные на серии" else "Ваш уровень $mine, знакомо около ${thousands(known)} слов", nav.back, crop = 0.28f) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 40.dp)) {
             if (whole) item { Text("Редкие слова заменены простыми, сюжет авторский. Любое слово объясняется нажатием, интернет не нужен.", style = MaterialTheme.typography.bodyLarge, color = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp)) }
-            for ((level, list) in all.groupBy { it.level }) {
+            for ((level, list) in all.groupBy { it.level }.toSortedMap()) {
                 item(key = level) { Row(Modifier.padding(start = 22.dp, end = 22.dp, top = 20.dp, bottom = 16.dp), verticalAlignment = Alignment.Bottom) {
                     Text(level, style = MaterialTheme.typography.headlineLarge, color = cs.onBackground, modifier = Modifier.semantics { heading() })
                     Text(listOfNotNull(LEVELS[level].takeIf { !whole }, "ваш уровень".takeIf { level == mine }).joinToString(", "), style = MaterialTheme.typography.bodyMedium, color = if (level == mine) cs.primary else cs.onSurfaceVariant, modifier = Modifier.padding(start = 12.dp, bottom = 5.dp)) } }
@@ -63,11 +63,14 @@ internal fun ShelfScreen(nav: Nav, tick: Int, whole: Boolean) {
         }
     }
 }
+/** On a shelf first stand the books begun, then the new ones, then the rest; the ones read — at the end. */
+private fun place(c: android.content.Context, s: Story): Int { val n = ReadStore.read(c, s.id); return if (n >= s.size) 3 else if (n > 0) 0 else if (s.fresh) 1 else 2 }
 private val LEVELS = mapOf("A1" to "самые простые слова", "A2" to "простые фразы, много диалогов", "B1" to "почти настоящий язык", "B2" to "близко к оригиналу")
 
 /** Three books on a plank, and under it what each of them is. */
 @Composable
 private fun Plank(row: List<Story>, fit: Map<String, Float>, onPick: (Story) -> Unit) { val cs = MaterialTheme.colorScheme; val c = LocalContext.current; val dark = cs.surface.luminance() < 0.5f
+    val wide = ((androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp - 56) / 3).dp
     Column(Modifier.fillMaxWidth().padding(bottom = 22.dp)) {
         Row(Modifier.padding(horizontal = 26.dp), horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.Bottom) {
             for (s in row) { val src = remember { MutableInteractionSource() }; val down by src.collectIsPressedAsState(); val k by androidx.compose.animation.core.animateFloatAsState(if (down) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.5f, stiffness = 380f), label = "book")
@@ -79,14 +82,19 @@ private fun Plank(row: List<Story>, fit: Map<String, Float>, onPick: (Story) -> 
         Row(Modifier.padding(horizontal = 20.dp).padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (s in row) { val n = ReadStore.read(c, s.id); val f = fit[s.id]
                 Column(Modifier.weight(1f).clickable(remember { MutableInteractionSource() }, null) { onPick(s) }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(s.ru, style = MaterialTheme.typography.titleSmall, color = cs.onSurface, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    Text(s.ru, style = unbroken(s.ru, MaterialTheme.typography.titleSmall, wide), color = cs.onSurface, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
                     Text(form(s.size, "серия", "серии", "серий"), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, textAlign = TextAlign.Center)
-                    Text(if (n >= s.size) "прочитана" else if (n > 0) "вы на серии ${n + 1}" else if (f == null) "" else fitWord(s, f), style = MaterialTheme.typography.labelMedium, color = if (n > 0) cs.primary else if (f == null) cs.onSurfaceVariant else fitColor(Fit.of(f)), textAlign = TextAlign.Center)
+                    Text(if (n >= s.size) "прочитана" else if (n > 0) "вы на серии ${n + 1}" else listOfNotNull("новая".takeIf { s.fresh }, f?.let { fitWord(s, it) }).joinToString(", "), style = MaterialTheme.typography.labelMedium, color = if (n > 0 || s.fresh) cs.primary else if (f == null) cs.onSurfaceVariant else fitColor(Fit.of(f)), textAlign = TextAlign.Center)
                 } }
             repeat(3 - row.size) { Box(Modifier.weight(1f)) }
         }
     }
 }
+
+/** The style in which the longest word of [text] goes into [wide]: a word is not broken in the middle. */
+@Composable
+internal fun unbroken(text: String, style: androidx.compose.ui.text.TextStyle, wide: androidx.compose.ui.unit.Dp): androidx.compose.ui.text.TextStyle { val tm = androidx.compose.ui.text.rememberTextMeasurer(0); val d = androidx.compose.ui.platform.LocalDensity.current
+    return remember(text, style, wide, d) { val have = with(d) { wide.toPx() }; val need = text.split(' ', '-').maxOf { tm.measure(it, style, softWrap = false, maxLines = 1).size.width }; if (need <= have) style else style.copy(fontSize = style.fontSize * (have / need * 0.985f)) } }
 
 /** A board of oak: its lit upper side, its edge with the grain, the shade under it. */
 @Composable

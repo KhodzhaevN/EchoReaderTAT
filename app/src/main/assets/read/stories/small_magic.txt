@@ -1,0 +1,372 @@
+title: The School of Small Magic
+ru: Школа маленького волшебства
+level: A2
+since: 5.1
+kind: Фэнтези с выбором
+by: Оригинальная история
+icon: teapot
+color: 6B4E9B
+about: Вечерние курсы, вторник и пятница, семь часов. Летать не учат. Учат согреть чай, найти потерянное и услышать, что помнит стул. Кружку приносить с собой.
+relic: matchbox | Box Number 4,116 | Коробок № 4116 | Внутри чей-то смех. Открывать осторожно: он заразный.
+episodes: 12
+words: 3256
+count: 3195;2023,264,184,84,60,34,57,139,144,27,15,10,8,6,3,9,29,20,3,2,11,7,3,3,6,2,0,1,0,2,0,0,1,1,0,3,1,0,0,6,0,1,0,0,5,0,0,2,0,0,0,0,0,0,1,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9
+
+# Lost on Tuesday
+You work in the Lost Property Office, under the bus station.
+
+People lose things on buses. You put them on a shelf, and you write a label for each of them: what it is, where it was, and when. Then you wait. At the moment you have two hundred and twelve umbrellas, forty phones, a trombone, one white wedding shoe, and some teeth that nobody has asked about.
+
+It is a quiet job, and you like it. Only sometimes, on a dark evening, you look at the shelves and think that you are one of the things on them.
+
+It is Monday, a few minutes before six. You are already in your coat. And then you see an envelope on your table.
+
+You have never seen it before. It is old and yellow. On the front, in small round letters, somebody has written: *To the person at the window.*
+
+You look round. There is only one window in the office, and there is only one person.
+
+There is a label on it, just like all your labels. *Envelope. Bus 9. Tuesday.*
+
+You read it again. Today is Monday.
+
+Inside there is a card.
+
+*THE SCHOOL OF SMALL MAGIC*
+*Evening classes. Tuesdays and Fridays at seven.*
+*5½ Button Street.*
+*Your first lesson is tomorrow. Please bring a cup.*
+
+"Very funny," you say to the umbrellas. Somebody is playing a joke on you. You think about who it could be, and you can't think of anybody. That is a little sad too.
+
+You turn the card over. There is something on the back.
+
+*It is not a joke,* it says. *And a cup, please, not a glass.*
+? What is strange about the label? | It shows a day that has not come yet | It is written in another language | There is no bus with this number
+> On Tuesday at ten minutes to seven you are standing in Button Street, with a cup in your bag. You can see number 5. Next to it you can see number 7.
+~ lost property office: бюро находок; shelf, shelves: полка, полки; label, labels: ярлык; umbrellas: зонты; trombone: тромбон; wedding: свадебная; envelope: конверт; joke: шутка; lesson: урок; button: пуговица; classes: занятия; magic: волшебство
+
+# Five and a Half
+Between them there is a wall and an old water pipe. That's all.
+
+You feel very stupid. You are going to go home when an old man comes down the street. He is wearing a bus driver's cap, and he has a cup in his hand.
+
+"First time?" he says in a friendly voice. "Don't look for it. That's the mistake that everybody makes. Look for something else, and it'll come."
+
+You put your hand in your pocket and look for your keys. They are in the other pocket, as always. When you lift your head, there is a door in front of you. It is as narrow as a book.
+
+Behind it there is one long room with a fire, and five chairs, and a grey cat.
+
+"You're one minute late," says a voice. "Good. That's the right time."
+
+Mrs Teal is the smallest and oldest person that you have ever seen. She is wearing two pairs of glasses, one on her nose and one on her head, and she is looking for a third. The cat is called Thursday. The old man is Oscar. He drove the number 9 bus for forty-one years. The woman with flour on her arms is Ines, and she makes bread. The thin man in the corner is Theo.
+
+"I'm a dentist," he says sadly. "People are afraid of me. I'd like them to be a little less afraid."
+
+You look round. "Don't we get... I don't know... a magic stick?" you ask. "Do we learn to fly?"
+
+"Flying is for people who are in a hurry," says Mrs Teal.
+
+On the wall there is a piece of paper with three rules.
+
+*1. Small magic does small things.*
+*2. You pay for it with something small of your own.*
+*3. Never make it bigger.*
+
+Somebody has put three lines under the last one. Next to it there is an old photograph of some young people with cups. One of the faces has been cut out.
+
+"Who was that?" you ask.
+
+"Did you bring a cup?" says Mrs Teal quickly.
+? How do you find the door of the school? | By looking for something else | By knocking on the wall | By asking the grey cat
+> You put your cup on the table, and she fills it with tea. The tea is as cold as ice. "Good," says Mrs Teal. "Now make it hot."
+~ pipe: труба; cap: фуражка, кепка; mistake: ошибка; lift: поднимаешь; narrow: узкая; pairs: пары; flour: мука; dentist: зубной врач; stick: палочка; rules: правила; photograph: фотография; knocking: стучать; ice: лёд; friendly: дружелюбным; pocket: карман; magic: волшебство, волшебная; thin: худой; hurry: спешка; glasses: очки; driver's: водителя
+
+# Lesson One
+"How?" you ask.
+
+"Hold the cup in both hands," says Mrs Teal. "Remember a warm day. It mustn't be a great day, just a small one. And then give it to the tea."
+
+"Give it?"
+
+"You'll still know that it happened. But you won't feel the sun in it any more. That's the price. So choose a small one, dear."
+
+Everybody has closed their eyes. There is already steam over Ines's cup. Theo's tea gets a little warmer, and he says sorry to it.
+
+You think of a bus stop in May. You were ten years old, and there was no school, and somebody had given you an orange. The wall behind you was warm. That's all. Nothing happened there. You have not thought of it for years.
+
+You hold it for a moment. Then you give it away.
+
+The cup is hot! It is so hot that you nearly drop it. You drink, and it tastes of oranges.
+
+You try to go back to the bus stop. It's there, you can see it. But it is like a page in somebody else's book.
+
+"It's a little sad, isn't it?" says Mrs Teal. "It has to be. If magic is free, somebody else is paying for it." She says it to you, but she is looking at the photograph. "And now you must choose your own small magic. Everybody here has one."
+
+She puts three things on the table: a needle, the end of a candle, and a white shell.
+! Which one do you take?
++ The needle. It finds what is lost. | find | "It always shows the way," says Mrs Teal. "It'll hurt a little every time." You put it in your coat. It turns round once, slowly, and stops. It is pointing at Oscar. Nobody says anything.
++ The candle. It warms what is cold. | warm | "It never gets shorter," says Mrs Teal. "You do." She laughs when she sees your face. "That was a joke. You'll only be a bit tired." The cat, who doesn't like anybody, comes and sits down on your feet.
++ The shell. It hears what things remember. | hear | "Things remember everything," says Mrs Teal, "but nobody asks them." You put the shell to your ear. At first there is only the sea. Then you hear a very small voice. It is the table. *Tea,* it says. *Tea. Tea. Tears. Tea.*
+> When you come out, it is raining. You walk past Ines's shop, and the window is full of fresh bread. Something is wrong, and you don't know what. Then you know. It doesn't smell of anything.
+~ steam: пар; drop: роняешь; tastes: на вкус; magic: волшебство; needle: игла; candle: свеча; shell: ракушка; pointing: указывает; joke: шутка; shorter: короче; tears: слёзы; fresh: свежий; smell: пахнет; photograph: фотография; oranges, orange: апельсин; warms: согревает; sad: грустно; ear: ухо; tired: устанешь
+
+# Something Small Is Missing
+"It began last Friday," says Ines at the next lesson. "The bread is good. I make it as I always do. But the smell is gone. People come in, and stand there, and look sad, and go out again."
+
+"The station clock," says Oscar suddenly. "It rings at six. But it doesn't ring *one* any more. It begins with *two*."
+
+"The little boy next door always jumped over the last step," says Theo. "Every morning. Now he just walks down. I asked him about it. He said that he couldn't remember why he did it."
+
+They look at each other. These are such small things! If you told a policeman about them, he would give you a glass of water.
+
+"How many people have noticed?" asks Mrs Teal. Her face is grey.
+
+"Nobody," says Ines. "They only feel that something's wrong. They think that it's the weather."
+
+After the lesson you go to her shop together. It is clean and warm, and it smells of nothing at all.
+
+[find] You take out the needle. It goes into your finger, turns round and stops. It is not pointing at the bread. It is pointing out of the window, down the street, at the bus stop. The number 9 stops there.
+[warm] You light your candle in the window. For a minute the smell comes back, thin and weak, like somebody who is lost. But it doesn't stay. It goes out of the door and down the street, and it dies at the bus stop. The number 9 stops there.
+[hear] You put the shell to the door. *A man,* says the door. *On Friday. A tall one. He didn't buy anything. He opened a jar, and then he closed it. And then he ran for the number 9.*
+
+"Somebody is taking them," you say.
+
+"Yes," says Mrs Teal.
+
+She doesn't look surprised. That is what worries you.
+? Why does nobody go to the police? | The lost things are too small to notice | The policeman is a friend of the thief | People are afraid of Mrs Teal
+> On Wednesday morning the driver of the number 9 brings you a box of lost things. There is a glove in it, and a book, and a matchbox. The matchbox is moving.
+~ rings, ring: бьёт, бить; step: ступенька; policeman: полицейский; noticed, notice: заметил; needle: игла; candle: свеча; shell: ракушка; weak: слабый; jar: банка; surprised: удивлённой; glove: перчатка; matchbox: спичечный коробок; thief: вор; smell, smells: запах, пахнет; lesson: урок; pointing: указывает; thin: тонкий; light your candle: зажигаешь свечу; driver: водитель
+
+# The Matchbox
+It makes a little jump, and then another one, as if there is an insect in it.
+
+It is an old box with a picture of a ship. Somebody has tied a string round it. There is a label too, but it is not one of yours. The letters are very small and very neat.
+
+*No. 4,116. Laugh. Woman, about 60. Kitchen.*
+
+You read it twice. Then you hold the box to your ear.
+
+And there, very quietly, somebody is laughing.
+
+It is not a bad laugh. It is the kind of laugh that begins because of something silly, and then it can't stop. It sounds like a spoon in a glass. You find that you are smiling at a box of matches.
+
+Then you look at the number again, and you stop smiling. Number four thousand one hundred and sixteen. So somewhere there are four thousand one hundred and fifteen others.
+
+The box jumps again. The string is not very tight on one side. Something in there wants to get out.
+
+It is twenty minutes to five. There is nobody in the office, only you and the umbrellas.
+! What do you do?
++ You open the box. | open | It flies out! It runs along the shelves, over the umbrellas, and all the lost things begin to shake and ring. The trombone plays one note, all by itself. You laugh until you cry, and you run after it with somebody's hat. When you close the box again, the laugh is a little shorter than before. You'll have to tell somebody about that.
++ You put it in your pocket and wait for the lesson. | keep | All the way to Button Street it jumps against your heart. "You're in a good mood today," says a woman on the bus. You don't know what to answer. It isn't yours.
+> You put the matchbox on the table in front of the others. Oscar is telling a story about his bus. He sees the box, and he stops in the middle of a word.
+~ insect: насекомое; tied: завязал; string: верёвочка; label: ярлык; neat: аккуратные; silly: глупое; sounds: звучит; spoon: ложка; tight: туго; shelves: полки; trombone: тромбон; note: нота; against: о; mood: настроение; yours: твой, твоё; matchbox: спичечный коробок; matches: спички; umbrellas: зонты; shorter: короче; pocket: карман; ear: ухо; lesson: урок; somewhere: где-то; button: пуговица; shake: дрожать; ring: звенеть
+
+# Oscar's Wife
+"That's my box," says Oscar. "I keep my matches in it. I lost it on Monday."
+
+He takes it and turns it over in his big hands.
+
+[open] "I opened it," you say. "I'm sorry. I think that I lost a little piece of it."
+[keep] "I didn't open it," you say. "It wasn't mine." Mrs Teal looks at you over both pairs of glasses. She doesn't say anything, but she gives you the best biscuit.
+
+Oscar reads the small neat letters. *Laugh. Woman, about 60. Kitchen.* Then he has to sit down.
+
+"Rosa," he says at last. "My wife. She died six years ago." For a while you can hear only the fire. "You know, last week I was sitting in the kitchen, and I thought: how did she laugh? I knew her face. I knew her hands. But I couldn't find the laugh. I looked for it all night. And I thought: you're old, Oscar. That's how it begins. You're forgetting her." His voice is not very strong. "I didn't tell anybody. I thought that *I* had lost it."
+
+"You didn't lose it," says Mrs Teal. "It was stolen from you."
+
+"Open it," says Ines softly.
+
+He pulls the string.
+
+It comes out into the room, like a spoon in a glass. It goes round the walls and touches all the cups. Then it goes to him, as a cat goes to the person that it knows.
+
+"She burned the soup!" says Oscar. He is laughing, and there are tears all over his face. "She burned it, and she put on her hat, and she said: *Good evening, sir, I'm afraid the restaurant is closed...*" He can't go on.
+
+[open] "There's a piece missing at the end," you say quietly. "No," says Oscar. "She always stopped like that, when I came in and looked at her. It's all here."
+[keep] "It's all here," says Oscar. "Every bit of it."
+[find] In your coat the needle turns round once and lies still. It was pointing at him from the first evening. Now it can rest.
+[warm] Your candle is warm in your pocket. You haven't even lit it.
+[hear] You don't need your shell. For once, everybody in the room can hear what a thing remembers.
+? What was Oscar afraid of? | That he was beginning to forget his wife | That somebody would take his matches | That his wife was angry about the soup
+> Theo doesn't talk much. Now he puts down his cup. "There are four thousand one hundred and fifteen more of them," he says. "I would like to meet this man." He is a dentist, and it sounds quite dangerous.
+~ matches: спички; biscuit: печенье; stolen: украден; string: верёвочка; touches: касается; burned: сожгла; soup: суп; tears: слёзы; missing: не хватает; lies: лежит; pointing: указывала; rest: отдохнуть; candle: свеча; lit: зажигал; shell: ракушка; dentist: зубной врач; sounds: звучит; neat: аккуратные; needle: игла; spoon: ложка; pairs: пары; glasses: очки; softly: мягко; restaurant: ресторан; forgetting, forget: забываешь; pocket: карман
+
+# The Man With the Jars
+On Friday evening all of you take the number 9.
+
+Oscar sits behind the driver and tells him how to drive. Ines has a bag of bread on her knees. Theo is reading a newspaper, and there are two holes in it for his eyes. You go round the city three times, and nothing happens.
+
+On the fourth time, a man gets on at Market Square. He is about seventy, tall, in a long grey coat, and he has a beautiful, tired face. He puts his big bag on the floor. *Clink,* says the bag, like a kitchen.
+
+In front of him there is a little girl with her mother. She is eating an ice cream. She has come to the very last bit of it, at the bottom, where all the chocolate is. She closes her eyes.
+
+The man takes a small jar out of his pocket and opens it. That's all. He waits for a second, closes it, and writes something on a label.
+
+The girl opens her eyes. She looks at her empty hand.
+
+"Was it nice?" asks her mother.
+
+"I don't know," says the girl.
+
+You feel cold. Behind the newspaper, Theo says a word that dentists don't often say.
+
+At the next stop the man stands up. The bus is full, and the others are far away, at the back. You are the only one near the door.
+! What do you do?
++ You get off after him. | alone | The doors close behind you. You see Ines's face at the window, and she is saying something that isn't polite. Then the bus is gone. There is only a dark street, and in front of you, *clink, clink, clink*.
++ You ring the bell and call the others. | together | The bus stops so hard that three people fall on Theo. It takes a minute, and there are a lot of *sorries*, but now all of you are in the street. The man doesn't look back. He only begins to walk faster.
+> The last house in the street is an old cinema. It has been closed for thirty years. There is a light in one of the windows.
+~ driver: водитель; knees: колени; holes: дырки; clink: дзынь; ice cream: мороженое; jar: банка; label: ярлык; dentists: зубные врачи; polite: вежливое; bell: звонок; cinema: кинотеатр; bottom: дно; square: площадь; tired: усталое; fourth: четвёртый; empty: пустую; pocket: карман; ring: звонишь; market: рынок; chocolate: шоколад
+
+# The Old Cinema
+[alone] You go in alone, on your toes. You have never been so afraid, and you have never wanted so much to know what comes next.
+[together] You go in one behind the other. "Be as quiet as mice," whispers Oscar, and he falls over a bucket.
+
+There are no seats inside. There are only shelves, from the floor to the roof, and on the shelves there are jars and boxes and bottles, and in every one of them there is a little light. They are gold and blue and green. It is the most beautiful thing that you have ever seen.
+
+You walk along and read the labels.
+
+*No. 12. The smell of a new book.*
+*No. 340. First snow, first minute.*
+*No. 2,951. Saturday morning, no school.*
+*No. 4,114. Bread.*
+
+[find] The needle is going mad in your pocket. It turns round and round and doesn't know where to stop. Everything in here is lost.
+[warm] It is so cold in here! These are the warmest things in the whole city, and you can see your own breath.
+[hear] You put the shell to your ear, just for a second. Four thousand voices are saying the same word. *Home.*
+
+"Please don't touch the snow," says somebody behind you. "I waited eleven years for that minute."
+
+The man is standing there with a lamp in one hand and a cup of tea in the other. He isn't angry. He looks like a person whose guests have come too early.
+
+[alone] "You came alone," he says. "That's brave. I was always alone too."
+[together] "So many of you!" he says. "I've only got two chairs."
+
+He looks at the cup that is sticking out of your bag, and he smiles for the first time.
+
+"Ah. You're from the school," he says. "Does she still wear two pairs of glasses?"
+? What is in the jars? | Good little moments that belonged to other people | Old films from the closed cinema | Tea and coffee from all over the world
+> You think of the photograph on the wall, and of the face that was cut out of it. "You were in her class," you say. "I was the best in her class," says the man.
+~ on your toes: на цыпочках; mice: мыши; whispers: шепчет; bucket: ведро; shelves: полки; labels: ярлыки; mad: с ума; breath: дыхание; lamp: лампа; guests: гости; brave: смело; sticking out: торчит; pairs: пары; films: фильмы; photograph: фотография; needle: игла; shell: ракушка; jars: банки; roof: крыша; smell: запах; cinema: кинотеатр; belonged: принадлежали; ah: а; seats: кресла; touch: трогай; whole: целом; glasses: очки; bottles: бутылки; ear: ухо; pocket: карман
+
+# A Perfect Day
+His name is Victor Crane. In 1974 he was twenty years old, and he could do everything: tea, lost keys, broken cups.
+
+"Then I asked her one question," he says. "If small magic is made of small things, what is *big* magic made of?" He holds up his lamp, and all the jars shine. "Of *more* small things! Ten thousand of them! She was so angry. She said that it was stealing, and she sent me away. In the rain." He drinks some tea. "I thought that she would write to me. I ran to the door every morning for a year. She never did."
+
+"And what do you want to make?" you ask.
+
+"A perfect day," says Victor Crane, and suddenly his face is quite young. "Look at them out there! They get one good minute in a week, and they don't even see it, and then it's gone. I'll give them all the good minutes together. Bread, and first snow, and somebody laughing in the kitchen. And it won't end. Nobody will be late, or ill, or alone. It'll be a quarter past four, on a golden afternoon, for ever. Tomorrow."
+
+"But you took it all from people!"
+
+"They didn't notice."
+
+"They did," you say. "They just didn't know what it was."
+
+He is silent for a moment. Then he takes a little empty jar out of his pocket.
+
+"You have a good one too," he says softly. "I can see it from here. I need only one more. Give it to me, and you'll stand in the sun for ever. You'll never have to sit behind that window again."
+! What do you say?
++ "No. It's mine, even when it hurts." | no | "Even when it hurts," he says after you, slowly, like a word in a foreign language. He closes the jar. "Then I'll take one of my own. I have just one left."
++ "All right. But give the girl her ice cream back." | trade | He looks at you in surprise. Nobody has ever said such a thing to him. He gives you a jar as small as a finger. Then he opens the empty one, and something goes out in you, very quietly, like a light in another room. You don't know what it was. That is the worst thing about it.
++ "Why didn't *you* write to *her*?" | ask | His hand stops in the air. For a moment he is twenty years old, and he is standing at a door. "Because..." he says. He doesn't finish. He puts the jar down so hard that it breaks.
+> "It's late," says Victor Crane, and he takes his lamp. "Go home. And be somewhere nice tomorrow at a quarter past four."
+~ shine: сияют; stealing: воровство; quarter: четверть; golden: золотой; notice: заметили; silent: молчит; softly: тихо; foreign: иностранный; surprise: удивление; worst: худшее; somewhere: где-нибудь; magic: волшебство; jars, jar: банки; lamp: лампа; ice cream: мороженое; hurts: больно; empty: пустую; pocket: карман; perfect: идеальный
+
+# A Quarter Past Four
+"I should have told you," says Mrs Teal the next day. She looks very small. "He was the best pupil that I ever had, and I sent him out into the rain. I cut his face out of the picture because I couldn't look at it."
+
+"Can we stop him?"
+
+"Not with big magic. That only makes things worse. Big magic breaks on something small. It always does. But I don't know what." She puts five cups of tea on the table. "Hold them, and don't let go."
+
+It begins with the light. It comes in through the window, as thick and gold as honey. Then there is a smell of fresh bread, and it is so good that Ines begins to cry. Somewhere a woman is laughing. It is snowing, and it is warm. The clock on the station shows a quarter past four, and it stops.
+
+Everything stops.
+
+You run out into the street. People are standing with their faces to the sun. They are smiling, and nobody is moving. A dog has jumped over some water, and it is hanging in the air. It is the most beautiful thing in the world, and it is terrible.
+
+"Why can *we* move?" whispers Theo.
+
+You look down. There is steam over your cup. It is hot, because you paid for it with a warm day of your own. *Please bring a cup.* So that was why!
+
+"When the tea is cold, we'll stop too," says Mrs Teal.
+
+[no] You think of Victor Crane, and of how he said *even when it hurts*. He ran to the door every morning for a year.
+[trade] There is a hole in you somewhere, and the wind goes through it. But you remember what he told you. He ran to the door every morning for a year.
+[ask] You think of his hand in the air. *Because...* He ran to the door every morning for a year.
+
+"Mrs Teal," you say, "did you really never write to him?"
+
+"Of course I wrote!" says Mrs Teal. "I wrote the very next week. I asked him to come back. I gave the letter to a bus driver, because the post was so slow. And he never answered me."
+? Why can you still move? | You are holding a cup of hot tea | You closed your eyes in time | You did not go out into the street
+> You turn round. Oscar's face is as white as paper. "In 1974," he says slowly, "I was a new driver on the number 9. There was a letter. It fell down behind a seat."
+~ pupil: ученик; worse: хуже; thick: густой; honey: мёд; smell: запах; fresh: свежего; hanging: висит; whispers: шепчет; steam: пар; somewhere: где-то; hole: дыра; driver: водитель; seat: сиденье; quarter: четверть; magic: волшебство; snowing: идёт снег; hurts: больно; let go: выпускайте
+
+# The Letter
+"I looked for it for a week!" says Oscar. "I was so afraid that I didn't tell anybody. They probably found it later, when they took out the old seats."
+
+"And where do things go," you say, "when somebody finds them on a bus?"
+
+You are already running.
+
+You have never run through a city that doesn't move. You go between the people as if they were trees. The tea jumps in your cup. It is not so hot now.
+
+The Lost Property Office! You keep things for only one year. But behind your room there is another one, and nobody has ever cleaned it. Nobody could throw those old things away, and you couldn't either. There are two hundred boxes in there, up to the ceiling.
+
+[find] You take out the needle. It goes deep into your finger, and you don't even feel it. It turns, and it points, and you climb over fifty years of umbrellas to a box in the corner.
+[warm] You light your candle. A letter that somebody wrote with love is never quite cold. You walk along the boxes with your hand out. Cold. Cold. Cold. And then there is one that is as warm as bread.
+[hear] You put the shell to your ear, and a hundred thousand lost things begin to shout. *Me! Me! Take me home!* "Quiet!" you say. "Which of you is for Victor?" And a thin old voice in the corner says: *I am.*
+
+It is a yellow envelope, with small round letters. *To Victor Crane.*
+
+You run again. The tea is only a little warm now. Three of your fingers don't want to move any more.
+
+He is standing in the middle of the cinema, in the golden light, and all the jars round him are open and empty.
+
+"You came!" he says. "Isn't it beautiful?"
+
+"There's a letter for you," you say.
+
+He looks at the envelope. He knows the writing. He opens it very slowly.
+
+*Dear Victor,* it says. *I was wrong to shout at you. You asked a good question, and I was afraid of the answer. Come back on Tuesday. Your tea is getting cold. E. Teal.*
+
+He reads it once. Then he reads it again. And then he makes a strange sound, and at first you don't know what it is. It is rusty, like a bicycle that has stood in the rain for fifty years.
+
+He is laughing.
+? Where was the letter all this time? | In the back room of your office | In the old cinema, under a seat | In Mrs Teal's teapot
+> "So she wrote," says Victor Crane. "It was only *lost*." And somewhere high up in the golden light something very small goes *crack*.
+~ seats, seat: сиденья; lost property office: бюро находок; throw: выбросить; ceiling: потолок; needle: игла; points: указывает; climb: перелезаешь; candle: свеча; shell: ракушка; envelope: конверт; golden: золотом; rusty: ржавый; bicycle: велосипед; teapot: чайник; crack: хрусть; umbrellas: зонты; cinema: кинотеатр; jars: банки; thin: тонкий; empty: пустые; somewhere: где-то; deep: глубоко; light your candle: зажигаешь свечу; ear: ухо; probably: наверное
+
+# Lost and Found
+The dog comes down with all four feet in the water. That is the first sound.
+
+Then the station clock begins to ring, and it begins with *one*. People look round. They have a strange feeling that they were very happy a moment ago, and they don't know why. Then they look at their watches and begin to run.
+
+And out of the doors of the old cinema comes a river of little lights. First snow. Saturday mornings. The last bit of an ice cream. They know the way. All over the city, people stop in the middle of a word, and smile, and go on.
+
+[trade] One of them turns back at the door. It comes to you and goes in without a sound, like a key into its own lock. It is your mother's voice, calling you to dinner from a window. So *that* was it.
+[no] You still have your own. You look at it sometimes. It is your mother's voice, calling you to dinner from a window. Some days it hurts. You wouldn't give it to anybody.
+[ask] That night you find your own, the one that he saw. It is your mother's voice, calling you to dinner from a window. You sit down, and you write a letter to somebody. You should have done it a long time ago.
+
+Not all of them find their way home. Some stand on a shelf in your office now, next to the trombone. People come to your window and say, "I've lost something, but I don't know what it is."
+
+"Where did you see it last?" you ask. You are getting quite good at it.
+
+On Tuesday at seven there are six chairs by the fire. Victor Crane is sitting on the edge of his, with a cup in his hands, like a boy on his first day at school. Mrs Teal gives him his tea. It is fifty years late, and it is as cold as ice.
+
+"Well?" she says. "Make it hot."
+
+He closes his eyes. It is quiet for a long time.
+
+"I can't," he says. "I haven't got a warm day of my own. I used them all."
+
+Nobody knows what to say. Then Oscar moves his chair a little closer.
+
+"Take half of mine," says Oscar. "So. She had burned the soup..."
+? What happens to most of the lost moments? | They go back to their owners | They stay in the cinema for ever | Mrs Teal puts them into her tea
+> In the morning there is an envelope on your table. *Bus 9. Next Tuesday*, says the label. It is not for you this time. *To the girl with the ice cream*, it says. You smile, and you put it on the shelf. She'll come for it. People always do.
+~ ring: бить; lock: замок; hurts: больно; shelf: полка; trombone: тромбон; edge: край; ice: лёд; burned: сожгла; soup: суп; owners: владельцы; envelope: конверт; label: ярлык; ice cream: мороженое; cinema: кинотеатр; watches: часы; calling: зовёт; feeling: чувство

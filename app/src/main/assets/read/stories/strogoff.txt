@@ -1,0 +1,455 @@
+title: Michael Strogoff
+ru: Михаил Строгов
+level: B2
+since: 5.1
+kind: Приключения
+by: По роману Жюля Верна
+icon: cloaked-figure-on-horseback
+color: 7B2D26
+about: Провод перерезан. Кто-то должен провезти письмо царя через всю Сибирь, под чужим именем, мимо родного дома. Россия глазами француза, который в ней не был.
+relic: envelope | The Tsar's Letter | Письмо царя | Проехало пять с половиной тысяч вёрст. Доставлено с опозданием и вовремя.
+episodes: 12
+words: 4520
+count: 4309;2625,331,237,150,88,73,80,142,67,38,35,19,31,15,16,20,44,15,11,10,8,12,8,24,9,1,5,3,7,16,9,5,4,12,1,1,1,8,1,7,1,2,2,2,0,4,1,2,3,6,2,0,0,3,0,5,3,3,0,0,1,1,2,4,3,0,0,2,1,0,0,0,0,0,0,1,3,1,0,1,0,7,0,0,0,1,0,0,1,0,1,0,0,0,0,0,2,0,0,1,0,0,0,0,0,0,0,0,2,0,0,0,0,6,0,0,0,0,0,0,1,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,37
+
+# The Wire Is Cut
+"Sire, another telegram."
+
+"Where from?"
+
+"From Tomsk."
+
+"Is the wire cut beyond that town?"
+
+"Since yesterday, sire."
+
+"Send a telegram there every hour, General, and keep me informed."
+
+It was two o'clock in the morning, and the ball in the New Palace was at its height. Two thousand guests were dancing under the chandeliers, and very few of them had noticed a tall man in a plain officer's uniform who did not dance at all. He stood at a window and looked down at the dark river and the sleeping city. Everyone who passed him lowered their voice. It was the Tsar.
+
+Among the guests there were also two gentlemen who noticed everything, because they were paid for it. One was a Frenchman, Alcide Jolivet, who had excellent eyes. The other was an Englishman, Harry Blount, who had excellent ears. They were both newspaper correspondents, they hunted for the same news, and they smiled at each other like two cats with one mouse.
+
+"A charming party," said Jolivet.
+
+"I have already telegraphed it," replied Blount. "*Splendid!*"
+
+"I added that there was a little cloud on the Tsar's forehead."
+
+"It seemed perfectly clear to me," said Blount, who had seen it too.
+
+Behind a closed door the general was explaining the cloud. The rebels had crossed the border of Siberia and were moving north. They were led by Ivan Ogareff, a former colonel, an intelligent man without pity whom the Tsar's own brother had once sent into exile. Now the Grand Duke, that same brother, was in Irkutsk, five and a half thousand versts away. Ogareff meant to enter the city under a false name, win the Duke's trust, and open the gates at night. And the Duke did not know his face.
+
+He had to be warned, and there was no wire any more to carry the warning.
+
+"Then a man must carry it," said the Tsar. "A courier. Have you got one?"
+
+"I have got one, sire," said the general.
+? Why did the Tsar need a courier? | The telegraph to Irkutsk no longer worked | The two correspondents had stolen his telegrams | His brother had refused to read his letters
+> "He must cross country that is in the hands of the enemy," said the Tsar. "Is he strong? Is he brave? Is he honest?" "He's from Siberia, sire," said the general, as if that answered all three.
+~ sire: государь; general: генерал; informed: в курсе; ball: бал; at its height: в разгаре; chandeliers: люстры; plain: простой; lowered: понижал; correspondents: корреспонденты; hunted: охотились; charming: очаровательный; splendid: великолепно; forehead: чело, лоб; rebels: мятежники; former: бывший; colonel: полковник; pity: жалость; exile: ссылка; grand duke: великий князь; versts: вёрсты; false: чужим; gates: ворота; warned, warning: предупредить, предупреждение; courier: курьер; noticed: заметили; excellent: превосходные; frenchman: француз; telegraphed, telegraph: телеграфировал; added: добавил; trust: доверие; siberia: Сибирь; border: граница; telegram, telegrams: телеграмма; wire: провод; refused: отказался
+
+# A Promise to the Tsar
+He was thirty years old, tall and broad-shouldered, and when he put his foot on the ground it seemed to have taken root there. He did not fidget and he did not explain. His father had been a hunter in the forests near Omsk, and at eleven the boy had killed his first bear. He could read a broken branch the way other people read a letter. His mother still lived in Omsk, in the same little house. He had not seen her for three years.
+
+The Tsar looked at him for a long moment, straight into the eyes.
+
+"Your name?"
+
+"Michael Strogoff, sire."
+
+"Your rank?"
+
+"Captain in the corps of the Tsar's couriers."
+
+"Here is a letter. You will give it to the Grand Duke himself, and to nobody else. You will have to cross a country that is full of rebels, and they will have every reason to stop this letter. There is one man you must beware of above all. His name is Ivan Ogareff, and you may meet him on the way."
+
+"I shall be careful, sire."
+
+"Will you pass through Omsk?"
+
+"It is on my road."
+
+"If you see your mother, you may be recognised. You must not see her."
+
+There was the smallest of pauses.
+
+"I shall not see her," said Michael Strogoff.
+
+"Swear that nothing will make you admit who you are, or where you are going."
+
+"I swear it."
+
+"Then take this letter. The safety of all Siberia depends on it, and perhaps my brother's life."
+
+"It will be delivered, sire, unless I am killed."
+
+"I need you to be alive," said the Tsar.
+
+"Then I shall be alive, and it will be delivered," said Strogoff, with the same simple calm.
+
+When the door had closed behind him, the Tsar let out a breath. "I believe we have found the right man, General," he said.
+
+Two days later a merchant called Nicholas Korpanoff got on the train at Moscow. He had no uniform and no weapons that anyone could see, and he travelled like an ordinary man who pays for his own horses. Close to his skin, under his shirt, he carried a letter with the seal of the Tsar.
+? What was Michael Strogoff not allowed to do on the way? | See his mother in Omsk | Carry any weapons with him | Travel under another name
+> On the second day a young woman got into his carriage. She was about twenty, dressed in black, and she had no luggage but one small bag. She was alone, and she was going to Siberia.
+~ broad-shouldered: широкоплечий; taken root: пустила корни; fidget: суетиться; hunter: охотник; rank: звание; corps: корпус; couriers: курьеры; beware: остерегаться; recognised: узнать; pauses: паузы; swear: поклянись; admit: признать; delivered: доставлено; merchant: купец; weapons: оружие; ordinary: обычный; seal: печать; luggage: багаж; branch: ветка; breath: вздох; alive: живым; rebels: мятежники; sire: государь; siberia: Сибирь; grand duke: великий князь; general: генерал; skin: кожа; safety: безопасность; carriage: вагон
+
+# The Order at the Gate
+Nizhny Novgorod was holding its famous fair. Three hundred thousand people had come there with tea and furs and iron and carpets, and you could hear every language on earth being used for the purpose of cheating somebody. Strogoff had bought a ticket for the morning steamer, and he had a few hours to kill.
+
+Then, just after nine, soldiers closed the square. A police officer climbed onto a chair and read an order out loud.
+
+*By order of the Governor: first, no Russian subject may leave the province for any reason whatever. Second, all foreigners from the East must leave it within twenty-four hours.*
+
+There was a silence, and then an uproar. Strogoff understood at once. The first part was meant to keep Ogareff in, if he was still here. Nobody had thought that it would also catch the people who had to go out.
+
+He himself had nothing to fear; in his pocket lay a special permit that would open any road to Nicholas Korpanoff. But he could not help thinking of the young woman from the train. Her name, she had told him in her few quiet words, was Nadia Fedor. Her mother had died a month before. Her father, a doctor, had been exiled to Irkutsk for his political opinions, and she was travelling to him across half the world, with a little money and no fear at all. Her papers were worth nothing now.
+
+He found her on a bench in front of the police station. She was not crying. She looked like someone who has walked into a wall in the dark.
+
+The permit said: *Nicholas Korpanoff, alone or accompanied.* He had never intended to be accompanied. A courier travels alone. And yet, thought Strogoff, who would look for the Tsar's courier in a merchant who travels with his sister?
+
+That was what he told himself, and it was a perfectly good reason. It was not the only one.
+
+He bent down to her.
+
+"We're late, sister," he said. "They are waiting for us. Shall we go?"
+
+She lifted her head, and their eyes met. She did not ask a single question. She put her hand in his.
+
+"I am ready, brother," said Nadia.
+? Why could Nadia no longer travel on her own? | The new order forbade Russians to leave the province | She had lost her ticket and all her money | Her father had written that she should go home
+> In the crowd a man in a fur cap was also looking at the order. He read the first part twice, and he smiled. He, too, had a permit. It was in the name of somebody he had killed.
+~ fair: ярмарка; furs, fur: меха; carpets: ковры; purpose: цель; cheating: обмана; steamer: пароход; governor: губернатор; subject: подданный; province: губерния; whatever: какой бы то ни было; uproar: шум; permit: пропуск; exiled: сослан; political: политические; opinions: взгляды; worth nothing: ничего не стоили; bench: скамейка; accompanied: с сопровождением; intended: собирался; bent down: наклонился; forbade: запретил; cap: шапка; lifted: подняла; merchant: купец; courier: курьер; soldiers: солдаты; climbed: забрался; out loud: вслух; fear: бояться, страх; order: приказ; silence: тишина; could not help: не мог не
+
+# The Storm in the Urals
+They crossed the mountains at night, because Strogoff would not lose a night.
+
+The storm caught them near the top. The horses stood still and trembled, and rocks as big as houses rolled down past the road. Strogoff held the animals by their heads with his own hands, and talked to them, and in the middle of it all he noticed that Nadia had got down and was holding the other side. She had not screamed once.
+
+"Were you not afraid?" he asked her afterwards.
+
+"You were there," she said. "So I supposed that it could be done."
+
+Just then, between two claps of thunder, somebody shouted for help further up the road. It was the voice of a man who was more annoyed than frightened.
+
+"Coachman! Hey! Coachman! Come back, you donkey!"
+
+They found two gentlemen sitting in the rain in half a carriage. It really was half. The wood had split, and the coachman, who was deaf and in a hurry, had driven on with the horses and the front wheels, without the least suspicion that his passengers were no longer behind him.
+
+"He will notice at the next station," said the one with the umbrella.
+
+"When he asks for his tip," said the other, and wrote it down.
+
+They were Alcide Jolivet and Harry Blount. They had set out separately, each of them determined to reach the war before the other, and by now they had shared two meals, one bed and one disaster. Strogoff gave them one of his horses and led them to shelter. He learned from them, too, and he was sorry that he had. The rebels were already before Omsk.
+
+"Are you going far, sir?" asked Blount, whose ears missed nothing.
+
+"To Irkutsk. On business."
+
+"In the middle of a war! It must be very good business."
+
+"It can't wait," said Strogoff.
+
+Jolivet looked at the merchant's hands, which were not the hands of a merchant, and at the straight back, and at the young woman who called him brother and did not resemble him in the slightest.
+
+"A remarkable family," he murmured to his colleague as soon as they were alone.
+? What had happened to the two correspondents? | Their coachman had driven off with half of the carriage | Robbers had taken their horses and their money | They had got lost after a quarrel with each other
+> "Shall you mention him in your report?" asked Blount. "Of course not," said Jolivet. "Somebody might read it." For once they agreed.
+~ storm: буря; trembled: дрожали; rocks: камни; rolled: катились; screamed: вскрикнула; claps of thunder: раскаты грома; annoyed: раздражён; coachman: ямщик; donkey: осёл; split: расщепилось; deaf: глухой; wheels: колёса; suspicion: подозрение; tip: чаевые; separately: по отдельности; determined: твёрдо решил; disaster: катастрофа; shelter: укрытие; resemble: походила на; in the slightest: ни капли; remarkable: замечательная; murmured: пробормотал; colleague: коллега; mention: упомянуть; rebels: мятежники; merchant, merchant's: купец; further: дальше; frightened: напуган; noticed, notice: заметил; carriage: экипаж; passengers: пассажиры; umbrella: зонт; quarrel: ссора; robbers: грабители; gentlemen: господа; afterwards: потом; driven: уехал
+
+# The Blow
+At Ishim they changed horses. There were just three fresh ones left at the post station, and Strogoff had paid for them, and they were already being harnessed, when a carriage drove into the yard.
+
+"Horses!" called the man in it.
+
+He was about forty, tall, with a red beard without a moustache, and he had the voice of somebody who has never been told to wait.
+
+"There are none left, sir," said the postmaster. "This merchant has taken the last ones."
+
+"Then he'll give them back."
+
+"I have hired them," said Strogoff calmly, "and I am in a hurry."
+
+"So am I! Enough talk. Those horses, or you'll be sorry." He had jumped down, and he held a heavy whip in his hand. "Will you fight for them, at least?"
+
+There were people in the yard, and all of them were looking: the postmaster, the drivers, Jolivet and Blount at the window, and Nadia.
+
+Everything in Strogoff's body was ready. He needed one second and one hand. But if he won, there would be the police, and questions, and days. If he lost, the letter would lie in the mud. His life was not his own until Irkutsk.
+
+"I will not fight," he said.
+
+"Not even after this?"
+
+And the stranger struck him across the shoulder with the whip.
+
+Strogoff went so white that it was terrible to look at. His hands rose, and everybody saw that in another moment the man would be dead. Then, slowly, they came down again. *A duel, a delay, a mission lost... No.*
+
+"You will take my horses?" he said in a very low voice.
+
+"Yes, coward!" said the traveller, and in five minutes he was gone.
+
+The postmaster turned his back. "I didn't think," he said to nobody in particular, "that a man could take a blow like that."
+
+Strogoff sat down in a corner with his face in his hands. After a while he felt that somebody was standing next to him.
+
+"Brother," said Nadia, "what you have just done is not the act of a coward. There is something that is more important to you than your honour. I don't ask what it is." Her voice shook. "It must be very great."
+? Why did Strogoff not strike back? | His duty to deliver the letter came first | He was too weak after the storm | He had recognised his old commander
+> He could not answer her. He only asked the postmaster who the man with the red beard had been. Nobody knew. But one of the drivers had noticed something. He had never, in thirty years, seen anybody so afraid of being late.
+~ post station: почтовая станция; harnessed: запрягали; yard: двор; beard: борода; moustache: усы; postmaster: смотритель; hired: нанял; whip: кнут; mud: грязь; struck, strike: ударил; duel: дуэль; delay: задержка; mission: поручение; coward: трус; in particular: в частности; after a while: через некоторое время; honour: честь; duty: долг; commander: командир; blow: удар; recognised: узнал; merchant: купец; fresh: свежих; calmly: спокойно; shoulder: плечо; rose: поднялись; deliver: доставить; noticed: заметил; storm: буря; stranger: незнакомец; carriage: экипаж; drove: въехал; traveller: путник; weak: слаб
+
+# The River Irtysh
+They reached the Irtysh at night, in the rain. On the other side was the road to Omsk.
+
+The ferry was a flat old thing, pushed along with poles. They were in the middle of the river, and the boatmen were fighting against the current, when one of them straightened up and listened.
+
+"Boats," he said.
+
+They came down with the stream, silently, full of armed men. There was a shout, then shots. The horses screamed. Somebody jumped onto the ferry, and then ten of them, and the boards turned slippery underfoot.
+
+"Nadia!" shouted Strogoff.
+
+"Brother!"
+
+He had already thrown down two men and was within an arm's length of her when something hit him on the head like a falling tree. He saw the black water coming up. The last thing he heard was his own false name, in her voice, moving away.
+
+He opened his eyes under a low wooden ceiling. An old man with a white beard was sitting next to him.
+
+"Lie still, little father," he said. "You're in my house. I pulled you out of the reeds."
+
+Strogoff's hand flew to his chest. The letter was there.
+
+"How long have I been here?"
+
+"Three days."
+
+"Three days!" He sat up, and the room turned round him. "There was a young woman with me."
+
+"They took her to Omsk, with the others. They didn't hurt her, as far as I saw. You can't get up, little father. Your head..."
+
+But he was up. He stood and held on to the wall until the floor stopped moving. He thought of Nadia, alone, in the hands of those people, and he knew that he was not permitted to look for her. He thought of the three days. Then he stopped thinking, since it was of no use, and asked for a horse.
+
+"There are none here," said the old man. "The soldiers took them. If you want a horse, you'll have to go into Omsk. And the town is full of rebels."
+
+"Then I shall go to Omsk," said Michael Strogoff.
+
+It was the one place on earth where anybody in the street might call him by his real name.
+? Why was Omsk so dangerous for him? | People there could recognise him | The river around it had no bridges | Nadia might give away his secret
+> He went in on foot, in the dusk, with his cap pulled low. He had sworn that he would not see his mother. He had not thought about what would happen if his mother saw him.
+~ ferry: паром; poles: шесты; boatmen: лодочники; against: против; current: течение; straightened up: выпрямился; stream: течение; silently: бесшумно; armed: вооружённых; slippery: скользкими; underfoot: под ногами; length: длина; ceiling: потолок; little father: батюшка; reeds: камыши; chest: грудь; permitted: вправе; of no use: бесполезно; recognise: узнать; dusk: сумерки; cap: шапка; sworn: поклялся; rebels: мятежники; soldiers: солдаты; beard: борода; flew: метнулась; false: чужое; wooden: деревянный; screamed: заржали; shots: выстрелы; boards: доски; bridges: мостов; secret: тайна; lie: лежи
+
+# Mother
+He had bought a horse. It was old and far too expensive, and in an hour he would be on the road to the east. While it was being fed, he sat in the corner of an inn with a piece of bread and kept his back to the room.
+
+The door opened. He did not look round. Then he heard a voice, and the bread turned to stone in his mouth.
+
+"My son!"
+
+Marfa Strogoff was standing at the table with her arms stretched out. She was sixty, tall and straight, with white hair, and her whole face was shining.
+
+Michael had risen. He would have given anything to take one step. In the room there were at least twenty people, and some of them wore the caps of the rebels.
+
+"Who are you, good woman?" he said.
+
+"Who am I? You ask me that? My child, don't you know your mother?"
+
+"You are mistaken," he answered coldly. "It's a likeness, nothing more."
+
+The old woman came closer and looked into his eyes. "You're not Michael Strogoff? The son of Peter and Marfa?"
+
+He would have bought the right to hold her with his whole life. But it would not have been only his life.
+
+"I am Nicholas Korpanoff," he said. "A merchant from Irkutsk."
+
+And he went out, quickly, because his face would not obey him for much longer.
+
+Marfa fell on a bench. She wanted to run after him. Then, slowly, something in her grew calm. He had not forgotten her; that was impossible. So he had refused to know her, and he would never have done such a thing without a terrible reason. What had she done? She had shouted his name!
+
+"I'm a foolish old woman," she said loudly, to everybody. "My eyes are getting bad. That was not my son."
+
+It was too late. Ten minutes later two soldiers took her by the arms and led her to a big house on the square. At the table sat a man with a red beard.
+
+"You have a son in the Tsar's couriers," said Ivan Ogareff. "You met him today."
+
+"I saw a stranger who looks like him. I have thought that I saw my son ten times already. One gets old."
+? Why did Marfa say that she had been wrong? | She guessed that her son was in danger | She saw that the man was much older | The rebels promised to give her money
+> Ogareff was a clever man. He believed the first thing that she had said, and not the second. "A courier," he said slowly. "So they have sent someone. Take this woman along with the prisoners. One day he will be somewhere in the crowd, and then we shall bring her out."
+~ inn: постоялый двор; fed: кормили; stretched out: протянутыми; shining: сияло; risen: встал; mistaken: ошибаетесь; likeness: сходство; obey: слушаться; bench: скамья; refused: отказался; foolish: глупая; prisoners: пленные; caps: шапки; rebels: мятежники; merchant: купец; couriers, courier: курьеры; beard: борода; stranger: незнакомец; loudly: громко; clever: умный; stone: камень; square: площадь; soldiers: солдаты; guessed: догадалась; impossible: невозможно; crowd: толпа; somewhere: где-то; expensive: дорогая
+
+# The Last Telegram
+For eight days he rode, and slept in the saddle, and swam two rivers holding on to his horse's tail. Near Kolyvan the horse was killed under him by a cannonball. He walked the rest of the way, and when the rebels turned into the street behind him, he stepped through the nearest door.
+
+It was the telegraph office. Outside, the town was burning. Inside, behind his little window, sat a clerk with the calm of a man who has seen everything and was not impressed.
+
+"Is the wire to Europe still working?" somebody asked him.
+
+"The one to Siberia is cut. The one to Russia works. Ten kopecks a word."
+
+It was Harry Blount. He was already writing, and next to him, pink with fury, stood Alcide Jolivet, who had arrived one minute too late.
+
+"*Kolyvan, Siberia*," dictated Blount. "*The rebels are attacking the town...*"
+
+"It's my turn!" said Jolivet.
+
+"When I have finished."
+
+But Blount had to look out of the window to see what happened next. He did not want to lose his place, so he pulled a book out of his pocket, opened it at the first page, and calmly handed it to the clerk. "*In the beginning God created the heaven and the earth...*"
+
+"Ten kopecks a word," said the clerk, and telegraphed it.
+
+Blount was at the window a little too long. When he came back, Jolivet was leaning in at the counter, smiling like an angel, and singing. He was sending his cousin in Paris a song about a little man dressed in grey.
+
+"That'll be a hundred roubles," said the clerk.
+
+Then a shell came through the wall.
+
+It was, as it happened, the end of the conversation with Europe. The clerk put on his hat, closed his little window out of habit, and left by the back door. Blount was lying on the floor with a bullet in his shoulder. Jolivet, who could have got away, went back and lifted him up.
+
+"My dear rival," he said, "you are spoiling my report."
+
+That was how the soldiers found them. And Michael Strogoff, who had asked nobody for anything and told nobody his name, was taken with them.
+? Why did Blount give the clerk a page of a book? | He wanted to keep the telegraph for himself | He had been told to send it to London | He had no more money for his own words
+> The prisoners were driven east, to the camp near Tomsk. There were thousands of them. Strogoff walked in the middle of the crowd, with his eyes on the ground. Somewhere in front of him, he did not know it, walked an old woman, and a young woman was holding her up.
+~ saddle: седло; cannonball: пушечное ядро; telegraph, telegraphed: телеграф; clerk: телеграфист; impressed: впечатлён; kopecks: копеек; fury: ярость; dictated: диктовал; turn: очередь; created: сотворил; heaven: небо; leaning: наклонился; counter: стойка; cousin: кузине; roubles: рублей; shell: снаряд; habit: привычка; bullet: пуля; rival: соперник; spoiling: портите; camp: лагерь; driven: погнали; prisoners: пленные; wire: провод; rebels: мятежники; lying: лежал; lifted: поднял; shoulder: плечо; calmly: спокойно; handed: протянул; burning: горел; tail: хвост; soldiers: солдаты; angel: ангел; siberia: Сибирь; conversation: разговор; rest: остаток; outside: снаружи; crowd: толпа; somewhere: где-то
+
+# Blow for Blow
+In the camp Nadia had looked after the old woman as she would have looked after her own mother. They had talked about everything on the long road, and one evening they both fell silent at the same moment. The old woman had been speaking of her son. Nadia had been speaking of a merchant called Korpanoff.
+
+"My child," whispered Marfa at last, "what does he look like, this brother of yours?"
+
+Nadia described him. Then it was Marfa who held Nadia.
+
+"Say nothing," she said. "Not to anybody. He has sworn it, I am sure."
+
+On the sixteenth of August all the prisoners were made to walk in a line past the tent of Ivan Ogareff. He sat there with his back straight and watched every face. Nothing. The courier had to be among them, and he could not find him. So he did what he had planned in Omsk.
+
+"Bring me that woman."
+
+Marfa was pushed forward. She stood with her head up.
+
+"Your son is here. Which one is he?"
+
+"My son is not here. And if he were, I would not tell you, not in a thousand years."
+
+"You will tell me," said Ogareff. "You have ten minutes of life, old woman, and you may find them long." He made a sign, and a soldier stepped forward with a whip.
+
+Two men held her by the wrists and forced her to her knees. She did not make a sound. Somebody in the crowd was crying. The soldier raised his arm.
+
+It never came down.
+
+Something had gone through the line of guards like a bull through a fence. The whip was torn from the soldier's hand, and it cut Ogareff across the face with a noise that everybody heard.
+
+"Blow for blow!" said Michael Strogoff.
+
+"The traveller from Ishim!" cried one voice. It was Jolivet.
+
+"Michael!" cried another.
+
+Ogareff put his hand to his cheek and looked at the blood on it. He was very pale, and almost happy.
+
+"At last," he said. "So it's you. Michael Strogoff, courier of the Tsar."
+? What made Strogoff reveal himself? | His mother was going to be whipped | Nadia had called him by his real name | He wanted to challenge Ogareff to a duel
+> They tore open his shirt and found the letter. Ogareff read it from beginning to end, slowly, like a man at a good dinner. Then he put it in his own pocket. "Now," he said, "I have everything I need."
+~ whispered: прошептала; described: описала; sworn: поклялся; tent: палатка; sign: знак; whip: кнут; wrists: запястья; forced: заставили; knees: колени; raised: поднял; guards: стража; bull: бык; fence: забор; torn, tore: вырван; cheek: щека; reveal: выдать; whipped: избить кнутом; challenge: вызвать; duel: дуэль; camp: лагерь; merchant: купец; prisoners: пленные; courier: курьер; planned: задумал; blow: удар; silent: молчать; pale: бледен; traveller: путник; sixteenth: шестнадцатого; crowd: толпа; soldier: солдат
+
+# Look While You Can
+The rebels had an old punishment for spies, and that evening they made a festival of it.
+
+There was music, and there were dancers with torches. The crowd stood in a great circle. In the middle there was a fire, and in the fire lay a sword. Strogoff was brought out with his hands tied behind his back. He knew what it meant. They did not kill spies. They took away what a spy uses.
+
+"Look with both your eyes," said the commander. "Look!"
+
+It was the custom to say that. A man was allowed to see one last beautiful thing.
+
+Michael Strogoff did not look at the dancers. He did not look at Ogareff, who had come close so as to miss nothing. He had a few minutes of sight left, and he knew exactly what he wanted to spend them on. In the front row stood his mother. Nadia was holding her.
+
+He looked at her. He had not been allowed to do that in Omsk. Now there was no more reason not to. He looked at her white hair, and at her hands, and at her mouth, which was trying to smile at him, and his eyes filled, and the tears stood in them so that her face swam.
+
+"Look while you can," said the commander softly.
+
+The executioner took the sword out of the fire. It was white. He drew it slowly past the prisoner's eyes, close, without touching.
+
+There was one cry, and it was not Strogoff's. His mother had fallen to the ground.
+
+Then the music began again, and the crowd went away to the other fires. A blind man was no longer interesting. They did not even bother to guard him. Only Ogareff stayed. He came up to the prisoner, pulled the Tsar's letter out of his pocket, and held it open in front of those dead eyes.
+
+"Read it now, Michael Strogoff," he said. "Read it, and then go to Irkutsk and tell them what it says. The courier of the Tsar is not you any more. It's me."
+
+He laughed and walked off.
+
+Strogoff got up. He felt his way to his mother, bent over her, and whispered something in her ear that nobody else could hear. And then he stretched out his hands in front of him and began to walk, towards the east.
+
+A small hand slipped into his.
+? What did Ogareff mean to do with the letter? | Enter Irkutsk as the Tsar's courier | Sell it to the French newspaper | Burn it in front of the prisoners
+> "I shall be your eyes, brother," said Nadia. "I shall take you to Irkutsk." It was still two thousand versts away.
+~ punishment: наказание; spies, spy: шпионы; festival: праздник; torches: факелы; circle: круг; sword: сабля; tied: связаны; commander: командующий; custom: обычай; allowed: разрешалось; sight: зрение; row: ряд; tears: слёзы; softly: мягко; executioner: палач; drew: провёл; blind: слепой; bother: утруждались; felt his way: пробрался ощупью; stretched out: вытянул; slipped: скользнула; versts: вёрст; rebels: мятежники; whispered: прошептал; towards: к; prisoner, prisoner's, prisoners: пленник; courier: курьер; guard: охранять; burn: сжечь; exactly: точно; bent: наклонился; crowd: толпа
+
+# Two on the Road
+They had no money, no horse, no papers and no letter. He was blind, and she was twenty.
+
+"We'll travel at night," said Strogoff. "For me it makes no difference."
+
+They walked. She described the road to him, and he told her what it meant: a broken branch, a cold fire, birds that rose too early. When her shoes fell to pieces she said nothing about it. He noticed that her step had changed, and he carried her. She protested, and fell asleep in the middle of a word.
+
+Once a kind young man called Nicholas took them in his cart. He was a clerk from Kolyvan. He had simply walked out of his telegraph office when there was nobody left to telegraph to, and he was now looking, without hurry, for another one. He sang, and shared his bread, and thought that the world was on the whole a friendly place. For some days they almost believed it. Then a patrol stopped the cart. They buried Nicholas by the side of the road with their bare hands.
+
+After that they did not talk very much.
+
+At the great river Yenisei there was no boat. At Lake Baikal there was hardly any shore that was not full of soldiers. They came to the water on the second of October, at the very end of their strength. Winter was coming early. Pieces of ice were already floating down from the lake.
+
+A group of old people, pilgrims and fishermen, had built a raft. They were going to let the Angara carry them down to Irkutsk, in the dark, between the two banks where the rebels had their camps. There was room for two more.
+
+"Is he blind, the poor man?" asked the oldest fisherman.
+
+"Yes," said Nadia.
+
+"Then he's lucky. He won't see what we're going through."
+
+Strogoff turned his face to the wind. He seemed to be looking at the lights of the camp on the left bank, which was foolish, of course. Nadia often had that feeling. She had never spoken of it.
+
+"Forty versts," he said quietly. "We shall be there tonight."
+
+And in Irkutsk, in the Grand Duke's palace, a man with a scar across his cheek had already been living for ten days. Everybody admired him. He had brought a letter from the Tsar, with the seal still on it.
+? Who was the man with the scar in the palace? | Ivan Ogareff, under Strogoff's name | Nicholas, who had survived after all | A courier that the Tsar had sent later
+> "Tonight at two," Ogareff had written to the rebels, "I shall open the Great Gate." And because he was careful, he had thought of something else, to keep the people of the town busy. There was oil in the stores on the river bank. A great deal of oil.
+~ blind: слепой; branch: ветка; protested: возражала; cart: телега; on the whole: в целом; patrol: патруль; buried: похоронили; bare: голыми; shore: берег; strength: силы; floating: плыли; pilgrims: паломники; fishermen, fisherman: рыбаки; raft: плот; banks, bank: берега; camps, camp: лагеря; lucky: повезло; scar: шрам; cheek: щека; admired: восхищались; seal: печать; survived: выжил; careful: осторожен; stores: склады; a great deal of: очень много; clerk: телеграфист; telegraph: телеграф; described: описывала; rose: взлетали; asleep: уснула; foolish: глупо; rebels: мятежники; lake: озеро; hardly any: почти никакого; gate: ворота; versts: вёрст; grand duke's: великого князя; palace: дворец; ice: лёд; noticed: заметил; hurry: спешка; friendly: дружелюбное; soldiers: солдаты; courier: курьер; after all: всё-таки; oil: нефть
+
+# The Courier of the Tsar
+Nadia put her hand in the river to drink, and pulled it back. The water was covered with something thick, and it had a smell.
+
+"It's oil," said Strogoff. "They've opened the stores."
+
+Somebody on the bank threw a torch.
+
+In one moment the whole Angara was on fire, from side to side. Pieces of ice floated in the flames. People screamed on the raft, and some of them jumped. Strogoff took Nadia in his arms, dropped onto a flat piece of ice, and pushed it away with a pole. They drifted down between two walls of fire, with their faces close to the cold, and they came ashore under the walls of Irkutsk at half past one in the morning.
+
+"To the palace!" said Strogoff.
+
+The palace was empty; everyone had run to put out the fire. Nadia went first and opened a door, and there, in the light of the burning river, stood a man at the window. His hand was raised. He was about to give the signal.
+
+"Ivan Ogareff!" she cried.
+
+He turned round. She had said the one name that could hang him. He drew his sword and came at her.
+
+Then somebody lifted him off his feet and threw him against the wall.
+
+"You!" said Ogareff. And he began to laugh, because he remembered. "You're blind, Michael Strogoff! I have only to choose where to strike."
+
+He stepped to the left without a sound. Strogoff stood still, with a hunting knife in his hand and his head a little on one side. Ogareff struck. The knife met the sword and turned it aside. He struck again, and again it was there. He looked into those wide, dead eyes, and cold sweat ran down his back. They were not moving over him like a blind man's eyes. They were looking at him.
+
+"He sees!" he screamed. "He sees!"
+
+"Yes, I see," said Strogoff. "I see the mark that I gave you, traitor. I see the place where I'm going to strike."
+
+It took one blow.
+
+They had blinded him with heat, and heat cannot burn through water. He had been crying when the sword passed, crying for his mother, and his tears had saved his eyes. He had told her so, in her ear, that same evening. He had told nobody else. "You would have had to lie for me," he said to Nadia. "You do it so badly."
+
+The door flew open. The Grand Duke looked at the dead man on the floor, whom he knew as the courier of the Tsar. Then he looked at the other one, burned and ragged, with a knife in his hand.
+
+"Who killed this man? Who are you?"
+
+"I think your Highness should ask me first who he was," said the stranger. "That is Ivan Ogareff. I am Michael Strogoff."
+? What had saved Strogoff's sight? | The tears in his eyes | The oil on the river | The help of the fishermen
+> The gate stayed closed, and in three days the city was free. Before they left for Moscow, Nadia's father put her hand into Strogoff's. She did not call him brother any more. And in Omsk an old woman stood at the door and heard the horses, and this time she was allowed to shout his name.
+~ thick: густым; torch: факел; flames: пламя; floated: плавали; drifted: плыли по течению; ashore: на берег; signal: сигнал; hang: довести до виселицы; drew: выхватил; sword: сабля; blind, blinded: слепой, ослепили; strike, struck: ударить; hunting: охотничий; aside: в сторону; sweat: пот; traitor: предатель; heat: жар; burn, burned, burning: сжечь; tears: слёзы; ragged: оборванного; highness: высочество; sight: зрение; fishermen: рыбаки; gate: ворота; blow: удар; raised: поднята; lifted: поднял; screamed: кричали; raft: плот; pole: шест; stores: склады; bank: берег; ice: лёд; smell: запах; against: об; mark: метка; flew: распахнулась; palace: дворец; courier: курьер; stranger: незнакомец; saved: спасли; oil: нефть; wide: широко открытые; grand duke: великий князь; lie: лгать
