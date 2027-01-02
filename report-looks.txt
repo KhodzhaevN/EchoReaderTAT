@@ -1,0 +1,43 @@
+Android 14, 1080x2400, x86_64,arm64-v8a
+   рисует: gles_angle, libvk_swiftshader, libvulkan; GLES: Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+
+== начало
+   EchoReaderTAT-arm64-v8a.apk: установлено
+   заняло 72 с
+
+== тема и размеры
+!? почти не видно (1.0): «Подземелье библиотеки»
+   заняло 129 с
+
+== виджет
+   журнал: drawn: 1
+   заняло 37 с
+
+== плавность
+   Total frames rendered: 75
+   Janky frames: 75 (100.00%)
+   50th percentile: 101ms
+   90th percentile: 150ms
+   99th percentile: 300ms
+   заняло 24 с
+
+== живое приложение
+   видео 110-rooms: 2170 КБ
+   не нашлось на экране: «Истории по уровням»
+   не нашлось на экране: «Дар волхвов»
+   видео 111-book: 2451 КБ
+   видео 112-door: 1160 КБ
+   зал живёт: Total frames rendered: 40
+   зал живёт: Janky frames: 40 (100.00%)
+   зал живёт: 50th percentile: 300ms
+   зал живёт: 90th percentile: 500ms
+   зал живёт: 99th percentile: 600ms
+   память: Java Heap:    27084                          61420 Native Heap:    93664                          96856 Graphics:        0                              0 TOTAL PSS:   283979            TOTAL RSS:   43
+   заняло 187 с
+
+== дверь прошлого выпуска
+   previous-arm64-v8a.apk: установлено
+   дверь выпуска 5.0.44-tera эмулятор не остановила
+   заняло 65 с
+
+Падений: 0. Не нашлось на экране: Истории по уровням, Дар волхвов. Почти не видно: 73-big-letters-below: «Подземелье библиотеки» 1.0.

@@ -1,0 +1,23 @@
+Android 14, 1080x2400, x86_64,arm64-v8a
+   рисует: gles_angle, libvk_swiftshader, libvulkan; GLES: Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+
+== начало
+   EchoReaderTAT-arm64-v8a.apk: установлено
+   заняло 59 с
+
+== библиотека
+   заняло 116 с
+
+== книга из каталога
+   Нашлось: 64 книги
+   книга скачана и открыта за 6 с
+   имя в тексте: Кто это: появляется впервые
+!? почти не видно (1.0): «Скандал в Богемии. I»
+   переводчик: W/Interpreter( 4727): auto: 429 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"> <html> <head><me
+   абзацев с переводом на экране: 1, первый: «Google просит подождать: слишком много запросов подряд.…»
+!? почти не видно (1.0): «Скандал в Богемии. I»
+!? почти не видно (1.0): «I had seen little of Holmes lately. My marriage had drifted »
+   кнопка громкости перелистнула
+   заняло 237 с
+
+Падений: 0. Не нашлось на экране: всё нашлось. Почти не видно: 99-parallel: «Скандал в Богемии. I» 1.0; 99-parallel-below: «Скандал в Богемии. I» 1.0; 99-pages: «I had seen little of Holmes lately. My m» 1.0.

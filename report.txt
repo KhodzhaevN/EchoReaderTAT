@@ -1,0 +1,125 @@
+Android 14, 1080x2400, x86_64,arm64-v8a
+   рисует: gles_angle, libvk_swiftshader, libvulkan; GLES: Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+
+== обновление с прошлого выпуска
+   previous-arm64-v8a.apk: установлено
+   EchoReaderTAT-arm64-v8a.apk: установлено
+   было: ['Читать, 3 минуты'], стало: ['Читать, 3 минуты']; открылось за 1955 мс
+   заняло 86 с
+   EchoReaderTAT-arm64-v8a.apk: установлено
+
+== первый запуск
+   первый запуск: 1409 мс
+   заняло 51 с
+
+== проверка уровня
+   Около 340 слов Ваш уровень: A1. Скорее всего, вы знаете от 290 до 400 слов. Дальше оценку уточнит само чтение: по тому, какие слова вы смотрите.
+   заняло 89 с
+
+== серия
+   заняло 149 с
+
+== напоминание
+   заняло 6 с
+
+== остальные экраны
+   заняло 125 с
+
+Падений: 0. Не нашлось на экране: всё нашлось. Почти не видно: всё видно.
+
+Android 14, 1080x2400, x86_64,arm64-v8a
+   рисует: gles_angle, libvk_swiftshader, libvulkan; GLES: Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+
+== начало
+   EchoReaderTAT-arm64-v8a.apk: установлено
+   заняло 82 с
+
+== на слух и вслух
+   не нашлось на экране: «Сначала на слух»
+   грамматика: there is
+!? почти не видно (1.0): «Try again»
+   заняло 77 с
+
+== история с выбором
+   заняло 121 с
+
+== книга целиком
+   не нашлось на экране: «Книги целиком»
+   не нашлось на экране: «Открыть книгу»
+   не нашлось на экране: «Размер букв и голос»
+   заняло 49 с
+
+== слова и справка
+   не нашлось на экране: «История под вас»
+   заняло 94 с
+
+Падений: 0. Не нашлось на экране: Сначала на слух, Книги целиком, Открыть книгу, Размер букв и голос, История под вас. Почти не видно: 39-say-answer: «Try again» 1.0.
+
+Android 14, 1080x2400, x86_64,arm64-v8a
+   рисует: gles_angle, libvk_swiftshader, libvulkan; GLES: Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+
+== начало
+   EchoReaderTAT-arm64-v8a.apk: установлено
+   заняло 59 с
+
+== библиотека
+   заняло 116 с
+
+== книга из каталога
+   Нашлось: 64 книги
+   книга скачана и открыта за 6 с
+   имя в тексте: Кто это: появляется впервые
+!? почти не видно (1.0): «Скандал в Богемии. I»
+   переводчик: W/Interpreter( 4727): auto: 429 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"> <html> <head><me
+   абзацев с переводом на экране: 1, первый: «Google просит подождать: слишком много запросов подряд.…»
+!? почти не видно (1.0): «Скандал в Богемии. I»
+!? почти не видно (1.0): «I had seen little of Holmes lately. My marriage had drifted »
+   кнопка громкости перелистнула
+   заняло 237 с
+
+Падений: 0. Не нашлось на экране: всё нашлось. Почти не видно: 99-parallel: «Скандал в Богемии. I» 1.0; 99-parallel-below: «Скандал в Богемии. I» 1.0; 99-pages: «I had seen little of Holmes lately. My m» 1.0.
+
+Android 14, 1080x2400, x86_64,arm64-v8a
+   рисует: gles_angle, libvk_swiftshader, libvulkan; GLES: Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+
+== начало
+   EchoReaderTAT-arm64-v8a.apk: установлено
+   заняло 72 с
+
+== тема и размеры
+!? почти не видно (1.0): «Подземелье библиотеки»
+   заняло 129 с
+
+== виджет
+   журнал: drawn: 1
+   заняло 37 с
+
+== плавность
+   Total frames rendered: 75
+   Janky frames: 75 (100.00%)
+   50th percentile: 101ms
+   90th percentile: 150ms
+   99th percentile: 300ms
+   заняло 24 с
+
+== живое приложение
+   видео 110-rooms: 2170 КБ
+   не нашлось на экране: «Истории по уровням»
+   не нашлось на экране: «Дар волхвов»
+   видео 111-book: 2451 КБ
+   видео 112-door: 1160 КБ
+   зал живёт: Total frames rendered: 40
+   зал живёт: Janky frames: 40 (100.00%)
+   зал живёт: 50th percentile: 300ms
+   зал живёт: 90th percentile: 500ms
+   зал живёт: 99th percentile: 600ms
+   память: Java Heap:    27084                          61420 Native Heap:    93664                          96856 Graphics:        0                              0 TOTAL PSS:   283979            TOTAL RSS:   43
+   заняло 187 с
+
+== дверь прошлого выпуска
+   previous-arm64-v8a.apk: установлено
+   дверь выпуска 5.0.44-tera эмулятор не остановила
+   заняло 65 с
+
+Падений: 0. Не нашлось на экране: Истории по уровням, Дар волхвов. Почти не видно: 73-big-letters-below: «Подземелье библиотеки» 1.0.
+

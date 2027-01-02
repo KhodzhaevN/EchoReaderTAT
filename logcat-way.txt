@@ -1,0 +1,122 @@
+
+===== обновление с прошлого выпуска
+--------- beginning of main
+01-02 13:30:56.856 W/.tolyos.teratts( 6440): Unexpected CPU variant for x86: x86_64.
+01-02 13:30:56.856 W/.tolyos.teratts( 6440): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 13:30:57.007 E/.tolyos.teratts( 6440): Not starting debugger since process cannot load the jdwp agent.
+01-02 13:30:57.570 W/OpenGLRenderer( 6440): Unknown dataspace 0
+--------- beginning of system
+01-02 13:30:57.634 E/ActivityThread( 6440): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:30:58.156 W/OpenGLRenderer( 6440): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:30:58.157 W/OpenGLRenderer( 6440): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:30:58.410 E/OpenGLRenderer( 6440): Unable to match the desired swap behavior.
+01-02 13:30:59.097 W/OpenGLRenderer( 6440): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:30:59.098 W/OpenGLRenderer( 6440): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+
+===== первый запуск
+--------- beginning of main
+01-02 13:31:41.571 W/.tolyos.teratts( 7074): Unexpected CPU variant for x86: x86_64.
+01-02 13:31:41.571 W/.tolyos.teratts( 7074): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 13:31:41.725 E/.tolyos.teratts( 7074): Not starting debugger since process cannot load the jdwp agent.
+--------- beginning of system
+01-02 13:31:42.068 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:42.227 W/OpenGLRenderer( 7074): Unknown dataspace 0
+01-02 13:31:42.550 W/OpenGLRenderer( 7074): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:31:42.551 W/OpenGLRenderer( 7074): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:31:42.672 E/OpenGLRenderer( 7074): Unable to match the desired swap behavior.
+01-02 13:31:42.986 W/MediaSessionCompat( 7074): Couldn't find a unique registered media button receiver in the given context.
+01-02 13:31:43.024 W/libc    ( 7074): Access denied finding property "ro.hardware.chipname"
+01-02 13:31:43.223 W/OpenGLRenderer( 7074): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:31:43.223 W/OpenGLRenderer( 7074): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:31:43.633 W/DefaultDispatch( 7074): type=1400 audit(0.0:42): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=400 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=ru.tolyos.teratts
+01-02 13:31:44.569 W/supertonic_tts::helper( 7074): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/sampler_distilled_int8.onnx` does not exist); loading without saving
+01-02 13:31:44.569 W/supertonic_tts::helper( 7074): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/vocoder.onnx` does not exist); loading without saving
+01-02 13:31:44.569 W/supertonic_tts::helper( 7074): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/text_encoder.onnx` does not exist); loading without saving
+01-02 13:31:44.569 W/supertonic_tts::helper( 7074): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist); loading without saving
+01-02 13:31:44.968 E/supertonic_tts( 7074): Failed to load TTS: Failed to load model: /data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx
+01-02 13:31:44.968 E/supertonic_tts( 7074): 
+01-02 13:31:44.968 E/supertonic_tts( 7074): Caused by:
+01-02 13:31:44.968 E/supertonic_tts( 7074):     File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist
+01-02 13:31:44.968 E/SupertonicTTS( 7074): Engine initialization FAILED
+01-02 13:31:44.969 W/SupertonicTTS( 7074): prewarm skipped: engine not initialized
+01-02 13:31:53.020 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:53.088 W/WindowOnBackDispatcher( 7074): OnBackInvokedCallback is not enabled for the application.
+01-02 13:31:53.088 W/WindowOnBackDispatcher( 7074): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:31:53.128 E/OpenGLRenderer( 7074): Unable to match the desired swap behavior.
+
+===== проверка уровня
+--------- beginning of system
+01-02 13:32:05.145 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+--------- beginning of main
+01-02 13:32:05.253 E/OpenGLRenderer( 7074): Unable to match the desired swap behavior.
+01-02 13:32:05.755 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:32:23.350 W/WindowOnBackDispatcher( 7074): OnBackInvokedCallback is not enabled for the application.
+01-02 13:32:23.350 W/WindowOnBackDispatcher( 7074): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+
+===== серия
+--------- beginning of system
+01-02 13:33:34.509 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+--------- beginning of main
+01-02 13:33:49.445 W/WindowOnBackDispatcher( 7074): OnBackInvokedCallback is not enabled for the application.
+01-02 13:33:49.445 W/WindowOnBackDispatcher( 7074): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:34:10.803 W/OpenGLRenderer( 7074): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:34:10.805 W/OpenGLRenderer( 7074): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:34:49.328 W/Interpreter( 7074): auto: 429 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"> <html> <head><me
+01-02 13:34:49.420 W/libc    ( 7074): Access denied finding property "ro.hardware.chipname"
+01-02 13:34:49.432 W/LibraryVersion( 7074): Failed to get app version for libraryName: shared-installation-id
+01-02 13:34:49.432 W/LibraryVersion( 7074): Failed to get app version for libraryName: shared-remote-config
+01-02 13:34:49.464 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:34:49.464 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:34:49.464 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setUseSessionTickets(Z)V (max-target-q, reflection, denied)
+01-02 13:34:49.464 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:34:49.464 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:34:49.464 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setHostname(Ljava/lang/String;)V (max-target-q, reflection, denied)
+01-02 13:34:49.464 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setAlpnProtocols([B)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:34:49.464 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setAlpnProtocols([B)V (max-target-q, reflection, denied)
+01-02 13:34:49.532 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->getAlpnSelectedProtocol()[B (max-target-q,core-platform-api, reflection, denied)
+01-02 13:34:49.532 W/.tolyos.teratts( 7074): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->getAlpnSelectedProtocol()[B (max-target-q, reflection, denied)
+01-02 13:34:49.656 W/System  ( 7074): Ignoring header If-None-Match because its value was null.
+01-02 13:34:53.945 W/RemoteModelUtils( 7074): Model downloaded without its beginning time recorded.
+01-02 13:34:53.993 E/native  ( 7074): E0000 00:00:1798896893.993325    8795 varwidtharray.h:243] Unable to mlock filter data: -1
+01-02 13:34:53.994 E/native  ( 7074): E0000 00:00:1798896893.993954    8795 varwidtharray.h:243] Unable to mlock filter data: -1
+01-02 13:34:53.994 E/native  ( 7074): E0000 00:00:1798896893.994043    8795 varwidtharray.h:243] Unable to mlock filter data: -1
+01-02 13:34:54.046 W/native  ( 7074): W0000 00:00:1798896894.046583    8795 universal_preproc_segment_mobile.cc:39] unknown argument: 'SAFT_SLIM'
+01-02 13:34:54.046 W/native  ( 7074): W0000 00:00:1798896894.046805    8795 universal_preproc_segment_mobile.cc:39] unknown argument: 'SAFT_SLIM'
+01-02 13:34:54.046 W/native  ( 7074): W0000 00:00:1798896894.046833    8795 universal_preproc_segment_mobile.cc:39] unknown argument: 'SAFT_SLIM'
+01-02 13:34:54.046 W/native  ( 7074): W0000 00:00:1798896894.046862    8795 universal_preproc_segment_mobile.cc:39] unknown argument: 'SAFT_SLIM'
+01-02 13:34:54.123 W/libc    ( 7074): Access denied finding property "ro.hardware.chipname"
+01-02 13:34:54.198 W/native  ( 7074): W0000 00:00:1798896894.198699    8795 preproc_subsentence_splitter.cc:274] Option 'split_hierarchically' is ignored.
+01-02 13:34:54.289 W/pool-6-thread-2( 7074): type=1400 audit(0.0:47): avc:  denied  { getattr } for  path="/proc/version" dev="proc" ino=4026532032 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_version:s0 tclass=file permissive=0 app=ru.tolyos.teratts
+01-02 13:34:54.289 W/pool-6-thread-2( 7074): type=1400 audit(0.0:48): avc:  denied  { read } for  name="version" dev="proc" ino=4026532032 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_version:s0 tclass=file permissive=0 app=ru.tolyos.teratts
+01-02 13:34:55.114 W/System  ( 7074): A resource failed to call end. 
+
+===== напоминание
+
+===== остальные экраны
+--------- beginning of main
+01-02 13:36:09.694 W/WindowOnBackDispatcher( 7074): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@3fe103f
+01-02 13:36:09.718 W/WindowOnBackDispatcher( 7074): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ff80d30
+--------- beginning of system
+01-02 13:36:09.812 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:36:09.942 E/OpenGLRenderer( 7074): Unable to match the desired swap behavior.
+01-02 13:36:11.946 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:36:11.951 W/WindowOnBackDispatcher( 7074): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@1a8a40e
+01-02 13:36:37.109 W/WindowOnBackDispatcher( 7074): OnBackInvokedCallback is not enabled for the application.
+01-02 13:36:37.109 W/WindowOnBackDispatcher( 7074): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:36:47.135 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:36:47.218 E/OpenGLRenderer( 7074): Unable to match the desired swap behavior.
+01-02 13:36:48.652 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:36:48.659 W/WindowOnBackDispatcher( 7074): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5f391df
+01-02 13:37:14.876 W/WindowOnBackDispatcher( 7074): OnBackInvokedCallback is not enabled for the application.
+01-02 13:37:14.876 W/WindowOnBackDispatcher( 7074): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:37:14.984 W/OpenGLRenderer( 7074): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:37:14.985 W/OpenGLRenderer( 7074): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:37:18.986 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:37:19.046 E/OpenGLRenderer( 7074): Unable to match the desired swap behavior.
+01-02 13:37:21.275 W/WindowOnBackDispatcher( 7074): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@3a9c009
+01-02 13:37:21.277 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:37:43.260 W/WindowOnBackDispatcher( 7074): OnBackInvokedCallback is not enabled for the application.
+01-02 13:37:43.260 W/WindowOnBackDispatcher( 7074): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:37:47.269 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:37:47.326 E/OpenGLRenderer( 7074): Unable to match the desired swap behavior.
+01-02 13:37:47.746 E/ActivityThread( 7074): Failed to find provider info for io.github.khodzhaevn.contextat.reader

@@ -1,0 +1,235 @@
+
+===== начало
+--------- beginning of main
+01-02 13:29:41.804 W/.tolyos.teratts( 4727): Unexpected CPU variant for x86: x86_64.
+01-02 13:29:41.804 W/.tolyos.teratts( 4727): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 13:29:42.101 E/.tolyos.teratts( 4727): Not starting debugger since process cannot load the jdwp agent.
+--------- beginning of system
+01-02 13:29:42.738 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:29:42.831 W/OpenGLRenderer( 4727): Unknown dataspace 0
+01-02 13:29:43.055 W/OpenGLRenderer( 4727): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:29:43.055 W/OpenGLRenderer( 4727): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:29:43.235 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:29:43.635 W/MediaSessionCompat( 4727): Couldn't find a unique registered media button receiver in the given context.
+01-02 13:29:43.745 W/libc    ( 4727): Access denied finding property "ro.hardware.chipname"
+01-02 13:29:43.914 W/OpenGLRenderer( 4727): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:29:43.915 W/OpenGLRenderer( 4727): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:29:44.283 W/DefaultDispatch( 4727): type=1400 audit(0.0:18): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=400 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=ru.tolyos.teratts
+01-02 13:29:45.329 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/sampler_distilled_int8.onnx` does not exist); loading without saving
+01-02 13:29:45.331 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/vocoder.onnx` does not exist); loading without saving
+01-02 13:29:45.331 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/text_encoder.onnx` does not exist); loading without saving
+01-02 13:29:45.568 W/supertonic_tts::helper( 4727): could not save the optimised model (/onnxruntime_src/onnxruntime/core/common/logging/logging.cc:158 onnxruntime::logging::LoggingManager::LoggingManager(std::unique_ptr<ISink>, Severity, bool, const InstanceType, const std::string *, int) Only one instance of LoggingManager created with InstanceType::Default can exist at any point in time.
+01-02 13:29:45.568 W/supertonic_tts::helper( 4727): ); loading without saving
+01-02 13:29:45.584 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist); loading without saving
+01-02 13:29:45.611 W/supertonic_tts::helper( 4727): Homograph resolver unavailable: /onnxruntime_src/onnxruntime/core/common/logging/logging.cc:158 onnxruntime::logging::LoggingManager::LoggingManager(std::unique_ptr<ISink>, Severity, bool, const InstanceType, const std::string *, int) Only one instance of LoggingManager created with InstanceType::Default can exist at any point in time.
+01-02 13:29:45.612 E/supertonic_tts( 4727): Failed to load TTS: Failed to load model: /data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx
+01-02 13:29:45.612 E/supertonic_tts( 4727): 
+01-02 13:29:45.612 E/supertonic_tts( 4727): Caused by:
+01-02 13:29:45.612 E/supertonic_tts( 4727):     File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist
+01-02 13:29:45.613 E/SupertonicTTS( 4727): Engine initialization FAILED
+01-02 13:29:45.613 W/SupertonicTTS( 4727): prewarm skipped: engine not initialized
+01-02 13:29:48.614 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7a81294
+01-02 13:29:48.634 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:29:48.727 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:29:48.999 W/MediaSessionCompat( 4727): Couldn't find a unique registered media button receiver in the given context.
+01-02 13:29:49.031 W/supertonic_tts( 4727): ORT environment already initialized
+01-02 13:29:49.076 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/text_encoder.onnx` does not exist); loading without saving
+01-02 13:29:49.080 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist); loading without saving
+01-02 13:29:49.097 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/vocoder.onnx` does not exist); loading without saving
+01-02 13:29:49.097 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/sampler_distilled_int8.onnx` does not exist); loading without saving
+01-02 13:29:50.186 E/supertonic_tts( 4727): Failed to load TTS: Failed to load model: /data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx
+01-02 13:29:50.186 E/supertonic_tts( 4727): 
+01-02 13:29:50.186 E/supertonic_tts( 4727): Caused by:
+01-02 13:29:50.186 E/supertonic_tts( 4727):     File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist
+01-02 13:29:50.190 E/SupertonicTTS( 4727): Engine initialization FAILED
+01-02 13:29:50.191 W/SupertonicTTS( 4727): prewarm skipped: engine not initialized
+01-02 13:29:53.184 W/.tolyos.teratts( 4727): Cleared Reference was only reachable from finalizer (only reported once)
+01-02 13:29:54.687 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:29:54.779 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:29:54.779 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:29:54.859 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:29:59.388 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cf0f881
+01-02 13:29:59.563 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:29:59.799 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:30:00.326 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@34ab6ee
+01-02 13:30:00.330 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:30:15.404 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:30:15.404 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+
+===== библиотека
+--------- beginning of system
+01-02 13:30:29.910 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+--------- beginning of main
+01-02 13:30:30.040 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:30:30.214 W/MediaSessionCompat( 4727): Couldn't find a unique registered media button receiver in the given context.
+01-02 13:30:30.218 W/supertonic_tts( 4727): ORT environment already initialized
+01-02 13:30:30.246 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist); loading without saving
+01-02 13:30:30.286 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/text_encoder.onnx` does not exist); loading without saving
+01-02 13:30:30.287 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/sampler_distilled_int8.onnx` does not exist); loading without saving
+01-02 13:30:30.290 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/vocoder.onnx` does not exist); loading without saving
+01-02 13:30:30.302 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:30:30.333 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:30:30.333 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:30:30.428 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:30:31.138 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:30:31.142 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b9e065d
+01-02 13:30:31.341 E/supertonic_tts( 4727): Failed to load TTS: Failed to load model: /data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx
+01-02 13:30:31.341 E/supertonic_tts( 4727): 
+01-02 13:30:31.341 E/supertonic_tts( 4727): Caused by:
+01-02 13:30:31.341 E/supertonic_tts( 4727):     File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist
+01-02 13:30:31.342 E/SupertonicTTS( 4727): Engine initialization FAILED
+01-02 13:30:31.342 W/SupertonicTTS( 4727): prewarm skipped: engine not initialized
+01-02 13:30:49.658 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:30:49.658 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:30:49.776 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:30:53.765 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@574fa85
+01-02 13:31:10.322 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:31:10.322 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:31:17.221 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:17.306 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:31:17.516 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:27.388 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e5c18b
+01-02 13:31:27.393 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6249a49
+01-02 13:31:27.488 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:27.617 W/MediaSessionCompat( 4727): Couldn't find a unique registered media button receiver in the given context.
+01-02 13:31:27.622 W/supertonic_tts( 4727): ORT environment already initialized
+01-02 13:31:27.626 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist); loading without saving
+01-02 13:31:27.642 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/text_encoder.onnx` does not exist); loading without saving
+01-02 13:31:27.654 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/sampler_distilled_int8.onnx` does not exist); loading without saving
+01-02 13:31:27.663 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/vocoder.onnx` does not exist); loading without saving
+01-02 13:31:27.712 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:31:27.846 W/System  ( 4727): A resource failed to call close. 
+01-02 13:31:28.006 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:28.041 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:31:28.041 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:31:28.241 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:31:28.246 E/supertonic_tts( 4727): Failed to load TTS: Failed to load model: /data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx
+01-02 13:31:28.246 E/supertonic_tts( 4727): 
+01-02 13:31:28.246 E/supertonic_tts( 4727): Caused by:
+01-02 13:31:28.246 E/supertonic_tts( 4727):     File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist
+01-02 13:31:28.247 E/SupertonicTTS( 4727): Engine initialization FAILED
+01-02 13:31:28.247 W/SupertonicTTS( 4727): prewarm skipped: engine not initialized
+01-02 13:31:29.174 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9d4728b
+01-02 13:31:44.966 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:45.099 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:31:45.305 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:45.399 W/System  ( 4727): A resource failed to call close. 
+01-02 13:31:52.185 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@f2650bd
+01-02 13:31:52.188 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a47fa4e
+01-02 13:31:52.234 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:31:52.311 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:31:52.952 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b2bcfbd
+01-02 13:32:09.888 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:32:09.888 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:32:19.611 W/System  ( 4727): A resource failed to call close. 
+01-02 13:32:19.611 W/System  ( 4727): A resource failed to call close. 
+01-02 13:32:19.612 W/System  ( 4727): A resource failed to call close. 
+
+===== книга из каталога
+--------- beginning of system
+01-02 13:32:25.615 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+--------- beginning of main
+01-02 13:32:25.757 W/MediaSessionCompat( 4727): Couldn't find a unique registered media button receiver in the given context.
+01-02 13:32:25.767 W/supertonic_tts( 4727): ORT environment already initialized
+01-02 13:32:25.790 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist); loading without saving
+01-02 13:32:25.806 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/sampler_distilled_int8.onnx` does not exist); loading without saving
+01-02 13:32:25.806 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/text_encoder.onnx` does not exist); loading without saving
+01-02 13:32:25.814 W/supertonic_tts::helper( 4727): could not save the optimised model (File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/vocoder.onnx` does not exist); loading without saving
+01-02 13:32:25.954 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:32:26.022 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:32:26.022 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:32:26.073 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:32:26.579 E/supertonic_tts( 4727): Failed to load TTS: Failed to load model: /data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx
+01-02 13:32:26.579 E/supertonic_tts( 4727): 
+01-02 13:32:26.579 E/supertonic_tts( 4727): Caused by:
+01-02 13:32:26.579 E/supertonic_tts( 4727):     File at `/data/user/0/ru.tolyos.teratts/files/tera2/onnx/duration_predictor.onnx` does not exist
+01-02 13:32:26.580 E/SupertonicTTS( 4727): Engine initialization FAILED
+01-02 13:32:26.581 W/SupertonicTTS( 4727): prewarm skipped: engine not initialized
+01-02 13:32:26.619 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:32:26.636 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@89337e5
+01-02 13:32:39.178 W/System  ( 4727): A resource failed to call close. 
+01-02 13:32:39.212 W/OpenGLRenderer( 4727): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-02 13:32:39.212 W/OpenGLRenderer( 4727): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 13:33:16.714 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@87349846 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@4c38107
+01-02 13:33:17.499 E/FrameTracker( 4727): force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@ru.tolyos.teratts>
+01-02 13:33:22.336 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:33:22.336 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:33:22.463 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:33:27.185 E/FrameTracker( 4727): force finish cuj, time out: J<IME_INSETS_ANIMATION::1@1@ru.tolyos.teratts>
+01-02 13:33:30.381 W/System  ( 4727): A resource failed to call release. 
+01-02 13:33:31.274 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:33:31.333 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:33:31.754 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:33:38.058 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:33:38.162 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:33:38.162 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:33:38.198 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:33:38.237 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:33:38.326 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:33:38.709 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:33:38.807 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:33:38.966 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@21007ed
+01-02 13:33:39.002 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:33:39.004 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7db4c2f
+01-02 13:33:39.015 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@eda2604
+01-02 13:33:39.160 W/System  ( 4727): A resource failed to call close. 
+01-02 13:33:39.250 W/System  ( 4727): A resource failed to call close. 
+01-02 13:33:51.516 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:33:51.516 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:33:52.744 W/Interpreter( 4727): auto: 429 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"> <html> <head><me
+01-02 13:33:52.766 W/libc    ( 4727): Access denied finding property "ro.hardware.chipname"
+01-02 13:33:52.778 W/LibraryVersion( 4727): Failed to get app version for libraryName: shared-installation-id
+01-02 13:33:52.778 W/LibraryVersion( 4727): Failed to get app version for libraryName: shared-remote-config
+01-02 13:33:52.811 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:33:52.811 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setUseSessionTickets(Z)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:33:52.811 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setUseSessionTickets(Z)V (max-target-q, reflection, denied)
+01-02 13:33:52.811 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/ConscryptEngineSocket;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:33:52.811 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setHostname(Ljava/lang/String;)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:33:52.811 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setHostname(Ljava/lang/String;)V (max-target-q, reflection, denied)
+01-02 13:33:52.811 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->setAlpnProtocols([B)V (max-target-q,core-platform-api, reflection, denied)
+01-02 13:33:52.811 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->setAlpnProtocols([B)V (max-target-q, reflection, denied)
+01-02 13:33:52.860 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/OpenSSLSocketImpl;->getAlpnSelectedProtocol()[B (max-target-q,core-platform-api, reflection, denied)
+01-02 13:33:52.860 W/.tolyos.teratts( 4727): Accessing hidden method Lcom/android/org/conscrypt/AbstractConscryptSocket;->getAlpnSelectedProtocol()[B (max-target-q, reflection, denied)
+01-02 13:33:53.044 W/System  ( 4727): Ignoring header If-None-Match because its value was null.
+01-02 13:33:56.011 W/RemoteModelUtils( 4727): Model downloaded without its beginning time recorded.
+01-02 13:33:56.049 E/native  ( 4727): E0000 00:00:1798896836.049103    8329 varwidtharray.h:243] Unable to mlock filter data: -1
+01-02 13:33:56.049 E/native  ( 4727): E0000 00:00:1798896836.049581    8329 varwidtharray.h:243] Unable to mlock filter data: -1
+01-02 13:33:56.049 E/native  ( 4727): E0000 00:00:1798896836.049643    8329 varwidtharray.h:243] Unable to mlock filter data: -1
+01-02 13:33:56.076 W/native  ( 4727): W0000 00:00:1798896836.076165    8329 universal_preproc_segment_mobile.cc:39] unknown argument: 'SAFT_SLIM'
+01-02 13:33:56.076 W/native  ( 4727): W0000 00:00:1798896836.076235    8329 universal_preproc_segment_mobile.cc:39] unknown argument: 'SAFT_SLIM'
+01-02 13:33:56.076 W/native  ( 4727): W0000 00:00:1798896836.076248    8329 universal_preproc_segment_mobile.cc:39] unknown argument: 'SAFT_SLIM'
+01-02 13:33:56.076 W/native  ( 4727): W0000 00:00:1798896836.076263    8329 universal_preproc_segment_mobile.cc:39] unknown argument: 'SAFT_SLIM'
+01-02 13:33:56.116 W/libc    ( 4727): Access denied finding property "ro.hardware.chipname"
+01-02 13:33:56.160 W/native  ( 4727): W0000 00:00:1798896836.159961    8329 preproc_subsentence_splitter.cc:274] Option 'split_hierarchically' is ignored.
+01-02 13:33:56.219 W/pool-6-thread-2( 4727): type=1400 audit(0.0:41): avc:  denied  { getattr } for  path="/proc/version" dev="proc" ino=4026532032 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_version:s0 tclass=file permissive=0 app=ru.tolyos.teratts
+01-02 13:33:56.219 W/pool-6-thread-2( 4727): type=1400 audit(0.0:42): avc:  denied  { read } for  name="version" dev="proc" ino=4026532032 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_version:s0 tclass=file permissive=0 app=ru.tolyos.teratts
+01-02 13:33:57.025 W/System  ( 4727): A resource failed to call end. 
+01-02 13:33:58.943 W/System  ( 4727): A resource failed to call close. 
+01-02 13:34:13.978 W/System  ( 4727): A resource failed to call close. 
+01-02 13:34:14.755 E/ActivityThread( 4727): Failed to find provider info for io.github.khodzhaevn.contextat.reader
+01-02 13:34:23.733 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:34:23.733 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:34:23.796 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:34:24.806 W/Interpreter( 4727): auto: 429 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"> <html> <head><me
+01-02 13:34:32.549 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c68e33
+01-02 13:34:59.052 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:34:59.052 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:34:59.118 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:35:02.997 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@449ee4b
+01-02 13:35:03.567 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:35:03.567 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:35:03.784 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:35:11.465 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6e45812
+01-02 13:35:23.183 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:35:23.183 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:35:23.280 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:35:28.298 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@f116b61
+01-02 13:35:33.517 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:35:33.517 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:35:33.582 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:35:40.818 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a7f5c1d
+01-02 13:35:41.630 W/Interpreter( 4727): auto: 429 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"> <html> <head><me
+01-02 13:36:09.234 W/WindowOnBackDispatcher( 4727): OnBackInvokedCallback is not enabled for the application.
+01-02 13:36:09.234 W/WindowOnBackDispatcher( 4727): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 13:36:09.305 E/OpenGLRenderer( 4727): Unable to match the desired swap behavior.
+01-02 13:36:15.396 W/WindowOnBackDispatcher( 4727): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ef4eaaa
